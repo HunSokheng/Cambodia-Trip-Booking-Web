@@ -32,7 +32,45 @@ jobs:
       - name: Lint
         run: npm run lint
       - name: Formatting
-        run: npm run format:check
+        id: format_check
+        run: |
+          if npm run format:check; then
+            echo "passed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "passed=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Capture Prettier output for diagnosis
+        if: steps.format_check.outputs.passed == 'false'
+        run: |
+          npx prettier --write \
+            docs/api/database-design-proposal.md \
+            docs/architecture/target-architecture.md \
+            docs/product/functional-requirements.md \
+            docs/product/module-page-inventory.md \
+            docs/product/prioritized-backlog.md \
+            docs/product/roles-permissions.md \
+            docs/quality/implementation-progress.md \
+            docs/quality/initial-audit-and-readiness.md \
+            docs/quality/requirements-traceability.md
+      - name: Upload formatted documentation for diagnosis
+        if: steps.format_check.outputs.passed == 'false'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: formatted-docs
+          path: |
+            docs/api/database-design-proposal.md
+            docs/architecture/target-architecture.md
+            docs/product/functional-requirements.md
+            docs/product/module-page-inventory.md
+            docs/product/prioritized-backlog.md
+            docs/product/roles-permissions.md
+            docs/quality/implementation-progress.md
+            docs/quality/initial-audit-and-readiness.md
+            docs/quality/requirements-traceability.md
+          retention-days: 1
+      - name: Enforce formatting result
+        if: steps.format_check.outputs.passed == 'false'
+        run: exit 1
       - name: Unit and integration tests
         run: npm test
       - name: Browser and accessibility tests
