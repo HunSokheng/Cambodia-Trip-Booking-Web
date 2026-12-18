@@ -64,7 +64,9 @@ test('representative public pages fit the 320–1440px responsive range', async 
             .filter((element) => element.right > viewportWidth + 1 || element.left < -1)
             .slice(0, 20);
         });
-        console.log(`Responsive overflow ${route} at ${width}px: ${JSON.stringify(overflowElements)}`);
+        console.log(
+          `Responsive overflow ${route} at ${width}px: ${JSON.stringify(overflowElements)}`,
+        );
       }
       expect(documentWidth, `${route} at ${width}px`).toBeLessThanOrEqual(width);
     }
