@@ -18,7 +18,6 @@ import { RouterLink } from '@angular/router';
       :host {
         display: block;
         min-height: 100vh;
-        min-height: 100vh;
         background: var(--color-page);
         color: var(--color-text);
       }
