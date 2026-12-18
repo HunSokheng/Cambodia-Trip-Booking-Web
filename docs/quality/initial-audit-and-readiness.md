@@ -1,0 +1,111 @@
+# Initial UI/UX, Security, Performance and Production Readiness Audit
+
+**Repository baseline:** `develop` at `2cd8cafbcc7cb2541b5ded65ee63cc0dc4ff7a70`  
+**Audit method:** GitHub source and workflow metadata review; no browser session, local build, Lighthouse run, backend access or Render dashboard verification was performed in this audit.
+
+## 1. UI/UX findings
+
+### Strengths
+- Geist-inspired neutral token system with light/dark palettes.
+- Visible keyboard focus styling and reduced-motion media query.
+- Responsive landing page breakpoints and a mobile overflow E2E check.
+- Landing-page image alternatives and labelled navigation landmarks.
+- Admin and sign-in placeholders clearly disclose setup state instead of pretending to be operational.
+
+### Gaps / risks
+- Public page uses in-page anchors and static cards; no real destination/trip navigation.
+- Public, customer and admin layouts are not yet separated into reusable layout components.
+- Sign-in and admin pages have page-specific styles; shared controls/forms/tables/dialog patterns are not established.
+- Theme toggle is present on home and admin; theme parity across future routes must be included in the page template and test suite.
+- At mobile width, primary site navigation is hidden without an evidenced alternative menu; review discoverability and keyboard access.
+- Admin sidebar navigation is hidden at narrow widths, leaving no equivalent mobile navigation.
+- Destination cards and hero imagery use remote Unsplash URLs; availability, performance, alt text and CSP origin requirements must be reviewed.
+- No manual keyboard, screen-reader, zoom/reflow or contrast review evidence is present.
+
+### Recommended UI work
+1. Introduce shared public/customer/admin shells while preserving current home page rendering.
+2. Establish shared accessible buttons, fields, selects, form errors, dialogs, tables, pagination, status, loading, empty and error components.
+3. Add responsive mobile navigation with focus management and Escape behavior.
+4. Create page-level loading/empty/error/success/confirmation patterns.
+5. Run axe checks on every implemented route and theme, then complete manual WCAG 2.2 AA review.
+
+## 2. Security findings
+
+### Verified controls
+- CI uses lockfile-based `npm ci`.
+- GitHub Actions use pinned immutable action SHAs.
+- Gitleaks and Semgrep workflows are configured.
+- Dependency audit is present.
+- No API base URL is configured in production environment.
+- Render Blueprint defines HSTS, nosniff, frame denial, referrer and permissions headers.
+- CSP is intentionally deferred pending origin inventory and browser validation.
+- Frontend documentation correctly warns that guards are not server authorization and tokens/secrets must not be stored in browser storage.
+
+### Gaps / blocked checks
+- No backend is available to verify server-side RBAC, resource ownership, CORS, CSRF, rate limiting, session lifecycle or audit logs.
+- In-memory session store is not authentication.
+- Client-side role guard cannot secure data or operations.
+- No payment provider or webhook security is configured.
+- CSP is not yet configured; do not add a guessed policy.
+- Manual threat model and dynamic security testing are not evidenced.
+- Latest PR-triggered Angular CI failed during browser/accessibility tests; exact test failure details need the job log output.
+
+## 3. Performance findings
+
+- Production build budgets exist: 800 KB warning / 1.2 MB error for initial bundle; component style budgets are configured.
+- Feature route lazy loading is used for the current page routes.
+- Remote background images are loaded from Unsplash and should be reviewed for responsive sizing, modern formats, caching and loading priority.
+- No Lighthouse report, Core Web Vitals measurement, bundle analysis artifact or real-user monitoring evidence was found.
+- Performance acceptance thresholds and target devices have not been agreed.
+
+## 4. CI and quality status
+
+For the initial baseline commit:
+- Push Angular CI: PASS.
+- Push security scan: PASS.
+- PR security scan: PASS.
+- PR Angular CI: FAIL at the browser/accessibility test step. Production build, publish-directory check and dependency audit were skipped after the failed step.
+- Earlier parent commit PR checks passed.
+
+This audit records the PR failure as an unresolved defect, not as a presumed code or environment issue. Obtain the full job log, reproduce the failing Playwright test, fix only after diagnosis, then rerun the PR checks.
+
+## 5. Render and release controls
+
+- The checked-in `render.yaml` targets a static site on `develop`.
+- `autoDeployTrigger: off` is present in the Blueprint.
+- The repository Blueprint contains no backend/database/payment service definitions.
+- The repository file alone cannot prove the live Render dashboard's Blueprint Auto-Sync state or current service configuration.
+- No Render dashboard change, Blueprint plan, or deployment was performed during this audit.
+- Production deployment remains NOT AUTHORIZED.
+
+## 6. Production readiness assessment
+
+<badge>NOT PRODUCTION READY</badge>
+
+| Readiness area | Status | Reason |
+|---|---|---|
+| Angular foundation | PASS (source baseline) | Existing foundation and push CI success |
+| Public landing page | PASS (limited) | Only public browser journey covered |
+| Public catalog | NOT EXECUTED | No catalog routes/data integration |
+| Authentication | BLOCKED | No approved identity provider/backend |
+| Customer portal | BLOCKED | No customer API or authorization |
+| Booking and inventory | BLOCKED | No backend or approved business lifecycle |
+| Payments/refunds | BLOCKED | No provider or verified webhook contract |
+| Administration | BLOCKED | Placeholder only; no backend CRUD/RBAC |
+| Server security | BLOCKED | Backend unavailable |
+| Accessibility | PARTIAL | Automated home-page axe checks; manual review absent |
+| Performance | NOT EXECUTED | No Lighthouse/Core Web Vitals evidence |
+| CI | FAIL (PR event) | Latest PR Angular CI browser test step failed |
+| Deployment controls | PARTIAL | Blueprint auto-deploy OFF in source; live Auto-Sync state not verified here |
+| Production release | NOT AUTHORIZED | Explicit owner approval required |
+
+## 7. Required remediation sequence
+
+1. Retrieve and diagnose the PR E2E failure; rerun full CI after any fix.
+2. Confirm live Render Auto-Deploy and Blueprint Auto-Sync remain OFF without applying any plan.
+3. Approve business MVP scope, role matrix, booking rules, language/currency and legal content.
+4. Obtain backend/API, identity and payment contracts before connecting production operations.
+5. Build reusable layouts and accessible design primitives.
+6. Implement public discovery modules first, using clearly isolated development fixtures only if needed.
+7. Add backend-backed identity, customer, booking, administration and payments only after their gates are satisfied.
+8. Complete manual accessibility, performance and security validation before any production release.
