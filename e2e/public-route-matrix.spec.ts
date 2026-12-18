@@ -68,7 +68,10 @@ test('all public routes pass WCAG 2.2 A/AA axe checks in light and dark themes',
 
     for (const route of publicRoutes) {
       await page.goto(route, { waitUntil: 'domcontentloaded' });
-      await expect(page.getByRole('heading', { level: 1 }).first(), `${theme}: ${route}`).toBeVisible();
+      await expect(
+        page.getByRole('heading', { level: 1 }).first(),
+        `${theme}: ${route}`,
+      ).toBeVisible();
       const results = await new AxeBuilder({ page }).withTags(tags).analyze();
       expect(
         results.violations.map((violation) => ({
