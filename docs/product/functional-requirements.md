@@ -195,3 +195,34 @@ A requirement is complete only when:
 ## 10. Current disposition
 
 At baseline commit, only the public landing-page journey and frontend foundation are implemented. The rest of the module list is proposed or blocked. No production booking, payment, customer or administrative operation is enabled. See the module inventory, role matrix, backlog, API proposal and traceability matrix in this directory.
+## 10. Owner-confirmed business decisions — 2026-12-19
+
+The owner has confirmed the following product baseline. These decisions supersede conflicting proposals elsewhere in this draft:
+
+- **Business model:** direct travel booking platform.
+- **Currencies:** USD and KHR are supported display/transaction currencies. No exchange rate, conversion source, conversion timing, settlement currency or rounding rule is implied.
+- **Languages:** Khmer and English are required across public and future authenticated interfaces. The default language and fallback behavior remain to be approved.
+- **Roles:** exactly four application roles are in scope: Customer, Operator, Admin and Super Admin. Content Manager, Support Agent and Finance Operator are not separate roles in the approved role taxonomy; their permissions must be allocated within the four roles unless the owner later approves a change.
+- **Backend/payment approach:** investigate existing services and contracts first. Do not select, provision or configure a replacement backend, database, identity provider or payment provider until that investigation is complete and a proposal is approved.
+
+## 11. Backend reuse assessment — read-only evidence
+
+The accessible Flutter repository `HunSokheng/Cambodia-Trip-Booking-App` was inspected read-only. Its README and API documentation explicitly describe a prototype: catalog data is bundled sample data; bookings are local demo records; no network requests are made by the app; and no real account, reservation or payment is processed. The inspected API client and repository implementations are client-side integration scaffolding, not a deployed backend. The app's payment screen presents demo payment-method choices only. No backend service, database schema/migration, production API contract or payment-provider integration was verified in that repository.
+
+Accordingly, there is currently **no verified existing backend/API/database/payment service available to reuse** based on the repositories inspected. This is a bounded finding, not proof that no independently hosted service exists outside these repositories. A service inventory, owner-provided endpoint/console access and a staging API contract are required before integration selection.
+
+## 12. Remaining approval gates before transactional implementation
+
+- Default locale, locale fallback, language-switch behavior and translated legal-content owner.
+- Catalog source, destination/package publishing workflow and approved public content/images.
+- Price ownership, price validity periods, taxes, fees, discounts and price-change handling.
+- Whether each booking covers one departure or multiple trip items; guest data and minimum/maximum traveller rules.
+- Inventory capacity, concurrent holds, hold expiry, booking confirmation and overbooking policy.
+- Booking status lifecycle, customer/operator cancellation windows and cancellation penalties.
+- Refund eligibility, partial/full refund rules, approval thresholds and reconciliation ownership.
+- USD/KHR price storage, accepted currency per product, exchange-rate source/timestamp if conversion is ever allowed, KHR rounding and settlement currency.
+- Payment provider, supported payment methods, hosted checkout, webhook ownership and sandbox credentials.
+- Trip timezone policy (recommend storing UTC plus an explicit trip-local timezone), customer contact/notification channels and privacy retention/deletion rules.
+- Terms, privacy notice, consumer disclosures and legal review.
+
+Until these are approved and a real backend contract is verified, public pages may use clearly labelled development fixtures, but no transactional success, live availability, real authentication or payment processing may be claimed.
