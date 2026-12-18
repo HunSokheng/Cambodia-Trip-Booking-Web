@@ -133,3 +133,7 @@ The read-only review verified a deployed Node API on Render and an existing Supa
 - No Flutter source, Supabase configuration, backend infrastructure or production service was changed.
 - Angular Render Static Site Auto-Deploy remains OFF and Blueprint Auto-Sync remains OFF.
 - No Blueprint plan, production deployment or payment configuration was applied.
+
+## Public source formatting follow-up — 2026-12-19
+
+The restored standard formatter check identified two additional public UI source files requiring Prettier formatting. A narrowly scoped one-time formatter job is being used for those files only; the standard format gate remains active for final validation.
