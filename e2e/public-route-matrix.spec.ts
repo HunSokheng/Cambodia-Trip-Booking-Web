@@ -26,7 +26,7 @@ test('all public routes render a page heading', async ({ page }) => {
 });
 
 test('representative public pages fit the 320–1440px responsive range', async ({ page }) => {
-  test.setTimeout(180_000);
+  test.setTimeout(300_000);
   const widths = [320, 390, 768, 1024, 1440];
   const routes = [
     '/',
@@ -38,37 +38,44 @@ test('representative public pages fit the 320–1440px responsive range', async 
     '/contact',
   ];
 
-  for (const width of widths) {
-    await page.setViewportSize({ width, height: 900 });
-    for (const route of routes) {
-      await page.goto(route, { waitUntil: 'domcontentloaded' });
-      const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
-      if (documentWidth > width) {
-        const overflowElements = await page.evaluate(() => {
-          const viewportWidth = window.innerWidth;
-          return Array.from(document.body.querySelectorAll('*'))
-            .map((element) => {
-              const htmlElement = element as HTMLElement;
-              const rect = htmlElement.getBoundingClientRect();
-              return {
-                tag: htmlElement.tagName,
-                className: String(htmlElement.className),
-                id: htmlElement.id,
-                text: (htmlElement.innerText ?? '').slice(0, 48),
-                left: Math.round(rect.left),
-                right: Math.round(rect.right),
-                width: Math.round(rect.width),
-                viewportWidth,
-              };
-            })
-            .filter((element) => element.right > viewportWidth + 1 || element.left < -1)
-            .slice(0, 20);
-        });
-        console.log(
-          `Responsive overflow ${route} at ${width}px: ${JSON.stringify(overflowElements)}`,
-        );
+  for (const locale of ['en', 'km'] as const) {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    if (locale === 'km') {
+      await page.getByRole('button', { name: /Switch language to Khmer/ }).click();
+    }
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const route of routes) {
+        await page.goto(route, { waitUntil: 'domcontentloaded' });
+        await expect(page.locator('html')).toHaveAttribute('lang', locale);
+        const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+        if (documentWidth > width) {
+          const overflowElements = await page.evaluate(() => {
+            const viewportWidth = window.innerWidth;
+            return Array.from(document.body.querySelectorAll('*'))
+              .map((element) => {
+                const htmlElement = element as HTMLElement;
+                const rect = htmlElement.getBoundingClientRect();
+                return {
+                  tag: htmlElement.tagName,
+                  className: String(htmlElement.className),
+                  id: htmlElement.id,
+                  text: (htmlElement.innerText ?? '').slice(0, 48),
+                  left: Math.round(rect.left),
+                  right: Math.round(rect.right),
+                  width: Math.round(rect.width),
+                  viewportWidth,
+                };
+              })
+              .filter((element) => element.right > viewportWidth + 1 || element.left < -1)
+              .slice(0, 20);
+          });
+          console.log(
+            `Responsive overflow ${locale} ${route} at ${width}px: ${JSON.stringify(overflowElements)}`,
+          );
+        }
+        expect(documentWidth, `${locale} ${route} at ${width}px`).toBeLessThanOrEqual(width);
       }
-      expect(documentWidth, `${route} at ${width}px`).toBeLessThanOrEqual(width);
     }
   }
 });
@@ -107,5 +114,19 @@ test('all public routes pass WCAG 2.2 A/AA axe checks in light and dark themes',
         `${theme}: ${route}`,
       ).toEqual([]);
     }
+  }
+});
+
+test('all public routes render with the Khmer locale applied', async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.getByRole('button', { name: /Switch language to Khmer/ }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'km');
+  await expect(page.getByText('ព្រះរាជាណាចក្រអច្ឆរិយៈ')).toBeVisible();
+
+  for (const route of publicRoutes) {
+    await page.goto(route, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('html')).toHaveAttribute('lang', 'km');
+    await expect(page.getByRole('heading', { level: 1 }).first(), route).toBeVisible();
   }
 });
