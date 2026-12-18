@@ -1,0 +1,58 @@
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
+import { TestBed } from '@angular/core/testing';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { ApiClient } from './api-client.service';
+import { apiErrorInterceptor } from './api-error.interceptor';
+import { ApiError } from './api-error';
+import { API_BASE_URL } from './api.tokens';
+
+describe('ApiClient integration', () => {
+  let client: ApiClient;
+  let http: HttpTestingController;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(withInterceptors([apiErrorInterceptor])),
+        provideHttpClientTesting(),
+        ApiClient,
+        { provide: API_BASE_URL, useValue: 'https://api.example.test/v1' },
+      ],
+    });
+
+    client = TestBed.inject(ApiClient);
+    http = TestBed.inject(HttpTestingController);
+  });
+
+  afterEach(() => {
+    http.verify();
+  });
+
+  it('sends typed GET requests through the configured API base URL', async () => {
+    const response = client.get<{ readonly items: readonly string[] }>('/destinations');
+    const result = response.toPromise();
+
+    const request = http.expectOne('https://api.example.test/v1/destinations');
+    expect(request.request.method).toBe('GET');
+    request.flush({ items: ['Angkor Wat'] });
+
+    await expect(result).resolves.toEqual({ items: ['Angkor Wat'] });
+  });
+
+  it('normalizes server errors into the shared ApiError type', async () => {
+    const result = client.get('/destinations').toPromise();
+    const request = http.expectOne('https://api.example.test/v1/destinations');
+    request.flush(
+      { message: 'Service unavailable', code: 'SERVICE_UNAVAILABLE', traceId: 'trace-test' },
+      { status: 503, statusText: 'Service Unavailable' },
+    );
+
+    await expect(result).rejects.toBeInstanceOf(ApiError);
+    await expect(result).rejects.toMatchObject({
+      status: 503,
+      code: 'SERVICE_UNAVAILABLE',
+      traceId: 'trace-test',
+    });
+  });
+});

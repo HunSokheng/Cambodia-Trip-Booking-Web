@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "ng test --watch=false --coverage=false",
+    "test:e2e": "playwright test",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
@@ -36,6 +37,8 @@
     "typescript-eslint": "^8.76.0",
     "prettier": "^3.8.1",
     "vitest": "^4.1.9",
-    "jsdom": "^29.1.1"
+    "jsdom": "^29.1.1",
+    "@playwright/test": "1.66.0",
+    "@axe-core/playwright": "4.14.1"
   }
 }
