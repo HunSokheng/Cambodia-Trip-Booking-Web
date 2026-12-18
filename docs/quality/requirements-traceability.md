@@ -132,3 +132,24 @@ The following implementation evidence supplements the initial-baseline matrix:
 The backend reuse status is FOUND, not NOT VERIFIED: see the superseding backend verification above and the detailed backend assessment. Payment reuse is PARTIAL because only manual ABA KHQR reference review was found; no automated provider verification, webhook or refund integration was verified.
 
 Full standard push and PR validation PASSED on exact commit `1b7fbcd02c6dab4cc3cd44aff10e5997edacaa90`: TypeScript, ESLint, Prettier, 10 unit/integration tests, 8 Playwright E2E tests, production build, publish-directory validation, Gitleaks, Semgrep and direct/transitive dependency audit. Axe coverage remains limited to the landing page in light and dark themes; manual accessibility, Lighthouse and the full responsive matrix are NOT EXECUTED.
+
+## Current verified evidence — 2026-12-19
+
+Verified commit: `479a25abb87a3177077a5eb503bbc3ee91b24b82`.
+
+| Requirement area | Current result | Evidence |
+| --- | --- | --- |
+| Public routes | PASS | 12 routes render headings in English and Khmer |
+| Localization | PASS (public route coverage) | Locale persists; all routes report `lang=km` after Khmer selection |
+| Responsive layout | PASS | 70 checks across 7 representative pages, 5 widths and 2 locales |
+| Automated accessibility | PASS | 24 axe scans across 12 routes and 2 themes; zero violations |
+| Unit/integration | PASS | 10 tests |
+| Browser E2E | PASS | 12 Playwright tests |
+| Production build | PASS | Standard Angular CI push and PR runs |
+| Lighthouse | PASS | Performance 94, Accessibility 100, Best Practices 96, SEO 100 |
+| Security scans | PASS | Gitleaks, Semgrep and dependency audit in push and PR workflows |
+| Live API integration | BLOCKED | Existing Node API/Supabase reuse assessment complete; owner decisions and CORS/security gates remain |
+| Customer/admin transactions | NOT IMPLEMENTED | UI previews only; no real authentication, CRUD, booking, payment or refunds |
+| Manual accessibility | NOT EXECUTED | Keyboard and screen-reader review still required |
+
+Lighthouse metrics on the CI-served production build: FCP 2.5 s, LCP 2.5 s, TBT 60 ms, CLS 0. This is not a measurement of the live production website.

@@ -103,7 +103,9 @@ Angular public discovery can continue with development-only fixtures and a produ
 
 **Implemented on `develop`:** the required public route set, responsive public shell/navigation, destination and trip discovery/detail views, client-side search/filter/pagination over development fixtures, bilingual locale switching, theme persistence, USD/KHR display formatting, and explicit pending states for contact/legal content and unconnected production catalog data.
 
-**Verified on `1b7fbcd02c6dab4cc3cd44aff10e5997edacaa90`:** standard push and PR CI pass, including TypeScript, ESLint, Prettier, 10 unit/integration tests, 8 Playwright E2E tests, landing-page axe checks in light/dark themes, production build, publish-directory validation, Gitleaks, Semgrep and dependency audit. Remaining QA: axe on every public route, full responsive viewport matrix, Lighthouse and manual keyboard/screen-reader review.
+**Verified on `479a25abb87a3177077a5eb503bbc3ee91b24b82`:** standard push and PR CI pass. This includes 10 unit/integration tests, 12 Playwright tests, all 12 public routes in English and Khmer, 24 axe scans across both themes, 70 responsive checks across both locales, production build, Lighthouse and security scans. Lighthouse scores are Performance 94, Accessibility 100, Best Practices 96 and SEO 100.
+
+**Remaining public work:** add reusable button/form/error-state primitives, complete all-route Khmer copy review and manual accessibility review, and provide development-only customer/admin portal previews.
 
 **Blocked integration work:** connect Angular to the existing Node API/Supabase only after confirming CORS, API contract, approved role mapping, USD/KHR pricing/fee rules, inventory/booking lifecycle, migration reconciliation and security findings. Do not create a duplicate backend or database.
 

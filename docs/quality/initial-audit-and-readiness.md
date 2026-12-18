@@ -122,3 +122,18 @@ This audit records the PR failure as an unresolved defect, not as a presumed cod
 The initial PR-specific CI failure has been resolved. The first actionable browser failure was a WCAG 2.2 AA color-contrast issue: white 12px text on computed dark accent `#db4143` produced 4.33:1 against a 4.5:1 requirement. The dark accent was corrected to `#c62828`; the original axe assertion remains enabled.
 
 After the fix, push and PR Angular CI and both Security Scans workflows passed on `620a15a50b930f0d2a3cbf6dc9a5750aa55bbe4e`. See [Phase 1 CI Stabilization Report](phase-1-ci-stabilization.md). This validates the existing landing-page tests only; it does not imply that the requested destination, trip, customer or administration modules have been implemented.
+
+## Current retest and readiness status — 2026-12-19
+
+The earlier PR Angular CI failure is resolved. On commit `479a25abb87a3177077a5eb503bbc3ee91b24b82`, push and PR Angular CI and Security Scans all pass.
+
+- Automated axe coverage now checks all 12 public routes in light and dark themes: zero violations.
+- Responsive checks cover 7 representative routes at 320, 390, 768, 1024 and 1440 pixels in both English and Khmer.
+- All 12 public routes render in English and Khmer.
+- Lighthouse on the CI-served production build: Performance 94, Accessibility 100, Best Practices 96, SEO 100; FCP 2.5 s, LCP 2.5 s, TBT 60 ms, CLS 0.
+- Production build and Render static publish-directory validation pass.
+- Manual keyboard/screen-reader accessibility and live production performance measurement remain NOT EXECUTED.
+
+Production readiness remains NOT READY because customer/admin authentication and CRUD, live catalog integration, booking/inventory lifecycle, payment/refunds, legal content and backend security/role/currency approvals are outstanding.
+
+Render safeguards: Angular Static Site Auto-Deploy OFF and Blueprint Auto-Sync OFF. The existing Node API and separate Flutter web service Auto-Deploy settings remain enabled and were not changed because existing production-service modifications are prohibited. No production deployment or Blueprint plan was applied.

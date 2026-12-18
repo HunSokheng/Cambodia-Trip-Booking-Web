@@ -4,7 +4,7 @@
 **Repository:** `HunSokheng/Cambodia-Trip-Booking-Web`  
 **Working branch:** `develop`  
 **Starting baseline:** `2cd8cafbcc7cb2541b5ded65ee63cc0dc4ff7a70`  
-**Latest documentation commit at report preparation:** `b03b5f317f255b6b2ccf611bd1e2d27ebc793af3`
+**Latest verified implementation commit:** `479a25abb87a3177077a5eb503bbc3ee91b24b82`
 
 ## 1. Work completed
 
@@ -209,3 +209,53 @@ The route-matrix E2E specification has been formatted with the repository-pinned
 ## Route-matrix diagnostics formatting complete — 2026-12-19
 
 The route-matrix E2E specification is formatted with the repository-pinned Prettier version. The temporary formatter job is removed and the standard CI workflow is restored.
+
+## Current verified status — 2026-12-19
+
+**Latest verified commit:** `479a25abb87a3177077a5eb503bbc3ee91b24b82`
+
+### CI and security
+
+- Angular CI push run `50363939116`: PASS.
+- Angular CI PR run `50363934227`: PASS.
+- Security Scans push run `50363939258`: PASS.
+- Security Scans PR run `50363934231`: PASS.
+- TypeScript, ESLint, Prettier, 10 unit/integration tests, production build and Render publish-directory validation: PASS.
+- Gitleaks, Semgrep and direct/transitive dependency audit: PASS.
+
+### Public website and localization
+
+- All 12 required public routes render a page heading in English and Khmer.
+- Development-only destination/trip fixtures are isolated from production; production does not claim live inventory.
+- Public navigation, responsive mobile menu, footer, destination/trip cards, breadcrumbs, pagination, status badges, skeletons, empty states, image fallbacks, language and theme switches are implemented.
+- Khmer and English locale preference persists. USD/KHR formatting is display-only; no exchange rate or financial conversion is invented.
+- Contact and legal routes remain placeholders pending verified contact details and approved legal text.
+- Trip details are preview-only; no booking, payment or availability is claimed.
+
+### Expanded QA evidence
+
+- Playwright: 12 tests PASS.
+- Route rendering: 12 public routes checked in English and 12 in Khmer.
+- Automated axe: 24 scans covering all 12 routes in light and dark themes; zero violations.
+- Responsive matrix: 70 checks across 7 representative public pages, widths 320/390/768/1024/1440, and both locales.
+- Lighthouse on the production build served locally in CI: Performance 94, Accessibility 100, Best Practices 96, SEO 100.
+- Lighthouse metrics: FCP 2.5 s, LCP 2.5 s, TBT 60 ms, CLS 0.
+- Lighthouse was run against the CI-served production build, not the live production website. Manual keyboard/screen-reader review remains NOT EXECUTED.
+
+### Existing backend and payment assessment
+
+A deployed Node API and the existing Supabase project were verified read-only. Reuse remains preferred; no duplicate backend or database was created. Angular integration remains blocked by backend role mismatch, USD-only booking RPC and unapproved 5% fee, incomplete inventory/refund lifecycle, manual ABA KHQR review, CORS-origin confirmation, migration-history reconciliation and Supabase security findings.
+
+### Release and Render safeguards
+
+- PR #1 remains open, draft and unmerged.
+- No deployment, merge, Flutter source change, backend infrastructure change, Supabase configuration change or payment configuration was performed.
+- Angular Static Site Auto-Deploy remains OFF; its Blueprint Auto-Sync remains OFF and the Blueprint remains paused.
+- The existing Node API and separate Flutter web service still have Auto-Deploy enabled. They were deliberately left unchanged because the instruction also prohibits modifying existing production services. Owner approval is required to disable Auto-Deploy on those services.
+
+### Remaining work
+
+- Build the customer and administration frontend previews with development-only fixtures, without claiming real authentication or CRUD.
+- Add reusable button, form-control and error-state primitives.
+- Complete all-route Khmer copy review and manual keyboard/screen-reader review.
+- Keep customer/admin transactional integration blocked until the backend role, currency, fee, inventory, refund, CORS and security decisions are approved.

@@ -174,3 +174,18 @@ The baseline tables above describe the original repository snapshot. The followi
 - Production build and Render static publish-directory validation: PASS.
 - Gitleaks, Semgrep and direct/transitive dependency audit: PASS.
 - Manual accessibility, Lighthouse and full responsive viewport matrix: NOT EXECUTED.
+
+## Current implementation status — 2026-12-19
+
+The baseline tables above are historical. The current Angular `develop` branch implements Home, Destinations, Destination Details, Tour Packages, Trip Details, Search, About, Contact, FAQ, Terms, Privacy and wildcard Not Found routes.
+
+- The shared public shell includes responsive navigation and mobile menu, footer, theme and language switches.
+- Reusable destination/trip cards, breadcrumbs, pagination, status badges, loading skeletons, empty states and image fallbacks are implemented.
+- Khmer/English locale preference persists; USD/KHR display formatting is implemented without conversion.
+- Destination and trip data are development-only fixtures. Production catalog pages show an unavailable state until the existing API is approved and integrated.
+- Contact and legal routes are placeholders pending verified contact details and approved legal text.
+- Customer and administration routes remain non-operational placeholders; no authentication, CRUD, booking, payment or refund operation is claimed.
+
+### Verified quality coverage
+
+On commit `479a25abb87a3177077a5eb503bbc3ee91b24b82`, 12 Playwright tests, 10 unit/integration tests, all-route axe checks in both themes, 70 responsive checks across both locales, production build, Lighthouse and security scans pass. Lighthouse scores: Performance 94, Accessibility 100, Best Practices 96, SEO 100. Manual accessibility review remains outstanding.
