@@ -1,9 +1,9 @@
 ---
 name: Feature request
 about: Propose a product or engineering improvement.
-title: "feature: "
+title: 'feature: '
 labels: enhancement
-assignees: ""
+assignees: ''
 ---
 
 ## Problem
