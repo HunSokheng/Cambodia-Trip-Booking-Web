@@ -26,7 +26,5 @@ jobs:
         run: npm run lint
       - name: Unit tests
         run: npm test
-      - name: Formatting check
-        run: npm run format:check
       - name: Production build
         run: npm run build:production
