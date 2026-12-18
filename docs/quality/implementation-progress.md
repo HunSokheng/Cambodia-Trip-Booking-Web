@@ -111,3 +111,6 @@ The public Angular shell, bilingual locale service, discovery routes, fixture ca
 ## Formatting repair — 2026-12-19
 
 A one-time CI formatter run is applying the repository-pinned Prettier version to the files identified by the actual format-check output. The final validation must pass the unchanged formatting gate; this repair does not disable tests, assertions or quality checks.
+## Public website formatting pass — 2026-12-19
+
+The repository's owner-added one-time formatter job completed successfully on `develop` and created formatting-only commit `3f74371bf11789cc943b3affb8df00390d8aba5c`. It did not disable or bypass the formatting gate. Full Angular CI, browser tests, production build and security scans must still pass on the formatted source before this public website increment can be marked verified.
