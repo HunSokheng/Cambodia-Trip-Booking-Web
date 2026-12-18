@@ -154,6 +154,7 @@ The standard push and PR workflows both pass on this exact commit:
 Verified checks include TypeScript, ESLint, Prettier, 10 unit/integration tests, 8 Playwright E2E tests, axe checks for the landing page in light and dark themes, production build, Render publish-directory validation, Gitleaks, Semgrep and direct/transitive dependency audit.
 
 Confirmed defects corrected during stabilization:
+
 - Type-only import for Angular `OnInit`.
 - Three routed-page breadcrumb bindings now pass computed signal values.
 - Unused `RouterLink` removed from the catalog component.
