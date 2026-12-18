@@ -78,6 +78,7 @@
 ## Delivery gates
 
 A backlog item cannot be marked complete based only on code compilation. It requires its acceptance criteria, tests, access-control behavior, accessibility review and traceability evidence. Blocked and not-executed work remains explicitly labelled.
+
 ## Owner-confirmed decisions — 2026-12-19
 
 - Direct travel booking platform.
