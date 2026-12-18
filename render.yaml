@@ -10,7 +10,7 @@ services:
     staticPublishPath: dist/cambodia-trip-booking-web/browser
     envVars:
       - key: NODE_VERSION
-        value: "26.15.0"
+        value: '26.15.0'
     routes:
       - type: rewrite
         source: /*

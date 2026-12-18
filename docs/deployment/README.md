@@ -6,14 +6,14 @@ This repository is an Angular single-page application. Deploy it to Render as a 
 
 The repository's Render Blueprint is `/render.yaml` and currently targets the `develop` branch.
 
-| Setting | Value |
-| --- | --- |
-| Service type | Static site (`runtime: static`) |
-| Build command | `npm ci && npm run build:production` |
-| Node.js build version | `26.15.0` |
+| Setting          | Value                                         |
+| ---------------- | --------------------------------------------- |
+| Service type     | Static site (`runtime: static`)               |
+| Build command    | `npm ci && npm run build:production`          |
+| Node.js build version | `26.15.0`                                |
 | Published directory | `dist/cambodia-trip-booking-web/browser` |
-| SPA fallback | Rewrite all unmatched paths to `/index.html` |
-| Automatic deploy | After connected Git checks pass |
+| SPA fallback     | Rewrite all unmatched paths to `/index.html` |
+| Automatic deploy | After connected Git checks pass               |
 
 The Angular application uses the `@angular/build:application` builder. With the project name `cambodia-trip-booking-web`, the default browser output directory is `dist/cambodia-trip-booking-web/browser`. If `angular.json` changes its `outputPath`, update `staticPublishPath` to match.
 
