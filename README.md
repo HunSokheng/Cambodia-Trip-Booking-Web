@@ -1,34 +1,40 @@
 # Cambodia Trip Booking — Enterprise Web
 
-Enterprise web frontend for the Cambodia Trip Booking platform.
+Enterprise Angular frontend foundation for the Cambodia Trip Booking platform.
 
 ## Technology baseline
 
-- Angular 22.3.3 framework packages (standalone-first); CLI/build 22.3.2
-- TypeScript 6.0.x (strict mode)
-- RxJS 7.x
-- Angular Router
+- Angular 22.3.3 framework packages (standalone-first)
+- Angular CLI and build tooling 22.3.2
+- Angular compiler CLI 22.3.3
+- TypeScript 6.0.3 (strict mode)
+- RxJS 7.8.2
+- Node.js 26.15.0 and npm 11.x
+- Vitest for unit tests and Playwright for browser end-to-end tests
 - SCSS design tokens with a Geist-inspired visual language
-- Vitest for unit tests; Playwright planned for end-to-end tests
+
+The pinned Node.js version is recorded in `.nvmrc`, GitHub Actions, and the Render Blueprint. Angular package peer ranges and Node engine constraints are recorded in `package-lock.json`.
 
 ## Project status
 
-This repository is being initialized. The first implementation phase establishes the Angular application shell, architecture documentation, quality checks, and an API boundary.
+The current implementation provides the public landing page, shared UI foundations, an in-memory session boundary, a client-side role guard, a typed API transport boundary, and initial quality/security automation.
 
-**Backend integration is intentionally not enabled yet.** The companion Flutter repository documents that it currently uses sample data and local demo bookings and does not yet provide a production API. Do not add production credentials, point this app at an unverified service, or enable real bookings/payments until the backend contract and environment are confirmed.
+**This is not yet a production booking application.** No verified production API, identity provider, or payment-provider contract is configured. Customer registration/login, real booking and cancellation, payment processing, customer account data, and administration CRUD are not enabled. The sign-in and administration screens intentionally disclose their setup state rather than simulating production operations.
+
+Do not add production credentials, point this app at an unverified service, or enable real bookings/payments until the backend contract and environment are confirmed.
 
 ## Requirements
 
-- Node.js 22.22.3 or a newer compatible Node 22 LTS release
-- npm 10+
-- Angular CLI 22.3.4
+- Node.js 26.15.0 (see `.nvmrc`)
+- npm 11.x
+- Git
 
 ## Getting started
 
 Install dependencies and start the development server:
 
 ```bash
-npm install
+npm ci
 npm start
 ```
 
@@ -39,8 +45,11 @@ Open http://localhost:4200.
 ```bash
 npm run typecheck
 npm run lint
+npm run format:check
 npm test
-npm run build
+npm run test:e2e
+npm run build:production
+npm audit --audit-level=high
 ```
 
 ## Documentation
@@ -56,4 +65,4 @@ npm run build
 
 ## Environment and secrets
 
-Only public, non-secret configuration belongs in `src/environments`. Never commit API keys, service-role keys, database passwords, payment credentials, or private signing keys.
+Only public, non-secret configuration belongs in `src/environments`. Never commit API keys, service-role keys, database passwords, payment credentials, or private signing keys. Browser-delivered Angular configuration is public.
