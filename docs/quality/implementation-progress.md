@@ -140,6 +140,8 @@ The repository-pinned Prettier formatter was applied to the initially reported d
 
 This update removes the temporary formatter job and restores the standard `npm run format:check` gate. No test, lint, build, security or formatting gate has been disabled. Full validation is pending on the next commit with the restored workflow.
 
-## Accessibility follow-up formatting — 2026-12-19
+## Accessibility fixes — 2026-12-19
 
-The latest axe run identified one accessible-name mismatch on the language switcher, and the search E2E assertion was too broad. Both corrections are in the current branch; the two edited files are being formatted with the repository-pinned Prettier version before the next standard validation run.
+The latest browser run identified two issues: the search test used an ambiguous heading locator, and the language switcher's accessible name did not include its visible label. The locator now uses an exact heading match, and the language toggle exposes a localized accessible name that includes the visible label.
+
+The prior browser run also exposed the three breadcrumb signal binding errors, which are fixed. The standard CI workflow is restored with no temporary formatter jobs or diagnostic steps. Full validation is pending on the next commit.
