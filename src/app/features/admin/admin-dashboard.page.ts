@@ -32,8 +32,10 @@ import { RouterLink } from '@angular/router';
               (click)="theme.toggle()"
               [attr.aria-pressed]="theme.isDark()"
             >
-              {{ theme.isDark() ? 'Light mode' : 'Dark mode' }}</button
-            ><span class="environment-tag">SETUP MODE</span>
+              {{ theme.isDark() ? 'Light mode' : 'Dark mode' }}</button><span
+              class="environment-tag"
+              >SETUP MODE</span
+            >
           </div>
         </header>
         <section class="page-heading">
