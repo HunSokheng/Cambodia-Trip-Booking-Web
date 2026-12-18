@@ -87,26 +87,28 @@ import { ThemeService } from '../../core/theme/theme.service';
         </div>
         <div class="footer-links">
           <div>
-            <strong>{{ i18n.t('footerExplore') }}</strong
-            ><a routerLink="/destinations">{{ i18n.t('navDestinations') }}</a
+            <strong>{{ i18n.t('footerExplore') }}</strong><a routerLink="/destinations">{{
+              i18n.t('navDestinations')
+            }}</a
             ><a routerLink="/tour-packages">{{ i18n.t('navPackages') }}</a
             ><a routerLink="/search">{{ i18n.t('searchTitle') }}</a>
           </div>
           <div>
-            <strong>{{ i18n.t('footerCompany') }}</strong
-            ><a routerLink="/about">{{ i18n.t('footerAbout') }}</a
+            <strong>{{ i18n.t('footerCompany') }}</strong><a routerLink="/about">{{
+              i18n.t('footerAbout')
+            }}</a
             ><a routerLink="/contact">{{ i18n.t('navContact') }}</a
             ><a routerLink="/faq">{{ i18n.t('navFaq') }}</a>
           </div>
           <div>
-            <strong>{{ i18n.t('footerLegal') }}</strong
-            ><a routerLink="/terms">{{ i18n.t('footerTerms') }}</a
+            <strong>{{ i18n.t('footerLegal') }}</strong><a routerLink="/terms">{{
+              i18n.t('footerTerms')
+            }}</a
             ><a routerLink="/privacy">{{ i18n.t('footerPrivacy') }}</a>
           </div>
         </div>
         <div class="footer-bottom">
-          <span>{{ i18n.t('footerCopyright') }}</span
-          ><span>USD · KHR</span>
+          <span>{{ i18n.t('footerCopyright') }}</span><span>USD · KHR</span>
         </div>
       </footer>
     </div>

@@ -40,12 +40,10 @@ import { environment } from '../../../environments/environment';
 
           <div class="hero-stats" [attr.aria-label]="i18n.t('featuredEyebrow')">
             <div>
-              <strong>{{ i18n.digits('25+') }}</strong
-              ><span>{{ i18n.t('statProvinces') }}</span>
+              <strong>{{ i18n.digits('25+') }}</strong><span>{{ i18n.t('statProvinces') }}</span>
             </div>
             <div>
-              <strong>{{ i18n.digits('01') }}</strong
-              ><span>{{ i18n.t('statCountry') }}</span>
+              <strong>{{ i18n.digits('01') }}</strong><span>{{ i18n.t('statCountry') }}</span>
             </div>
             <div>
               <strong>∞</strong><span>{{ i18n.t('statStories') }}</span>
