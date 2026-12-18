@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { LocalizationService } from '../../core/i18n/localization.service';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -7,10 +8,10 @@ import { RouterLink } from '@angular/router';
   imports: [RouterLink],
   template: `
     <main class="not-found">
-      <p class="eyebrow">404 · PAGE NOT FOUND</p>
-      <h1>This path hasn't<br />been discovered.</h1>
-      <p>The page may have moved, or the address may be incorrect.</p>
-      <a routerLink="/">Return to home <span aria-hidden="true">→</span></a>
+      <p class="eyebrow">{{ i18n.digits('404') }} · {{ i18n.t('pageNotFound') }}</p>
+      <h1>{{ i18n.t('pageNotFound') }}</h1>
+      <p>{{ i18n.t('pageUnavailableBody') }}</p>
+      <a routerLink="/">{{ i18n.t('navHome') }} <span aria-hidden="true">→</span></a>
     </main>
   `,
   styles: [
@@ -54,4 +55,6 @@ import { RouterLink } from '@angular/router';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class NotFoundPage {}
+export class NotFoundPage {
+  protected readonly i18n = inject(LocalizationService);
+}
