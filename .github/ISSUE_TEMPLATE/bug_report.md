@@ -1,9 +1,9 @@
 ---
 name: Bug report
 about: Report a reproducible defect in the Angular web application.
-title: "bug: "
+title: 'bug: '
 labels: bug
-assignees: ""
+assignees: ''
 ---
 
 ## Summary
