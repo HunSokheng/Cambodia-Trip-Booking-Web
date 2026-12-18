@@ -71,7 +71,7 @@ type ContentPageKey = 'about' | 'contact' | 'faq' | 'terms' | 'privacy';
             }
           </div>
         } @else if (catalogType === 'destinations' || catalogType === 'all') {
-          <ctb-empty-state [title]="i18n.t('noResultsTitle')" [body]="i18n.t('noResultsBody')" />
+          <ctb-empty-state [title]="isFixture ? i18n.t('noResultsTitle') : i18n.t('pageUnavailable')" [body]="isFixture ? i18n.t('noResultsBody') : i18n.t('catalogUnavailable')" />
         }
       }
 
@@ -281,7 +281,7 @@ export class DestinationDetailPage {
           </div>
         </div>
       } @else {
-        <ctb-empty-state [title]="i18n.t('pageNotFound')" [body]="i18n.t('pageUnavailableBody')" />
+        <ctb-empty-state [title]="i18n.t('pageUnavailable')" [body]="i18n.t('catalogUnavailable')" />
       }
     </section>
   `,
