@@ -1,0 +1,127 @@
+# Module and Page Inventory
+
+**Baseline:** `develop` at `2cd8cafbcc7cb2541b5ded65ee63cc0dc4ff7a70`  
+**Status:** Inventory verified against baseline source; proposed routes are not implemented unless explicitly marked.
+
+Status key: **Implemented** = verified page/function exists; **Partial** = a foundation or static representation exists; **Missing** = no implementation found; **Blocked** = requires an approved external contract or business decision.
+
+## Public website
+
+| Proposed page / capability | Baseline status | Current evidence / gap |
+|---|---|---|
+| Home | Implemented | `/`, static landing page, theme toggle and static destination cards |
+| Destination listing | Partial | Home has featured static cards; no catalog route or data service |
+| Destination details | Missing | No route or detail component |
+| Tour package listing | Missing | No package domain or route |
+| Trip details | Missing | No trip domain or route |
+| Search and filtering | Missing | No query/filter UI or API |
+| About us | Partial | Home anchor section only; no standalone content page |
+| Contact us | Missing | No route or contact workflow |
+| FAQ | Missing | No page/content model |
+| Terms and conditions | Missing | No page; legal content needs approval |
+| Privacy policy | Missing | No page; legal/privacy review needed |
+
+## Customer portal
+
+| Proposed page / capability | Baseline status | Current evidence / gap |
+|---|---|---|
+| Registration | Missing / Blocked | No identity provider or registration flow |
+| Login | Setup only / Blocked | `/auth/sign-in` explicitly states authentication is not configured |
+| Forgot password | Missing / Blocked | Depends on identity provider |
+| Customer dashboard | Missing / Blocked | No customer route or real profile/booking API |
+| Customer profile | Missing / Blocked | No profile domain or API |
+| Saved destinations and trips | Missing / Blocked | No persistence contract |
+| Booking management | Missing / Blocked | No booking API or lifecycle |
+| Booking history | Missing / Blocked | No booking API |
+| Payment history | Missing / Blocked | No payment provider/API |
+| Notifications | Missing / Blocked | No notification contract |
+| Customer support | Missing / Partial | No ticket/contact workflow |
+
+## Administration portal
+
+| Proposed page / capability | Baseline status | Current evidence / gap |
+|---|---|---|
+| Dashboard and analytics | Setup only | `/admin` is a backend-required placeholder with no metrics |
+| Destination management | Missing | Disabled sidebar item only |
+| Tour package management | Missing | No page or CRUD |
+| Trip schedule management | Missing | Disabled Trips navigation only |
+| Availability management | Missing | No inventory model/API |
+| Booking management | Missing | Disabled navigation only |
+| Customer management | Missing | Disabled navigation only |
+| Payment and refund management | Missing / Blocked | No provider or finance workflow |
+| User management | Missing | No user administration |
+| Role and permission management | Partial foundation | Role names and client-side guard only; no permission management or server authorization evidence |
+| Reports | Missing | No report module |
+| Audit logs | Missing / Blocked | No backend audit event source |
+| System settings | Missing | Disabled navigation only |
+
+## Existing shared foundations
+
+| Capability | Status | Notes |
+|---|---|---|
+| Angular standalone app | Implemented | Lazy component routes |
+| Typed API transport | Implemented | Generic GET/POST/PUT/DELETE boundary; base URL intentionally empty |
+| API error normalization | Implemented | Converts HTTP errors to a typed API error |
+| In-memory session store | Partial | UI boundary only; no real login, refresh, revocation or persistence |
+| Client-side role guard | Partial | Redirects based on in-memory roles; backend authorization remains mandatory |
+| Theme service | Implemented | Light/dark signal and local preference |
+| Shared loading/empty/status UI | Implemented | Initial reusable primitives only |
+| Public/customer/admin layouts | Missing | No dedicated layout folders/components in source tree |
+| Design system | Partial | Global tokens and page-specific SCSS; no complete shared component library |
+| Unit/integration tests | Partial | Tests for foundation services and components |
+| Playwright E2E | Partial | Landing-page theme, mobile overflow and axe checks only |
+| CI and security automation | Implemented with latest PR-check exception | Push checks passed on baseline; PR check has a browser test failure requiring investigation |
+
+## Proposed route map
+
+Routes below are recommendations, not a commitment to expose all modules in the first release.
+
+```text
+/
+ /destinations
+ /destinations/:slug
+ /trips
+ /trips/:tripId
+ /about
+ /contact
+ /faq
+ /terms
+ /privacy
+ /auth/sign-in
+ /auth/register
+ /auth/forgot-password
+ /account
+ /account/profile
+ /account/saved
+ /account/bookings
+ /account/bookings/:bookingId
+ /account/payments
+ /account/notifications
+ /account/support
+ /admin
+ /admin/destinations
+ /admin/packages
+ /admin/trips
+ /admin/availability
+ /admin/bookings
+ /admin/customers
+ /admin/payments
+ /admin/users
+ /admin/roles
+ /admin/reports
+ /admin/audit
+ /admin/settings
+ /forbidden
+ /not-found
+```
+
+## Implementation order
+
+1. Confirm business scope and page content ownership.
+2. Build public navigation/layout and reusable accessible UI states.
+3. Implement public destination/trip read views using approved API contracts or isolated development fixtures.
+4. Complete backend/identity decision and implement real authentication only after approval.
+5. Build customer workspace against server-enforced ownership and session contracts.
+6. Implement booking lifecycle and availability only after inventory and cancellation rules are signed off.
+7. Build administration by permission domain, with server-side authorization and audit coverage.
+8. Integrate payment/refunds only after provider, webhook, reconciliation and refund policies are approved.
