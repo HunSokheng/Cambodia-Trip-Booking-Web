@@ -17,6 +17,13 @@ test.describe('Public website', () => {
       'true',
     );
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.getByRole('button', { name: 'Light mode' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
   });
 
   test('does not introduce horizontal overflow at a mobile viewport', async ({ page }) => {

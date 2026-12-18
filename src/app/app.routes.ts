@@ -4,6 +4,7 @@ import { roleGuard } from './core/auth/role.guard';
 export const routes: Routes = [
   {
     path: '',
+    pathMatch: 'full',
     loadComponent: () => import('./features/home/home.page').then((module) => module.HomePage),
     title: 'Explore Cambodia | Cambodia Trip Booking',
   },
