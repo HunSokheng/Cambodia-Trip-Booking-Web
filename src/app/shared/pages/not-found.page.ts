@@ -18,8 +18,8 @@ import { RouterLink } from '@angular/router';
       :host {
         display: block;
         min-height: 100vh;
-        background: #fff;
-        color: #171717;
+        background: var(--color-page);
+        color: var(--color-text);
       }
       .not-found {
         max-width: 760px;
@@ -27,7 +27,7 @@ import { RouterLink } from '@angular/router';
         padding: 18vh 28px;
       }
       .eyebrow {
-        color: #b42318;
+        color: var(--color-accent);
         font-size: 11px;
         letter-spacing: 0.16em;
         font-weight: 700;
@@ -39,14 +39,14 @@ import { RouterLink } from '@angular/router';
         margin: 28px 0;
       }
       p:not(.eyebrow) {
-        color: #737373;
+        color: var(--color-muted);
         line-height: 1.7;
       }
       a {
         display: inline-flex;
         gap: 16px;
         margin-top: 24px;
-        color: #b42318;
+        color: var(--color-accent);
         text-decoration: none;
         font-weight: 650;
       }

@@ -10,16 +10,16 @@ import { RouterLink } from '@angular/router';
     <div class="admin-shell">
       <aside class="sidebar" aria-label="Administration navigation">
         <a class="brand" routerLink="/"
-          ><span class="brand-mark">C</span><span>CTB <small>ADMIN</small></span></a
+          ><span class="brand-mark" aria-hidden="true">C</span><span>CTB <small>ADMIN</small></span></a
         >
         <p class="nav-label">WORKSPACE</p>
         <a class="nav-item active" routerLink="/admin"><span>◫</span> Overview</a>
-        <a class="nav-item" aria-disabled="true"><span>⌖</span> Destinations</a>
-        <a class="nav-item" aria-disabled="true"><span>▤</span> Trips</a>
-        <a class="nav-item" aria-disabled="true"><span>▣</span> Bookings</a>
+        <button class="nav-item" type="button" disabled><span aria-hidden="true">⌖</span> Destinations</button>
+        <button class="nav-item" type="button" disabled><span aria-hidden="true">▤</span> Trips</button>
+        <button class="nav-item" type="button" disabled><span aria-hidden="true">▣</span> Bookings</button>
         <p class="nav-label">MANAGEMENT</p>
-        <a class="nav-item" aria-disabled="true"><span>♙</span> Customers</a>
-        <a class="nav-item" aria-disabled="true"><span>⚙</span> Settings</a>
+        <button class="nav-item" type="button" disabled><span aria-hidden="true">♙</span> Customers</button>
+        <button class="nav-item" type="button" disabled><span aria-hidden="true">⚙</span> Settings</button>
         <div class="sidebar-bottom"><a routerLink="/">← Back to website</a></div>
       </aside>
       <main class="admin-content">
@@ -31,6 +31,7 @@ import { RouterLink } from '@angular/router';
               type="button"
               (click)="theme.toggle()"
               [attr.aria-pressed]="theme.isDark()"
+              [attr.aria-label]="theme.isDark() ? 'Light mode' : 'Dark mode'"
             >
               {{ theme.isDark() ? 'Light mode' : 'Dark mode' }}</button><span
               class="environment-tag"
@@ -114,7 +115,7 @@ import { RouterLink } from '@angular/router';
       .brand small {
         display: block;
         margin-top: 3px;
-        color: #a3a3a3;
+        color: var(--color-disabled);
         font-size: 8px;
         letter-spacing: 0.15em;
       }
@@ -123,17 +124,23 @@ import { RouterLink } from '@angular/router';
         place-items: center;
         width: 30px;
         height: 30px;
-        background: #171717;
-        color: white;
+        background: var(--color-text);
+        color: var(--color-page);
       }
       .nav-label {
         margin: 22px 9px 10px;
-        color: #a3a3a3;
+        color: var(--color-disabled);
         font-size: 9px;
         font-weight: 700;
         letter-spacing: 0.14em;
       }
       .nav-item {
+        width: 100%;
+        border: 0;
+        background: transparent;
+        text-align: left;
+        font-family: inherit;
+        cursor: pointer;
         display: flex;
         align-items: center;
         gap: 12px;
@@ -144,7 +151,7 @@ import { RouterLink } from '@angular/router';
       }
       .nav-item span {
         width: 18px;
-        color: #a3a3a3;
+        color: var(--color-disabled);
         text-align: center;
       }
       .nav-item.active {
@@ -152,7 +159,7 @@ import { RouterLink } from '@angular/router';
         color: var(--color-text);
         font-weight: 650;
       }
-      .nav-item[aria-disabled='true'] {
+      .nav-item:disabled {
         cursor: not-allowed;
         opacity: 0.55;
       }
@@ -162,7 +169,7 @@ import { RouterLink } from '@angular/router';
         border-top: 1px solid var(--color-border);
       }
       .sidebar-bottom a {
-        color: #737373;
+        color: var(--color-muted);
         font-size: 11px;
         text-decoration: none;
       }
@@ -176,7 +183,7 @@ import { RouterLink } from '@angular/router';
         justify-content: space-between;
         height: 70px;
         border-bottom: 1px solid var(--color-border);
-        color: #737373;
+        color: var(--color-muted);
         font-size: 11px;
       }
       .topbar-actions {
@@ -194,8 +201,8 @@ import { RouterLink } from '@angular/router';
       }
       .environment-tag {
         padding: 6px 8px;
-        border: 1px solid #e5e5e5;
-        color: #737373;
+        border: 1px solid var(--color-border);
+        color: var(--color-muted);
         font-size: 9px;
         letter-spacing: 0.1em;
       }
@@ -203,7 +210,7 @@ import { RouterLink } from '@angular/router';
         padding: 48px 0 28px;
       }
       .eyebrow {
-        color: #b42318;
+        color: var(--color-accent);
         font-size: 9px;
         font-weight: 700;
         letter-spacing: 0.16em;
@@ -214,20 +221,21 @@ import { RouterLink } from '@angular/router';
         letter-spacing: -0.06em;
       }
       .page-heading > p:last-child {
-        color: #737373;
+        color: var(--color-muted);
         font-size: 13px;
       }
       .setup-banner {
         padding: 18px 20px;
-        border: 1px solid #e9d6a5;
-        background: var(--color-surface);
+        border: 1px solid var(--color-warning-border);
+        background: var(--color-warning-bg);
       }
       .setup-banner strong {
+        color: var(--color-warning);
         font-size: 12px;
       }
       .setup-banner p {
         margin: 7px 0 0;
-        color: #737373;
+        color: var(--color-muted);
         font-size: 12px;
         line-height: 1.7;
       }
@@ -240,11 +248,11 @@ import { RouterLink } from '@angular/router';
       .metric-grid article {
         min-height: 165px;
         padding: 22px;
-        border: 1px solid #ebebeb;
+        border: 1px solid var(--color-border);
         background: var(--color-raised);
       }
       .metric-grid article > span {
-        color: #b42318;
+        color: var(--color-accent);
         font-size: 10px;
       }
       .metric-grid h2 {
@@ -253,11 +261,11 @@ import { RouterLink } from '@angular/router';
         letter-spacing: -0.03em;
       }
       .metric-grid p {
-        color: #737373;
+        color: var(--color-muted);
         font-size: 11px;
       }
       .metric-grid small {
-        color: #a3a3a3;
+        color: var(--color-disabled);
         font-size: 9px;
       }
       @media (max-width: 760px) {
@@ -269,7 +277,7 @@ import { RouterLink } from '@angular/router';
           height: auto;
           padding: 16px 20px;
           border-right: 0;
-          border-bottom: 1px solid #ebebeb;
+          border-bottom: 1px solid var(--color-border);
         }
         .brand {
           padding: 0;

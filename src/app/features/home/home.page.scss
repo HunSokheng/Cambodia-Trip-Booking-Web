@@ -156,7 +156,7 @@ h2 span {
   min-height: 510px;
   height: 100%;
   overflow: hidden;
-  background: #d5d0c2
+  background: var(--color-surface)
     url('https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&fit=crop&w=1400&q=85')
     center/cover;
 }
@@ -225,6 +225,7 @@ h2 {
   justify-content: space-between;
   padding: 22px;
   color: white;
+  background-color: var(--color-subtle);
   background-size: cover;
   background-position: center;
   overflow: hidden;

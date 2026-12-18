@@ -8,7 +8,7 @@ import { RouterLink } from '@angular/router';
   template: `
     <main class="auth-page">
       <a class="brand" routerLink="/">
-        <span class="brand-mark">C</span>
+        <span class="brand-mark" aria-hidden="true">C</span>
         <span>Cambodia<span class="brand-light">Trip</span></span>
       </a>
       <section class="auth-card">
@@ -33,8 +33,8 @@ import { RouterLink } from '@angular/router';
       :host {
         display: block;
         min-height: 100vh;
-        background: #fafafa;
-        color: #171717;
+        background: var(--color-page);
+        color: var(--color-text);
       }
       .auth-page {
         max-width: 1240px;
@@ -53,22 +53,22 @@ import { RouterLink } from '@angular/router';
         place-items: center;
         width: 31px;
         height: 31px;
-        background: #171717;
-        color: white;
+        background: var(--color-text);
+        color: var(--color-page);
       }
       .brand-light {
-        color: #a3a3a3;
+        color: var(--color-disabled);
         font-weight: 450;
       }
       .auth-card {
         max-width: 440px;
         margin: 14vh auto 0;
         padding: 42px;
-        background: white;
-        border: 1px solid #ebebeb;
+        background: var(--color-raised);
+        border: 1px solid var(--color-border);
       }
       .eyebrow {
-        color: #b42318;
+        color: var(--color-accent);
         font-size: 10px;
         font-weight: 700;
         letter-spacing: 0.16em;
@@ -79,16 +79,16 @@ import { RouterLink } from '@angular/router';
         letter-spacing: -0.06em;
       }
       .description {
-        color: #737373;
+        color: var(--color-muted);
         font-size: 14px;
         line-height: 1.8;
       }
       .notice {
         margin-top: 28px;
         padding: 14px;
-        border: 1px solid #f0d5d2;
-        background: #fff8f7;
-        color: #7f1d1d;
+        border: 1px solid var(--color-danger-border);
+        background: var(--color-danger-bg);
+        color: var(--color-danger);
         font-size: 12px;
         line-height: 1.7;
       }
@@ -96,7 +96,7 @@ import { RouterLink } from '@angular/router';
         display: inline-flex;
         gap: 12px;
         margin-top: 28px;
-        color: #b42318;
+        color: var(--color-accent);
         font-size: 12px;
         font-weight: 650;
         text-decoration: none;
