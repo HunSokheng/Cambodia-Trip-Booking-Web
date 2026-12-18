@@ -1,6 +1,8 @@
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
-import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import type { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { firstValueFrom } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { ApiClient } from './api-client.service';
 import { apiErrorInterceptor } from './api-error.interceptor';
@@ -30,26 +32,26 @@ describe('ApiClient integration', () => {
   });
 
   it('sends typed GET requests through the configured API base URL', async () => {
-    const response = client.get<{ readonly items: readonly string[] }>('/destinations');
-    const result = response.toPromise();
-
+    const response = firstValueFrom(
+      client.get<{ readonly items: readonly string[] }>('/destinations'),
+    );
     const request = http.expectOne('https://api.example.test/v1/destinations');
     expect(request.request.method).toBe('GET');
     request.flush({ items: ['Angkor Wat'] });
 
-    await expect(result).resolves.toEqual({ items: ['Angkor Wat'] });
+    await expect(response).resolves.toEqual({ items: ['Angkor Wat'] });
   });
 
   it('normalizes server errors into the shared ApiError type', async () => {
-    const result = client.get('/destinations').toPromise();
+    const response = firstValueFrom(client.get('/destinations'));
     const request = http.expectOne('https://api.example.test/v1/destinations');
     request.flush(
       { message: 'Service unavailable', code: 'SERVICE_UNAVAILABLE', traceId: 'trace-test' },
       { status: 503, statusText: 'Service Unavailable' },
     );
 
-    await expect(result).rejects.toBeInstanceOf(ApiError);
-    await expect(result).rejects.toMatchObject({
+    await expect(response).rejects.toBeInstanceOf(ApiError);
+    await expect(response).rejects.toMatchObject({
       status: 503,
       code: 'SERVICE_UNAVAILABLE',
       traceId: 'trace-test',
