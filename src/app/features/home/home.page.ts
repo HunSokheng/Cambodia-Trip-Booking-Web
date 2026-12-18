@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ThemeService } from '../../core/theme/theme.service';
 
 @Component({
   selector: 'ctb-home-page',
@@ -15,7 +16,12 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
           <a href="#experiences">Experiences</a>
           <a href="#about">About</a>
         </nav>
-        <a class="header-action" href="#discover">Plan your trip <span aria-hidden="true">↗</span></a>
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" (click)="theme.toggle()" [attr.aria-pressed]="theme.isDark()" aria-label="Toggle color theme">
+            {{ theme.isDark() ? 'Light mode' : 'Dark mode' }}
+          </button>
+          <a class="header-action" href="#discover">Plan your trip <span aria-hidden="true">↗</span></a>
+        </div>
       </header>
 
       <section class="hero" id="discover">
@@ -73,5 +79,5 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomePage {
-  protected readonly pageReady = signal(true);
+  protected readonly theme = inject(ThemeService);
 }
