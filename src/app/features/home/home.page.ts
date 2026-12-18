@@ -53,7 +53,8 @@ import { environment } from '../../../environments/environment';
         <div class="hero-visual" role="img" [attr.aria-label]="i18n.t('destinationAngkor')">
           <div class="visual-overlay"></div>
           <div class="visual-caption">
-            <span>{{ i18n.digits('01') }} / {{ i18n.t('heroCaption') }}</span><strong>{{ i18n.t('destinationAngkor') }}</strong>
+            <span>{{ i18n.digits('01') }} / {{ i18n.t('heroCaption') }}</span>
+            <strong>{{ i18n.t('destinationAngkor') }}</strong>
           </div>
           <span class="vertical-note">{{ i18n.t('countryLabel') }}</span>
         </div>
