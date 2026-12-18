@@ -8,7 +8,7 @@ export const roleGuard: CanActivateFn = (route) => {
   const auth = inject(AuthSessionStore);
   const allowedRoles = (route.data['roles'] ?? []) as readonly AppRole[];
 
-  if (!auth.isAuthenticated()) {
+  if (!auth.hasValidSession()) {
     return router.createUrlTree(['/auth/sign-in']);
   }
 
