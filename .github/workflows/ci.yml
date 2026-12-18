@@ -39,5 +39,7 @@ jobs:
         run: npm run test:e2e
       - name: Production build
         run: npm run build:production
+      - name: Verify Render static publish directory
+        run: test -f dist/cambodia-trip-booking-web/browser/index.html
       - name: Dependency vulnerability scan
         run: npm audit --omit=dev --audit-level=high

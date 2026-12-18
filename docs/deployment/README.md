@@ -15,6 +15,8 @@ The repository's Render Blueprint is `/render.yaml` and currently targets the `d
 | SPA fallback          | Rewrite all unmatched paths to `/index.html` |
 | Automatic deploy      | After connected Git checks pass              |
 
+The Render Blueprint also defines HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, and a restrictive Permissions-Policy. Content Security Policy remains deferred until the production asset and API origins are confirmed and browser-tested.
+
 The Angular application uses the `@angular/build:application` builder. With the project name `cambodia-trip-booking-web`, the default browser output directory is `dist/cambodia-trip-booking-web/browser`. If `angular.json` changes its `outputPath`, update `staticPublishPath` to match.
 
 ## Create the Render service
