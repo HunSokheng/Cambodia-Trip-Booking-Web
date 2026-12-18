@@ -14,33 +14,33 @@
 
 ## 2. Proposed entities
 
-| Domain | Entity | Key fields (conceptual) | Notes |
-|---|---|---|---|
-| Identity | User | id, provider_subject, email, status, created_at | Identity provider remains source of authentication |
-| Identity | Role / Permission | id, key, description | Action/resource permissions |
-| Identity | UserRole / RolePermission | user_id, role_id / role_id, permission_id | Audited assignments |
-| Customer | CustomerProfile | user_id, display_name, contact fields, locale | Store only approved profile attributes |
-| Customer | CustomerPreference | user_id, key, value | Allowlisted preferences |
-| Catalog | Destination | id, slug, status, country_code, location | Public only when published |
-| Catalog | DestinationTranslation | destination_id, locale, name, description | Unique destination + locale |
-| Catalog | MediaAsset | id, owner_type, owner_id, storage_key, alt_text | Approved storage provider and media policy |
-| Product | TourPackage | id, slug, status, base_currency | Product definition and content |
-| Product | Trip | id, package_id, status, duration, terms_version | Trip product |
-| Product | ItineraryItem | trip_id, sequence, title, description | Ordered itinerary |
-| Schedule | TripDeparture | id, trip_id, starts_at_utc, timezone, capacity, status | Published departure |
-| Inventory | Availability / InventoryHold | departure_id, held_quantity, expires_at, version | Atomic server-side capacity handling |
-| Booking | Booking | id, booking_reference, customer_id, status, currency, total_amount, idempotency_key | Customer-owned transaction |
-| Booking | BookingItem / BookingGuest | booking_id, departure_id, quantity / guest attributes | Store minimal necessary guest data |
-| Booking | BookingStatusEvent | booking_id, from_status, to_status, actor_id, reason, occurred_at | Append-only lifecycle history |
-| Booking | CancellationRequest | booking_id, requested_by, reason, decision, penalty_amount | Policy-controlled |
-| Payment | Payment | booking_id, provider, provider_reference, amount, currency, status | No raw card data |
-| Payment | PaymentAttempt | payment_id, idempotency_key, provider_status, timestamps | Retry and dedupe |
-| Payment | Refund | payment_id, amount, currency, status, approved_by | Authorization and reconciliation |
-| Payment | ProviderWebhookEvent | provider_event_id, signature_valid, processed_at, result | Unique provider event ID |
-| Platform | Notification | recipient_id, channel, template, status, sent_at | Consent/preferences |
-| Platform | SupportCase | customer_id, assigned_to, status, priority | Restricted support access |
-| Platform | AuditEvent | actor_id, action, resource_type, resource_id, occurred_at, correlation_id | Append-only, secret-free |
-| Platform | SystemSetting | key, value, updated_by, updated_at | Strict allowlist and audit |
+| Domain    | Entity                       | Key fields (conceptual)                                                             | Notes                                              |
+| --------- | ---------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------- |
+| Identity  | User                         | id, provider_subject, email, status, created_at                                     | Identity provider remains source of authentication |
+| Identity  | Role / Permission            | id, key, description                                                                | Action/resource permissions                        |
+| Identity  | UserRole / RolePermission    | user_id, role_id / role_id, permission_id                                           | Audited assignments                                |
+| Customer  | CustomerProfile              | user_id, display_name, contact fields, locale                                       | Store only approved profile attributes             |
+| Customer  | CustomerPreference           | user_id, key, value                                                                 | Allowlisted preferences                            |
+| Catalog   | Destination                  | id, slug, status, country_code, location                                            | Public only when published                         |
+| Catalog   | DestinationTranslation       | destination_id, locale, name, description                                           | Unique destination + locale                        |
+| Catalog   | MediaAsset                   | id, owner_type, owner_id, storage_key, alt_text                                     | Approved storage provider and media policy         |
+| Product   | TourPackage                  | id, slug, status, base_currency                                                     | Product definition and content                     |
+| Product   | Trip                         | id, package_id, status, duration, terms_version                                     | Trip product                                       |
+| Product   | ItineraryItem                | trip_id, sequence, title, description                                               | Ordered itinerary                                  |
+| Schedule  | TripDeparture                | id, trip_id, starts_at_utc, timezone, capacity, status                              | Published departure                                |
+| Inventory | Availability / InventoryHold | departure_id, held_quantity, expires_at, version                                    | Atomic server-side capacity handling               |
+| Booking   | Booking                      | id, booking_reference, customer_id, status, currency, total_amount, idempotency_key | Customer-owned transaction                         |
+| Booking   | BookingItem / BookingGuest   | booking_id, departure_id, quantity / guest attributes                               | Store minimal necessary guest data                 |
+| Booking   | BookingStatusEvent           | booking_id, from_status, to_status, actor_id, reason, occurred_at                   | Append-only lifecycle history                      |
+| Booking   | CancellationRequest          | booking_id, requested_by, reason, decision, penalty_amount                          | Policy-controlled                                  |
+| Payment   | Payment                      | booking_id, provider, provider_reference, amount, currency, status                  | No raw card data                                   |
+| Payment   | PaymentAttempt               | payment_id, idempotency_key, provider_status, timestamps                            | Retry and dedupe                                   |
+| Payment   | Refund                       | payment_id, amount, currency, status, approved_by                                   | Authorization and reconciliation                   |
+| Payment   | ProviderWebhookEvent         | provider_event_id, signature_valid, processed_at, result                            | Unique provider event ID                           |
+| Platform  | Notification                 | recipient_id, channel, template, status, sent_at                                    | Consent/preferences                                |
+| Platform  | SupportCase                  | customer_id, assigned_to, status, priority                                          | Restricted support access                          |
+| Platform  | AuditEvent                   | actor_id, action, resource_type, resource_id, occurred_at, correlation_id           | Append-only, secret-free                           |
+| Platform  | SystemSetting                | key, value, updated_by, updated_at                                                  | Strict allowlist and audit                         |
 
 ## 3. Relationships and integrity
 
