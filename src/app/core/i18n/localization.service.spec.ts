@@ -33,6 +33,7 @@ describe('LocalizationService', () => {
     const service = TestBed.inject(LocalizationService);
 
     service.setLocale('km');
+    TestBed.tick();
 
     expect(service.locale()).toBe('km');
     expect(storage.get('ctb-locale')).toBe('km');
