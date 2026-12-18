@@ -7,7 +7,7 @@ import { ThemeService } from '../../core/theme/theme.service';
   template: `
     <main class="page-shell">
       <header class="site-header">
-        <a class="brand" href="/" aria-label="Cambodia Trip Booking home">
+        <a class="brand" href="/">
           <span class="brand-mark" aria-hidden="true">C</span>
           <span>Cambodia<span class="brand-light">Trip</span></span>
         </a>
@@ -22,7 +22,7 @@ import { ThemeService } from '../../core/theme/theme.service';
             type="button"
             (click)="theme.toggle()"
             [attr.aria-pressed]="theme.isDark()"
-            aria-label="Toggle color theme"
+            [attr.aria-label]="theme.isDark() ? 'Light mode' : 'Dark mode'"
           >
             {{ theme.isDark() ? 'Light mode' : 'Dark mode' }}
           </button>
