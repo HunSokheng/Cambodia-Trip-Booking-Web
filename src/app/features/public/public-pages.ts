@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnInit, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LocalizationService } from '../../core/i18n/localization.service';
 import { DESTINATIONS, IS_DEVELOPMENT_FIXTURE, TRIPS } from './public-fixtures';
@@ -30,7 +30,7 @@ type ContentPageKey = 'about' | 'contact' | 'faq' | 'terms' | 'privacy';
   ],
   template: `
     <section class="public-page">
-      <ctb-breadcrumbs [items]="breadcrumbs" />
+      <ctb-breadcrumbs [items]="breadcrumbs()" />
       <header class="page-heading">
         <p class="eyebrow">CAMBODIA · TRAVEL DISCOVERY</p>
         <h1>{{ title() }}</h1>
@@ -111,8 +111,9 @@ type ContentPageKey = 'about' | 'contact' | 'faq' | 'terms' | 'privacy';
   `],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PublicCatalogPage {
+export class PublicCatalogPage implements OnInit {
   @Input() catalogType: CatalogType = 'destinations';
+  @Input() q = '';
 
   protected readonly i18n = inject(LocalizationService);
   protected readonly isFixture = IS_DEVELOPMENT_FIXTURE;
@@ -121,10 +122,14 @@ export class PublicCatalogPage {
   protected readonly page = signal(1);
   private readonly pageSize = 6;
 
-  protected readonly breadcrumbs: BreadcrumbItem[] = [
+  protected readonly breadcrumbs = computed<BreadcrumbItem[]>(() => [
     { label: this.i18n.t('navHome'), link: '/' },
-    { label: this.i18n.t('navDestinations') },
-  ];
+    { label: this.catalogType === 'packages' ? this.i18n.t('navPackages') : this.catalogType === 'all' ? this.i18n.t('searchTitle') : this.i18n.t('navDestinations') },
+  ]);
+
+  ngOnInit(): void {
+    if (this.q) this.searchQuery.set(this.q);
+  }
 
   protected readonly title = computed(() => {
     if (this.catalogType === 'packages') return this.i18n.t('packagesTitle');
@@ -241,11 +246,11 @@ export class DestinationDetailPage {
   @Input() slug = '';
   protected readonly i18n = inject(LocalizationService);
   protected imageFailed = false;
-  protected readonly breadcrumbs: BreadcrumbItem[] = [
+  protected readonly breadcrumbs = computed<BreadcrumbItem[]>(() => [
     { label: this.i18n.t('navHome'), link: '/' },
     { label: this.i18n.t('navDestinations'), link: '/destinations' },
     { label: this.i18n.t('destinationDetail') },
-  ];
+  ]);
   protected readonly destination = computed(() => DESTINATIONS.find((item) => item.slug === this.slug) ?? null);
 }
 
@@ -297,11 +302,11 @@ export class TripDetailPage {
   @Input() slug = '';
   protected readonly i18n = inject(LocalizationService);
   protected imageFailed = false;
-  protected readonly breadcrumbs: BreadcrumbItem[] = [
+  protected readonly breadcrumbs = computed<BreadcrumbItem[]>(() => [
     { label: this.i18n.t('navHome'), link: '/' },
     { label: this.i18n.t('navPackages'), link: '/tour-packages' },
     { label: this.i18n.t('tripDetail') },
-  ];
+  ]);
   protected readonly trip = computed(() => TRIPS.find((item) => item.slug === this.slug) ?? null);
 }
 
@@ -354,9 +359,9 @@ export class PublicContentPage {
     { question: 'faqQ3', answer: 'faqA3' },
     { question: 'faqQ4', answer: 'faqA4' },
   ];
-  protected readonly breadcrumbs: BreadcrumbItem[] = [
+  protected readonly breadcrumbs = computed<BreadcrumbItem[]>(() => [
     { label: this.i18n.t('navHome'), link: '/' },
-  ];
+  ]);
   protected readonly title = computed(() => this.i18n.t(`${this.pageKey}Title`));
   protected readonly intro = computed(() => this.i18n.t(`${this.pageKey}Intro`));
 }
