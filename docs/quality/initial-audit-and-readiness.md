@@ -83,22 +83,22 @@ This audit records the PR failure as an unresolved defect, not as a presumed cod
 
 <badge>NOT PRODUCTION READY</badge>
 
-| Readiness area | Status | Reason |
-|---|---|---|
-| Angular foundation | PASS (source baseline) | Existing foundation and push CI success |
-| Public landing page | PASS (limited) | Only public browser journey covered |
-| Public catalog | NOT EXECUTED | No catalog routes/data integration |
-| Authentication | BLOCKED | No approved identity provider/backend |
-| Customer portal | BLOCKED | No customer API or authorization |
-| Booking and inventory | BLOCKED | No backend or approved business lifecycle |
-| Payments/refunds | BLOCKED | No provider or verified webhook contract |
-| Administration | BLOCKED | Placeholder only; no backend CRUD/RBAC |
-| Server security | BLOCKED | Backend unavailable |
-| Accessibility | PARTIAL | Automated home-page axe checks; manual review absent |
-| Performance | NOT EXECUTED | No Lighthouse/Core Web Vitals evidence |
-| CI | FAIL (PR event) | Latest PR Angular CI browser test step failed |
-| Deployment controls | PASS (settings verified) | Angular Static Site Auto-Deploy OFF; Angular Blueprint Auto-Sync OFF; no plan or deploy performed |
-| Production release | NOT AUTHORIZED | Explicit owner approval required |
+| Readiness area        | Status                   | Reason                                                                                            |
+| --------------------- | ------------------------ | ------------------------------------------------------------------------------------------------- |
+| Angular foundation    | PASS (source baseline)   | Existing foundation and push CI success                                                           |
+| Public landing page   | PASS (limited)           | Only public browser journey covered                                                               |
+| Public catalog        | NOT EXECUTED             | No catalog routes/data integration                                                                |
+| Authentication        | BLOCKED                  | No approved identity provider/backend                                                             |
+| Customer portal       | BLOCKED                  | No customer API or authorization                                                                  |
+| Booking and inventory | BLOCKED                  | No backend or approved business lifecycle                                                         |
+| Payments/refunds      | BLOCKED                  | No provider or verified webhook contract                                                          |
+| Administration        | BLOCKED                  | Placeholder only; no backend CRUD/RBAC                                                            |
+| Server security       | BLOCKED                  | Backend unavailable                                                                               |
+| Accessibility         | PARTIAL                  | Automated home-page axe checks; manual review absent                                              |
+| Performance           | NOT EXECUTED             | No Lighthouse/Core Web Vitals evidence                                                            |
+| CI                    | FAIL (PR event)          | Latest PR Angular CI browser test step failed                                                     |
+| Deployment controls   | PASS (settings verified) | Angular Static Site Auto-Deploy OFF; Angular Blueprint Auto-Sync OFF; no plan or deploy performed |
+| Production release    | NOT AUTHORIZED           | Explicit owner approval required                                                                  |
 
 ## 7. Required remediation sequence
 
