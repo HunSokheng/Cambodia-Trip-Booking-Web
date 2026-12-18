@@ -116,3 +116,8 @@ This audit records the PR failure as an unresolved defect, not as a presumed cod
 6. Implement public discovery modules first, using clearly isolated development fixtures only if needed.
 7. Add backend-backed identity, customer, booking, administration and payments only after their gates are satisfied.
 8. Complete manual accessibility, performance and security validation before any production release.
+## Retest update — 2026-12-19
+
+The initial PR-specific CI failure has been resolved. The first actionable browser failure was a WCAG 2.2 AA color-contrast issue: white 12px text on computed dark accent `#db4143` produced 4.33:1 against a 4.5:1 requirement. The dark accent was corrected to `#c62828`; the original axe assertion remains enabled.
+
+After the fix, push and PR Angular CI and both Security Scans workflows passed on `620a15a50b930f0d2a3cbf6dc9a5750aa55bbe4e`. See [Phase 1 CI Stabilization Report](phase-1-ci-stabilization.md). This validates the existing landing-page tests only; it does not imply that the requested destination, trip, customer or administration modules have been implemented.

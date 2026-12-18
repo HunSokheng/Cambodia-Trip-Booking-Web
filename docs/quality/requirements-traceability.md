@@ -89,3 +89,15 @@ Read-only Flutter repository assessment: the accessible mobile app documents its
 | PAY-REUSE-001   | Reuse existing payment integration if verified | NOT VERIFIED / BLOCKED     | Mobile checkout is demo-only; no provider contract found                                                           |
 
 Do not change blocked transactional requirements to PASS based on UI fixtures or client abstractions. Record new test evidence against the exact commit SHA and environment.
+## Phase 1 retest evidence — 2026-12-19
+
+Validated commit: `620a15a50b930f0d2a3cbf6dc9a5750aa55bbe4e`.
+
+- Push Angular CI: PASS (run #236).
+- PR Angular CI: PASS (run #237).
+- Push Security Scans: PASS (run #109).
+- PR Security Scans: PASS (run #110).
+- Typecheck, lint, formatting, 8 unit/integration tests, 3 Playwright E2E tests, production build, publish-directory check and dependency audit all passed.
+- Gitleaks, Semgrep and direct/transitive dependency audit passed on both security workflow events.
+
+The PR-only axe failure was a dark-theme normal-text contrast ratio of 4.33:1 for `.primary-action`. The dark accent token was changed to `#c62828`; the axe test and thresholds were not changed. The full retest passed. See [Phase 1 CI Stabilization Report](phase-1-ci-stabilization.md).
