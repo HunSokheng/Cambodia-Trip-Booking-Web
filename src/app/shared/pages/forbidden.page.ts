@@ -13,14 +13,42 @@ import { RouterLink } from '@angular/router';
       <a routerLink="/">Return to the homepage</a>
     </main>
   `,
-  styles: [`
-    :host { display: block; min-height: 100vh; color: #171717; }
-    .message-page { max-width: 720px; margin: auto; padding: 18vh 28px; }
-    .eyebrow { color: #b42318; font-size: 11px; font-weight: 700; letter-spacing: .16em; }
-    h1 { max-width: 620px; font-size: clamp(42px, 7vw, 72px); letter-spacing: -.06em; line-height: 1; }
-    p:not(.eyebrow) { color: #737373; line-height: 1.7; }
-    a { display: inline-block; margin-top: 24px; color: #b42318; font-weight: 650; }
-  `],
+  styles: [
+    `
+      :host {
+        display: block;
+        min-height: 100vh;
+        color: #171717;
+      }
+      .message-page {
+        max-width: 720px;
+        margin: auto;
+        padding: 18vh 28px;
+      }
+      .eyebrow {
+        color: #b42318;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+      }
+      h1 {
+        max-width: 620px;
+        font-size: clamp(42px, 7vw, 72px);
+        letter-spacing: -0.06em;
+        line-height: 1;
+      }
+      p:not(.eyebrow) {
+        color: #737373;
+        line-height: 1.7;
+      }
+      a {
+        display: inline-block;
+        margin-top: 24px;
+        color: #b42318;
+        font-weight: 650;
+      }
+    `,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ForbiddenPage {}

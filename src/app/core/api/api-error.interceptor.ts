@@ -18,9 +18,7 @@ export const apiErrorInterceptor: HttpInterceptorFn = (request, next) =>
           ? 'The service is currently unavailable. Please try again.'
           : 'The request could not be completed.');
 
-      return throwError(
-        () => new ApiError(message, error.status, payload?.code, payload?.traceId),
-      );
+      return throwError(() => new ApiError(message, error.status, payload?.code, payload?.traceId));
     }),
   );
 

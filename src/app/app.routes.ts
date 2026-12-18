@@ -4,14 +4,12 @@ import { roleGuard } from './core/auth/role.guard';
 export const routes: Routes = [
   {
     path: '',
-    loadComponent: () =>
-      import('./features/home/home.page').then((module) => module.HomePage),
+    loadComponent: () => import('./features/home/home.page').then((module) => module.HomePage),
     title: 'Explore Cambodia | Cambodia Trip Booking',
   },
   {
     path: 'auth/sign-in',
-    loadComponent: () =>
-      import('./features/auth/sign-in.page').then((module) => module.SignInPage),
+    loadComponent: () => import('./features/auth/sign-in.page').then((module) => module.SignInPage),
     title: 'Sign in | Cambodia Trip Booking',
   },
   {

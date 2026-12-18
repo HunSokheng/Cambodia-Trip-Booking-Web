@@ -3,16 +3,19 @@
 ## Target domains
 
 ### Public experience
+
 - Home, destinations, trip discovery, trip details, availability search, and contact/support.
 - Search and filter state is URL-addressable where useful.
 - Public data is read-only until a verified API is available.
 
 ### Customer workspace
+
 - Profile and preferences.
 - Booking history, booking detail, cancellation requests, and notifications.
 - All customer records are scoped and authorized by the backend.
 
 ### Administration workspace
+
 - Overview, destinations, trip schedules, bookings, customers, users/roles, reports, and platform settings.
 - Administrative actions require server-side role enforcement and audit trails.
 
