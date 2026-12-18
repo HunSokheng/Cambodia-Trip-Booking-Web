@@ -8,7 +8,9 @@
     "build:production": "ng build --configuration production",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "test": "ng test --watch=false"
+    "test": "ng test --watch=false --coverage=false",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@angular/common": "22.3.4",
@@ -22,12 +24,17 @@
     "zone.js": "~0.16.0"
   },
   "devDependencies": {
-    "@angular/build": "22.3.4",
-    "@angular/cli": "22.3.4",
+    "@angular/build": "22.3.2",
+    "@angular/cli": "22.3.2",
     "@angular/compiler-cli": "22.3.4",
     "@eslint/js": "^9.39.0",
     "eslint": "^9.39.0",
-    "typescript": "~6.0.0",
-    "typescript-eslint": "^8.56.0"
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.56.0",
+    "@angular/material": "22.3.2",
+    "@angular/cdk": "22.3.2",
+    "prettier": "^3.8.1",
+    "vitest": "^4.1.9",
+    "jsdom": "^29.1.1"
   }
 }
