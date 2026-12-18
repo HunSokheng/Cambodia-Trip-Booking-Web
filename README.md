@@ -4,7 +4,7 @@ Enterprise web frontend for the Cambodia Trip Booking platform.
 
 ## Technology baseline
 
-- Angular 22.3.4 (standalone-first)
+- Angular 22.3.3 framework packages (standalone-first); CLI/build 22.3.2
 - TypeScript 6.0.x (strict mode)
 - RxJS 7.x
 - Angular Router
