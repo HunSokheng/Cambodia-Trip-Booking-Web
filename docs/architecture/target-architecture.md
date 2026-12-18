@@ -1,0 +1,143 @@
+# Target System Architecture
+
+**Status:** Proposed target architecture; no backend technology selected or provisioned.  
+**Frontend baseline:** Angular standalone application in this repository.
+
+## 1. Architecture principles
+
+- Preserve the existing Angular application and its core API, theme, session and shared UI boundaries.
+- Keep features domain-oriented and lazy-loaded.
+- Keep presentation components free of direct HTTP calls; data-access services own API communication.
+- Use Angular Signals for local/derived UI state and RxJS for asynchronous transport/cancellation.
+- Treat the backend as authoritative for identity, roles, ownership, prices, inventory, bookings, payments and refunds.
+- Keep development fixtures behind explicit development-only providers and ensure production cannot import them.
+- Avoid introducing a global state library until cross-route state complexity demonstrates a need.
+- Keep infrastructure selection separate from frontend architecture and subject to owner approval.
+
+## 2. Logical component model
+
+```text
+Browser
+  Angular application
+    Public layout / Customer layout / Admin layout
+    Feature pages and feature-level routes
+    Shared accessible UI primitives
+    Core API client + error normalization
+    Core auth/session adapter (future provider integration)
+    Core theme/configuration
+           |
+           | HTTPS, versioned API contract
+           v
+Approved backend / API gateway (not currently verified)
+    Identity/session service
+    Catalog service
+    Availability and booking service
+    Payment orchestration service
+    Customer/support service
+    Administration/reporting service
+           |
+           +-- Relational persistence (technology TBD)
+           +-- Payment provider (TBD; hosted/tokenized checkout)
+           +-- Email/notification provider (TBD)
+           +-- Audit/observability platform (TBD)
+```
+
+## 3. Angular target structure
+
+```text
+src/app/
+  core/
+    api/                 typed transport, errors, API tokens
+    auth/                provider adapter, session model, UX guards
+    config/              runtime configuration and environment validation
+    theme/               global theme state
+  layouts/
+    public/
+    customer/
+    admin/
+  shared/
+    ui/                  buttons, fields, tables, dialogs, status, loading, empty, error
+    directives/
+    pipes/
+    pages/                forbidden and not-found
+  features/
+    home/
+    destinations/
+    trips/
+    auth/
+    customer/
+      dashboard/
+      profile/
+      saved/
+      bookings/
+      payments/
+      notifications/
+      support/
+    admin/
+      dashboard/
+      destinations/
+      packages/
+      schedules/
+      availability/
+      bookings/
+      customers/
+      payments/
+      users/
+      roles/
+      reports/
+      audit/
+      settings/
+  testing/
+    fixtures/             development/test-only data adapters
+```
+
+Only add a feature folder when its approved scope and data contract are ready. Keep the existing route components working during incremental migration.
+
+## 4. Authentication and authorization boundary
+
+- Select identity provider only after owner approval.
+- Prefer a backend-for-frontend with Secure, HttpOnly, SameSite cookies when compatible with the approved deployment and identity architecture.
+- Define CSRF token strategy for cookie-authenticated mutations.
+- Define refresh rotation, session expiry, revocation, logout-all, password reset and MFA.
+- Do not store long-lived bearer tokens in localStorage/sessionStorage.
+- Angular guards improve navigation UX only; every backend operation validates session and action/resource permission.
+- Derive customer ownership and actor identity from verified server context, never client-supplied IDs.
+
+## 5. API integration
+
+Use a versioned HTTPS API and approved OpenAPI contract. The existing generic `ApiClient` is a transport primitive, not a domain API. Add feature-specific data-access services and typed DTOs only after schemas are approved. The API must document:
+- Request/response schemas and validation.
+- Stable error envelope and correlation ID.
+- Pagination, filtering and sort allowlists.
+- UTC timestamp and timezone handling.
+- Currency and decimal precision.
+- Timeout, retry, rate-limit and conflict behavior.
+- Idempotency keys for booking/payment/refund mutations.
+- CORS allowlist and CSRF requirements.
+
+## 6. Data consistency and transactions
+
+- Inventory reservation, booking creation and payment association must be coordinated server-side.
+- Use optimistic concurrency/version fields or database transaction isolation for competing inventory updates.
+- Idempotency keys must be persisted and scoped to actor + operation.
+- Provider webhooks must be signature-verified, deduplicated and reconciled against booking amount/currency.
+- UI success states are based on authoritative server state, never a browser redirect alone.
+
+## 7. Security and privacy
+
+Threat-model public catalog, customer PII, admin operations and payment state separately. Require server validation, output encoding, least privilege, audit logging, rate limiting, safe errors, secure headers, dependency/secret scanning and data minimization. CSP must be designed from observed/approved origins and browser-tested; do not enable a guessed policy. Current landing page references Unsplash image origins, which must be included in CSP evaluation if retained.
+
+## 8. Observability and operations
+
+Define correlation IDs across browser/API/provider events, privacy-safe error telemetry, service health, booking/payment reconciliation alerts, log retention and incident ownership. Do not log credentials, tokens, payment secrets or unnecessary PII.
+
+## 9. Architecture decisions requiring approval
+
+1. Backend owner, technology, hosting and API gateway.
+2. Database technology and migration ownership.
+3. Identity provider, BFF/session model, MFA and account lifecycle.
+4. Payment provider, currencies, settlement, webhook and refund model.
+5. Notification/support providers and data retention.
+6. Deployment environments, monitoring and backup ownership.
+
+No infrastructure or paid resource is created by this proposal.
