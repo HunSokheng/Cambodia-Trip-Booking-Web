@@ -54,6 +54,12 @@ npm audit --audit-level=high
 
 ## Documentation
 
+- [Product requirements package](docs/product/README.md)
+- [Target system architecture](docs/architecture/target-architecture.md)
+- [Database design proposal](docs/api/database-design-proposal.md)
+- [Requirements traceability matrix](docs/quality/requirements-traceability.md)
+- [Initial audit and production readiness](docs/quality/initial-audit-and-readiness.md)
+- [Implementation progress report](docs/quality/implementation-progress.md)
 - [Architecture](docs/architecture/README.md)
 - [Implementation plan](docs/architecture/implementation-plan.md)
 - [Installation guide](docs/installation/README.md)
