@@ -6,6 +6,7 @@
 ## 1. UI/UX findings
 
 ### Strengths
+
 - Geist-inspired neutral token system with light/dark palettes.
 - Visible keyboard focus styling and reduced-motion media query.
 - Responsive landing page breakpoints and a mobile overflow E2E check.
@@ -13,6 +14,7 @@
 - Admin and sign-in placeholders clearly disclose setup state instead of pretending to be operational.
 
 ### Gaps / risks
+
 - Public page uses in-page anchors and static cards; no real destination/trip navigation.
 - Public, customer and admin layouts are not yet separated into reusable layout components.
 - Sign-in and admin pages have page-specific styles; shared controls/forms/tables/dialog patterns are not established.
@@ -23,6 +25,7 @@
 - No manual keyboard, screen-reader, zoom/reflow or contrast review evidence is present.
 
 ### Recommended UI work
+
 1. Introduce shared public/customer/admin shells while preserving current home page rendering.
 2. Establish shared accessible buttons, fields, selects, form errors, dialogs, tables, pagination, status, loading, empty and error components.
 3. Add responsive mobile navigation with focus management and Escape behavior.
@@ -32,6 +35,7 @@
 ## 2. Security findings
 
 ### Verified controls
+
 - CI uses lockfile-based `npm ci`.
 - GitHub Actions use pinned immutable action SHAs.
 - Gitleaks and Semgrep workflows are configured.
@@ -42,6 +46,7 @@
 - Frontend documentation correctly warns that guards are not server authorization and tokens/secrets must not be stored in browser storage.
 
 ### Gaps / blocked checks
+
 - No backend is available to verify server-side RBAC, resource ownership, CORS, CSRF, rate limiting, session lifecycle or audit logs.
 - In-memory session store is not authentication.
 - Client-side role guard cannot secure data or operations.
@@ -61,6 +66,7 @@
 ## 4. CI and quality status
 
 For the initial baseline commit:
+
 - Push Angular CI: PASS.
 - Push security scan: PASS.
 - PR security scan: PASS.
