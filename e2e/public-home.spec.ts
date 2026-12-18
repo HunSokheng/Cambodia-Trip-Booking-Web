@@ -27,7 +27,7 @@ test.describe('Public website', () => {
     expect(documentWidth).toBeLessThanOrEqual(390);
   });
 
-  test('has no automated WCAG 2.2 A/AA accessibility violations on the landing page', async ({
+  test('has no automated WCAG 2.2 A/AA accessibility violations in either theme', async ({
     page,
   }) => {
     await page.goto('/');
@@ -35,10 +35,13 @@ test.describe('Public website', () => {
       timeout: 15_000,
     });
 
-    const results = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-      .analyze();
+    const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+    const lightResults = await new AxeBuilder({ page }).withTags(tags).analyze();
 
-    expect(results.violations).toEqual([]);
+    await page.getByRole('button', { name: 'Toggle color theme' }).click();
+    const darkResults = await new AxeBuilder({ page }).withTags(tags).analyze();
+
+    expect(lightResults.violations).toEqual([]);
+    expect(darkResults.violations).toEqual([]);
   });
 });
