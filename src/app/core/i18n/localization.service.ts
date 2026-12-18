@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { computed, effect, inject, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
 
 export type SupportedLocale = 'en' | 'km';
 export type SupportedCurrency = 'USD' | 'KHR';
@@ -250,16 +250,7 @@ export class LocalizationService {
   readonly isKhmer = computed(() => this.localeState() === 'km');
 
   constructor() {
-    effect(() => {
-      const locale = this.localeState();
-      this.document.documentElement.lang = locale;
-      this.document.documentElement.dataset['locale'] = locale;
-      try {
-        this.document.defaultView?.localStorage.setItem(STORAGE_KEY, locale);
-      } catch {
-        // Storage may be disabled; the current session still uses the selected locale.
-      }
-    });
+    this.applyLocale(this.localeState());
   }
 
   t(key: string): string {
@@ -268,11 +259,12 @@ export class LocalizationService {
   }
 
   toggleLocale(): void {
-    this.localeState.update((locale) => (locale === 'en' ? 'km' : 'en'));
+    this.setLocale(this.localeState() === 'en' ? 'km' : 'en');
   }
 
   setLocale(locale: SupportedLocale): void {
     this.localeState.set(locale);
+    this.applyLocale(locale);
   }
 
   digits(value: string | number): string {
@@ -289,6 +281,16 @@ export class LocalizationService {
       minimumFractionDigits: currency === 'KHR' ? 0 : 2,
       maximumFractionDigits: currency === 'KHR' ? 0 : 2,
     }).format(value);
+  }
+
+  private applyLocale(locale: SupportedLocale): void {
+    this.document.documentElement.lang = locale;
+    this.document.documentElement.dataset['locale'] = locale;
+    try {
+      this.document.defaultView?.localStorage.setItem(STORAGE_KEY, locale);
+    } catch {
+      // Storage may be disabled; the current session still uses the selected locale.
+    }
   }
 
   private readLocale(): SupportedLocale {
