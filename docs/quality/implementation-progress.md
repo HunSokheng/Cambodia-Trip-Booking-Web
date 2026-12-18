@@ -206,6 +206,6 @@ The progress report and requirements documents have been formatted with the repo
 
 The route-matrix E2E specification has been formatted with the repository-pinned Prettier version. The temporary formatter job is removed and the standard formatting gate is restored.
 
-## Route-matrix diagnostics formatting — 2026-12-19
+## Route-matrix diagnostics formatting complete — 2026-12-19
 
-The responsive test now records the specific overflowing elements when a viewport check fails. This test-only diagnostic output is being formatted before the next standard CI run.
+The route-matrix E2E specification is formatted with the repository-pinned Prettier version. The temporary formatter job is removed and the standard CI workflow is restored.
