@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { LocalizationService } from '../../core/i18n/localization.service';
 import { ThemeService } from '../../core/theme/theme.service';
@@ -34,7 +34,7 @@ import { ThemeService } from '../../core/theme/theme.service';
             class="language-toggle"
             type="button"
             (click)="i18n.toggleLocale()"
-            [attr.aria-label]="(i18n.locale() === 'km' ? 'EN' : 'ខ្មែរ') + ' · ' + i18n.t('languageSwitch')"
+            [attr.aria-label]="languageToggleLabel()"
           >
             {{ i18n.locale() === 'km' ? 'EN' : 'ខ្មែរ' }}
           </button>
@@ -118,6 +118,9 @@ import { ThemeService } from '../../core/theme/theme.service';
 })
 export class PublicLayoutComponent {
   protected readonly i18n = inject(LocalizationService);
+  protected readonly languageToggleLabel = computed(
+    () => `${this.i18n.locale() === 'km' ? 'EN' : 'ខ្មែរ'} · ${this.i18n.t('languageSwitch')}`,
+  );
   protected readonly theme = inject(ThemeService);
   protected readonly mobileOpen = signal(false);
 

@@ -8,7 +8,13 @@ test.describe('Public discovery routes', () => {
     ).toBeVisible();
 
     await page.getByRole('searchbox').fill('Koh Rong');
-    await expect(page.getByRole('heading', { level: 2, name: 'Koh Rong', exact: true })).toBeVisible();
+    await expect(
+      page.getByRole('heading', {
+        level: 2,
+        name: 'Koh Rong',
+        exact: true,
+      }),
+    ).toBeVisible();
     await expect(page.getByRole('heading', { level: 2, name: 'Angkor Wat' })).toHaveCount(0);
 
     await page.getByRole('link', { name: /View details/ }).click();
