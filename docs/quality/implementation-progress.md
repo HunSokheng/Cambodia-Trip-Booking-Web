@@ -26,6 +26,7 @@
 ## 2. Repository changes
 
 New documentation:
+
 - `docs/product/functional-requirements.md`
 - `docs/product/module-page-inventory.md`
 - `docs/product/roles-permissions.md`
@@ -40,6 +41,7 @@ All changes were committed to `develop`. No application feature code, Flutter so
 ## 3. Current CI status
 
 At the time of this report, the latest documentation commit's GitHub Actions runs were still in progress/queued:
+
 - Push Angular CI: IN PROGRESS.
 - Push Security Scans: IN PROGRESS.
 - PR Angular CI: PENDING.
