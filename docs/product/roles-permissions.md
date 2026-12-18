@@ -67,3 +67,8 @@ Legend: **R** = read; **C** = create; **U** = update; **A** = archive/disable; *
 ## 5. Implementation gate
 
 Do not implement production role assignment, privileged controls or operational CRUD until the role matrix is approved and matching server-side authorization policies are available for integration testing.
+## Owner-confirmed role taxonomy — 2026-12-19
+
+The approved role set is exactly **Customer, Operator, Admin and Super Admin**. This decision supersedes the earlier proposal to create separate Content Manager, Finance Operator and Support Agent roles. Those duties, if required, must be expressed as granular permissions within the four approved roles; do not add additional role identifiers without further owner approval.
+
+The current Angular role model contains `customer`, `operator`, `admin` and `super_admin`. UI guards remain navigation aids only. Before protected features are enabled, the backend must enforce action-level permissions and resource ownership. A detailed assignment of content publishing, refund approval, customer-data access, report export and system-setting permissions still requires owner approval and a matching server-side policy contract.
