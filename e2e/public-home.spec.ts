@@ -12,7 +12,7 @@ test.describe('Public website', () => {
     await expect(themeToggle).toHaveAttribute('aria-pressed', 'false');
     await themeToggle.click();
 
-    await expect(themeToggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('button', { name: 'Light mode' })).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   });
 
@@ -38,7 +38,7 @@ test.describe('Public website', () => {
     const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
     const lightResults = await new AxeBuilder({ page }).withTags(tags).analyze();
 
-    await page.getByRole('button', { name: 'Toggle color theme' }).click();
+    await page.getByRole('button', { name: 'Dark mode' }).click();
     const darkResults = await new AxeBuilder({ page }).withTags(tags).analyze();
 
     expect(lightResults.violations).toEqual([]);
