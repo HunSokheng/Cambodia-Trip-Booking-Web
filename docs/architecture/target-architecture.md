@@ -106,6 +106,7 @@ Only add a feature folder when its approved scope and data contract are ready. K
 ## 5. API integration
 
 Use a versioned HTTPS API and approved OpenAPI contract. The existing generic `ApiClient` is a transport primitive, not a domain API. Add feature-specific data-access services and typed DTOs only after schemas are approved. The API must document:
+
 - Request/response schemas and validation.
 - Stable error envelope and correlation ID.
 - Pagination, filtering and sort allowlists.
@@ -141,6 +142,7 @@ Define correlation IDs across browser/API/provider events, privacy-safe error te
 6. Deployment environments, monitoring and backup ownership.
 
 No infrastructure or paid resource is created by this proposal.
+
 ## 10. Owner-confirmed product decisions — 2026-12-19
 
 The approved business model is direct travel booking. The product must support Khmer and English and USD and KHR. The application role taxonomy is limited to Customer, Operator, Admin and Super Admin. The owner requires an investigation of existing backend and payment services before any new technology is selected. These decisions supersede earlier illustrative options in this proposal.
