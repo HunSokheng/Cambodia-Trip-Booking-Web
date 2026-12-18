@@ -4,67 +4,67 @@
 
 ## Priority 0 — Preserve and verify foundation
 
-| ID | Work item | Dependency | Exit criteria |
-|---|---|---|---|
-| FND-01 | Investigate latest PR #1 browser E2E failure | CI logs / test evidence | Root cause identified; no change to PR #1 merge state |
-| FND-02 | Re-run/verify full CI on exact develop head after any fix | FND-01 | Typecheck, lint, format, unit/integration, E2E, build and audit results recorded separately |
-| FND-03 | Verify Render deployment settings remain OFF | Render read access | Auto-deploy OFF and Blueprint Auto-Sync OFF verified; no plan/deploy initiated |
-| FND-04 | Establish baseline test register and requirements traceability | FRS | Each requirement linked to test ID or explicit blocked/not executed status |
-| FND-05 | Review current design tokens and reusable primitives | UI audit | Token/component gaps documented; no unnecessary redesign of working landing page |
+| ID     | Work item                                                      | Dependency              | Exit criteria                                                                               |
+| ------ | -------------------------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------- |
+| FND-01 | Investigate latest PR #1 browser E2E failure                   | CI logs / test evidence | Root cause identified; no change to PR #1 merge state                                       |
+| FND-02 | Re-run/verify full CI on exact develop head after any fix      | FND-01                  | Typecheck, lint, format, unit/integration, E2E, build and audit results recorded separately |
+| FND-03 | Verify Render deployment settings remain OFF                   | Render read access      | Auto-deploy OFF and Blueprint Auto-Sync OFF verified; no plan/deploy initiated              |
+| FND-04 | Establish baseline test register and requirements traceability | FRS                     | Each requirement linked to test ID or explicit blocked/not executed status                  |
+| FND-05 | Review current design tokens and reusable primitives           | UI audit                | Token/component gaps documented; no unnecessary redesign of working landing page            |
 
 ## Priority 1 — Public discovery experience
 
-| ID | Work item | Dependency | Exit criteria |
-|---|---|---|---|
-| PUB-01 | Confirm public MVP scope, languages and content owner | Business approval | Signed-off public page list and content source |
-| PUB-02 | Create public layout/navigation and reusable page shell | PUB-01 | Desktop/tablet/mobile; keyboard and theme parity |
-| PUB-03 | Define typed destination/trip view models and development fixture boundary | API contract decision | Fixtures isolated from production build/data services |
-| PUB-04 | Destination listing and details | Approved read API or development-only fixture | Loading/empty/error/not-found states and tests |
-| PUB-05 | Tour/trip listing and details | Approved read API or development-only fixture | Search/filter/pagination behavior tested |
-| PUB-06 | About/contact/FAQ/legal pages | Approved content | Owner-approved content and accessible forms/pages |
+| ID     | Work item                                                                  | Dependency                                    | Exit criteria                                         |
+| ------ | -------------------------------------------------------------------------- | --------------------------------------------- | ----------------------------------------------------- |
+| PUB-01 | Confirm public MVP scope, languages and content owner                      | Business approval                             | Signed-off public page list and content source        |
+| PUB-02 | Create public layout/navigation and reusable page shell                    | PUB-01                                        | Desktop/tablet/mobile; keyboard and theme parity      |
+| PUB-03 | Define typed destination/trip view models and development fixture boundary | API contract decision                         | Fixtures isolated from production build/data services |
+| PUB-04 | Destination listing and details                                            | Approved read API or development-only fixture | Loading/empty/error/not-found states and tests        |
+| PUB-05 | Tour/trip listing and details                                              | Approved read API or development-only fixture | Search/filter/pagination behavior tested              |
+| PUB-06 | About/contact/FAQ/legal pages                                              | Approved content                              | Owner-approved content and accessible forms/pages     |
 
 ## Priority 1 — Identity and customer foundation (blocked)
 
-| ID | Work item | Dependency | Exit criteria |
-|---|---|---|---|
-| ID-01 | Select identity provider and session architecture | Owner approval | Issuer, cookie/token, refresh, revocation, MFA and reset contracts approved |
-| ID-02 | Implement real sign-in/sign-out/reset | ID-01 + backend staging | Server-confirmed session; negative and expiry tests |
-| CUS-01 | Customer portal layout and profile | ID-01 + profile API | Ownership enforcement and privacy tests |
-| CUS-02 | Customer booking list/detail | Booking API | Only own bookings visible; status server-confirmed |
-| CUS-03 | Saved items/notifications/support | Business scope + APIs | Persistence and access rules tested |
+| ID     | Work item                                         | Dependency              | Exit criteria                                                               |
+| ------ | ------------------------------------------------- | ----------------------- | --------------------------------------------------------------------------- |
+| ID-01  | Select identity provider and session architecture | Owner approval          | Issuer, cookie/token, refresh, revocation, MFA and reset contracts approved |
+| ID-02  | Implement real sign-in/sign-out/reset             | ID-01 + backend staging | Server-confirmed session; negative and expiry tests                         |
+| CUS-01 | Customer portal layout and profile                | ID-01 + profile API     | Ownership enforcement and privacy tests                                     |
+| CUS-02 | Customer booking list/detail                      | Booking API             | Only own bookings visible; status server-confirmed                          |
+| CUS-03 | Saved items/notifications/support                 | Business scope + APIs   | Persistence and access rules tested                                         |
 
 ## Priority 1 — Booking and administration (blocked)
 
-| ID | Work item | Dependency | Exit criteria |
-|---|---|---|---|
-| BOOK-01 | Approve booking/inventory/pricing lifecycle | Business approval | State diagram, capacity, expiry, concurrency and idempotency rules signed off |
-| BOOK-02 | Implement availability and booking request | BOOK-01 + backend API | Atomic server inventory handling; duplicate submission test |
-| BOOK-03 | Implement cancellation request and policy | Cancellation/refund approval | Eligibility, cutoff and state transition tests |
-| ADM-01 | Approve admin roles/permission matrix | Business/security approval | Resource/action matrix signed off |
-| ADM-02 | Admin shell and navigation | ADM-01 | Route guards for UX plus backend permission checks |
-| ADM-03 | Destination/trip/schedule CRUD | API + audit | Server validation, permission and audit tests |
-| ADM-04 | Booking/customer operations | API + role policy | Scope-limited access and state-transition tests |
-| ADM-05 | Reports/audit/settings | Data contracts and policy | Pagination, redaction, access and retention verified |
+| ID      | Work item                                   | Dependency                   | Exit criteria                                                                 |
+| ------- | ------------------------------------------- | ---------------------------- | ----------------------------------------------------------------------------- |
+| BOOK-01 | Approve booking/inventory/pricing lifecycle | Business approval            | State diagram, capacity, expiry, concurrency and idempotency rules signed off |
+| BOOK-02 | Implement availability and booking request  | BOOK-01 + backend API        | Atomic server inventory handling; duplicate submission test                   |
+| BOOK-03 | Implement cancellation request and policy   | Cancellation/refund approval | Eligibility, cutoff and state transition tests                                |
+| ADM-01  | Approve admin roles/permission matrix       | Business/security approval   | Resource/action matrix signed off                                             |
+| ADM-02  | Admin shell and navigation                  | ADM-01                       | Route guards for UX plus backend permission checks                            |
+| ADM-03  | Destination/trip/schedule CRUD              | API + audit                  | Server validation, permission and audit tests                                 |
+| ADM-04  | Booking/customer operations                 | API + role policy            | Scope-limited access and state-transition tests                               |
+| ADM-05  | Reports/audit/settings                      | Data contracts and policy    | Pagination, redaction, access and retention verified                          |
 
 ## Priority 1 — Payments (blocked)
 
-| ID | Work item | Dependency | Exit criteria |
-|---|---|---|---|
-| PAY-01 | Select payment provider and settlement model | Owner approval | Provider, currencies, fees, hosted checkout and sandbox confirmed |
-| PAY-02 | Define webhook, payment and refund contract | PAY-01 + backend | Signature validation, deduplication, idempotency and reconciliation documented |
-| PAY-03 | Integrate hosted/tokenized checkout | PAY-02 | No raw card data in Angular; success only after server confirmation |
-| PAY-04 | Refund and payment operations | PAY-02 + finance permissions | Policy enforcement, audit and reconciliation tests |
+| ID     | Work item                                    | Dependency                   | Exit criteria                                                                  |
+| ------ | -------------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------ |
+| PAY-01 | Select payment provider and settlement model | Owner approval               | Provider, currencies, fees, hosted checkout and sandbox confirmed              |
+| PAY-02 | Define webhook, payment and refund contract  | PAY-01 + backend             | Signature validation, deduplication, idempotency and reconciliation documented |
+| PAY-03 | Integrate hosted/tokenized checkout          | PAY-02                       | No raw card data in Angular; success only after server confirmation            |
+| PAY-04 | Refund and payment operations                | PAY-02 + finance permissions | Policy enforcement, audit and reconciliation tests                             |
 
 ## Priority 2 — Quality and operations
 
-| ID | Work item | Dependency | Exit criteria |
-|---|---|---|---|
-| QA-01 | Expand unit/integration coverage by feature | Feature implementation | Business rules, validators, API errors and state transitions covered |
-| QA-02 | Expand Playwright E2E flows | Stable APIs/test env | Public, identity, booking and admin flows covered without fake production state |
-| QA-03 | Manual accessibility review | UI complete | Keyboard, screen reader, focus, contrast, zoom/reflow documented |
-| QA-04 | Performance and Core Web Vitals baseline | Stable preview environment | Lighthouse and field metrics recorded; budgets agreed |
-| SEC-01 | Security review against real deployment/API | Backend contract | CSP, CORS, CSRF, RBAC, rate limiting, session and headers validated |
-| OPS-01 | Monitoring, backup, incident and rollback runbooks | Operational ownership | Owners and tested procedures documented |
+| ID     | Work item                                          | Dependency                 | Exit criteria                                                                   |
+| ------ | -------------------------------------------------- | -------------------------- | ------------------------------------------------------------------------------- |
+| QA-01  | Expand unit/integration coverage by feature        | Feature implementation     | Business rules, validators, API errors and state transitions covered            |
+| QA-02  | Expand Playwright E2E flows                        | Stable APIs/test env       | Public, identity, booking and admin flows covered without fake production state |
+| QA-03  | Manual accessibility review                        | UI complete                | Keyboard, screen reader, focus, contrast, zoom/reflow documented                |
+| QA-04  | Performance and Core Web Vitals baseline           | Stable preview environment | Lighthouse and field metrics recorded; budgets agreed                           |
+| SEC-01 | Security review against real deployment/API        | Backend contract           | CSP, CORS, CSRF, RBAC, rate limiting, session and headers validated             |
+| OPS-01 | Monitoring, backup, incident and rollback runbooks | Operational ownership      | Owners and tested procedures documented                                         |
 
 ## Explicitly blocked pending approval
 
