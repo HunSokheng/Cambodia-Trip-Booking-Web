@@ -13,23 +13,23 @@
 
 ## Baseline traceability
 
-| Requirement IDs | Acceptance area | Test / evidence reference | Baseline status | Notes |
-|---|---|---|---|---|
-| FND-ANG-01 | Angular app starts/builds | CI workflow; production build job | PASS on push run | Latest push CI run for baseline commit passed; PR event run differs |
-| FND-API-01 | API transport and normalized errors | `api-client.service.spec.ts`, interceptor source | NOT EXECUTED in this audit | Source exists; no new test execution performed |
-| FND-AUTH-01 | Session state and role guard UX | `auth-session.store.spec.ts`, `role.guard.ts` | NOT EXECUTED in this audit | Not production authentication or server authorization |
-| FND-UI-01 | Theme switching and persistence | `theme.service.spec.ts`, `e2e/public-home.spec.ts` | PASS on latest push CI | Theme E2E included in public home suite |
-| PUB-001 | Public home page | `e2e/public-home.spec.ts` | PASS on latest push CI | Landing page only |
-| NFR-RESP-01 | Landing page mobile overflow | `e2e/public-home.spec.ts` | PASS on latest push CI | One 390px viewport; not full responsive coverage |
-| NFR-A11Y-01 | Landing page automated axe checks | `e2e/public-home.spec.ts` | PASS on latest push CI | Automated check only; manual review not done |
-| PUB-002..PUB-008 | Public catalog and content pages | No corresponding routes/tests found | NOT EXECUTED | Missing implementation |
-| CUS-001..CUS-011 | Customer portal and workflows | No corresponding routes/API tests found | BLOCKED | Identity and backend contracts not approved |
-| ADM-001..ADM-013 | Admin operations | Placeholder `/admin`; no CRUD API/tests | BLOCKED | No verified backend or permission contract |
-| BOOK-* | Booking/availability/cancellation | No booking domain/API/tests found | BLOCKED | Business lifecycle and backend missing |
-| PAY-* | Payment/refunds | No payment integration/tests found | BLOCKED | Provider and backend webhook contract missing |
-| SEC-01 | Server RBAC/CORS/CSRF/rate limiting | No backend available | BLOCKED | Cannot validate from Angular source |
-| PERF-01 | Lighthouse/Core Web Vitals | No measurement artifact provided | NOT EXECUTED | Requires preview/live measurement environment |
-| SEC-SCAN-01 | Dependency/SAST/secret scans | GitHub Actions Security Scans | PASS on latest push CI | Latest push security workflow reports success; does not prove runtime security |
+| Requirement IDs  | Acceptance area                     | Test / evidence reference                          | Baseline status            | Notes                                                                          |
+| ---------------- | ----------------------------------- | -------------------------------------------------- | -------------------------- | ------------------------------------------------------------------------------ |
+| FND-ANG-01       | Angular app starts/builds           | CI workflow; production build job                  | PASS on push run           | Latest push CI run for baseline commit passed; PR event run differs            |
+| FND-API-01       | API transport and normalized errors | `api-client.service.spec.ts`, interceptor source   | NOT EXECUTED in this audit | Source exists; no new test execution performed                                 |
+| FND-AUTH-01      | Session state and role guard UX     | `auth-session.store.spec.ts`, `role.guard.ts`      | NOT EXECUTED in this audit | Not production authentication or server authorization                          |
+| FND-UI-01        | Theme switching and persistence     | `theme.service.spec.ts`, `e2e/public-home.spec.ts` | PASS on latest push CI     | Theme E2E included in public home suite                                        |
+| PUB-001          | Public home page                    | `e2e/public-home.spec.ts`                          | PASS on latest push CI     | Landing page only                                                              |
+| NFR-RESP-01      | Landing page mobile overflow        | `e2e/public-home.spec.ts`                          | PASS on latest push CI     | One 390px viewport; not full responsive coverage                               |
+| NFR-A11Y-01      | Landing page automated axe checks   | `e2e/public-home.spec.ts`                          | PASS on latest push CI     | Automated check only; manual review not done                                   |
+| PUB-002..PUB-008 | Public catalog and content pages    | No corresponding routes/tests found                | NOT EXECUTED               | Missing implementation                                                         |
+| CUS-001..CUS-011 | Customer portal and workflows       | No corresponding routes/API tests found            | BLOCKED                    | Identity and backend contracts not approved                                    |
+| ADM-001..ADM-013 | Admin operations                    | Placeholder `/admin`; no CRUD API/tests            | BLOCKED                    | No verified backend or permission contract                                     |
+| BOOK-*           | Booking/availability/cancellation   | No booking domain/API/tests found                  | BLOCKED                    | Business lifecycle and backend missing                                         |
+| PAY-*            | Payment/refunds                     | No payment integration/tests found                 | BLOCKED                    | Provider and backend webhook contract missing                                  |
+| SEC-01           | Server RBAC/CORS/CSRF/rate limiting | No backend available                               | BLOCKED                    | Cannot validate from Angular source                                            |
+| PERF-01          | Lighthouse/Core Web Vitals          | No measurement artifact provided                   | NOT EXECUTED               | Requires preview/live measurement environment                                  |
+| SEC-SCAN-01      | Dependency/SAST/secret scans        | GitHub Actions Security Scans                      | PASS on latest push CI     | Latest push security workflow reports success; does not prove runtime security |
 
 ## Latest CI observation at initial audit
 
@@ -44,23 +44,23 @@ The PR-specific failure must be diagnosed from its job logs before the CI baseli
 
 ## Planned test register
 
-| Test ID | Requirement coverage | Test type | Planned verification |
-|---|---|---|---|
-| T-UNIT-001 | Domain validators and formatters | Unit | Boundary and invalid input cases |
-| T-UNIT-002 | Booking state transition rules | Unit | Allowed/denied transitions, concurrency conflicts |
-| T-INT-001 | API error and pagination contracts | Integration | HTTP testing backend; success and error envelopes |
-| T-INT-002 | Session expiry and refresh | Integration | Approved identity test environment |
-| T-E2E-001 | Public destination search/details | E2E | Empty/loading/error/valid result |
-| T-E2E-002 | Registration/sign-in/reset | E2E | Approved identity provider sandbox |
-| T-E2E-003 | Customer booking lifecycle | E2E | Backend test data, ownership and cancellation |
-| T-E2E-004 | Hosted checkout/refund | E2E | Payment sandbox and verified webhooks |
-| T-E2E-005 | Admin permissions | E2E | Positive/negative role and resource-scope matrix |
-| T-A11Y-001 | WCAG 2.2 AA automated checks | Accessibility | Axe on every route and both themes |
-| T-A11Y-002 | Keyboard/screen reader/reflow | Manual | Documented manual checklist and findings |
-| T-PERF-001 | Lighthouse/Core Web Vitals | Performance | Mobile/desktop measurement on stable preview |
-| T-SEC-001 | Auth/session/API security | Security | Server-side integration tests and configuration review |
-| T-SEC-002 | Dependency/SAST/secrets | Security | CI scans with results retained |
-| T-REL-001 | Production build and SPA deep links | Release | Exact artifact and route refresh verification |
+| Test ID    | Requirement coverage                | Test type     | Planned verification                                   |
+| ---------- | ----------------------------------- | ------------- | ------------------------------------------------------ |
+| T-UNIT-001 | Domain validators and formatters    | Unit          | Boundary and invalid input cases                       |
+| T-UNIT-002 | Booking state transition rules      | Unit          | Allowed/denied transitions, concurrency conflicts      |
+| T-INT-001  | API error and pagination contracts  | Integration   | HTTP testing backend; success and error envelopes      |
+| T-INT-002  | Session expiry and refresh          | Integration   | Approved identity test environment                     |
+| T-E2E-001  | Public destination search/details   | E2E           | Empty/loading/error/valid result                       |
+| T-E2E-002  | Registration/sign-in/reset          | E2E           | Approved identity provider sandbox                     |
+| T-E2E-003  | Customer booking lifecycle          | E2E           | Backend test data, ownership and cancellation          |
+| T-E2E-004  | Hosted checkout/refund              | E2E           | Payment sandbox and verified webhooks                  |
+| T-E2E-005  | Admin permissions                   | E2E           | Positive/negative role and resource-scope matrix       |
+| T-A11Y-001 | WCAG 2.2 AA automated checks        | Accessibility | Axe on every route and both themes                     |
+| T-A11Y-002 | Keyboard/screen reader/reflow       | Manual        | Documented manual checklist and findings               |
+| T-PERF-001 | Lighthouse/Core Web Vitals          | Performance   | Mobile/desktop measurement on stable preview           |
+| T-SEC-001  | Auth/session/API security           | Security      | Server-side integration tests and configuration review |
+| T-SEC-002  | Dependency/SAST/secrets             | Security      | CI scans with results retained                         |
+| T-REL-001  | Production build and SPA deep links | Release       | Exact artifact and route refresh verification          |
 
 ## Execution record template
 
