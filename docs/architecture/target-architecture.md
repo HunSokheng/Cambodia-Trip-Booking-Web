@@ -141,3 +141,12 @@ Define correlation IDs across browser/API/provider events, privacy-safe error te
 6. Deployment environments, monitoring and backup ownership.
 
 No infrastructure or paid resource is created by this proposal.
+## 10. Owner-confirmed product decisions — 2026-12-19
+
+The approved business model is direct travel booking. The product must support Khmer and English and USD and KHR. The application role taxonomy is limited to Customer, Operator, Admin and Super Admin. The owner requires an investigation of existing backend and payment services before any new technology is selected. These decisions supersede earlier illustrative options in this proposal.
+
+## 11. Existing-service assessment
+
+The accessible Flutter repository is a client-only prototype according to its README and API documentation: sample catalog assets are bundled locally, demo bookings are stored on-device, the app makes no network requests, and its payment selection is explicitly demo-only. Its Dio client, token store abstractions and remote-repository direction are not evidence of a deployed API or identity service. No database/migration or provider webhook contract was found in the inspected repository. No service reuse is approved until independently hosted services and staging contracts are verified.
+
+Frontend work may implement locale state, translation resources, currency formatting and public discovery using development-only fixtures. Do not wire the Angular app to illustrative API paths, and do not implement fake booking/payment success. Transactional modules remain gated by backend ownership, API/OpenAPI contract, server-side authorization, pricing/currency, inventory and cancellation/refund decisions.
