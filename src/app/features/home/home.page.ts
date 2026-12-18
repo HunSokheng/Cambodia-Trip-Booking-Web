@@ -1,65 +1,40 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { ThemeService } from '../../core/theme/theme.service';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { LocalizationService } from '../../core/i18n/localization.service';
 
 @Component({
   selector: 'ctb-home-page',
   standalone: true,
+  imports: [RouterLink],
   template: `
     <main class="page-shell">
-      <header class="site-header">
-        <a class="brand" href="/">
-          <span class="brand-mark" aria-hidden="true">C</span>
-          <span>Cambodia<span class="brand-light">Trip</span></span>
-        </a>
-        <nav aria-label="Main navigation">
-          <a href="#destinations">Destinations</a>
-          <a href="#experiences">Experiences</a>
-          <a href="#about">About</a>
-        </nav>
-        <div class="header-actions">
-          <button
-            class="theme-toggle"
-            type="button"
-            (click)="theme.toggle()"
-            [attr.aria-pressed]="theme.isDark()"
-            [attr.aria-label]="theme.isDark() ? 'Light mode' : 'Dark mode'"
-          >
-            {{ theme.isDark() ? 'Light mode' : 'Dark mode' }}
-          </button>
-          <a class="header-action" href="#discover"
-            >Plan your trip <span aria-hidden="true">↗</span></a
-          >
-        </div>
-      </header>
-
       <section class="hero" id="discover">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR JOURNEY STARTS HERE</p>
-          <h1>Find your own<br /><span>way to wonder.</span></h1>
-          <p class="hero-description">
-            Ancient temples, quiet islands, vibrant cities. Discover the Cambodia you came to find —
-            and the moments you didn't expect.
-          </p>
+          <p class="eyebrow"><span class="eyebrow-dot"></span>{{ i18n.t('homeEyebrow') }}</p>
+          <h1>{{ i18n.t('homeTitle') }}<br /><span>{{ i18n.t('homeTitleAccent') }}</span></h1>
+          <p class="hero-description">{{ i18n.t('homeDescription') }}</p>
+
+          <form class="hero-search" (submit)="onSearch($event)">
+            <label class="visually-hidden" for="home-search">{{ i18n.t('searchLabel') }}</label>
+            <input id="home-search" type="search" [value]="searchQuery()" (input)="updateSearch($event)" [placeholder]="i18n.t('searchPlaceholder')" />
+            <button class="primary-action" type="submit">{{ i18n.t('searchAction') }} <span aria-hidden="true">→</span></button>
+          </form>
+
           <div class="hero-actions">
-            <a class="primary-action" href="#destinations"
-              >Explore destinations <span aria-hidden="true">→</span></a
-            >
-            <span class="trust-note">Thoughtfully planned. Unforgettable by nature.</span>
+            <a class="secondary-action" routerLink="/destinations">{{ i18n.t('exploreDestinations') }} <span aria-hidden="true">↗</span></a>
+            <a class="text-action" routerLink="/tour-packages">{{ i18n.t('viewPackages') }}</a>
           </div>
-          <div class="hero-stats" aria-label="Platform highlights">
-            <div><strong>25+</strong><span>Provinces to explore</span></div>
-            <div><strong>01</strong><span>Beautiful country</span></div>
-            <div><strong>∞</strong><span>Ways to discover</span></div>
+
+          <div class="hero-stats" [attr.aria-label]="i18n.t('featuredEyebrow')">
+            <div><strong>{{ i18n.digits('25+') }}</strong><span>{{ i18n.t('statProvinces') }}</span></div>
+            <div><strong>{{ i18n.digits('01') }}</strong><span>{{ i18n.t('statCountry') }}</span></div>
+            <div><strong>∞</strong><span>{{ i18n.t('statStories') }}</span></div>
           </div>
         </div>
-        <div
-          class="hero-visual"
-          role="img"
-          aria-label="Cambodian temple surrounded by tropical greenery"
-        >
+        <div class="hero-visual" role="img" [attr.aria-label]="i18n.t('destinationAngkor')">
           <div class="visual-overlay"></div>
           <div class="visual-caption">
-            <span>01 / THE KINGDOM OF WONDER</span><strong>Somewhere extraordinary.</strong>
+            <span>01 / THE KINGDOM OF WONDER</span><strong>{{ i18n.t('destinationAngkor') }}</strong>
           </div>
           <span class="vertical-note">CAMBODIA · 10° NORTH</span>
         </div>
@@ -67,50 +42,43 @@ import { ThemeService } from '../../core/theme/theme.service';
 
       <section class="intro-section" id="destinations">
         <div>
-          <p class="eyebrow">A COUNTRY OF CONTRASTS</p>
-          <h2>One destination.<br /><span>A thousand stories.</span></h2>
+          <p class="eyebrow">{{ i18n.t('featuredEyebrow') }}</p>
+          <h2>{{ i18n.t('featuredTitle') }}<br /><span>{{ i18n.t('featuredTitleAccent') }}</span></h2>
         </div>
-        <p class="intro-copy">
-          From the stillness of ancient stone to the rhythm of the Mekong, Cambodia rewards the
-          curious. Start with a place. Leave with a story.
-        </p>
+        <p class="intro-copy">{{ i18n.t('featuredDescription') }}</p>
       </section>
 
-      <section class="destination-grid" id="experiences" aria-label="Featured destinations">
-        <article class="destination-card destination-angkor">
+      <section class="destination-grid" aria-label="Featured destinations">
+        <a class="destination-card destination-angkor" routerLink="/destinations/angkor-wat">
           <span class="card-index">01 — SIEM REAP</span>
-          <div>
-            <p>TIMELESS HERITAGE</p>
-            <h3>Angkor Wat</h3>
-            <span>Discover the ancient world ↗</span>
-          </div>
-        </article>
-        <article class="destination-card destination-island">
+          <div><p>{{ i18n.t('heritage') }}</p><h3>{{ i18n.t('destinationAngkor') }}</h3><span>{{ i18n.t('seeDetails') }} ↗</span></div>
+        </a>
+        <a class="destination-card destination-island" routerLink="/destinations/koh-rong">
           <span class="card-index">02 — KOH RONG</span>
-          <div>
-            <p>ISLAND ESCAPE</p>
-            <h3>Beyond the shore</h3>
-            <span>Find your quiet place ↗</span>
-          </div>
-        </article>
-        <article class="destination-card destination-city">
+          <div><p>{{ i18n.t('islandEscape') }}</p><h3>{{ i18n.t('destinationIsland') }}</h3><span>{{ i18n.t('seeDetails') }} ↗</span></div>
+        </a>
+        <a class="destination-card destination-city" routerLink="/destinations/phnom-penh">
           <span class="card-index">03 — PHNOM PENH</span>
-          <div>
-            <p>THE CAPITAL STORY</p>
-            <h3>City in motion</h3>
-            <span>Feel the city ↗</span>
-          </div>
-        </article>
+          <div><p>{{ i18n.t('capitalStory') }}</p><h3>{{ i18n.t('destinationCity') }}</h3><span>{{ i18n.t('seeDetails') }} ↗</span></div>
+        </a>
       </section>
-
-      <footer id="about">
-        <span>CAMBODIA TRIP BOOKING</span><span>Made for the journey. © 2026</span>
-      </footer>
     </main>
   `,
   styleUrl: './home.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomePage {
-  protected readonly theme = inject(ThemeService);
+  protected readonly i18n = inject(LocalizationService);
+  protected readonly searchQuery = signal('');
+  private readonly router = inject(Router);
+
+  protected updateSearch(event: Event): void {
+    this.searchQuery.set((event.target as HTMLInputElement).value);
+  }
+
+  protected onSearch(event: SubmitEvent): void {
+    event.preventDefault();
+    const query = this.searchQuery().trim();
+    void this.router.navigate(['/search'], { queryParams: query ? { q: query } : {} });
+  }
 }
