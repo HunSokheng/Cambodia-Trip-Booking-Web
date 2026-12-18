@@ -1,0 +1,362 @@
+import { ChangeDetectionStrategy, Component, Input, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { LocalizationService } from '../../core/i18n/localization.service';
+import { DESTINATIONS, IS_DEVELOPMENT_FIXTURE, TRIPS } from './public-fixtures';
+import type { DestinationPreview, TripPreview } from './public-fixtures';
+import {
+  BreadcrumbsComponent,
+  DestinationCardComponent,
+  EmptyStateComponent,
+  PaginationComponent,
+  StatusBadgeComponent,
+  TripCardComponent,
+} from './public-ui.components';
+import type { BreadcrumbItem } from './public-ui.components';
+
+type CatalogType = 'destinations' | 'packages' | 'all';
+type ContentPageKey = 'about' | 'contact' | 'faq' | 'terms' | 'privacy';
+
+@Component({
+  selector: 'ctb-public-catalog-page',
+  standalone: true,
+  imports: [
+    RouterLink,
+    BreadcrumbsComponent,
+    DestinationCardComponent,
+    TripCardComponent,
+    EmptyStateComponent,
+    PaginationComponent,
+    StatusBadgeComponent,
+  ],
+  template: `
+    <section class="public-page">
+      <ctb-breadcrumbs [items]="breadcrumbs" />
+      <header class="page-heading">
+        <p class="eyebrow">CAMBODIA · TRAVEL DISCOVERY</p>
+        <h1>{{ title() }}</h1>
+        <p>{{ intro() }}</p>
+      </header>
+
+      @if (isFixture) {
+        <div class="preview-banner"><ctb-status-badge [label]="i18n.t('previewLabel')" />{{ i18n.t('previewNotice') }}</div>
+      }
+
+      <div class="catalog-controls">
+        <label>
+          <span>{{ i18n.t('searchLabel') }}</span>
+          <input type="search" [value]="searchQuery()" (input)="onSearch($event)" [placeholder]="i18n.t('searchPlaceholder')" />
+        </label>
+        @if (catalogType !== 'packages') {
+          <label>
+            <span>{{ i18n.t('categoryLabel') }}</span>
+            <select [value]="category()" (change)="onCategoryChange($event)">
+              <option value="all">{{ i18n.t('allCategories') }}</option>
+              <option value="heritage">{{ i18n.t('heritage') }}</option>
+              <option value="island">{{ i18n.t('islandEscape') }}</option>
+              <option value="city">{{ i18n.t('capitalStory') }}</option>
+              <option value="nature">{{ i18n.t('natureEscape') }}</option>
+            </select>
+          </label>
+        }
+        <button class="text-button" type="button" (click)="clearFilters()">{{ i18n.t('clearFilters') }}</button>
+      </div>
+
+      @if (showDestinations()) {
+        <div class="section-heading"><h2>{{ i18n.t('navDestinations') }}</h2><span>{{ i18n.digits(filteredDestinations().length) }}</span></div>
+        @if (visibleDestinations().length > 0) {
+          <div class="card-grid">
+            @for (destination of visibleDestinations(); track destination.slug) {
+              <ctb-destination-card [destination]="destination" />
+            }
+          </div>
+        } @else if (catalogType === 'destinations' || catalogType === 'all') {
+          <ctb-empty-state [title]="i18n.t('noResultsTitle')" [body]="i18n.t('noResultsBody')" />
+        }
+      }
+
+      @if (showTrips()) {
+        <div class="section-heading trip-heading"><h2>{{ i18n.t('navPackages') }}</h2><span>{{ i18n.digits(filteredTrips().length) }}</span></div>
+        @if (visibleTrips().length > 0) {
+          <div class="card-grid">
+            @for (trip of visibleTrips(); track trip.slug) {
+              <ctb-trip-card [trip]="trip" />
+            }
+          </div>
+        } @else if (catalogType === 'packages' || catalogType === 'all') {
+          <ctb-empty-state [title]="i18n.t('noResultsTitle')" [body]="i18n.t('noResultsBody')" />
+        }
+      }
+
+      <ctb-pagination [page]="page()" [pageCount]="pageCount()" (pageChange)="setPage($event)" />
+    </section>
+  `,
+  styles: [`
+    .public-page { padding:36px 0 12px; }
+    .page-heading { max-width:760px; padding:8px 0 28px; }
+    .eyebrow { color:var(--color-accent); font-size:9px; font-weight:700; letter-spacing:.16em; }
+    h1 { margin:16px 0 12px; font-size:clamp(38px,6vw,68px); line-height:1.02; letter-spacing:-.065em; }
+    .page-heading > p:last-child { color:var(--color-muted); font-size:13px; line-height:1.8; }
+    .preview-banner { display:flex; align-items:center; gap:12px; margin:12px 0 24px; padding:13px 15px; border:1px solid var(--color-border); background:var(--color-surface); color:var(--color-muted); font-size:10px; line-height:1.7; }
+    .catalog-controls { display:flex; align-items:end; flex-wrap:wrap; gap:14px; margin:20px 0 30px; padding:18px 0; border-top:1px solid var(--color-border); border-bottom:1px solid var(--color-border); }
+    label { display:grid; min-width:190px; flex:1; gap:7px; color:var(--color-muted); font-size:10px; }
+    input,select { width:100%; min-height:40px; padding:9px 11px; border:1px solid var(--color-border); border-radius:0; background:var(--color-raised); color:var(--color-text); font:inherit; font-size:12px; }
+    .text-button { min-height:40px; padding:0 12px; border:1px solid var(--color-border); background:transparent; color:var(--color-text); font:inherit; font-size:10px; cursor:pointer; }
+    .section-heading { display:flex; justify-content:space-between; align-items:center; margin:30px 0 14px; }
+    .section-heading h2 { margin:0; font-size:22px; letter-spacing:-.04em; }
+    .section-heading span { color:var(--color-subtle); font-size:10px; }
+    .trip-heading { margin-top:54px; }
+    .card-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    @media(max-width:900px) { .card-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:620px) { .public-page { padding-top:24px; } .card-grid { grid-template-columns:1fr; } .catalog-controls { align-items:stretch; } label { min-width:100%; } .text-button { width:100%; } }
+  `],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class PublicCatalogPage {
+  @Input() catalogType: CatalogType = 'destinations';
+
+  protected readonly i18n = inject(LocalizationService);
+  protected readonly isFixture = IS_DEVELOPMENT_FIXTURE;
+  protected readonly searchQuery = signal('');
+  protected readonly category = signal('all');
+  protected readonly page = signal(1);
+  private readonly pageSize = 6;
+
+  protected readonly breadcrumbs: BreadcrumbItem[] = [
+    { label: this.i18n.t('navHome'), link: '/' },
+    { label: this.i18n.t('navDestinations') },
+  ];
+
+  protected readonly title = computed(() => {
+    if (this.catalogType === 'packages') return this.i18n.t('packagesTitle');
+    if (this.catalogType === 'all') return this.i18n.t('searchTitle');
+    return this.i18n.t('destinationsTitle');
+  });
+
+  protected readonly intro = computed(() => {
+    if (this.catalogType === 'packages') return this.i18n.t('packagesIntro');
+    if (this.catalogType === 'all') return this.i18n.t('searchIntro');
+    return this.i18n.t('destinationsIntro');
+  });
+
+  protected readonly showDestinations = computed(() => this.catalogType !== 'packages');
+  protected readonly showTrips = computed(() => this.catalogType !== 'destinations');
+
+  protected readonly filteredDestinations = computed(() => {
+    const query = this.searchQuery().trim().toLocaleLowerCase();
+    return DESTINATIONS.filter((item) => {
+      const categoryMatches = this.category() === 'all' || item.category === this.category();
+      const text = [item.name, item.nameKm, item.province, item.provinceKm, item.summary].join(' ').toLocaleLowerCase();
+      return categoryMatches && (!query || text.includes(query));
+    });
+  });
+
+  protected readonly filteredTrips = computed(() => {
+    const query = this.searchQuery().trim().toLocaleLowerCase();
+    return TRIPS.filter((item) => {
+      const text = [item.title, item.titleKm, item.summary, item.summaryKm].join(' ').toLocaleLowerCase();
+      return !query || text.includes(query);
+    });
+  });
+
+  protected readonly pageCount = computed(() => {
+    const count = this.showDestinations() ? this.filteredDestinations().length : this.filteredTrips().length;
+    return Math.max(1, Math.ceil(count / this.pageSize));
+  });
+
+  protected readonly visibleDestinations = computed(() => {
+    const start = (this.page() - 1) * this.pageSize;
+    return this.filteredDestinations().slice(start, start + this.pageSize);
+  });
+
+  protected readonly visibleTrips = computed(() => {
+    const start = (this.page() - 1) * this.pageSize;
+    return this.filteredTrips().slice(start, start + this.pageSize);
+  });
+
+  protected onSearch(event: Event): void {
+    this.searchQuery.set((event.target as HTMLInputElement).value);
+    this.page.set(1);
+  }
+
+  protected onCategoryChange(event: Event): void {
+    this.category.set((event.target as HTMLSelectElement).value);
+    this.page.set(1);
+  }
+
+  protected clearFilters(): void {
+    this.searchQuery.set('');
+    this.category.set('all');
+    this.page.set(1);
+  }
+
+  protected setPage(page: number): void {
+    this.page.set(page);
+  }
+}
+
+@Component({
+  selector: 'ctb-destination-detail-page',
+  standalone: true,
+  imports: [RouterLink, BreadcrumbsComponent, EmptyStateComponent],
+  template: `
+    <section class="public-page">
+      <ctb-breadcrumbs [items]="breadcrumbs" />
+      @if (destination(); as item) {
+        <div class="detail-layout">
+          <div class="detail-image">
+            <img [src]="item.imageUrl" [alt]="i18n.locale() === 'km' ? item.nameKm : item.name" (error)="imageFailed = true" [hidden]="imageFailed" />
+            @if (imageFailed) { <div class="image-fallback">CAMBODIA</div> }
+          </div>
+          <div class="detail-copy">
+            <p class="eyebrow">{{ i18n.locale() === 'km' ? item.provinceKm : item.province }}</p>
+            <h1>{{ i18n.locale() === 'km' ? item.nameKm : item.name }}</h1>
+            <p class="description">{{ i18n.locale() === 'km' ? item.summaryKm : item.summary }}</p>
+            <h2>{{ i18n.t('highlights') }}</h2>
+            <ul>@for (highlight of (i18n.locale() === 'km' ? item.highlightsKm : item.highlights); track highlight) { <li>{{ highlight }}</li> }</ul>
+            <a class="primary-link" routerLink="/tour-packages">{{ i18n.t('viewPackages') }} <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      } @else {
+        <ctb-empty-state [title]="i18n.t('pageNotFound')" [body]="i18n.t('pageUnavailableBody')" />
+      }
+    </section>
+  `,
+  styles: [`
+    .public-page { padding:36px 0 12px; }
+    .detail-layout { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr); gap:clamp(28px,5vw,72px); align-items:center; }
+    .detail-image { min-height:420px; background:var(--color-surface); }
+    img { display:block; width:100%; height:100%; min-height:420px; object-fit:cover; }
+    .image-fallback { display:grid; min-height:420px; place-items:center; color:var(--color-subtle); letter-spacing:.2em; }
+    .eyebrow { color:var(--color-accent); font-size:10px; font-weight:700; letter-spacing:.15em; }
+    h1 { margin:16px 0; font-size:clamp(38px,5vw,64px); line-height:1.02; letter-spacing:-.06em; }
+    .description { color:var(--color-muted); font-size:14px; line-height:1.9; }
+    h2 { margin:28px 0 12px; font-size:17px; }
+    ul { padding-left:18px; color:var(--color-muted); font-size:12px; line-height:2; }
+    .primary-link { display:inline-flex; gap:14px; margin-top:20px; padding:13px 15px; background:var(--color-accent); color:var(--color-accent-contrast); font-size:11px; font-weight:650; text-decoration:none; }
+    @media(max-width:760px) { .public-page { padding-top:24px; } .detail-layout { grid-template-columns:1fr; } .detail-image,img,.image-fallback { min-height:280px; } }
+  `],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class DestinationDetailPage {
+  @Input() slug = '';
+  protected readonly i18n = inject(LocalizationService);
+  protected imageFailed = false;
+  protected readonly breadcrumbs: BreadcrumbItem[] = [
+    { label: this.i18n.t('navHome'), link: '/' },
+    { label: this.i18n.t('navDestinations'), link: '/destinations' },
+    { label: this.i18n.t('destinationDetail') },
+  ];
+  protected readonly destination = computed(() => DESTINATIONS.find((item) => item.slug === this.slug) ?? null);
+}
+
+@Component({
+  selector: 'ctb-trip-detail-page',
+  standalone: true,
+  imports: [RouterLink, BreadcrumbsComponent, EmptyStateComponent],
+  template: `
+    <section class="public-page">
+      <ctb-breadcrumbs [items]="breadcrumbs" />
+      @if (trip(); as item) {
+        <div class="detail-layout">
+          <div class="detail-image">
+            <img [src]="item.imageUrl" [alt]="i18n.locale() === 'km' ? item.titleKm : item.title" (error)="imageFailed = true" [hidden]="imageFailed" />
+            @if (imageFailed) { <div class="image-fallback">TRIP PREVIEW</div> }
+          </div>
+          <div class="detail-copy">
+            <p class="eyebrow">{{ i18n.t('tripDuration') }} · {{ i18n.locale() === 'km' ? item.durationKm : item.duration }}</p>
+            <h1>{{ i18n.locale() === 'km' ? item.titleKm : item.title }}</h1>
+            <p class="description">{{ i18n.locale() === 'km' ? item.summaryKm : item.summary }}</p>
+            <div class="price-note">{{ i18n.t('pricePending') }}</div>
+            <h2>{{ i18n.t('itinerary') }}</h2>
+            <p class="description">{{ i18n.t('previewNotice') }}</p>
+            <a class="primary-link" routerLink="/tour-packages">{{ i18n.t('backToPackages') }} <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      } @else {
+        <ctb-empty-state [title]="i18n.t('pageNotFound')" [body]="i18n.t('pageUnavailableBody')" />
+      }
+    </section>
+  `,
+  styles: [`
+    .public-page { padding:36px 0 12px; }
+    .detail-layout { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr); gap:clamp(28px,5vw,72px); align-items:center; }
+    .detail-image { min-height:420px; background:var(--color-surface); }
+    img { display:block; width:100%; height:100%; min-height:420px; object-fit:cover; }
+    .image-fallback { display:grid; min-height:420px; place-items:center; color:var(--color-subtle); letter-spacing:.2em; }
+    .eyebrow { color:var(--color-accent); font-size:10px; font-weight:700; letter-spacing:.15em; }
+    h1 { margin:16px 0; font-size:clamp(38px,5vw,64px); line-height:1.02; letter-spacing:-.06em; }
+    .description { color:var(--color-muted); font-size:14px; line-height:1.9; }
+    h2 { margin:28px 0 12px; font-size:17px; }
+    .price-note { display:inline-block; margin-top:12px; padding:10px 12px; border:1px solid var(--color-border); color:var(--color-muted); font-size:11px; }
+    .primary-link { display:inline-flex; gap:14px; margin-top:20px; padding:13px 15px; background:var(--color-accent); color:var(--color-accent-contrast); font-size:11px; font-weight:650; text-decoration:none; }
+    @media(max-width:760px) { .public-page { padding-top:24px; } .detail-layout { grid-template-columns:1fr; } .detail-image,img,.image-fallback { min-height:280px; } }
+  `],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class TripDetailPage {
+  @Input() slug = '';
+  protected readonly i18n = inject(LocalizationService);
+  protected imageFailed = false;
+  protected readonly breadcrumbs: BreadcrumbItem[] = [
+    { label: this.i18n.t('navHome'), link: '/' },
+    { label: this.i18n.t('navPackages'), link: '/tour-packages' },
+    { label: this.i18n.t('tripDetail') },
+  ];
+  protected readonly trip = computed(() => TRIPS.find((item) => item.slug === this.slug) ?? null);
+}
+
+@Component({
+  selector: 'ctb-public-content-page',
+  standalone: true,
+  imports: [BreadcrumbsComponent, EmptyStateComponent],
+  template: `
+    <section class="public-page content-page">
+      <ctb-breadcrumbs [items]="breadcrumbs" />
+      <p class="eyebrow">CAMBODIA TRIP BOOKING</p>
+      <h1>{{ title() }}</h1>
+      <p class="intro">{{ intro() }}</p>
+
+      @if (pageKey === 'about') {
+        <div class="content-block"><p>{{ i18n.t('aboutBody') }}</p></div>
+      } @else if (pageKey === 'contact') {
+        <ctb-empty-state [title]="i18n.t('contactTitle')" [body]="i18n.t('contactPending')" />
+      } @else if (pageKey === 'faq') {
+        <div class="faq-list">
+          @for (item of faqItems; track item.question) {
+            <details><summary>{{ i18n.t(item.question) }}</summary><p>{{ i18n.t(item.answer) }}</p></details>
+          }
+        </div>
+      } @else {
+        <ctb-empty-state [title]="i18n.t('pageUnavailable')" [body]="i18n.t('legalPending')" />
+      }
+    </section>
+  `,
+  styles: [`
+    .public-page { max-width:900px; padding:36px 0 12px; }
+    .eyebrow { color:var(--color-accent); font-size:9px; font-weight:700; letter-spacing:.16em; }
+    h1 { margin:16px 0; font-size:clamp(38px,6vw,68px); line-height:1.02; letter-spacing:-.065em; }
+    .intro { max-width:680px; color:var(--color-muted); font-size:14px; line-height:1.9; }
+    .content-block { margin-top:30px; padding:24px; border:1px solid var(--color-border); color:var(--color-muted); font-size:13px; line-height:2; }
+    .faq-list { margin-top:30px; border-top:1px solid var(--color-border); }
+    details { padding:18px 0; border-bottom:1px solid var(--color-border); }
+    summary { color:var(--color-text); font-size:13px; font-weight:650; cursor:pointer; }
+    details p { color:var(--color-muted); font-size:12px; line-height:1.8; }
+    @media(max-width:620px) { .public-page { padding-top:24px; } }
+  `],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class PublicContentPage {
+  @Input() pageKey: ContentPageKey = 'about';
+  protected readonly i18n = inject(LocalizationService);
+  protected readonly faqItems = [
+    { question: 'faqQ1', answer: 'faqA1' },
+    { question: 'faqQ2', answer: 'faqA2' },
+    { question: 'faqQ3', answer: 'faqA3' },
+    { question: 'faqQ4', answer: 'faqA4' },
+  ];
+  protected readonly breadcrumbs: BreadcrumbItem[] = [
+    { label: this.i18n.t('navHome'), link: '/' },
+  ];
+  protected readonly title = computed(() => this.i18n.t(`${this.pageKey}Title`));
+  protected readonly intro = computed(() => this.i18n.t(`${this.pageKey}Intro`));
+}
