@@ -237,6 +237,7 @@ Accordingly, there is currently **no verified existing backend/API/database/paym
 - Terms, privacy notice, consumer disclosures and legal review.
 
 Until these are approved and a real backend contract is verified, public pages may use clearly labelled development fixtures, but no transactional success, live availability, real authentication or payment processing may be claimed.
+
 ## 13. Superseding backend evidence — 2026-12-19
 
 The preliminary backend note in section 11 is superseded by the deeper read-only assessment in [Existing Backend and Payment Reuse Assessment](../architecture/backend-and-payment-reuse-assessment.md). An existing Node API is deployed on Render and connects to an existing Supabase project. Reuse is preferred over creating a duplicate backend/database.

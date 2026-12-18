@@ -107,6 +107,7 @@ The business model is direct travel booking. USD and KHR are the supported curre
 Read-only inspection of the accessible Flutter app repository found only bundled sample catalog data, device-local demo bookings, a client-side HTTP scaffold and demo payment-method choices. The repository documentation states that the app makes no network requests and has no real accounts, reservations or payment processing. No deployed backend, database schema/migration or payment-provider contract was verified. A separate hosted service may exist outside the inspected repositories and must be inventoried before any schema decision.
 
 Before database design is finalized, approve currency storage and rounding, exchange-rate policy (if conversion is permitted), price/tax/fee rules, booking cardinality, guest data, inventory holds and expiry, booking state transitions, cancellation/refund policy, audit retention, privacy deletion/anonymization, locale defaults and content translation ownership.
+
 ## 11. Existing database discovery — 2026-12-19
 
 This document remains a conceptual gap/design proposal, not approval to create a new database. A Supabase project already exists with `profiles`, `destinations`, `trips`, `booking_requests` and `favorites` tables and RLS enabled. The database has four recorded migrations. At assessment time there were no destination, trip, booking-request or favorite records.

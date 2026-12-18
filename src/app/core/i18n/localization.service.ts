@@ -30,7 +30,8 @@ const messages: Record<SupportedLocale, Record<string, string>> = {
     homeEyebrow: 'YOUR JOURNEY STARTS HERE',
     homeTitle: 'Find your own',
     homeTitleAccent: 'way to wonder.',
-    homeDescription: 'Ancient temples, quiet islands and vibrant cities. Discover Cambodia at your own pace.',
+    homeDescription:
+      'Ancient temples, quiet islands and vibrant cities. Discover Cambodia at your own pace.',
     searchPlaceholder: 'Where would you like to go?',
     searchAction: 'Search trips',
     exploreDestinations: 'Explore destinations',
@@ -41,7 +42,8 @@ const messages: Record<SupportedLocale, Record<string, string>> = {
     featuredEyebrow: 'A COUNTRY OF CONTRASTS',
     featuredTitle: 'One destination.',
     featuredTitleAccent: 'A thousand stories.',
-    featuredDescription: 'From ancient stone to the rhythm of the Mekong, Cambodia rewards the curious.',
+    featuredDescription:
+      'From ancient stone to the rhythm of the Mekong, Cambodia rewards the curious.',
     destinationAngkor: 'Angkor Wat',
     destinationIsland: 'Koh Rong',
     destinationCity: 'Phnom Penh',
@@ -56,16 +58,20 @@ const messages: Record<SupportedLocale, Record<string, string>> = {
     provincePhnomPenh: 'PHNOM PENH',
     imageFallbackDestination: 'DESTINATION IMAGE',
     imageFallbackTrip: 'TRIP IMAGE',
-    catalogUnavailable: 'Live destination and trip listings will appear after the verified catalog service is connected.',
+    catalogUnavailable:
+      'Live destination and trip listings will appear after the verified catalog service is connected.',
     previewLabel: 'DEVELOPMENT PREVIEW',
     natureEscape: 'NATURE ESCAPE',
     termsIntro: 'Review the approved terms before using booking services.',
     privacyIntro: 'Learn how personal information will be handled when services launch.',
-    previewNotice: 'Preview content: these destinations and trips are development fixtures, not live listings or confirmed availability.',
+    previewNotice:
+      'Preview content: these destinations and trips are development fixtures, not live listings or confirmed availability.',
     destinationsTitle: 'Discover destinations',
-    destinationsIntro: 'Explore places across Cambodia. Listing content is a preview until a verified catalog service is connected.',
+    destinationsIntro:
+      'Explore places across Cambodia. Listing content is a preview until a verified catalog service is connected.',
     packagesTitle: 'Tour packages',
-    packagesIntro: 'Explore sample trip ideas. Dates, prices, hosts and availability are not confirmed.',
+    packagesIntro:
+      'Explore sample trip ideas. Dates, prices, hosts and availability are not confirmed.',
     searchTitle: 'Search Cambodia trips',
     searchIntro: 'Search the preview catalog by destination, province or trip name.',
     searchLabel: 'Search',
@@ -87,23 +93,30 @@ const messages: Record<SupportedLocale, Record<string, string>> = {
     backToPackages: 'Back to tour packages',
     aboutTitle: 'About Cambodia Trip Booking',
     aboutIntro: 'A place to discover journeys across Cambodia.',
-    aboutBody: 'Our goal is to help travellers discover Cambodia through thoughtful destination information and clear trip choices. This website is being prepared for direct travel booking. Live operators, schedules and booking services will only appear after the relevant services have been verified.',
+    aboutBody:
+      'Our goal is to help travellers discover Cambodia through thoughtful destination information and clear trip choices. This website is being prepared for direct travel booking. Live operators, schedules and booking services will only appear after the relevant services have been verified.',
     contactTitle: 'Contact us',
     contactIntro: 'We are preparing our official customer contact channels.',
-    contactPending: 'Contact details and message delivery are not configured yet. No contact request is sent from this preview.',
+    contactPending:
+      'Contact details and message delivery are not configured yet. No contact request is sent from this preview.',
     faqTitle: 'Frequently asked questions',
     faqIntro: 'Helpful information about this website preview.',
     faqQ1: 'Can I make a real booking now?',
-    faqA1: 'Not yet. The current public catalog uses development fixtures. Real reservations will be enabled only after the booking API and operator workflows are verified.',
+    faqA1:
+      'Not yet. The current public catalog uses development fixtures. Real reservations will be enabled only after the booking API and operator workflows are verified.',
     faqQ2: 'Are the trip prices and dates confirmed?',
-    faqA2: 'No. Prices, schedules, hosts and availability shown in preview content are illustrative and are not offers or confirmed inventory.',
+    faqA2:
+      'No. Prices, schedules, hosts and availability shown in preview content are illustrative and are not offers or confirmed inventory.',
     faqQ3: 'Which currencies will be supported?',
-    faqA3: 'The approved product currencies are USD and KHR. Conversion, rounding and settlement rules are still being finalized.',
+    faqA3:
+      'The approved product currencies are USD and KHR. Conversion, rounding and settlement rules are still being finalized.',
     faqQ4: 'Can I use Khmer and English?',
-    faqA4: 'Yes. The website supports Khmer and English. Your language choice is saved in this browser.',
+    faqA4:
+      'Yes. The website supports Khmer and English. Your language choice is saved in this browser.',
     termsTitle: 'Terms and conditions',
     privacyTitle: 'Privacy policy',
-    legalPending: 'This legal page is a publication placeholder and requires approved legal content and review before launch.',
+    legalPending:
+      'This legal page is a publication placeholder and requires approved legal content and review before launch.',
     pageUnavailable: 'This page is not available yet.',
     pageUnavailableBody: 'The content will be published after it has been reviewed and approved.',
     pageNotFound: 'This page could not be found.',
@@ -161,14 +174,17 @@ const messages: Record<SupportedLocale, Record<string, string>> = {
     provincePhnomPenh: 'ភ្នំពេញ',
     imageFallbackDestination: 'រូបភាពគោលដៅទេសចរណ៍',
     imageFallbackTrip: 'រូបភាពដំណើរកម្សាន្ត',
-    catalogUnavailable: 'បញ្ជីគោលដៅ និងដំណើរកម្សាន្តពិតប្រាកដ នឹងបង្ហាញក្រោយពេលភ្ជាប់សេវាកាតាឡុកដែលបានផ្ទៀងផ្ទាត់រួចរាល់។',
+    catalogUnavailable:
+      'បញ្ជីគោលដៅ និងដំណើរកម្សាន្តពិតប្រាកដ នឹងបង្ហាញក្រោយពេលភ្ជាប់សេវាកាតាឡុកដែលបានផ្ទៀងផ្ទាត់រួចរាល់។',
     previewLabel: 'មាតិកាសាកល្បង',
     natureEscape: 'ស្វែងយល់ពីធម្មជាតិ',
     termsIntro: 'សូមពិនិត្យលក្ខខណ្ឌដែលបានអនុម័ត មុនពេលប្រើប្រាស់សេវាកក់។',
     privacyIntro: 'ស្វែងយល់ពីរបៀបដែលព័ត៌មានផ្ទាល់ខ្លួននឹងត្រូវបានប្រើប្រាស់ នៅពេលសេវាកម្មចាប់ផ្តើម។',
-    previewNotice: 'មាតិកាសាកល្បង៖ គោលដៅ និងដំណើរកម្សាន្តទាំងនេះជាទិន្នន័យសម្រាប់អភិវឌ្ឍ មិនមែនជាការផ្សាយលក់ ឬការបញ្ជាក់ពីភាពទំនេរពិតប្រាកដទេ។',
+    previewNotice:
+      'មាតិកាសាកល្បង៖ គោលដៅ និងដំណើរកម្សាន្តទាំងនេះជាទិន្នន័យសម្រាប់អភិវឌ្ឍ មិនមែនជាការផ្សាយលក់ ឬការបញ្ជាក់ពីភាពទំនេរពិតប្រាកដទេ។',
     destinationsTitle: 'ស្វែងរកគោលដៅទេសចរណ៍',
-    destinationsIntro: 'ស្វែងយល់ពីទីកន្លែងនានានៅទូទាំងប្រទេសកម្ពុជា។ មាតិកានេះជាការបង្ហាញសាកល្បង រហូតដល់មានសេវាកាតាឡុកដែលបានផ្ទៀងផ្ទាត់។',
+    destinationsIntro:
+      'ស្វែងយល់ពីទីកន្លែងនានានៅទូទាំងប្រទេសកម្ពុជា។ មាតិកានេះជាការបង្ហាញសាកល្បង រហូតដល់មានសេវាកាតាឡុកដែលបានផ្ទៀងផ្ទាត់។',
     packagesTitle: 'កញ្ចប់ដំណើរកម្សាន្ត',
     packagesIntro: 'ស្វែងយល់ពីគំនិតដំណើរកម្សាន្តគំរូ។ កាលបរិច្ឆេទ តម្លៃ មគ្គុទ្ទេសក៍ និងភាពទំនេរមិនទាន់បានបញ្ជាក់ទេ។',
     searchTitle: 'ស្វែងរកដំណើរកម្សាន្តនៅកម្ពុជា',
@@ -192,23 +208,29 @@ const messages: Record<SupportedLocale, Record<string, string>> = {
     backToPackages: 'ត្រឡប់ទៅកញ្ចប់ដំណើរកម្សាន្ត',
     aboutTitle: 'អំពី Cambodia Trip Booking',
     aboutIntro: 'កន្លែងសម្រាប់ស្វែងរកដំណើរកម្សាន្តនៅទូទាំងប្រទេសកម្ពុជា។',
-    aboutBody: 'គោលបំណងរបស់យើងគឺជួយអ្នកធ្វើដំណើរស្វែងយល់ពីកម្ពុជា តាមរយៈព័ត៌មានគោលដៅដែលមានប្រយោជន៍ និងជម្រើសដំណើរកម្សាន្តច្បាស់លាស់។ គេហទំព័រនេះកំពុងត្រូវបានរៀបចំសម្រាប់ការកក់ដំណើរកម្សាន្តដោយផ្ទាល់។ ប្រតិបត្តិករ កាលវិភាគ និងសេវាកក់ពិតប្រាកដ នឹងបង្ហាញតែក្រោយពេលផ្ទៀងផ្ទាត់សេវាពាក់ព័ន្ធរួចរាល់ប៉ុណ្ណោះ។',
+    aboutBody:
+      'គោលបំណងរបស់យើងគឺជួយអ្នកធ្វើដំណើរស្វែងយល់ពីកម្ពុជា តាមរយៈព័ត៌មានគោលដៅដែលមានប្រយោជន៍ និងជម្រើសដំណើរកម្សាន្តច្បាស់លាស់។ គេហទំព័រនេះកំពុងត្រូវបានរៀបចំសម្រាប់ការកក់ដំណើរកម្សាន្តដោយផ្ទាល់។ ប្រតិបត្តិករ កាលវិភាគ និងសេវាកក់ពិតប្រាកដ នឹងបង្ហាញតែក្រោយពេលផ្ទៀងផ្ទាត់សេវាពាក់ព័ន្ធរួចរាល់ប៉ុណ្ណោះ។',
     contactTitle: 'ទាក់ទងមកយើង',
     contactIntro: 'យើងកំពុងរៀបចំបណ្តាញទំនាក់ទំនងផ្លូវការសម្រាប់អតិថិជន។',
-    contactPending: 'ព័ត៌មានទំនាក់ទំនង និងការផ្ញើសារមិនទាន់បានកំណត់រចនាសម្ព័ន្ធទេ។ សំណើទំនាក់ទំនងមិនត្រូវបានផ្ញើចេញពីទំព័រសាកល្បងនេះឡើយ។',
+    contactPending:
+      'ព័ត៌មានទំនាក់ទំនង និងការផ្ញើសារមិនទាន់បានកំណត់រចនាសម្ព័ន្ធទេ។ សំណើទំនាក់ទំនងមិនត្រូវបានផ្ញើចេញពីទំព័រសាកល្បងនេះឡើយ។',
     faqTitle: 'សំណួរដែលសួរញឹកញាប់',
     faqIntro: 'ព័ត៌មានមានប្រយោជន៍អំពីគេហទំព័រសាកល្បងនេះ។',
     faqQ1: 'តើខ្ញុំអាចកក់ដំណើរកម្សាន្តពិតប្រាកដឥឡូវនេះបានទេ?',
-    faqA1: 'មិនទាន់បានទេ។ កាតាឡុកសាធារណៈបច្ចុប្បន្នប្រើទិន្នន័យសាកល្បង។ ការកក់ពិតប្រាកដនឹងដំណើរការបន្ទាប់ពីផ្ទៀងផ្ទាត់ API កក់ និងលំហូរការងាររបស់ប្រតិបត្តិកររួចរាល់។',
+    faqA1:
+      'មិនទាន់បានទេ។ កាតាឡុកសាធារណៈបច្ចុប្បន្នប្រើទិន្នន័យសាកល្បង។ ការកក់ពិតប្រាកដនឹងដំណើរការបន្ទាប់ពីផ្ទៀងផ្ទាត់ API កក់ និងលំហូរការងាររបស់ប្រតិបត្តិកររួចរាល់។',
     faqQ2: 'តើតម្លៃ និងកាលបរិច្ឆេទដំណើរកម្សាន្តត្រូវបានបញ្ជាក់ទេ?',
-    faqA2: 'មិនទាន់ទេ។ តម្លៃ កាលវិភាគ មគ្គុទ្ទេសក៍ និងភាពទំនេរនៅក្នុងមាតិកាសាកល្បងគ្រាន់តែជាឧទាហរណ៍ មិនមែនជាការផ្តល់ជូន ឬចំនួនកន្លែងទំនេរដែលបានបញ្ជាក់ទេ។',
+    faqA2:
+      'មិនទាន់ទេ។ តម្លៃ កាលវិភាគ មគ្គុទ្ទេសក៍ និងភាពទំនេរនៅក្នុងមាតិកាសាកល្បងគ្រាន់តែជាឧទាហរណ៍ មិនមែនជាការផ្តល់ជូន ឬចំនួនកន្លែងទំនេរដែលបានបញ្ជាក់ទេ។',
     faqQ3: 'តើរូបិយប័ណ្ណណាខ្លះនឹងត្រូវបានគាំទ្រ?',
-    faqA3: 'រូបិយប័ណ្ណដែលបានអនុម័តសម្រាប់ផលិតផលគឺ USD និង KHR។ គោលការណ៍ប្តូររូបិយប័ណ្ណ ការបង្គត់ និងការទូទាត់កំពុងត្រូវបានកំណត់។',
+    faqA3:
+      'រូបិយប័ណ្ណដែលបានអនុម័តសម្រាប់ផលិតផលគឺ USD និង KHR។ គោលការណ៍ប្តូររូបិយប័ណ្ណ ការបង្គត់ និងការទូទាត់កំពុងត្រូវបានកំណត់។',
     faqQ4: 'តើខ្ញុំអាចប្រើភាសាខ្មែរ និងអង់គ្លេសបានទេ?',
     faqA4: 'បាន។ គេហទំព័រគាំទ្រភាសាខ្មែរ និងអង់គ្លេស។ ជម្រើសភាសារបស់អ្នកនឹងត្រូវបានរក្សាទុកក្នុងកម្មវិធីរុករកនេះ។',
     termsTitle: 'លក្ខខណ្ឌប្រើប្រាស់',
     privacyTitle: 'គោលការណ៍ឯកជនភាព',
-    legalPending: 'ទំព័រច្បាប់នេះជាកន្លែងដាក់មាតិកាបណ្តោះអាសន្ន ហើយត្រូវការមាតិកាផ្លូវការដែលបានអនុម័ត និងការត្រួតពិនិត្យ មុនពេលដាក់ឱ្យប្រើប្រាស់។',
+    legalPending:
+      'ទំព័រច្បាប់នេះជាកន្លែងដាក់មាតិកាបណ្តោះអាសន្ន ហើយត្រូវការមាតិកាផ្លូវការដែលបានអនុម័ត និងការត្រួតពិនិត្យ មុនពេលដាក់ឱ្យប្រើប្រាស់។',
     pageUnavailable: 'ទំព័រនេះមិនទាន់មានទេ។',
     pageUnavailableBody: 'មាតិកានឹងត្រូវបានផ្សព្វផ្សាយ បន្ទាប់ពីបានត្រួតពិនិត្យ និងអនុម័តរួចរាល់។',
     pageNotFound: 'រកមិនឃើញទំព័រនេះទេ។',

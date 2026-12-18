@@ -5,7 +5,11 @@ import { LocalizationService } from './localization.service';
 
 describe('LocalizationService', () => {
   let storage: Map<string, string>;
-  let documentElement: { lang: string; dataset: Record<string, string>; style: { colorScheme: string } };
+  let documentElement: {
+    lang: string;
+    dataset: Record<string, string>;
+    style: { colorScheme: string };
+  };
 
   beforeEach(() => {
     storage = new Map();

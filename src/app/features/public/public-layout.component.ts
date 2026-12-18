@@ -17,8 +17,12 @@ import { ThemeService } from '../../core/theme/theme.service';
         </a>
 
         <nav class="desktop-nav" [attr.aria-label]="i18n.t('navPrimary')">
-          <a routerLink="/" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="active">{{ i18n.t('navHome') }}</a>
-          <a routerLink="/destinations" routerLinkActive="active">{{ i18n.t('navDestinations') }}</a>
+          <a routerLink="/" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="active">{{
+            i18n.t('navHome')
+          }}</a>
+          <a routerLink="/destinations" routerLinkActive="active">{{
+            i18n.t('navDestinations')
+          }}</a>
           <a routerLink="/tour-packages" routerLinkActive="active">{{ i18n.t('navPackages') }}</a>
           <a routerLink="/about" routerLinkActive="active">{{ i18n.t('navAbout') }}</a>
           <a routerLink="/contact" routerLinkActive="active">{{ i18n.t('navContact') }}</a>
@@ -26,14 +30,32 @@ import { ThemeService } from '../../core/theme/theme.service';
         </nav>
 
         <div class="header-tools">
-          <button class="language-toggle" type="button" (click)="i18n.toggleLocale()" [attr.aria-label]="i18n.t('languageSwitch')">
+          <button
+            class="language-toggle"
+            type="button"
+            (click)="i18n.toggleLocale()"
+            [attr.aria-label]="i18n.t('languageSwitch')"
+          >
             {{ i18n.locale() === 'km' ? 'EN' : 'ខ្មែរ' }}
           </button>
-          <button class="theme-toggle" type="button" (click)="theme.toggle()" [attr.aria-pressed]="theme.isDark()" [attr.aria-label]="theme.isDark() ? i18n.t('themeLight') : i18n.t('themeDark')">
+          <button
+            class="theme-toggle"
+            type="button"
+            (click)="theme.toggle()"
+            [attr.aria-pressed]="theme.isDark()"
+            [attr.aria-label]="theme.isDark() ? i18n.t('themeLight') : i18n.t('themeDark')"
+          >
             {{ theme.isDark() ? i18n.t('themeLight') : i18n.t('themeDark') }}
           </button>
           <a class="sign-in-link" routerLink="/auth/sign-in">{{ i18n.t('navSignIn') }}</a>
-          <button class="mobile-toggle" type="button" (click)="toggleMenu()" [attr.aria-expanded]="mobileOpen()" aria-controls="mobile-navigation" [attr.aria-label]="mobileOpen() ? i18n.t('menuClose') : i18n.t('menuOpen')">
+          <button
+            class="mobile-toggle"
+            type="button"
+            (click)="toggleMenu()"
+            [attr.aria-expanded]="mobileOpen()"
+            aria-controls="mobile-navigation"
+            [attr.aria-label]="mobileOpen() ? i18n.t('menuClose') : i18n.t('menuOpen')"
+          >
             <span aria-hidden="true">{{ mobileOpen() ? '×' : '☰' }}</span>
           </button>
         </div>
@@ -64,11 +86,28 @@ import { ThemeService } from '../../core/theme/theme.service';
           <p>{{ i18n.t('footerTagline') }}</p>
         </div>
         <div class="footer-links">
-          <div><strong>{{ i18n.t('footerExplore') }}</strong><a routerLink="/destinations">{{ i18n.t('navDestinations') }}</a><a routerLink="/tour-packages">{{ i18n.t('navPackages') }}</a><a routerLink="/search">{{ i18n.t('searchTitle') }}</a></div>
-          <div><strong>{{ i18n.t('footerCompany') }}</strong><a routerLink="/about">{{ i18n.t('footerAbout') }}</a><a routerLink="/contact">{{ i18n.t('navContact') }}</a><a routerLink="/faq">{{ i18n.t('navFaq') }}</a></div>
-          <div><strong>{{ i18n.t('footerLegal') }}</strong><a routerLink="/terms">{{ i18n.t('footerTerms') }}</a><a routerLink="/privacy">{{ i18n.t('footerPrivacy') }}</a></div>
+          <div>
+            <strong>{{ i18n.t('footerExplore') }}</strong
+            ><a routerLink="/destinations">{{ i18n.t('navDestinations') }}</a
+            ><a routerLink="/tour-packages">{{ i18n.t('navPackages') }}</a
+            ><a routerLink="/search">{{ i18n.t('searchTitle') }}</a>
+          </div>
+          <div>
+            <strong>{{ i18n.t('footerCompany') }}</strong
+            ><a routerLink="/about">{{ i18n.t('footerAbout') }}</a
+            ><a routerLink="/contact">{{ i18n.t('navContact') }}</a
+            ><a routerLink="/faq">{{ i18n.t('navFaq') }}</a>
+          </div>
+          <div>
+            <strong>{{ i18n.t('footerLegal') }}</strong
+            ><a routerLink="/terms">{{ i18n.t('footerTerms') }}</a
+            ><a routerLink="/privacy">{{ i18n.t('footerPrivacy') }}</a>
+          </div>
         </div>
-        <div class="footer-bottom"><span>{{ i18n.t('footerCopyright') }}</span><span>USD · KHR</span></div>
+        <div class="footer-bottom">
+          <span>{{ i18n.t('footerCopyright') }}</span
+          ><span>USD · KHR</span>
+        </div>
       </footer>
     </div>
   `,

@@ -8,6 +8,7 @@
 An existing backend does exist and is deployed. The earlier preliminary finding that no backend was verified was incomplete because it covered the Flutter app's `main`/`develop` prototype paths but did not include the deployed `feature/supabase-backend` branch and its Render service.
 
 The current backend consists of:
+
 - A Node.js HTTP API in `hosting/server.mjs`, deployed as the Render service **Cambodia-Trip-Booking-App** at `https://cambodia-trip-booking-app.onrender.com`.
 - An existing Supabase project with PostgreSQL, Auth and five application tables.
 - Four checked-in Supabase migrations and four recorded remote migrations.
@@ -29,6 +30,7 @@ The current backend consists of:
 ## Existing API contract
 
 The Node API currently exposes:
+
 - Health: `GET /health/live`, `GET /health/ready`.
 - Public catalog: `GET /v1/destinations`, `GET /v1/trips`.
 - Identity: `POST /v1/login`, `POST /v1/register`, `POST /v1/refresh`, `POST /v1/logout`.
@@ -43,6 +45,7 @@ The Node API proxies to Supabase Auth and PostgREST/RPC using the publishable ke
 The connected Supabase project is active/healthy and has five application tables: `profiles`, `destinations`, `trips`, `booking_requests` and `favorites`. RLS is enabled on the reviewed application tables.
 
 Read-only counts at assessment time:
+
 - Auth users: 2.
 - Profiles: 1.
 - Role assignments: 1.
@@ -73,6 +76,7 @@ The current booking flow creates a request and supports cancellation, but the re
 ### Payment and refunds
 
 The checked-in payment workflow is manual ABA KHQR:
+
 - The customer submits a payment reference.
 - Payment status becomes pending.
 - An administrator reviews the reference and approves or rejects it.
