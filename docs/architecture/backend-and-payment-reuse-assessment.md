@@ -19,14 +19,14 @@ No deployed backend, production API, database or payment integration was verifie
 
 ## Compatibility assessment
 
-| Capability | Evidence in mobile repo | Reuse decision |
-|---|---|---|
-| Catalog | Bundled JSON sample assets and local repositories | Data model may inform frontend fixtures; no live API to reuse |
-| Trips/schedules | Sample trip data and local repositories | No authoritative schedule/availability API |
-| Authentication | Token-store and Dio client abstractions only; README says no user accounts | No identity service verified |
-| Bookings | Device-local demo repository | Not reusable as shared booking backend |
-| Payments/refunds | Demo-only UI selection; no payment processing | No payment provider integration verified |
-| Database | No server database/migrations identified | No database to reuse based on inspected repository |
+| Capability       | Evidence in mobile repo                                                    | Reuse decision                                                |
+| ---------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Catalog          | Bundled JSON sample assets and local repositories                          | Data model may inform frontend fixtures; no live API to reuse |
+| Trips/schedules  | Sample trip data and local repositories                                    | No authoritative schedule/availability API                    |
+| Authentication   | Token-store and Dio client abstractions only; README says no user accounts | No identity service verified                                  |
+| Bookings         | Device-local demo repository                                               | Not reusable as shared booking backend                        |
+| Payments/refunds | Demo-only UI selection; no payment processing                              | No payment provider integration verified                      |
+| Database         | No server database/migrations identified                                   | No database to reuse based on inspected repository            |
 
 ## Recommendation
 
