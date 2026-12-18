@@ -43,9 +43,16 @@ npm test
 npm run build
 ```
 
-## Architecture
+## Documentation
 
-See [docs/architecture/README.md](docs/architecture/README.md), [docs/security/README.md](docs/security/README.md), and [docs/api/README.md](docs/api/README.md).
+- [Architecture](docs/architecture/README.md)
+- [Implementation plan](docs/architecture/implementation-plan.md)
+- [Installation guide](docs/installation/README.md)
+- [API integration boundary](docs/api/README.md)
+- [Security baseline](docs/security/README.md)
+- [Testing strategy](docs/testing/README.md)
+- [Production readiness checklist](docs/quality/production-readiness.md)
+- [Deployment guide](docs/deployment/README.md)
 
 ## Environment and secrets
 
