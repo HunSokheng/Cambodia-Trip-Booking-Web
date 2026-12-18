@@ -1,8 +1,6 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { LocalizationService } from '../../core/i18n/localization.service';
 import { DESTINATIONS, IS_DEVELOPMENT_FIXTURE, TRIPS } from './public-fixtures';
-import type { DestinationPreview, TripPreview } from './public-fixtures';
 import {
   BreadcrumbsComponent,
   DestinationCardComponent,

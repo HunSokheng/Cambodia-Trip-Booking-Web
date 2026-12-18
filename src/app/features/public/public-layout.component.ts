@@ -22,6 +22,7 @@ import { ThemeService } from '../../core/theme/theme.service';
           <a routerLink="/tour-packages" routerLinkActive="active">{{ i18n.t('navPackages') }}</a>
           <a routerLink="/about" routerLinkActive="active">{{ i18n.t('navAbout') }}</a>
           <a routerLink="/contact" routerLinkActive="active">{{ i18n.t('navContact') }}</a>
+          <a routerLink="/faq" routerLinkActive="active">{{ i18n.t('navFaq') }}</a>
         </nav>
 
         <div class="header-tools">
