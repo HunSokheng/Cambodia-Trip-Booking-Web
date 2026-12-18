@@ -34,6 +34,7 @@
 ## Latest CI observation at initial audit
 
 For commit `2cd8cafbcc7cb2541b5ded65ee63cc0dc4ff7a70`:
+
 - Push-triggered Angular CI: **PASS**.
 - Push-triggered Security Scans: **PASS**.
 - Pull-request-triggered Security Scans: **PASS**.
@@ -65,9 +66,11 @@ The PR-specific failure must be diagnosed from its job logs before the CI baseli
 ## Execution record template
 
 For every test run, record: test ID, commit SHA, environment, timestamp, command/workflow run URL, expected result, actual result, status, evidence/artifact, defect reference and retest result. Never change BLOCKED, SKIPPED or NOT EXECUTED to PASS without new evidence.
+
 ## Owner decisions and new evidence — 2026-12-19
 
 Confirmed requirements baseline:
+
 - Direct travel booking business model.
 - USD and KHR support; conversion and rounding rules remain unapproved.
 - Khmer and English support; default locale/fallback remains unapproved.
@@ -76,13 +79,13 @@ Confirmed requirements baseline:
 
 Read-only Flutter repository assessment: the accessible mobile app documents itself as a prototype using bundled sample catalog data and device-local demo bookings, makes no network requests, and does not process payments. A Dio client and remote-repository abstractions exist as client scaffolding only. No deployed backend, database migration/schema, production API contract or payment-provider integration was verified. This is not evidence that an external service cannot exist outside the inspected repository.
 
-| Requirement IDs | Acceptance area | Updated status | Evidence / next action |
-|---|---|---|---|
-| BIZ-001 | Direct booking business model | PASS (decision recorded) | Owner confirmation 2026-12-19 |
-| LOC-001 | Khmer and English | APPROVED / NOT IMPLEMENTED | Add centralized translations and locale persistence; test both locales |
-| CUR-001 | USD and KHR | APPROVED / NOT IMPLEMENTED | Add locale-aware formatting only; conversion/rounding blocked |
-| IAM-001 | Four application roles | APPROVED / NOT IMPLEMENTED | Customer, Operator, Admin, Super Admin; backend policy still required |
-| API-REUSE-001 | Reuse existing backend if verified | NOT VERIFIED / BLOCKED | No deployed backend found in inspected Flutter repository; inventory external services and obtain staging contract |
-| PAY-REUSE-001 | Reuse existing payment integration if verified | NOT VERIFIED / BLOCKED | Mobile checkout is demo-only; no provider contract found |
+| Requirement IDs | Acceptance area                                | Updated status             | Evidence / next action                                                                                             |
+| --------------- | ---------------------------------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| BIZ-001         | Direct booking business model                  | PASS (decision recorded)   | Owner confirmation 2026-12-19                                                                                      |
+| LOC-001         | Khmer and English                              | APPROVED / NOT IMPLEMENTED | Add centralized translations and locale persistence; test both locales                                             |
+| CUR-001         | USD and KHR                                    | APPROVED / NOT IMPLEMENTED | Add locale-aware formatting only; conversion/rounding blocked                                                      |
+| IAM-001         | Four application roles                         | APPROVED / NOT IMPLEMENTED | Customer, Operator, Admin, Super Admin; backend policy still required                                              |
+| API-REUSE-001   | Reuse existing backend if verified             | NOT VERIFIED / BLOCKED     | No deployed backend found in inspected Flutter repository; inventory external services and obtain staging contract |
+| PAY-REUSE-001   | Reuse existing payment integration if verified | NOT VERIFIED / BLOCKED     | Mobile checkout is demo-only; no provider contract found                                                           |
 
 Do not change blocked transactional requirements to PASS based on UI fixtures or client abstractions. Record new test evidence against the exact commit SHA and environment.
