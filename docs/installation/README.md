@@ -2,8 +2,8 @@
 
 ## Prerequisites
 
-- Node.js 22.22.3 or a newer Angular 22-compatible Node release.
-- npm 10 or newer.
+- Node.js 26.15.0 (pinned in `.nvmrc`; Angular 22 also supports the documented Node 22 and 24 ranges).
+- npm 11.x (the version bundled with the pinned Node.js release).
 - Git and a current VS Code installation (Angular Language Service recommended).
 
 ## Setup
@@ -12,7 +12,7 @@
 git clone https://github.com/HunSokheng/Cambodia-Trip-Booking-Web.git
 cd Cambodia-Trip-Booking-Web
 git switch develop
-npm install
+npm ci
 npm start
 ```
 
@@ -23,10 +23,10 @@ Open http://localhost:4200.
 ```bash
 npm run typecheck
 npm run lint
+npm run format:check
 npm test
 npm run build:production
-npm run format
-npm run format:check
+npm audit --omit=dev --audit-level=high
 ```
 
 ## Environment configuration
@@ -42,7 +42,7 @@ Never put service-role keys, database passwords, private API credentials, paymen
 
 ## Troubleshooting
 
-- Run `node --version` and confirm the Angular-compatible Node version.
+- Run `node --version` and `npm --version`; use the pinned Node/npm toolchain.
 - Run `npm ls @angular/core @angular/cli @angular/build @angular/compiler-cli typescript rxjs` to inspect dependency resolution.
 - Do not use `--force` or `--legacy-peer-deps` to hide peer dependency conflicts.
-- Remove `node_modules` and reinstall only after checking the lockfile and dependency changes.
+- After changing dependencies, update and review `package-lock.json` with a supported npm version, then validate with a clean `npm ci`.
