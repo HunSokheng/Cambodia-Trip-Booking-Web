@@ -60,6 +60,6 @@ test.describe('Public discovery routes', () => {
     await page.getByRole('searchbox').fill('Koh Rong');
     await page.getByRole('button', { name: /Search trips/ }).click();
     await expect.poll(() => new URL(page.url()).searchParams.get('q')).toBe('Koh Rong');
-    await expect(page.getByRole('heading', { level: 2, name: 'Koh Rong' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Koh Rong', exact: true })).toBeVisible();
   });
 });

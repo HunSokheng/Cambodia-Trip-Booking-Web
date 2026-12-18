@@ -69,7 +69,7 @@
 .desktop-nav a:hover,
 .desktop-nav a.active,
 .mobile-nav a:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 .header-tools {
   display: flex;
@@ -144,7 +144,7 @@
   text-decoration: none;
 }
 .footer-links a:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 .footer-bottom {
   display: flex;
