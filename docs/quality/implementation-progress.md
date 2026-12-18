@@ -260,6 +260,6 @@ A deployed Node API and the existing Supabase project were verified read-only. R
 - Complete all-route Khmer copy review and manual keyboard/screen-reader review.
 - Keep customer/admin transactional integration blocked until the backend role, currency, fee, inventory, refund, CORS and security decisions are approved.
 
-## RTM formatting follow-up — 2026-12-19
+## RTM formatting complete — 2026-12-19
 
-The current requirements traceability evidence is being formatted with the repository-pinned Prettier version before standard CI is restored.
+The current requirements traceability evidence is formatted with the repository-pinned Prettier version. The temporary formatter job is removed and the standard CI workflow is restored.
