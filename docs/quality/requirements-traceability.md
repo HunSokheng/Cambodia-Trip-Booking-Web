@@ -131,4 +131,4 @@ The following implementation evidence supplements the initial-baseline matrix:
 
 The backend reuse status is FOUND, not NOT VERIFIED: see the superseding backend verification above and the detailed backend assessment. Payment reuse is PARTIAL because only manual ABA KHQR reference review was found; no automated provider verification, webhook or refund integration was verified.
 
-The formatter-only commit is `3f74371bf11789cc943b3affb8df00390d8aba5c`. Full tests/build/audit must be re-run on the exact commit that passes the restored standard CI workflow before any new requirement is marked PASS.
+Full standard push and PR validation PASSED on exact commit `1b7fbcd02c6dab4cc3cd44aff10e5997edacaa90`: TypeScript, ESLint, Prettier, 10 unit/integration tests, 8 Playwright E2E tests, production build, publish-directory validation, Gitleaks, Semgrep and direct/transitive dependency audit. Axe coverage remains limited to the landing page in light and dark themes; manual accessibility, Lighthouse and the full responsive matrix are NOT EXECUTED.

@@ -163,4 +163,14 @@ The baseline tables above describe the original repository snapshot. The followi
 ### Quality coverage
 
 - Playwright specs cover core public discovery, Khmer preference persistence, mobile navigation and legal placeholders. Current automated axe coverage remains focused on the landing page; every-route accessibility, manual accessibility, Lighthouse and production API integration tests remain outstanding.
-- The exact latest full CI result must be taken from the restored standard workflow after this documentation update.
+- Standard Angular CI and Security Scans pass on exact commit `1b7fbcd02c6dab4cc3cd44aff10e5997edacaa90` in both push and PR workflows.
+
+## Verified quality status — 2026-12-19
+
+- TypeScript, ESLint and Prettier: PASS.
+- Unit/integration tests: 10 PASS.
+- Playwright E2E: 8 PASS.
+- Automated axe: landing page checked in light and dark themes; other public routes are not yet covered by axe.
+- Production build and Render static publish-directory validation: PASS.
+- Gitleaks, Semgrep and direct/transitive dependency audit: PASS.
+- Manual accessibility, Lighthouse and full responsive viewport matrix: NOT EXECUTED.

@@ -140,8 +140,59 @@ The repository-pinned Prettier formatter was applied to the initially reported d
 
 This update removes the temporary formatter job and restores the standard `npm run format:check` gate. No test, lint, build, security or formatting gate has been disabled. Full validation is pending on the next commit with the restored workflow.
 
-## Accessibility fixes — 2026-12-19
+## Phase 1 — CI stabilization: PASSED
 
-The latest browser run identified two issues: the search test used an ambiguous heading locator, and the language switcher's accessible name did not include its visible label. The locator now uses an exact heading match, and the language toggle exposes a localized accessible name that includes the visible label.
+**Verified commit:** `1b7fbcd02c6dab4cc3cd44aff10e5997edacaa90`
 
-The prior browser run also exposed the three breadcrumb signal binding errors, which are fixed. The standard CI workflow is restored with no temporary formatter jobs or diagnostic steps. Full validation is pending on the next commit.
+The standard push and PR workflows both pass on this exact commit:
+
+- Angular CI push run: `50359145703` — PASS.
+- Angular CI PR run: `50359154169` — PASS.
+- Security Scans push run: `50359145652` — PASS.
+- Security Scans PR run: `50359154405` — PASS.
+
+Verified checks include TypeScript, ESLint, Prettier, 10 unit/integration tests, 8 Playwright E2E tests, axe checks for the landing page in light and dark themes, production build, Render publish-directory validation, Gitleaks, Semgrep and direct/transitive dependency audit.
+
+Confirmed defects corrected during stabilization:
+- Type-only import for Angular `OnInit`.
+- Three routed-page breadcrumb bindings now pass computed signal values.
+- Unused `RouterLink` removed from the catalog component.
+- Locale preference is applied and persisted synchronously.
+- Search E2E uses an exact heading match.
+- Language-toggle accessible name includes its visible label.
+- Dark active-navigation text uses an accessible red text token.
+
+PR #1 remains open, draft and unmerged. No merge or deployment was performed.
+
+## Phase 2 — Requirements baseline: UPDATED
+
+The committed requirements, module inventory, role matrix, backlog, target architecture, database proposal and traceability documents reflect the approved decisions: direct travel booking, USD/KHR, Khmer/English, four administration roles, and reuse-first backend investigation.
+
+## Phase 3 — Public website: IMPLEMENTED AS A PREVIEW
+
+All required public routes and the initial shared public shell are implemented. Discovery and detail pages use development-only fixtures; production does not expose those fixtures or claim live inventory. Contact and legal pages remain explicit placeholders where verified business contact details and approved legal text are missing. Trip details do not accept bookings or claim confirmed pricing.
+
+## Phase 4 — Localization: INITIAL PUBLIC COVERAGE IMPLEMENTED
+
+The public interface supports Khmer and English, persists the locale, uses Khmer typography and formats USD/KHR for display without exchange-rate conversion. The current automated localization coverage includes language switching and persistence; exhaustive translation review across every page and manual Khmer typography review remain outstanding.
+
+## Phase 5 — Existing backend assessment: COMPLETE; INTEGRATION BLOCKED
+
+A deployed Node API and the existing Supabase project were verified read-only. No duplicate backend or database was created. Integration remains blocked by role mismatch, the USD-only booking RPC and unapproved 5% fee, missing inventory/refund lifecycle, manual ABA KHQR review, CORS-origin confirmation, migration reconciliation and Supabase security findings. See `../architecture/backend-and-payment-reuse-assessment.md`.
+
+## Phase 6 — Customer and administration portals: NOT YET OPERATIONAL
+
+The Angular sign-in and admin surfaces remain placeholders. Existing API endpoints are not yet integrated into Angular. No authentication, customer CRUD, admin CRUD, booking confirmation, payment processing or refund capability is claimed.
+
+## Phase 7 — QA status
+
+Automated push and PR CI passes on the verified SHA above. Axe is currently automated for the landing page in both themes, not every route. Manual accessibility, full viewport matrix, Lighthouse performance audit and live API integration tests are NOT EXECUTED.
+
+## Outstanding owner decisions before transactional integration
+
+- Approve mapping of existing backend roles `traveller`, `admin` and `owner` to Customer, Admin and Super Admin; Operator does not currently exist in the backend role model.
+- Approve or replace the existing 5% service fee and whole-USD rounding behavior; KHR booking is not supported by the current booking RPC.
+- Define trip-date inventory, capacity holds, expiry, booking confirmation, cancellation deadlines and refund rules.
+- Confirm the intended ABA payment process and whether a payment gateway is desired.
+- Approve adding the Angular origin to the existing API CORS allowlist and reconciling migration history.
+- Authorize any changes to the existing Node API/Flutter Render Auto-Deploy settings; these were left unchanged.
