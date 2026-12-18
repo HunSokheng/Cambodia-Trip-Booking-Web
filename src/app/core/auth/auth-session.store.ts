@@ -7,10 +7,12 @@ export class AuthSessionStore {
 
   readonly session = this.sessionState.asReadonly();
   readonly user = computed(() => this.sessionState()?.user ?? null);
-  readonly isAuthenticated = computed(() => {
+  readonly isAuthenticated = computed(() => this.sessionState() !== null);
+
+  hasValidSession(): boolean {
     const session = this.sessionState();
     return session !== null && session.expiresAt > Date.now();
-  });
+  }
 
   hasAnyRole(roles: readonly AppRole[]): boolean {
     const currentRoles = this.user()?.roles ?? [];
