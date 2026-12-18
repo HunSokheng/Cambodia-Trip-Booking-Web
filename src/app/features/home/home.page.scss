@@ -180,6 +180,15 @@ h2 span {
 .destination-card {
   text-decoration: none;
 }
+.catalog-unavailable {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
 .destination-card:hover h3 {
   text-decoration: underline;
   text-underline-offset: 5px;

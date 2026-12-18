@@ -37,7 +37,7 @@ import { environment } from '../../../environments/environment';
           <div class="visual-caption">
             <span>01 / THE KINGDOM OF WONDER</span><strong>{{ i18n.t('destinationAngkor') }}</strong>
           </div>
-          <span class="vertical-note">CAMBODIA · 10° NORTH</span>
+          <span class="vertical-note">{{ i18n.t('countryLabel') }}</span>
         </div>
       </section>
 
@@ -50,17 +50,17 @@ import { environment } from '../../../environments/environment';
       </section>
 
       @if (showFixtures) {
-      <section class="destination-grid" aria-label="Featured destinations">
+      <section class="destination-grid" [attr.aria-label]="i18n.t('featuredEyebrow')">
         <a class="destination-card destination-angkor" routerLink="/destinations/angkor-wat">
-          <span class="card-index">01 — SIEM REAP</span>
+          <span class="card-index">{{ i18n.digits('01') }} — {{ i18n.t('provinceSiemReap') }}</span>
           <div><p>{{ i18n.t('heritage') }}</p><h3>{{ i18n.t('destinationAngkor') }}</h3><span>{{ i18n.t('seeDetails') }} ↗</span></div>
         </a>
         <a class="destination-card destination-island" routerLink="/destinations/koh-rong">
-          <span class="card-index">02 — KOH RONG</span>
+          <span class="card-index">{{ i18n.digits('02') }} — {{ i18n.t('provinceKohRong') }}</span>
           <div><p>{{ i18n.t('islandEscape') }}</p><h3>{{ i18n.t('destinationIsland') }}</h3><span>{{ i18n.t('seeDetails') }} ↗</span></div>
         </a>
         <a class="destination-card destination-city" routerLink="/destinations/phnom-penh">
-          <span class="card-index">03 — PHNOM PENH</span>
+          <span class="card-index">{{ i18n.digits('03') }} — {{ i18n.t('provincePhnomPenh') }}</span>
           <div><p>{{ i18n.t('capitalStory') }}</p><h3>{{ i18n.t('destinationCity') }}</h3><span>{{ i18n.t('seeDetails') }} ↗</span></div>
         </a>
       </section>

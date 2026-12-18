@@ -46,7 +46,7 @@ export class BreadcrumbsComponent {
       <a class="card-link" [routerLink]="['/destinations', destination.slug]">
         <div class="media">
           <img [src]="destination.imageUrl" [alt]="i18n.locale() === 'km' ? destination.nameKm : destination.name" loading="lazy" (error)="imageFailed = true" [hidden]="imageFailed" />
-          @if (imageFailed) { <div class="image-fallback" aria-hidden="true">CAMBODIA</div> }
+          @if (imageFailed) { <div class="image-fallback" aria-hidden="true">{{ i18n.t('imageFallbackDestination') }}</div> }
         </div>
         <div class="card-copy">
           <p class="eyebrow">{{ i18n.locale() === 'km' ? destination.provinceKm : destination.province }}</p>
@@ -87,7 +87,7 @@ export class DestinationCardComponent {
       <a class="card-link" [routerLink]="['/trips', trip.slug]">
         <div class="media">
           <img [src]="trip.imageUrl" [alt]="i18n.locale() === 'km' ? trip.titleKm : trip.title" loading="lazy" (error)="imageFailed = true" [hidden]="imageFailed" />
-          @if (imageFailed) { <div class="image-fallback" aria-hidden="true">TRIP PREVIEW</div> }
+          @if (imageFailed) { <div class="image-fallback" aria-hidden="true">{{ i18n.t('imageFallbackTrip') }}</div> }
         </div>
         <div class="card-copy">
           <p class="eyebrow">{{ i18n.t('tripDuration') }} · {{ i18n.locale() === 'km' ? trip.durationKm : trip.duration }}</p>

@@ -31,7 +31,7 @@ type ContentPageKey = 'about' | 'contact' | 'faq' | 'terms' | 'privacy';
     <section class="public-page">
       <ctb-breadcrumbs [items]="breadcrumbs()" />
       <header class="page-heading">
-        <p class="eyebrow">CAMBODIA · TRAVEL DISCOVERY</p>
+        <p class="eyebrow">{{ i18n.t('catalogEyebrow') }}</p>
         <h1>{{ title() }}</h1>
         <p>{{ intro() }}</p>
       </header>
@@ -213,7 +213,7 @@ export class PublicCatalogPage implements OnInit {
         <div class="detail-layout">
           <div class="detail-image">
             <img [src]="item.imageUrl" [alt]="i18n.locale() === 'km' ? item.nameKm : item.name" (error)="imageFailed = true" [hidden]="imageFailed" />
-            @if (imageFailed) { <div class="image-fallback">CAMBODIA</div> }
+            @if (imageFailed) { <div class="image-fallback">{{ i18n.t('imageFallbackDestination') }}</div> }
           </div>
           <div class="detail-copy">
             <p class="eyebrow">{{ i18n.locale() === 'km' ? item.provinceKm : item.province }}</p>
@@ -225,7 +225,7 @@ export class PublicCatalogPage implements OnInit {
           </div>
         </div>
       } @else {
-        <ctb-empty-state [title]="i18n.t('pageNotFound')" [body]="i18n.t('pageUnavailableBody')" />
+        <ctb-empty-state [title]="i18n.t('pageUnavailable')" [body]="i18n.t('catalogUnavailable')" />
       }
     </section>
   `,
@@ -268,7 +268,7 @@ export class DestinationDetailPage {
         <div class="detail-layout">
           <div class="detail-image">
             <img [src]="item.imageUrl" [alt]="i18n.locale() === 'km' ? item.titleKm : item.title" (error)="imageFailed = true" [hidden]="imageFailed" />
-            @if (imageFailed) { <div class="image-fallback">TRIP PREVIEW</div> }
+            @if (imageFailed) { <div class="image-fallback">{{ i18n.t('imageFallbackTrip') }}</div> }
           </div>
           <div class="detail-copy">
             <p class="eyebrow">{{ i18n.t('tripDuration') }} · {{ i18n.locale() === 'km' ? item.durationKm : item.duration }}</p>
