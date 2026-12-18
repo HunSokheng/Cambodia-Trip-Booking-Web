@@ -33,6 +33,11 @@ jobs:
         run: npm run lint
       - name: Formatting
         run: npm run format:check
+      - name: Temporary Prettier diagnostic (does not alter the quality gate)
+        if: failure()
+        run: |
+          npx prettier --write "docs/**/*.md"
+          git diff -- docs
       - name: Unit and integration tests
         run: npm test
       - name: Browser and accessibility tests
