@@ -1,4 +1,4 @@
-import { Routes } from '@angular/router';
+import type { Routes } from '@angular/router';
 import { roleGuard } from './core/auth/role.guard';
 
 export const routes: Routes = [

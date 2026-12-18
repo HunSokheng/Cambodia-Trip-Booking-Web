@@ -1,6 +1,8 @@
-import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
+import { HttpErrorResponse } from '@angular/common/http';
+import type { HttpInterceptorFn } from '@angular/common/http';
 import { catchError, throwError } from 'rxjs';
-import { ApiError, ApiErrorPayload } from './api-error';
+import { ApiError } from './api-error';
+import type { ApiErrorPayload } from './api-error';
 
 export const apiErrorInterceptor: HttpInterceptorFn = (request, next) =>
   next(request).pipe(

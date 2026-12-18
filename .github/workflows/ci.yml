@@ -6,7 +6,7 @@ on:
     branches: [main, develop]
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: angular-ci-${{ github.ref }}
@@ -22,18 +22,9 @@ jobs:
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '26.15.0'
+          cache: npm
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
-      - name: Commit generated npm lockfile on development branch
-        if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
-        run: |
-          if [ -f package-lock.json ] && ! git ls-files --error-unmatch package-lock.json >/dev/null 2>&1; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add package-lock.json
-            git commit -m 'build: add npm dependency lockfile'
-            git push
-          fi
+        run: npm ci --no-audit --no-fund
       - name: Type check
         run: npm run typecheck
       - name: Lint
@@ -42,3 +33,5 @@ jobs:
         run: npm test
       - name: Production build
         run: npm run build:production
+      - name: Dependency vulnerability scan
+        run: npm audit --omit=dev --audit-level=high

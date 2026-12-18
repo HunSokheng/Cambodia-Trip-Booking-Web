@@ -1,5 +1,5 @@
 import { computed, Injectable, signal } from '@angular/core';
-import { AuthSession, AppRole } from './auth.models';
+import type { AuthSession, AppRole } from './auth.models';
 
 @Injectable({ providedIn: 'root' })
 export class AuthSessionStore {
