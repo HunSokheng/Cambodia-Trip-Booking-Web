@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { LocalizationService } from '../../core/i18n/localization.service';
 import { environment } from '../../../environments/environment';
 import { DESTINATIONS, TRIPS } from './public-fixtures';
