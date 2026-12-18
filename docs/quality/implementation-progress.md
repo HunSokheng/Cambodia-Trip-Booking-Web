@@ -49,20 +49,20 @@ The earlier baseline commit's push CI and security scans passed, but the PR-trig
 
 ## 4. Status summary
 
-| Area | Status |
-|---|---|
-| Repository and branch audit | PASS |
-| Requirements and gap analysis documents | PASS (draft baseline) |
-| Proposed module/page inventory | PASS |
-| Roles/permission proposal | PASS (approval required) |
-| API/database architecture proposal | PASS (not implemented) |
-| Render Auto-Deploy OFF | PASS (verified) |
-| Render Blueprint Auto-Sync OFF | PASS (verified) |
-| Public booking application features | NOT EXECUTED |
-| Real backend/auth/payment integration | BLOCKED |
-| Latest CI for documentation commit | IN PROGRESS at report time |
-| PR-specific E2E failure diagnosis | BLOCKED / unresolved |
-| Production readiness | NOT READY |
+| Area                                    | Status                     |
+| --------------------------------------- | -------------------------- |
+| Repository and branch audit             | PASS                       |
+| Requirements and gap analysis documents | PASS (draft baseline)      |
+| Proposed module/page inventory          | PASS                       |
+| Roles/permission proposal               | PASS (approval required)   |
+| API/database architecture proposal      | PASS (not implemented)     |
+| Render Auto-Deploy OFF                  | PASS (verified)            |
+| Render Blueprint Auto-Sync OFF          | PASS (verified)            |
+| Public booking application features     | NOT EXECUTED               |
+| Real backend/auth/payment integration   | BLOCKED                    |
+| Latest CI for documentation commit      | IN PROGRESS at report time |
+| PR-specific E2E failure diagnosis       | BLOCKED / unresolved       |
+| Production readiness                    | NOT READY                  |
 
 ## 5. Owner decisions required
 
