@@ -125,6 +125,7 @@ Routes below are recommendations, not a commitment to expose all modules in the 
 6. Implement booking lifecycle and availability only after inventory and cancellation rules are signed off.
 7. Build administration by permission domain, with server-side authorization and audit coverage.
 8. Integrate payment/refunds only after provider, webhook, reconciliation and refund policies are approved.
+
 ## Owner-confirmed product baseline — 2026-12-19
 
 - Business model: direct travel booking.
