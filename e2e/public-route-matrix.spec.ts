@@ -43,6 +43,29 @@ test('representative public pages fit the 320–1440px responsive range', async 
     for (const route of routes) {
       await page.goto(route, { waitUntil: 'domcontentloaded' });
       const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+      if (documentWidth > width) {
+        const overflowElements = await page.evaluate(() => {
+          const viewportWidth = window.innerWidth;
+          return Array.from(document.body.querySelectorAll('*'))
+            .map((element) => {
+              const htmlElement = element as HTMLElement;
+              const rect = htmlElement.getBoundingClientRect();
+              return {
+                tag: htmlElement.tagName,
+                className: String(htmlElement.className),
+                id: htmlElement.id,
+                text: (htmlElement.innerText ?? '').slice(0, 48),
+                left: Math.round(rect.left),
+                right: Math.round(rect.right),
+                width: Math.round(rect.width),
+                viewportWidth,
+              };
+            })
+            .filter((element) => element.right > viewportWidth + 1 || element.left < -1)
+            .slice(0, 20);
+        });
+        console.log(`Responsive overflow ${route} at ${width}px: ${JSON.stringify(overflowElements)}`);
+      }
       expect(documentWidth, `${route} at ${width}px`).toBeLessThanOrEqual(width);
     }
   }
