@@ -202,6 +202,6 @@ Automated push and PR CI passes on the verified SHA above. Axe is currently auto
 
 The progress report and requirements documents have been formatted with the repository-pinned Prettier version. The temporary formatter job has been removed and the standard `npm run format:check` gate is restored.
 
-## Route-matrix test formatting — 2026-12-19
+## Route-matrix test formatting complete — 2026-12-19
 
-A one-time repository-pinned Prettier pass is being applied to the new route-matrix E2E specification before standard CI is restored.
+The route-matrix E2E specification has been formatted with the repository-pinned Prettier version. The temporary formatter job is removed and the standard formatting gate is restored.
