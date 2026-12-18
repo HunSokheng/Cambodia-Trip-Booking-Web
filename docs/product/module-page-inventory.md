@@ -135,3 +135,32 @@ Routes below are recommendations, not a commitment to expose all modules in the 
 - Existing backend/payment services must be investigated before selecting replacements.
 
 The public scope remains Home, Destinations, Destination Details, Tour Packages, Trip Details, Search/Filtering, About, Contact, FAQ, Terms, Privacy and Not Found. These are frontend discovery/content routes only until a verified catalog API is available. Development fixtures must be visibly identified and isolated from production providers. Customer and administration transaction routes remain non-operational placeholders until identity, authorization and API contracts are approved.
+
+## Current implementation status — 2026-12-19
+
+The baseline tables above describe the original repository snapshot. The following status supersedes the public-page and shared-foundation baseline rows for the current `develop` branch.
+
+### Public website
+
+- **Implemented routes:** Home, Destinations, Destination Details, Tour Packages, Trip Details, Search/Filtering, About, Contact, FAQ, Terms, Privacy and Not Found.
+- **Development data:** Destination and trip discovery/detail pages use visibly labelled development-only fixtures.
+- **Production behavior:** The live catalog is not connected to Angular. Production hides fixtures and displays an unavailable-catalog state rather than inventing live inventory or prices.
+- **Content limitations:** About and FAQ use static bilingual content. Contact has an explicit pending state because verified contact details and a submission endpoint are unavailable. Terms and Privacy routes exist but remain placeholders pending approved legal content.
+- **Trip details:** Display preview information and a price-pending notice; they do not confirm availability, accept a booking or process payment.
+
+### Shared UI and localization
+
+- Public layout, responsive desktop/mobile navigation, footer, breadcrumbs, destination/trip cards, pagination, status badges, empty states and image fallbacks are implemented.
+- Language and theme switches persist preferences. Khmer and English translation resources and USD/KHR display formatters are centralized.
+- Loading skeleton primitives exist, but there is no live catalog request to drive loading/error states yet. A complete reusable error-state/form-control/button library remains partial.
+
+### Customer and administration portals
+
+- The sign-in and admin pages remain non-operational placeholders. The existing Node API exposes some identity/profile/booking and admin catalog/payment-review endpoints, but Angular has not integrated them.
+- Registration, customer dashboard, saved trips, booking/payment history, notifications, support, admin dashboard, availability, user/role management, reports and audit UI remain unimplemented or blocked.
+- Do not claim authentication, CRUD, booking, payment or refund functionality until the real API contract and server-side permissions are integrated and tested.
+
+### Quality coverage
+
+- Playwright specs cover core public discovery, Khmer preference persistence, mobile navigation and legal placeholders. Current automated axe coverage remains focused on the landing page; every-route accessibility, manual accessibility, Lighthouse and production API integration tests remain outstanding.
+- The exact latest full CI result must be taken from the restored standard workflow after this documentation update.

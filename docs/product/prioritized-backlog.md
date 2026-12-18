@@ -98,3 +98,13 @@ Public discovery pages, reusable layouts, localization infrastructure and USD/KH
 A live Node API and an existing Supabase project have now been verified. Reuse these services rather than creating a duplicate backend/database. The API is on the mobile repository's `feature/supabase-backend` branch and is deployed on Render; the current Supabase project has five RLS-enabled application tables but no destination, trip or booking data.
 
 Angular public discovery can continue with development-only fixtures and a production empty state. Before connecting Angular to the existing API, resolve the approved four-role mapping, USD/KHR booking support, booking/availability lifecycle, manual ABA KHQR versus other payment choices, refund policy, exact CORS origin and migration-history mismatch. Review Supabase security warnings and the Render Auto-Deploy conflict before any production integration. No backend or production service was changed. See [the backend reuse assessment](../architecture/backend-and-payment-reuse-assessment.md).
+
+## Current public frontend delivery status — 2026-12-19
+
+**Implemented on `develop`:** the required public route set, responsive public shell/navigation, destination and trip discovery/detail views, client-side search/filter/pagination over development fixtures, bilingual locale switching, theme persistence, USD/KHR display formatting, and explicit pending states for contact/legal content and unconnected production catalog data.
+
+**Verification still required:** restore the normal CI workflow and record a full run; expand automated accessibility checks to every public route and both themes; test responsive behavior across the full viewport range; run Lighthouse and manual keyboard/screen-reader review.
+
+**Blocked integration work:** connect Angular to the existing Node API/Supabase only after confirming CORS, API contract, approved role mapping, USD/KHR pricing/fee rules, inventory/booking lifecycle, migration reconciliation and security findings. Do not create a duplicate backend or database.
+
+**Not implemented:** functional customer and admin portals, live CRUD, real authentication, booking confirmation, availability holds, payment processing and refunds. The current manual ABA KHQR review flow is not an automated payment gateway.

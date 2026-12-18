@@ -13,35 +13,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  format-fix:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/develop' && contains(github.event.head_commit.message, 'one-time formatter')
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Setup Node
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: '26.15.0'
-          cache: npm
-      - name: Clean dependency installation
-        run: npm ci --no-audit --no-fund
-      - name: Apply Prettier formatting
-        run: npx prettier --write .
-      - name: Commit formatting changes
-        run: |
-          if git diff --quiet; then
-            echo "No formatting changes required."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -m "style: apply Prettier formatting"
-          git push origin HEAD:develop
-
   validate:
     runs-on: ubuntu-latest
     steps:
@@ -59,63 +30,7 @@ jobs:
       - name: Lint
         run: npm run lint
       - name: Formatting
-        id: format_check
-        run: |
-          if npm run format:check; then
-            echo "passed=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "passed=false" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Capture Prettier output for diagnosis
-        if: steps.format_check.outputs.passed == 'false'
-        run: |
-          npx prettier --write \
-            docs/api/database-design-proposal.md \
-            docs/architecture/backend-and-payment-reuse-assessment.md \
-            docs/architecture/target-architecture.md \
-            docs/product/functional-requirements.md \
-            docs/product/module-page-inventory.md \
-            docs/product/prioritized-backlog.md \
-            docs/product/roles-permissions.md \
-            docs/quality/implementation-progress.md \
-            docs/quality/initial-audit-and-readiness.md \
-            docs/quality/requirements-traceability.md \
-            e2e/public-catalog.spec.ts \
-            src/app/core/i18n/localization.service.spec.ts \
-            src/app/core/i18n/localization.service.ts \
-            src/app/features/home/home.page.ts \
-            src/app/features/public/public-fixtures.ts \
-            src/app/features/public/public-layout.component.ts \
-            src/app/features/public/public-pages.ts \
-            src/app/features/public/public-ui.components.ts
-      - name: Upload formatted documentation for diagnosis
-        if: steps.format_check.outputs.passed == 'false'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: formatted-docs
-          path: |
-            docs/api/database-design-proposal.md
-            docs/architecture/backend-and-payment-reuse-assessment.md
-            docs/architecture/target-architecture.md
-            docs/product/functional-requirements.md
-            docs/product/module-page-inventory.md
-            docs/product/prioritized-backlog.md
-            docs/product/roles-permissions.md
-            docs/quality/implementation-progress.md
-            docs/quality/initial-audit-and-readiness.md
-            docs/quality/requirements-traceability.md
-            e2e/public-catalog.spec.ts
-            src/app/core/i18n/localization.service.spec.ts
-            src/app/core/i18n/localization.service.ts
-            src/app/features/home/home.page.ts
-            src/app/features/public/public-fixtures.ts
-            src/app/features/public/public-layout.component.ts
-            src/app/features/public/public-pages.ts
-            src/app/features/public/public-ui.components.ts
-          retention-days: 1
-      - name: Enforce formatting result
-        if: steps.format_check.outputs.passed == 'false'
-        run: exit 1
+        run: npm run format:check
       - name: Unit and integration tests
         run: npm test
       - name: Install Chromium

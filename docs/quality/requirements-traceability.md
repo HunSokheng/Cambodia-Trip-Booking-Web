@@ -115,3 +115,20 @@ The earlier preliminary statement that no backend/API/payment service was verifi
 - Angular API integration: BLOCKED pending CORS-origin verification, contract approval, role/currency/booking decisions and security review.
 
 No mobile source, backend infrastructure, Supabase configuration, Render service or production deployment was changed.
+
+## Current public frontend evidence — 2026-12-19
+
+The following implementation evidence supplements the initial-baseline matrix:
+
+- **Public routes:** implemented in the Angular standalone router; route rendering and content completeness still require full E2E verification.
+- **Destination discovery:** development fixture filtering and destination detail navigation are covered by `e2e/public-catalog.spec.ts`.
+- **Tour/trip discovery:** fixture package listing and trip detail preview are covered; price remains explicitly pending and no booking is created.
+- **Search:** the home search query is passed into the catalog route and covered by Playwright.
+- **Localization:** Khmer language selection and persistence after reload are covered by Playwright. USD/KHR display formatting has unit coverage; no exchange-rate or transaction calculation is implemented.
+- **Responsive behavior:** mobile navigation and landing-page horizontal overflow have E2E coverage.
+- **Accessibility:** automated axe coverage exists for the landing page in light and dark themes. Other routes, manual accessibility and Lighthouse are NOT EXECUTED.
+- **Production catalog:** BLOCKED pending approved integration with the existing Node API/Supabase. Development fixtures are not production data.
+
+The backend reuse status is FOUND, not NOT VERIFIED: see the superseding backend verification above and the detailed backend assessment. Payment reuse is PARTIAL because only manual ABA KHQR reference review was found; no automated provider verification, webhook or refund integration was verified.
+
+The formatter-only commit is `3f74371bf11789cc943b3affb8df00390d8aba5c`. Full tests/build/audit must be re-run on the exact commit that passes the restored standard CI workflow before any new requirement is marked PASS.

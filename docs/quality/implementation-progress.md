@@ -108,9 +108,28 @@ Reuse is preferred; no duplicate backend or database will be created. Angular tr
 
 The public Angular shell, bilingual locale service, discovery routes, fixture catalog and detail/content pages have been added on `develop`. Fixtures are enabled only in development; production shows an unavailable-catalog state until the existing API is safely integrated. This frontend increment is awaiting CI and E2E verification.
 
-## Formatting repair — 2026-12-19
+## Phase 1 CI stabilization follow-up — 2026-12-19
 
-A one-time CI formatter run is applying the repository-pinned Prettier version to the files identified by the actual format-check output. The final validation must pass the unchanged formatting gate; this repair does not disable tests, assertions or quality checks.
-## Public website formatting pass — 2026-12-19
+The current PR-specific failure was distinct from the earlier dark-theme axe contrast defect. GitHub Actions identified Prettier formatting issues in 16 tracked files. TypeScript and ESLint passed on commit `0dabad4a5e8fa6fd090b9e1cdf645feb7204034a`; the formatting gate failed and downstream unit tests, Playwright, production build and dependency audit were skipped.
 
-The repository's owner-added one-time formatter job completed successfully on `develop` and created formatting-only commit `3f74371bf11789cc943b3affb8df00390d8aba5c`. It did not disable or bypass the formatting gate. Full Angular CI, browser tests, production build and security scans must still pass on the formatted source before this public website increment can be marked verified.
+The repository-pinned Prettier formatter was applied through a one-time, branch-scoped CI job. The formatting-only commit is `3f74371bf11789cc943b3affb8df00390d8aba5c`. This update removes the temporary formatter job and diagnostic artifact steps and restores the standard `npm run format:check` gate. The next CI run on this restored workflow is the required full validation; no test or quality gate is disabled.
+
+## Public website implementation — 2026-12-19
+
+The existing Angular standalone app now includes all required public routes: Home, Destinations, Destination Details, Tour Packages, Trip Details, Search, About, Contact, FAQ, Terms, Privacy and the wildcard Not Found page. Reusable public layout/navigation, mobile menu, footer, destination/trip cards, breadcrumbs, pagination, status badges, empty states, image fallbacks, language switcher and theme switcher are present.
+
+The Khmer/English localization service persists the selected locale and provides USD/KHR display formatting without exchange-rate conversion. Development fixtures are isolated from production; production catalog pages clearly report that the live catalog is not connected. Trip details explicitly state that pricing is pending and do not create bookings.
+
+The current Playwright specs cover landing-page theme persistence, mobile overflow, home-page axe checks, destination filtering/detail navigation, trip detail preview, Khmer preference persistence, mobile navigation, legal placeholder state and search query propagation. This is still partial route coverage; automated accessibility checks across every public route and manual accessibility/Lighthouse reviews remain outstanding.
+
+## Backend assessment — 2026-12-19
+
+The read-only review verified a deployed Node API on Render and an existing Supabase project. Reuse is preferred over creating a duplicate backend/database. Integration is blocked by the current role mismatch, USD-only booking RPC and unapproved 5% fee, incomplete inventory/refund lifecycle, manual ABA KHQR verification, CORS-origin confirmation, migration-history reconciliation and Supabase security-advisor findings. See `../architecture/backend-and-payment-reuse-assessment.md`.
+
+## Current safeguards
+
+- All repository changes remain on `develop`.
+- PR #1 remains open, draft and unmerged.
+- No Flutter source, Supabase configuration, backend infrastructure or production service was changed.
+- Angular Render Static Site Auto-Deploy remains OFF and Blueprint Auto-Sync remains OFF.
+- No Blueprint plan, production deployment or payment configuration was applied.
