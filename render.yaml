@@ -1,0 +1,19 @@
+# Render Blueprint for the Angular frontend.
+# This provisions only a static site; no API, database, or payment services are created.
+services:
+  - type: web
+    name: cambodia-trip-booking-web
+    runtime: static
+    branch: develop
+    autoDeployTrigger: checksPass
+    buildCommand: npm ci && npm run build:production
+    staticPublishPath: dist/cambodia-trip-booking-web/browser
+    envVars:
+      - key: NODE_VERSION
+        value: "26.15.0"
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
