@@ -34,7 +34,7 @@ import { ThemeService } from '../../core/theme/theme.service';
             class="language-toggle"
             type="button"
             (click)="i18n.toggleLocale()"
-            [attr.aria-label]="i18n.t('languageSwitch')"
+            [attr.aria-label]="(i18n.locale() === 'km' ? 'EN' : 'ខ្មែរ') + ' · ' + i18n.t('languageSwitch')"
           >
             {{ i18n.locale() === 'km' ? 'EN' : 'ខ្មែរ' }}
           </button>
