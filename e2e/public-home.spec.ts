@@ -12,7 +12,9 @@ test.describe('Public website', () => {
     await expect(themeToggle).toHaveAttribute('aria-pressed', 'false');
     await themeToggle.click();
 
-    await expect(page.getByRole('button', { name: 'Light mode' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(
+      page.getByRole('button', { name: 'Light mode' }),
+    ).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   });
 
