@@ -347,7 +347,7 @@ export class PublicCatalogPage implements OnInit {
   imports: [RouterLink, BreadcrumbsComponent, EmptyStateComponent],
   template: `
     <section class="public-page">
-      <ctb-breadcrumbs [items]="breadcrumbs" />
+      <ctb-breadcrumbs [items]="breadcrumbs()" />
       @if (destination(); as item) {
         <div class="detail-layout">
           <div class="detail-image">
@@ -493,7 +493,7 @@ export class DestinationDetailPage {
   imports: [RouterLink, BreadcrumbsComponent, EmptyStateComponent],
   template: `
     <section class="public-page">
-      <ctb-breadcrumbs [items]="breadcrumbs" />
+      <ctb-breadcrumbs [items]="breadcrumbs()" />
       @if (trip(); as item) {
         <div class="detail-layout">
           <div class="detail-image">
@@ -638,7 +638,7 @@ export class TripDetailPage {
   imports: [BreadcrumbsComponent, EmptyStateComponent],
   template: `
     <section class="public-page content-page">
-      <ctb-breadcrumbs [items]="breadcrumbs" />
+      <ctb-breadcrumbs [items]="breadcrumbs()" />
       <p class="eyebrow">CAMBODIA TRIP BOOKING</p>
       <h1>{{ title() }}</h1>
       <p class="intro">{{ intro() }}</p>
