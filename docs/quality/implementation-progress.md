@@ -134,6 +134,8 @@ The read-only review verified a deployed Node API on Render and an existing Supa
 - Angular Render Static Site Auto-Deploy remains OFF and Blueprint Auto-Sync remains OFF.
 - No Blueprint plan, production deployment or payment configuration was applied.
 
-## Public source formatting follow-up — 2026-12-19
+## Formatting stabilization — 2026-12-19
 
-The restored standard formatter check identified two additional public UI source files requiring Prettier formatting. A narrowly scoped one-time formatter job is being used for those files only; the standard format gate remains active for final validation.
+The repository-pinned Prettier formatter was applied to the initially reported documentation and public UI source files. The first formatting-only commit is `3f74371bf11789cc943b3affb8df00390d8aba5c`; the follow-up source formatting commit is `3fe1c45f8a22c5b9c574c4aaa08a43b7b3ba9d28`.
+
+This update removes the temporary formatter job and restores the standard `npm run format:check` gate. No test, lint, build, security or formatting gate has been disabled. Full validation is pending on the next commit with the restored workflow.
