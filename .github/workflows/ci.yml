@@ -13,35 +13,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  format-fix:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/develop' && contains(github.event.head_commit.message, 'one-time formatter')
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Setup Node
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: '26.15.0'
-          cache: npm
-      - name: Clean dependency installation
-        run: npm ci --no-audit --no-fund
-      - name: Apply Prettier formatting
-        run: npx prettier --write docs/quality/implementation-progress.md
-      - name: Commit formatting changes
-        run: |
-          if git diff --quiet; then
-            echo "No formatting changes required."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/quality/implementation-progress.md
-          git commit -m "style: format phase progress report"
-          git push origin HEAD:develop
-
   validate:
     runs-on: ubuntu-latest
     steps:

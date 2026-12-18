@@ -198,6 +198,6 @@ Automated push and PR CI passes on the verified SHA above. Axe is currently auto
 - Approve adding the Angular origin to the existing API CORS allowlist and reconciling migration history.
 - Authorize any changes to the existing Node API/Flutter Render Auto-Deploy settings; these were left unchanged.
 
-## Progress report formatting — 2026-12-19
+## Documentation formatting complete — 2026-12-19
 
-A one-time Prettier pass is formatting this progress report. The standard repository formatting gate remains enabled for final validation.
+The progress report and requirements documents have been formatted with the repository-pinned Prettier version. The temporary formatter job has been removed and the standard `npm run format:check` gate is restored.
