@@ -84,7 +84,10 @@ type ContentPageKey = 'about' | 'contact' | 'faq' | 'terms' | 'privacy';
               <ctb-destination-card [destination]="destination" />
             }
           </div>
-        } @else if (catalogType === 'destinations' || catalogType === 'all') {
+        } @else if (
+          catalogType === 'destinations' ||
+          (catalogType === 'all' && isFixture && visibleTrips().length === 0)
+        ) {
           <ctb-empty-state
             [title]="isFixture ? i18n.t('noResultsTitle') : i18n.t('pageUnavailable')"
             [body]="isFixture ? i18n.t('noResultsBody') : i18n.t('catalogUnavailable')"
@@ -103,8 +106,14 @@ type ContentPageKey = 'about' | 'contact' | 'faq' | 'terms' | 'privacy';
               <ctb-trip-card [trip]="trip" />
             }
           </div>
-        } @else if (catalogType === 'packages' || catalogType === 'all') {
-          <ctb-empty-state [title]="i18n.t('noResultsTitle')" [body]="i18n.t('noResultsBody')" />
+        } @else if (
+          catalogType === 'packages' ||
+          (catalogType === 'all' && isFixture && visibleDestinations().length === 0)
+        ) {
+          <ctb-empty-state
+            [title]="isFixture ? i18n.t('noResultsTitle') : i18n.t('pageUnavailable')"
+            [body]="isFixture ? i18n.t('noResultsBody') : i18n.t('catalogUnavailable')"
+          />
         }
       }
 
@@ -121,7 +130,7 @@ type ContentPageKey = 'about' | 'contact' | 'faq' | 'terms' | 'privacy';
         padding: 8px 0 28px;
       }
       .eyebrow {
-        color: var(--color-accent);
+        color: var(--color-accent-text);
         font-size: 9px;
         font-weight: 700;
         letter-spacing: 0.16em;
@@ -304,10 +313,9 @@ export class PublicCatalogPage implements OnInit {
   });
 
   protected readonly pageCount = computed(() => {
-    const count = this.showDestinations()
-      ? this.filteredDestinations().length
-      : this.filteredTrips().length;
-    return Math.max(1, Math.ceil(count / this.pageSize));
+    const destinationCount = this.showDestinations() ? this.filteredDestinations().length : 0;
+    const tripCount = this.showTrips() ? this.filteredTrips().length : 0;
+    return Math.max(1, Math.ceil(Math.max(destinationCount, tripCount) / this.pageSize));
   });
 
   protected readonly visibleDestinations = computed(() => {
@@ -417,7 +425,7 @@ export class PublicCatalogPage implements OnInit {
         letter-spacing: 0.2em;
       }
       .eyebrow {
-        color: var(--color-accent);
+        color: var(--color-accent-text);
         font-size: 10px;
         font-weight: 700;
         letter-spacing: 0.15em;
@@ -560,7 +568,7 @@ export class DestinationDetailPage {
         letter-spacing: 0.2em;
       }
       .eyebrow {
-        color: var(--color-accent);
+        color: var(--color-accent-text);
         font-size: 10px;
         font-weight: 700;
         letter-spacing: 0.15em;
@@ -639,7 +647,7 @@ export class TripDetailPage {
   template: `
     <section class="public-page content-page">
       <ctb-breadcrumbs [items]="breadcrumbs()" />
-      <p class="eyebrow">CAMBODIA TRIP BOOKING</p>
+      <p class="eyebrow">{{ i18n.t('brandName') }}</p>
       <h1>{{ title() }}</h1>
       <p class="intro">{{ intro() }}</p>
 
@@ -670,7 +678,7 @@ export class TripDetailPage {
         padding: 36px 0 12px;
       }
       .eyebrow {
-        color: var(--color-accent);
+        color: var(--color-accent-text);
         font-size: 9px;
         font-weight: 700;
         letter-spacing: 0.16em;

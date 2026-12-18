@@ -8,7 +8,7 @@ import { environment } from '../../../environments/environment';
   standalone: true,
   imports: [RouterLink],
   template: `
-    <main class="page-shell">
+    <div class="page-shell">
       <section class="hero" id="discover">
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-dot"></span>{{ i18n.t('homeEyebrow') }}</p>
@@ -106,7 +106,7 @@ import { environment } from '../../../environments/environment';
       } @else {
         <div class="catalog-unavailable">{{ i18n.t('catalogUnavailable') }}</div>
       }
-    </main>
+    </div>
   `,
   styleUrl: './home.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

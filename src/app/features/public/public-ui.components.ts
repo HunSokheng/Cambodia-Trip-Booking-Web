@@ -20,7 +20,7 @@ export interface BreadcrumbItem {
   standalone: true,
   imports: [RouterLink],
   template: `
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <nav class="breadcrumbs" [attr.aria-label]="i18n.t('breadcrumbLabel')">
       @for (item of items; track $index) {
         @if (item.link && !$last) {
           <a [routerLink]="item.link">{{ item.label }}</a>
@@ -49,7 +49,7 @@ export interface BreadcrumbItem {
         text-decoration: none;
       }
       a:hover {
-        color: var(--color-accent);
+        color: var(--color-accent-text);
       }
       [aria-current='page'] {
         color: var(--color-text);
@@ -62,6 +62,7 @@ export interface BreadcrumbItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BreadcrumbsComponent {
+  protected readonly i18n = inject(LocalizationService);
   @Input() items: BreadcrumbItem[] = [];
 }
 
@@ -144,7 +145,7 @@ export class BreadcrumbsComponent {
       }
       .eyebrow {
         margin: 0 0 9px;
-        color: var(--color-accent);
+        color: var(--color-accent-text);
         font-size: 9px;
         font-weight: 700;
         letter-spacing: 0.12em;
@@ -254,7 +255,7 @@ export class DestinationCardComponent {
       }
       .eyebrow {
         margin: 0 0 9px;
-        color: var(--color-accent);
+        color: var(--color-accent-text);
         font-size: 9px;
         font-weight: 700;
         letter-spacing: 0.12em;
@@ -306,7 +307,7 @@ export class TripCardComponent {
         text-align: center;
       }
       .empty-mark {
-        color: var(--color-accent);
+        color: var(--color-accent-text);
         font-size: 24px;
       }
       h2 {
@@ -332,10 +333,22 @@ export class EmptyStateComponent {
   selector: 'ctb-pagination',
   standalone: true,
   template: `
-    <nav class="pagination" aria-label="Pagination">
-      <button type="button" [disabled]="page <= 1" (click)="pageChange.emit(page - 1)">←</button>
-      <span>{{ page }} / {{ pageCount }}</span>
-      <button type="button" [disabled]="page >= pageCount" (click)="pageChange.emit(page + 1)">
+    <nav class="pagination" [attr.aria-label]="i18n.t('paginationLabel')">
+      <button
+        type="button"
+        [attr.aria-label]="i18n.t('previousPage')"
+        [disabled]="page <= 1"
+        (click)="pageChange.emit(page - 1)"
+      >
+        ←
+      </button>
+      <span>{{ i18n.digits(page) }} / {{ i18n.digits(pageCount) }}</span>
+      <button
+        type="button"
+        [attr.aria-label]="i18n.t('nextPage')"
+        [disabled]="page >= pageCount"
+        (click)="pageChange.emit(page + 1)"
+      >
         →
       </button>
     </nav>
@@ -368,6 +381,7 @@ export class EmptyStateComponent {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PaginationComponent {
+  protected readonly i18n = inject(LocalizationService);
   @Input() page = 1;
   @Input() pageCount = 1;
   @Output() pageChange = new EventEmitter<number>();
@@ -377,7 +391,7 @@ export class PaginationComponent {
   selector: 'ctb-loading-skeleton',
   standalone: true,
   template: `
-    <div class="skeleton-grid" aria-label="Loading content" role="status">
+    <div class="skeleton-grid" [attr.aria-label]="i18n.t('loadingContent')" role="status">
       <span class="skeleton-card"></span><span class="skeleton-card"></span
       ><span class="skeleton-card"></span>
     </div>
@@ -420,7 +434,9 @@ export class PaginationComponent {
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class LoadingSkeletonComponent {}
+export class LoadingSkeletonComponent {
+  protected readonly i18n = inject(LocalizationService);
+}
 
 @Component({
   selector: 'ctb-status-badge',

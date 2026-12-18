@@ -1,16 +1,17 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { LocalizationService } from '../../core/i18n/localization.service';
 import { RouterLink } from '@angular/router';
+import { ThemeService } from '../../core/theme/theme.service';
 
 @Component({
   selector: 'ctb-not-found-page',
   standalone: true,
   imports: [RouterLink],
   template: `
-    <main class="not-found">
+    <main class="not-found" [attr.data-theme]="theme.theme()">
       <p class="eyebrow">{{ i18n.digits('404') }} · {{ i18n.t('pageNotFound') }}</p>
       <h1>{{ i18n.t('pageNotFound') }}</h1>
-      <p>{{ i18n.t('pageUnavailableBody') }}</p>
+      <p>{{ i18n.t('notFoundDescription') }}</p>
       <a routerLink="/">{{ i18n.t('navHome') }} <span aria-hidden="true">→</span></a>
     </main>
   `,
@@ -28,7 +29,7 @@ import { RouterLink } from '@angular/router';
         padding: 18vh 28px;
       }
       .eyebrow {
-        color: var(--color-accent);
+        color: var(--color-accent-text);
         font-size: 11px;
         letter-spacing: 0.16em;
         font-weight: 700;
@@ -47,7 +48,7 @@ import { RouterLink } from '@angular/router';
         display: inline-flex;
         gap: 16px;
         margin-top: 24px;
-        color: var(--color-accent);
+        color: var(--color-accent-text);
         text-decoration: none;
         font-weight: 650;
       }
@@ -57,4 +58,5 @@ import { RouterLink } from '@angular/router';
 })
 export class NotFoundPage {
   protected readonly i18n = inject(LocalizationService);
+  protected readonly theme = inject(ThemeService);
 }
