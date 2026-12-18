@@ -8,7 +8,7 @@ test.describe('Public website', () => {
       timeout: 15_000,
     });
 
-    const themeToggle = page.getByRole('button', { name: 'Toggle color theme' });
+    const themeToggle = page.getByRole('button', { name: 'Dark mode' });
     await expect(themeToggle).toHaveAttribute('aria-pressed', 'false');
     await themeToggle.click();
 
