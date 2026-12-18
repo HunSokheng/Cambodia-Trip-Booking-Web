@@ -106,3 +106,7 @@ A deeper read-only investigation found an existing live Node API on Render and a
 Reuse is preferred; no duplicate backend or database will be created. Angular transactional integration remains blocked by role taxonomy mismatch, USD-only booking RPC, incomplete availability/refund workflows, manual-only ABA KHQR, CORS-origin verification, migration-history reconciliation and Supabase security findings. See [the updated backend reuse assessment](../architecture/backend-and-payment-reuse-assessment.md).
 
 The public Angular shell, bilingual locale service, discovery routes, fixture catalog and detail/content pages have been added on `develop`. Fixtures are enabled only in development; production shows an unavailable-catalog state until the existing API is safely integrated. This frontend increment is awaiting CI and E2E verification.
+
+## Formatting repair — 2026-12-19
+
+A one-time CI formatter run is applying the repository-pinned Prettier version to the files identified by the actual format-check output. The final validation must pass the unchanged formatting gate; this repair does not disable tests, assertions or quality checks.
