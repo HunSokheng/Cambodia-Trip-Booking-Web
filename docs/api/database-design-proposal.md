@@ -97,3 +97,12 @@ Before schema creation, approve the backend/database platform, migration owner, 
 - Price, tax, fee, discount and currency representation.
 - Cancellation/refund policy and approval thresholds.
 - Audit retention and privacy deletion/anonymization policy.
+## 9. Owner-confirmed business decisions — 2026-12-19
+
+The business model is direct travel booking. USD and KHR are the supported currencies, and Khmer and English are the required languages. The approved application roles are Customer, Operator, Admin and Super Admin only. The owner requires existing backend/payment services to be investigated before selecting any new technology. This conceptual schema remains unapproved and must not be migrated or provisioned.
+
+## 10. Backend evidence and unresolved design choices
+
+Read-only inspection of the accessible Flutter app repository found only bundled sample catalog data, device-local demo bookings, a client-side HTTP scaffold and demo payment-method choices. The repository documentation states that the app makes no network requests and has no real accounts, reservations or payment processing. No deployed backend, database schema/migration or payment-provider contract was verified. A separate hosted service may exist outside the inspected repositories and must be inventoried before any schema decision.
+
+Before database design is finalized, approve currency storage and rounding, exchange-rate policy (if conversion is permitted), price/tax/fee rules, booking cardinality, guest data, inventory holds and expiry, booking state transitions, cancellation/refund policy, audit retention, privacy deletion/anonymization, locale defaults and content translation ownership.
