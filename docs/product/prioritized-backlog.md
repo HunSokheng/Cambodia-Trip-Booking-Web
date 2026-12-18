@@ -78,3 +78,16 @@
 ## Delivery gates
 
 A backlog item cannot be marked complete based only on code compilation. It requires its acceptance criteria, tests, access-control behavior, accessibility review and traceability evidence. Blocked and not-executed work remains explicitly labelled.
+## Owner-confirmed decisions — 2026-12-19
+
+- Direct travel booking platform.
+- USD and KHR supported; currency conversion, pricing precision and rounding remain undecided.
+- Khmer and English required; default locale/fallback remains undecided.
+- Four roles only: Customer, Operator, Admin and Super Admin.
+- Existing backend/payment services must be investigated first. No new backend, database, identity or payment provider may be selected or provisioned until evidence review and owner approval.
+
+## Updated dependency gate
+
+Read-only review of the accessible Flutter repository found bundled sample catalog data, local demo bookings, an API client scaffold and demo-only payment choices, but no verified deployed backend, database, production API contract or payment provider. The first integration backlog item is therefore to inventory any independently hosted services and obtain an approved staging contract; do not start transactional integration by guessing endpoints or creating a duplicate backend.
+
+Public discovery pages, reusable layouts, localization infrastructure and USD/KHR formatters can proceed independently with clearly labelled fixtures. Booking, inventory, identity, customer transactions, payment/refunds and administration mutations remain blocked by the approval gates in the Functional Requirements Document.
