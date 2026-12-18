@@ -194,13 +194,31 @@
   }
 }
 @media (max-width: 480px) {
+  .site-header {
+    gap: 8px;
+  }
+  .brand {
+    gap: 6px;
+    font-size: 13px;
+  }
+  .brand-mark {
+    width: 26px;
+    height: 26px;
+    font-size: 14px;
+  }
   .header-tools {
-    gap: 5px;
+    gap: 4px;
   }
   .language-toggle,
   .theme-toggle {
-    padding: 7px 8px;
-    font-size: 9px;
+    min-height: 30px;
+    padding: 6px;
+    font-size: 8px;
+  }
+  .mobile-toggle {
+    min-width: 30px;
+    padding: 6px;
+    font-size: 16px;
   }
   .footer-links {
     grid-template-columns: 1fr 1fr;
