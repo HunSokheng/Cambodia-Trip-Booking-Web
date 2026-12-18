@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { LocalizationService } from '../../core/i18n/localization.service';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'ctb-home-page',
@@ -48,6 +49,7 @@ import { LocalizationService } from '../../core/i18n/localization.service';
         <p class="intro-copy">{{ i18n.t('featuredDescription') }}</p>
       </section>
 
+      @if (showFixtures) {
       <section class="destination-grid" aria-label="Featured destinations">
         <a class="destination-card destination-angkor" routerLink="/destinations/angkor-wat">
           <span class="card-index">01 — SIEM REAP</span>
@@ -62,6 +64,9 @@ import { LocalizationService } from '../../core/i18n/localization.service';
           <div><p>{{ i18n.t('capitalStory') }}</p><h3>{{ i18n.t('destinationCity') }}</h3><span>{{ i18n.t('seeDetails') }} ↗</span></div>
         </a>
       </section>
+      } @else {
+        <div class="catalog-unavailable">{{ i18n.t('catalogUnavailable') }}</div>
+      }
     </main>
   `,
   styleUrl: './home.page.scss',
@@ -70,6 +75,7 @@ import { LocalizationService } from '../../core/i18n/localization.service';
 export class HomePage {
   protected readonly i18n = inject(LocalizationService);
   protected readonly searchQuery = signal('');
+  protected readonly showFixtures = environment.developmentFixtures;
   private readonly router = inject(Router);
 
   protected updateSearch(event: Event): void {

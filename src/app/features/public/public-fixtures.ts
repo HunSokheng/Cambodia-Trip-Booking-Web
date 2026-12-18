@@ -114,5 +114,3 @@ export const TRIPS: readonly TripPreview[] = [
     imageUrl: 'https://images.unsplash.com/photo-1555217851-6141535bd771?auto=format&fit=crop&w=1100&q=80',
   },
 ];
-
-export const IS_DEVELOPMENT_FIXTURE = true;

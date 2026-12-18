@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, computed, inject, signal } from '@angular/core';
 import { LocalizationService } from '../../core/i18n/localization.service';
-import { DESTINATIONS, IS_DEVELOPMENT_FIXTURE, TRIPS } from './public-fixtures';
+import { environment } from '../../../environments/environment';
+import { DESTINATIONS, TRIPS } from './public-fixtures';
 import {
   BreadcrumbsComponent,
   DestinationCardComponent,
@@ -37,6 +38,8 @@ type ContentPageKey = 'about' | 'contact' | 'faq' | 'terms' | 'privacy';
 
       @if (isFixture) {
         <div class="preview-banner"><ctb-status-badge [label]="i18n.t('previewLabel')" />{{ i18n.t('previewNotice') }}</div>
+      } @else {
+        <div class="preview-banner">{{ i18n.t('catalogUnavailable') }}</div>
       }
 
       <div class="catalog-controls">
@@ -114,7 +117,7 @@ export class PublicCatalogPage implements OnInit {
   @Input() q = '';
 
   protected readonly i18n = inject(LocalizationService);
-  protected readonly isFixture = IS_DEVELOPMENT_FIXTURE;
+  protected readonly isFixture = environment.developmentFixtures;
   protected readonly searchQuery = signal('');
   protected readonly category = signal('all');
   protected readonly page = signal(1);
@@ -145,6 +148,7 @@ export class PublicCatalogPage implements OnInit {
   protected readonly showTrips = computed(() => this.catalogType !== 'destinations');
 
   protected readonly filteredDestinations = computed(() => {
+    if (!environment.developmentFixtures) return [];
     const query = this.searchQuery().trim().toLocaleLowerCase();
     return DESTINATIONS.filter((item) => {
       const categoryMatches = this.category() === 'all' || item.category === this.category();
@@ -154,6 +158,7 @@ export class PublicCatalogPage implements OnInit {
   });
 
   protected readonly filteredTrips = computed(() => {
+    if (!environment.developmentFixtures) return [];
     const query = this.searchQuery().trim().toLocaleLowerCase();
     return TRIPS.filter((item) => {
       const text = [item.title, item.titleKm, item.summary, item.summaryKm].join(' ').toLocaleLowerCase();
@@ -249,7 +254,7 @@ export class DestinationDetailPage {
     { label: this.i18n.t('navDestinations'), link: '/destinations' },
     { label: this.i18n.t('destinationDetail') },
   ]);
-  protected readonly destination = computed(() => DESTINATIONS.find((item) => item.slug === this.slug) ?? null);
+  protected readonly destination = computed(() => environment.developmentFixtures ? DESTINATIONS.find((item) => item.slug === this.slug) ?? null : null);
 }
 
 @Component({
@@ -305,7 +310,7 @@ export class TripDetailPage {
     { label: this.i18n.t('navPackages'), link: '/tour-packages' },
     { label: this.i18n.t('tripDetail') },
   ]);
-  protected readonly trip = computed(() => TRIPS.find((item) => item.slug === this.slug) ?? null);
+  protected readonly trip = computed(() => environment.developmentFixtures ? TRIPS.find((item) => item.slug === this.slug) ?? null : null);
 }
 
 @Component({
