@@ -3,17 +3,7 @@ import { expect, test } from '@playwright/test';
 
 test.describe('Public website', () => {
   test('renders the landing page and supports light/dark theme switching', async ({ page }) => {
-    page.on('console', (message) => console.log('BROWSER_CONSOLE', message.type(), message.text()));
-    page.on('pageerror', (error) => console.log('BROWSER_PAGE_ERROR', error.message));
-    page.on('requestfailed', (request) =>
-      console.log('BROWSER_REQUEST_FAILED', request.url(), request.failure()?.errorText),
-    );
-
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(2_000);
-    console.log('BROWSER_BODY_TEXT', await page.locator('body').innerText());
-    console.log('BROWSER_ROOT_HTML', await page.locator('ctb-root').innerHTML());
-
+    await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Find your own', {
       timeout: 15_000,
     });
