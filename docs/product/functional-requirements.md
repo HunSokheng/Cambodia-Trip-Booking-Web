@@ -15,6 +15,7 @@ The product must remain an Angular application in this repository. Work is restr
 ## 2. Verified baseline and constraints
 
 ### 2.1 Verified in source
+
 - Standalone-first Angular application with lazy-loaded page components.
 - Feature-oriented source organization and strict TypeScript configuration.
 - Public landing page with static destination presentation.
@@ -27,6 +28,7 @@ The product must remain an Angular application in this repository. Work is restr
 - Render Blueprint currently describes a static site and has `autoDeployTrigger: off`.
 
 ### 2.2 Explicitly not available / not verified
+
 - No verified production API base URL or OpenAPI contract.
 - No verified backend, database, identity provider, or payment provider contract.
 - No production authentication/session lifecycle.
@@ -35,6 +37,7 @@ The product must remain an Angular application in this repository. Work is restr
 - No verified operational metrics or real business data.
 
 ### 2.3 Mandatory product principles
+
 1. Never represent fixture data as live inventory, customer information, bookings, payment state, or analytics.
 2. Keep development fixtures isolated from production builds and production data-access paths.
 3. Do not invent API endpoints or call illustrative endpoint paths.
@@ -66,75 +69,79 @@ Priority meanings: **P0** = prerequisite / essential; **P1** = core release capa
 
 | ID      | Requirement                                                                           | Priority | Acceptance criteria                                                                                                                                              |
 | ------- | ------------------------------------------------------------------------------------- | -------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| PUB-001 | Provide a public home page describing the service and featured Cambodia destinations. | P0       | Page renders without authentication; content is responsive; links navigate to implemented destinations; no unsupported claims or fabricated live counts.         |
-| PUB-002 | List published destinations.                                                          | P1       | Results come from an approved API or clearly marked development fixture; unpublished destinations are not exposed; loading, empty, error and retry states exist. |
-| PUB-003 | Show destination details.                                                             | P1       | Detail page displays approved localized content, media, location, highlights and related trips; invalid IDs return a safe not-found state.                       |
-| PUB-004 | List published tour packages / trips.                                                 | P1       | Filters and pagination are URL-addressable where useful; price/currency and publication state are explicit.                                                      |
-| PUB-005 | Show trip details and itinerary.                                                      | P1       | Displays dates, duration, inclusions/exclusions, meeting details, terms and availability freshness; no inferred availability.                                    |
-| PUB-006 | Search and filter destinations/trips.                                                 | P1       | Supports only business-approved filters; validates inputs; handles no-results and API errors; query state can be shared where appropriate.                       |
-| PUB-007 | Provide About, Contact, FAQ, Terms and Privacy pages.                                 | P1       | Business-approved content and contact channels are published; legal text is reviewed by the owner before release.                                                |
-| PUB-008 | Support language/localization.                                                        | P2       | Supported languages, default language, translation owner and fallback rules are approved; dates, numbers and currency are locale-aware.                          |
+| PUB-001 | Provide a public home page describing the service and featured Cambodia destinations. |       P0 | Page renders without authentication; content is responsive; links navigate to implemented destinations; no unsupported claims or fabricated live counts.         |
+| PUB-002 | List published destinations.                                                          |       P1 | Results come from an approved API or clearly marked development fixture; unpublished destinations are not exposed; loading, empty, error and retry states exist. |
+| PUB-003 | Show destination details.                                                             |       P1 | Detail page displays approved localized content, media, location, highlights and related trips; invalid IDs return a safe not-found state.                       |
+| PUB-004 | List published tour packages / trips.                                                 |       P1 | Filters and pagination are URL-addressable where useful; price/currency and publication state are explicit.                                                      |
+| PUB-005 | Show trip details and itinerary.                                                      |       P1 | Displays dates, duration, inclusions/exclusions, meeting details, terms and availability freshness; no inferred availability.                                    |
+| PUB-006 | Search and filter destinations/trips.                                                 |       P1 | Supports only business-approved filters; validates inputs; handles no-results and API errors; query state can be shared where appropriate.                       |
+| PUB-007 | Provide About, Contact, FAQ, Terms and Privacy pages.                                 |       P1 | Business-approved content and contact channels are published; legal text is reviewed by the owner before release.                                                |
+| PUB-008 | Support language/localization.                                                        |       P2 | Supported languages, default language, translation owner and fallback rules are approved; dates, numbers and currency are locale-aware.                          |
 
 ### 4.2 Customer portal
 
 | ID      | Requirement                    | Priority | Acceptance criteria                                                                                                                         |
 | ------- | ------------------------------ | -------: | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| CUS-001 | Customer registration.         | P1       | Uses approved identity-provider flow; validates server-side; handles verification and duplicate/invalid states without account enumeration. |
-| CUS-002 | Customer sign-in and sign-out. | P0       | Uses approved provider; session state comes from verified server response; logout/revocation semantics are defined; no local mock login.    |
-| CUS-003 | Forgot/reset password.         | P1       | Uses provider-controlled secure reset flow; responses do not disclose account existence.                                                    |
-| CUS-004 | Customer dashboard.            | P1       | Shows only authenticated customer's authorized summary; empty/error/loading states are present.                                             |
-| CUS-005 | Profile and preferences.       | P1       | Customer can view/update only permitted fields; server derives identity from session; changes are validated and audited where required.     |
-| CUS-006 | Save destinations and trips.   | P2       | Saved state is persisted by the approved backend; duplicate and removed states are handled.                                                 |
-| CUS-007 | Booking management and detail. | P1       | Customer sees only owned bookings; status and price reflect server-confirmed state; pagination and filters are supported.                   |
-| CUS-008 | Booking history.               | P1       | Shows immutable booking references, dates, status history and relevant payment summary.                                                     |
-| CUS-009 | Payment history.               | P1       | Displays provider/server-confirmed transactions and refunds; no card secrets or full card data are exposed.                                 |
-| CUS-010 | Notifications.                 | P2       | Displays delivery status and preferences according to approved channels/consent.                                                            |
-| CUS-011 | Customer support.              | P2       | Provides approved support contact or ticket flow; customer data is scoped to the owner and support authorization.                           |
+| CUS-001 | Customer registration.         |       P1 | Uses approved identity-provider flow; validates server-side; handles verification and duplicate/invalid states without account enumeration. |
+| CUS-002 | Customer sign-in and sign-out. |       P0 | Uses approved provider; session state comes from verified server response; logout/revocation semantics are defined; no local mock login.    |
+| CUS-003 | Forgot/reset password.         |       P1 | Uses provider-controlled secure reset flow; responses do not disclose account existence.                                                    |
+| CUS-004 | Customer dashboard.            |       P1 | Shows only authenticated customer's authorized summary; empty/error/loading states are present.                                             |
+| CUS-005 | Profile and preferences.       |       P1 | Customer can view/update only permitted fields; server derives identity from session; changes are validated and audited where required.     |
+| CUS-006 | Save destinations and trips.   |       P2 | Saved state is persisted by the approved backend; duplicate and removed states are handled.                                                 |
+| CUS-007 | Booking management and detail. |       P1 | Customer sees only owned bookings; status and price reflect server-confirmed state; pagination and filters are supported.                   |
+| CUS-008 | Booking history.               |       P1 | Shows immutable booking references, dates, status history and relevant payment summary.                                                     |
+| CUS-009 | Payment history.               |       P1 | Displays provider/server-confirmed transactions and refunds; no card secrets or full card data are exposed.                                 |
+| CUS-010 | Notifications.                 |       P2 | Displays delivery status and preferences according to approved channels/consent.                                                            |
+| CUS-011 | Customer support.              |       P2 | Provides approved support contact or ticket flow; customer data is scoped to the owner and support authorization.                           |
 
 ### 4.3 Administration portal
 
 | ID      | Requirement                     | Priority | Acceptance criteria                                                                                                                                 |
 | ------- | ------------------------------- | -------: | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ADM-001 | Dashboard and analytics.        | P1       | Metrics come only from authorized backend reports; date range, timezone and metric definitions are clear; no fixture metrics in production.         |
-| ADM-002 | Destination management.         | P1       | Authorized staff can create/read/update/archive destinations; validation, preview, publish state and audit trail are supported.                     |
-| ADM-003 | Tour package / trip management. | P1       | Authorized staff can maintain descriptions, itinerary, price components, inclusions and publication state.                                          |
-| ADM-004 | Trip schedules.                 | P1       | Staff can manage scheduled departures, timezone, capacity and schedule state under defined business rules.                                          |
-| ADM-005 | Availability management.        | P1       | Capacity and holds are server-authoritative; concurrent changes return explicit conflict outcomes.                                                  |
-| ADM-006 | Booking operations.             | P1       | Staff can search and inspect bookings and perform only allowed lifecycle transitions; all mutations are audited.                                    |
-| ADM-007 | Customer management.            | P2       | Access is permission-scoped; sensitive fields are minimized and access is auditable.                                                                |
-| ADM-008 | Payment/refund operations.      | P1       | Finance permissions are separate; refund eligibility and completion are confirmed by backend/provider; idempotency and reconciliation are enforced. |
-| ADM-009 | User management.                | P1       | Authorized administrators can invite, disable or update users within approved policy; privileged actions require audit.                             |
-| ADM-010 | Role and permission management. | P1       | Least privilege; assignment constraints; no self-escalation; server validates every permission change.                                              |
-| ADM-011 | Reports and exports.            | P2       | Reports are permission-scoped, paginated and bounded; exports redact unnecessary personal data.                                                     |
-| ADM-012 | Audit logs.                     | P1       | Immutable server-side events record actor, action, target, timestamp, outcome and correlation reference without secrets.                            |
-| ADM-013 | System settings.                | P2       | Settings are explicitly allowlisted, validated and audited; dangerous changes require confirmation and elevated permission.                         |
+| ADM-001 | Dashboard and analytics.        |       P1 | Metrics come only from authorized backend reports; date range, timezone and metric definitions are clear; no fixture metrics in production.         |
+| ADM-002 | Destination management.         |       P1 | Authorized staff can create/read/update/archive destinations; validation, preview, publish state and audit trail are supported.                     |
+| ADM-003 | Tour package / trip management. |       P1 | Authorized staff can maintain descriptions, itinerary, price components, inclusions and publication state.                                          |
+| ADM-004 | Trip schedules.                 |       P1 | Staff can manage scheduled departures, timezone, capacity and schedule state under defined business rules.                                          |
+| ADM-005 | Availability management.        |       P1 | Capacity and holds are server-authoritative; concurrent changes return explicit conflict outcomes.                                                  |
+| ADM-006 | Booking operations.             |       P1 | Staff can search and inspect bookings and perform only allowed lifecycle transitions; all mutations are audited.                                    |
+| ADM-007 | Customer management.            |       P2 | Access is permission-scoped; sensitive fields are minimized and access is auditable.                                                                |
+| ADM-008 | Payment/refund operations.      |       P1 | Finance permissions are separate; refund eligibility and completion are confirmed by backend/provider; idempotency and reconciliation are enforced. |
+| ADM-009 | User management.                |       P1 | Authorized administrators can invite, disable or update users within approved policy; privileged actions require audit.                             |
+| ADM-010 | Role and permission management. |       P1 | Least privilege; assignment constraints; no self-escalation; server validates every permission change.                                              |
+| ADM-011 | Reports and exports.            |       P2 | Reports are permission-scoped, paginated and bounded; exports redact unnecessary personal data.                                                     |
+| ADM-012 | Audit logs.                     |       P1 | Immutable server-side events record actor, action, target, timestamp, outcome and correlation reference without secrets.                            |
+| ADM-013 | System settings.                |       P2 | Settings are explicitly allowlisted, validated and audited; dangerous changes require confirmation and elevated permission.                         |
 
 ### 4.4 Cross-cutting requirements
 
 | ID      | Requirement       | Priority | Acceptance criteria                                                                                                                                        |
 | ------- | ----------------- | -------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| NFR-001 | Accessibility     | P0       | Target WCAG 2.2 AA; keyboard, focus, screen reader, contrast, zoom/reflow and reduced-motion reviews completed.                                            |
-| NFR-002 | Responsive UI     | P0       | Key flows work at 320px mobile through wide desktop without unintended horizontal overflow.                                                                |
-| NFR-003 | Theme consistency | P1       | Every implemented route supports light/dark mode, readable contrast and persisted preference.                                                              |
-| NFR-004 | Security          | P0       | Server-side authorization, safe session handling, input validation, CORS/CSRF/rate limiting as applicable, secure headers and audit controls are verified. |
-| NFR-005 | Performance       | P1       | Lazy route boundaries, optimized images, measured bundle budgets and Core Web Vitals targets are agreed and tested.                                        |
-| NFR-006 | Reliability       | P1       | API timeout, bounded retry, cancellation, idempotency and conflict semantics are documented and tested.                                                    |
-| NFR-007 | Observability     | P1       | Correlation IDs, privacy-safe logs, error reporting and operational alert ownership are defined.                                                           |
-| NFR-008 | Privacy           | P0       | Data minimization, retention, deletion/export, consent and privacy notice are approved before personal data is processed.                                  |
-| NFR-009 | Localization      | P2       | Text, number, date, timezone and currency formats follow approved locale rules.                                                                            |
+| NFR-001 | Accessibility     |       P0 | Target WCAG 2.2 AA; keyboard, focus, screen reader, contrast, zoom/reflow and reduced-motion reviews completed.                                            |
+| NFR-002 | Responsive UI     |       P0 | Key flows work at 320px mobile through wide desktop without unintended horizontal overflow.                                                                |
+| NFR-003 | Theme consistency |       P1 | Every implemented route supports light/dark mode, readable contrast and persisted preference.                                                              |
+| NFR-004 | Security          |       P0 | Server-side authorization, safe session handling, input validation, CORS/CSRF/rate limiting as applicable, secure headers and audit controls are verified. |
+| NFR-005 | Performance       |       P1 | Lazy route boundaries, optimized images, measured bundle budgets and Core Web Vitals targets are agreed and tested.                                        |
+| NFR-006 | Reliability       |       P1 | API timeout, bounded retry, cancellation, idempotency and conflict semantics are documented and tested.                                                    |
+| NFR-007 | Observability     |       P1 | Correlation IDs, privacy-safe logs, error reporting and operational alert ownership are defined.                                                           |
+| NFR-008 | Privacy           |       P0 | Data minimization, retention, deletion/export, consent and privacy notice are approved before personal data is processed.                                  |
+| NFR-009 | Localization      |       P2 | Text, number, date, timezone and currency formats follow approved locale rules.                                                                            |
 
 ## 5. Proposed business workflows
 
 ### 5.1 Discovery
+
 Visitor opens home → browses/searches destinations and trips → views destination/trip details → reviews terms and availability freshness → chooses to continue to booking when enabled.
 
 ### 5.2 Booking (proposed; blocked pending backend and policy approval)
+
 Customer authenticates → selects a trip departure → server rechecks price/capacity → customer submits booking request with idempotency key → server creates a pending/confirmed state according to approved payment policy → UI renders only server-confirmed result.
 
 ### 5.3 Cancellation and refund (proposed; blocked pending policy)
+
 Customer or authorized operator requests cancellation → server evaluates cutoff, penalties, status and inventory policy → server records cancellation decision → refund request is initiated only when eligible → provider webhook/reconciliation confirms final refund state → customer and staff see authoritative status.
 
 ### 5.4 Administration
+
 Staff authenticates → backend resolves permissions → staff performs an authorized action → server validates state transition and data → audit event is persisted → UI refreshes from authoritative response.
 
 ## 6. Proposed business rules requiring confirmation
@@ -156,6 +163,7 @@ Staff authenticates → backend resolves permissions → staff performs an autho
 ## 7. Data domains and proposed entities
 
 Proposed only; not a deployed schema:
+
 - User, Role, Permission, UserRole, RolePermission, Session
 - CustomerProfile, CustomerPreference, SavedItem, Notification, SupportCase
 - Destination, DestinationTranslation, MediaAsset
@@ -169,6 +177,7 @@ The database proposal must define keys, constraints, foreign keys, indexes, priv
 ## 8. Approval gates
 
 The following decisions must be approved before corresponding production behavior is built:
+
 1. Confirm business model and whether this is direct-to-consumer, agency, marketplace, or a hybrid.
 2. Confirm launch scope and priority of public, customer and admin modules.
 3. Confirm role taxonomy, permissions and operator/support responsibilities.
@@ -183,6 +192,7 @@ The following decisions must be approved before corresponding production behavio
 ## 9. Definition of done
 
 A requirement is complete only when:
+
 - Its business rule and acceptance criteria are approved.
 - UI states and permissions are implemented.
 - Backend contract and server enforcement exist where required.
@@ -195,6 +205,7 @@ A requirement is complete only when:
 ## 10. Current disposition
 
 At baseline commit, only the public landing-page journey and frontend foundation are implemented. The rest of the module list is proposed or blocked. No production booking, payment, customer or administrative operation is enabled. See the module inventory, role matrix, backlog, API proposal and traceability matrix in this directory.
+
 ## 10. Owner-confirmed business decisions — 2026-12-19
 
 The owner has confirmed the following product baseline. These decisions supersede conflicting proposals elsewhere in this draft:
