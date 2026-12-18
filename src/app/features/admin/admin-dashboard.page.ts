@@ -14,12 +14,22 @@ import { RouterLink } from '@angular/router';
         >
         <p class="nav-label">WORKSPACE</p>
         <a class="nav-item active" routerLink="/admin"><span>◫</span> Overview</a>
-        <button class="nav-item" type="button" disabled><span aria-hidden="true">⌖</span> Destinations</button>
-        <button class="nav-item" type="button" disabled><span aria-hidden="true">▤</span> Trips</button>
-        <button class="nav-item" type="button" disabled><span aria-hidden="true">▣</span> Bookings</button>
+        <button class="nav-item" type="button" disabled
+          ><span aria-hidden="true">⌖</span> Destinations</button
+        >
+        <button class="nav-item" type="button" disabled
+          ><span aria-hidden="true">▤</span> Trips</button
+        >
+        <button class="nav-item" type="button" disabled
+          ><span aria-hidden="true">▣</span> Bookings</button
+        >
         <p class="nav-label">MANAGEMENT</p>
-        <button class="nav-item" type="button" disabled><span aria-hidden="true">♙</span> Customers</button>
-        <button class="nav-item" type="button" disabled><span aria-hidden="true">⚙</span> Settings</button>
+        <button class="nav-item" type="button" disabled
+          ><span aria-hidden="true">♙</span> Customers</button
+        >
+        <button class="nav-item" type="button" disabled
+          ><span aria-hidden="true">⚙</span> Settings</button
+        >
         <div class="sidebar-bottom"><a routerLink="/">← Back to website</a></div>
       </aside>
       <main class="admin-content">
