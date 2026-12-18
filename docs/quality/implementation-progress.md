@@ -139,3 +139,7 @@ The read-only review verified a deployed Node API on Render and an existing Supa
 The repository-pinned Prettier formatter was applied to the initially reported documentation and public UI source files. The first formatting-only commit is `3f74371bf11789cc943b3affb8df00390d8aba5c`; the follow-up source formatting commit is `3fe1c45f8a22c5b9c574c4aaa08a43b7b3ba9d28`.
 
 This update removes the temporary formatter job and restores the standard `npm run format:check` gate. No test, lint, build, security or formatting gate has been disabled. Full validation is pending on the next commit with the restored workflow.
+
+## Accessibility follow-up formatting — 2026-12-19
+
+The latest axe run identified one accessible-name mismatch on the language switcher, and the search E2E assertion was too broad. Both corrections are in the current branch; the two edited files are being formatted with the repository-pinned Prettier version before the next standard validation run.
