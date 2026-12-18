@@ -1,0 +1,6 @@
+# Default owner for source, configuration, and documentation changes.
+* @HunSokheng
+
+# Require owner review for workflow and deployment configuration changes.
+/.github/ @HunSokheng
+/render.yaml @HunSokheng
