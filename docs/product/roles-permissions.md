@@ -5,16 +5,16 @@
 
 ## 1. Proposed roles
 
-| Role | Intended scope | Approval needed |
-|---|---|---|
-| Visitor | Read public published content; submit approved public contact form | Confirm |
-| Customer | Own profile, saved items, own bookings, own payment/notification/support records | Confirm |
-| Operator | Assigned departures, operational availability and bookings within assigned scope | Confirm |
-| Content manager | Destination/package/trip content authoring and publishing | Decide whether separate role is required |
-| Support agent | Assigned customer support cases and limited booking read access | Decide whether separate role is required |
-| Finance operator | Payment reconciliation and policy-approved refund operations | Decide whether separate role is required |
-| Admin | Operational administration, user management within delegated scope, reports | Confirm |
-| Super admin | Privileged role/configuration management and exceptional actions | Confirm; require stronger controls |
+| Role             | Intended scope                                                                   | Approval needed                          |
+| ---------------- | -------------------------------------------------------------------------------- | ---------------------------------------- |
+| Visitor          | Read public published content; submit approved public contact form               | Confirm                                  |
+| Customer         | Own profile, saved items, own bookings, own payment/notification/support records | Confirm                                  |
+| Operator         | Assigned departures, operational availability and bookings within assigned scope | Confirm                                  |
+| Content manager  | Destination/package/trip content authoring and publishing                        | Decide whether separate role is required |
+| Support agent    | Assigned customer support cases and limited booking read access                  | Decide whether separate role is required |
+| Finance operator | Payment reconciliation and policy-approved refund operations                     | Decide whether separate role is required |
+| Admin            | Operational administration, user management within delegated scope, reports      | Confirm                                  |
+| Super admin      | Privileged role/configuration management and exceptional actions                 | Confirm; require stronger controls       |
 
 If separate Content Manager, Support Agent or Finance Operator roles are not approved, use action/resource-scoped permissions rather than silently overloading the existing `operator` role.
 
@@ -22,23 +22,23 @@ If separate Content Manager, Support Agent or Finance Operator roles are not app
 
 Legend: **R** = read; **C** = create; **U** = update; **A** = archive/disable; **X** = execute sensitive action; **—** = no access by default. All permissions are subject to resource scope, assignment, policy and server validation.
 
-| Resource / action | Visitor | Customer (own) | Operator (assigned) | Content manager | Support agent (assigned) | Finance operator | Admin | Super admin |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Published destinations/trips | R | R | R | R | R | R | R | R |
-| Customer profile | — | R/U | — | — | R limited | — | R limited | R limited |
-| Saved items | — | R/C/U/A | — | — | — | — | — | — |
-| Own bookings | — | R/C/cancel request | R/U assigned | — | R limited | R limited | R | R |
-| Assigned trip operations | — | — | R/U | R | R limited | — | R/U | R/U |
-| Destination/package content | — | — | R limited | R/C/U/A | R | — | R/C/U/A | R/C/U/A |
-| Availability/capacity | — | — | R/U assigned | — | R limited | — | R/U | R/U |
-| Customer support cases | — | C/R own | — | — | R/C/U assigned | — | R | R |
-| Payment records | — | R own | R limited | — | R limited | R | R limited | R |
-| Refund execution | — | request only | — | — | — | X within limits | X if delegated | X |
-| User accounts | — | — | — | — | — | — | R/C/U/A delegated | R/C/U/A |
-| Role/permission assignment | — | — | — | — | — | — | limited/delegated | X |
-| Reports | — | — | R scoped | content reports | support reports | finance reports | R | R |
-| Audit logs | — | — | — | — | scoped | finance scoped | R scoped | R |
-| System settings | — | — | — | — | — | finance scoped | limited | X |
+| Resource / action            | Visitor | Customer (own)     | Operator (assigned) | Content manager | Support agent (assigned) | Finance operator | Admin             | Super admin |
+| ---------------------------- | ------: | -----------------: | ------------------: | --------------: | -----------------------: | ---------------: | ----------------: | ----------: |
+| Published destinations/trips | R       | R                  | R                   | R               | R                        | R                | R                 | R           |
+| Customer profile             | —       | R/U                | —                   | —               | R limited                | —                | R limited         | R limited   |
+| Saved items                  | —       | R/C/U/A            | —                   | —               | —                        | —                | —                 | —           |
+| Own bookings                 | —       | R/C/cancel request | R/U assigned        | —               | R limited                | R limited        | R                 | R           |
+| Assigned trip operations     | —       | —                  | R/U                 | R               | R limited                | —                | R/U               | R/U         |
+| Destination/package content  | —       | —                  | R limited           | R/C/U/A         | R                        | —                | R/C/U/A           | R/C/U/A     |
+| Availability/capacity        | —       | —                  | R/U assigned        | —               | R limited                | —                | R/U               | R/U         |
+| Customer support cases       | —       | C/R own            | —                   | —               | R/C/U assigned           | —                | R                 | R           |
+| Payment records              | —       | R own              | R limited           | —               | R limited                | R                | R limited         | R           |
+| Refund execution             | —       | request only       | —                   | —               | —                        | X within limits  | X if delegated    | X           |
+| User accounts                | —       | —                  | —                   | —               | —                        | —                | R/C/U/A delegated | R/C/U/A     |
+| Role/permission assignment   | —       | —                  | —                   | —               | —                        | —                | limited/delegated | X           |
+| Reports                      | —       | —                  | R scoped            | content reports | support reports          | finance reports  | R                 | R           |
+| Audit logs                   | —       | —                  | —                   | —               | scoped                   | finance scoped   | R scoped          | R           |
+| System settings              | —       | —                  | —                   | —               | —                        | finance scoped   | limited           | X           |
 
 ## 3. Mandatory authorization rules
 
