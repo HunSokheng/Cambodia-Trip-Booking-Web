@@ -74,7 +74,8 @@ This audit records the PR failure as an unresolved defect, not as a presumed cod
 - The checked-in `render.yaml` targets a static site on `develop`.
 - `autoDeployTrigger: off` is present in the Blueprint.
 - The repository Blueprint contains no backend/database/payment service definitions.
-- The repository file alone cannot prove the live Render dashboard's Blueprint Auto-Sync state or current service configuration.
+- Render account verification confirms the Angular Static Site has Auto-Deploy OFF and its associated Blueprint has Auto-Sync OFF (Blueprint status: paused, branch: develop).
+- The Angular Blueprint manages one Static Site only. The separate web service connected to the Flutter repository was inspected and left untouched.
 - No Render dashboard change, Blueprint plan, or deployment was performed during this audit.
 - Production deployment remains NOT AUTHORIZED.
 
@@ -96,7 +97,7 @@ This audit records the PR failure as an unresolved defect, not as a presumed cod
 | Accessibility | PARTIAL | Automated home-page axe checks; manual review absent |
 | Performance | NOT EXECUTED | No Lighthouse/Core Web Vitals evidence |
 | CI | FAIL (PR event) | Latest PR Angular CI browser test step failed |
-| Deployment controls | PARTIAL | Blueprint auto-deploy OFF in source; live Auto-Sync state not verified here |
+| Deployment controls | PASS (settings verified) | Angular Static Site Auto-Deploy OFF; Angular Blueprint Auto-Sync OFF; no plan or deploy performed |
 | Production release | NOT AUTHORIZED | Explicit owner approval required |
 
 ## 7. Required remediation sequence
