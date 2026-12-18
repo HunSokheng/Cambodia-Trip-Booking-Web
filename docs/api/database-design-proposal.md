@@ -97,6 +97,7 @@ Before schema creation, approve the backend/database platform, migration owner, 
 - Price, tax, fee, discount and currency representation.
 - Cancellation/refund policy and approval thresholds.
 - Audit retention and privacy deletion/anonymization policy.
+
 ## 9. Owner-confirmed business decisions — 2026-12-19
 
 The business model is direct travel booking. USD and KHR are the supported currencies, and Khmer and English are the required languages. The approved application roles are Customer, Operator, Admin and Super Admin only. The owner requires existing backend/payment services to be investigated before selecting any new technology. This conceptual schema remains unapproved and must not be migrated or provisioned.
