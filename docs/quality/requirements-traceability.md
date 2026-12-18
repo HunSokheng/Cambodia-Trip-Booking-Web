@@ -102,3 +102,15 @@ Validated commit: `620a15a50b930f0d2a3cbf6dc9a5750aa55bbe4e`.
 - Gitleaks, Semgrep and direct/transitive dependency audit passed on both security workflow events.
 
 The PR-only axe failure was a dark-theme normal-text contrast ratio of 4.33:1 for `.primary-action`. The dark accent token was changed to `#c62828`; the axe test and thresholds were not changed. The full retest passed. See [Phase 1 CI Stabilization Report](phase-1-ci-stabilization.md).
+## Superseding backend verification — 2026-12-19
+
+The earlier preliminary statement that no backend/API/payment service was verified is superseded by the detailed read-only review in [Existing Backend and Payment Reuse Assessment](../architecture/backend-and-payment-reuse-assessment.md).
+
+- Existing Node API: FOUND and live on Render; API CI passed on mobile branch commit `4f8328fac5486931c61520aab8e110b3965cd3b5`.
+- Existing Supabase project: FOUND; five RLS-enabled application tables, four remote migrations, no Edge Functions, no destination/trip/booking rows at assessment time.
+- Payment: manual ABA KHQR reference submission and admin review only; no PayWay API, automated verification, webhook or refund workflow verified.
+- Role compatibility: BLOCKED; backend uses owner/admin/traveller, not the approved Customer/Operator/Admin/Super Admin taxonomy.
+- Currency compatibility: BLOCKED; booking RPC rejects KHR and applies an unapproved 5% service fee.
+- Angular API integration: BLOCKED pending CORS-origin verification, contract approval, role/currency/booking decisions and security review.
+
+No mobile source, backend infrastructure, Supabase configuration, Render service or production deployment was changed.

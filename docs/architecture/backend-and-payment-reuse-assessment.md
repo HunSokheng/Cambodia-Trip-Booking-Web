@@ -1,41 +1,106 @@
 # Existing Backend and Payment Reuse Assessment
 
-**Date:** 2026-12-19  
-**Scope:** Read-only inspection of the accessible `HunSokheng/Cambodia-Trip-Booking-App` repository. No mobile source, backend infrastructure or production service was changed.
+**Updated:** 2026-12-19  
+**Scope:** Read-only review of the Flutter repository, its `feature/supabase-backend` branch, the connected Supabase project, the deployed Render API service, and the current Angular repository. No Flutter source, backend infrastructure, database, production service or deployment was changed.
 
 ## Executive finding
 
-No deployed backend, production API, database or payment integration was verified in the inspected mobile repository. The app is documented as a prototype. Its catalog is bundled sample data, bookings are local demo records, and no network requests or real payment processing occur.
+An existing backend does exist and is deployed. The earlier preliminary finding that no backend was verified was incomplete because it covered the Flutter app's `main`/`develop` prototype paths but did not include the deployed `feature/supabase-backend` branch and its Render service.
 
-## Evidence reviewed
+The current backend consists of:
+- A Node.js HTTP API in `hosting/server.mjs`, deployed as the Render service **Cambodia-Trip-Booking-App** at `https://cambodia-trip-booking-app.onrender.com`.
+- An existing Supabase project with PostgreSQL, Auth and five application tables.
+- Four checked-in Supabase migrations and four recorded remote migrations.
+- Manual ABA KHQR payment-reference submission and administrator review.
 
-- `README.md`: states that destinations/trips/prices/schedules/hosts are sample data, bookings are demo bookings saved on the device, no payment is processed, and no reservation is made with an operator. It also states that the app makes no network requests.
-- `docs/api/README.md`: explicitly says “There is no backend yet”; describes a future API as planned and labels the suggested routes as contracts for a future service.
-- `lib/core/network/api_client.dart`: contains a Dio client, HTTPS-only interceptor, token-store integration and safe logging. This is client-side scaffolding, not a running server.
-- `lib/features/destinations/data/destination_repository_impl.dart` and `lib/features/trips/data/trip_repository_impl.dart`: read bundled JSON assets.
-- `lib/features/bookings/data/booking_repository_impl.dart`: stores local demo bookings and generates `DEMO-` references.
-- `lib/features/booking_flow/presentation/booking_payment_screen.dart`: labels the screen as local-only demo checkout and presents demo payment methods without charging.
-- Repository tree review did not identify backend service source, database migration files or provider webhook handlers.
+**Recommendation: investigate and reuse this existing API and Supabase project rather than create a duplicate backend or database.** Direct Angular integration is not yet approved or production-ready because of role, currency, booking, CORS, deployment and security gaps described below.
 
-## Compatibility assessment
+## Verified deployment and repository evidence
 
-| Capability       | Evidence in mobile repo                                                    | Reuse decision                                                |
-| ---------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| Catalog          | Bundled JSON sample assets and local repositories                          | Data model may inform frontend fixtures; no live API to reuse |
-| Trips/schedules  | Sample trip data and local repositories                                    | No authoritative schedule/availability API                    |
-| Authentication   | Token-store and Dio client abstractions only; README says no user accounts | No identity service verified                                  |
-| Bookings         | Device-local demo repository                                               | Not reusable as shared booking backend                        |
-| Payments/refunds | Demo-only UI selection; no payment processing                              | No payment provider integration verified                      |
-| Database         | No server database/migrations identified                                   | No database to reuse based on inspected repository            |
+- The Render API service is live, connected to `HunSokheng/Cambodia-Trip-Booking-App`, branch `feature/supabase-backend`, deployed at commit `4f8328fac5486931c61520aab8e110b3965cd3b5`.
+- Render currently reports Auto-Deploy **enabled**, region Oregon, free plan, and no configured health-check path. The checked-in `render.yaml` instead declares Auto-Deploy off, Singapore and `/health/ready`. This is configuration drift.
+- The service has the environment variable names `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and `WEB_ORIGIN`. Values were not copied into this report.
+- The service's CORS implementation permits only the exact configured `WEB_ORIGIN`. The Angular production origin has not been verified against that allowlist.
+- The service has a `/health/live` route and a database-backed `/health/ready` route, but Render's current service configuration has no health-check path.
+- The mobile repository's API CI and Supabase Local Database CI both passed on commit `4f8328fac5486931c61520aab8e110b3965cd3b5` (workflow runs #23 and #73). These are automated test results, not proof that the live catalog contains production data.
+- The Flutter branch's README and `docs/api/README.md` still describe the project as having no backend. Those documents are stale relative to the deployed Node API.
+- The separate Flutter web Render service is also configured with Auto-Deploy enabled and has no environment variables listed. It was not changed.
 
-## Recommendation
+## Existing API contract
 
-1. Ask the owner/operator to identify any independently hosted API, database, identity provider or payment account not represented in the mobile repository.
-2. Obtain read-only service inventory, API base URL, OpenAPI document, authentication flow, staging environment and payment-provider documentation.
-3. Compare those contracts with the Angular API client and approved direct-booking requirements.
-4. Prepare an integration proposal only after evidence is available.
-5. If no existing service is identified, present backend/database/identity/payment options with cost, security, migration and operational trade-offs for owner approval before creating anything.
+The Node API currently exposes:
+- Health: `GET /health/live`, `GET /health/ready`.
+- Public catalog: `GET /v1/destinations`, `GET /v1/trips`.
+- Identity: `POST /v1/login`, `POST /v1/register`, `POST /v1/refresh`, `POST /v1/logout`.
+- Customer profile and role: `GET/POST /v1/profile`, `GET /v1/me/role`.
+- Bookings: `GET/POST /v1/bookings`, `POST /v1/bookings/cancel`, `POST /v1/bookings/payment`.
+- Administration: `GET /v1/admin/bookings`, `POST /v1/admin/bookings/payment`, and destination/trip catalog CRUD under `/v1/admin/destinations` and `/v1/admin/trips`.
 
-## Guardrails
+The Node API proxies to Supabase Auth and PostgREST/RPC using the publishable key and the caller's bearer token. It relies on Supabase RLS and database functions for authorization. No Supabase Edge Functions are deployed.
 
-No new backend or database was selected or provisioned. No credentials were requested or copied. No mobile source, production service, Render configuration or deployment was changed. Suggested API paths in either repository remain illustrative and must not be called as if they were live.
+## Supabase database state
+
+The connected Supabase project is active/healthy and has five application tables: `profiles`, `destinations`, `trips`, `booking_requests` and `favorites`. RLS is enabled on the reviewed application tables.
+
+Read-only counts at assessment time:
+- Auth users: 2.
+- Profiles: 1.
+- Role assignments: 1.
+- Destinations: 0.
+- Trips: 0.
+- Booking requests: 0.
+- Favorites: 0.
+- Deployed Edge Functions: 0.
+
+The remote migration history contains four applied migrations with the same names as the four checked-in SQL migrations, but the remote version timestamps differ from the filename timestamps. Reconcile the migration history before any future CLI migration push; do not blindly reapply or reset migrations.
+
+## Compatibility gaps against the approved web requirements
+
+### Roles and authorization
+
+The owner-approved application roles are Customer, Operator, Admin and Super Admin. The current Supabase schema uses `owner` and `admin` assignments in `private.user_roles`; `current_user_role()` returns `traveller` for users without an elevated assignment. The Angular code currently models `customer`, `operator`, `admin` and `super_admin`.
+
+There is no approved one-to-one mapping for `owner`, `traveller`, `operator` and `super_admin`. Do not treat the existing client-side role guard as authorization. Approve a role mapping and server-side permission matrix before enabling customer or admin transactions.
+
+### USD and KHR
+
+Some database currency columns allow both USD and KHR, but the booking RPC currently rejects non-USD requests and enforces whole-unit pricing. The booking calculation also applies a 5% service fee rounded to whole USD units. These rules were not part of the owner's approved business decisions. The existing booking API therefore does not satisfy the approved USD/KHR requirement yet. No exchange rate, conversion or KHR rounding policy should be invented.
+
+### Booking and availability
+
+The current booking flow creates a request and supports cancellation, but the reviewed schema does not provide a complete departure inventory/hold model, hold expiry, overbooking protection, full booking lifecycle or refund ledger. Existing booking states are limited compared with the required enterprise booking workflow. Do not present live availability or confirmed reservations from the current fixture catalog.
+
+### Payment and refunds
+
+The checked-in payment workflow is manual ABA KHQR:
+- The customer submits a payment reference.
+- Payment status becomes pending.
+- An administrator reviews the reference and approves or rejects it.
+- No automated ABA/PayWay API verification or payment webhook was found.
+- No refund processing integration or refund ledger was found.
+
+This is not an ABA PayWay integration. Whether manual ABA KHQR is the approved initial payment method, whether PayWay or another provider is required, and how refunds are handled remain owner decisions.
+
+### Mobile client integration
+
+The mobile branch contains a live API client scaffold, but `env/prod.json` still sets `API_BASE_URL` to `https://api.example.invalid`. Its catalog providers continue to read bundled JSON fixtures, while booking/profile providers can select API implementations when mock mode is disabled. The deployed Flutter web Render service has no environment variables listed. End-to-end production mobile integration with the live API is therefore not verified. No mobile changes were made.
+
+### Security and operational gaps
+
+The Supabase security advisor reported leaked-password protection disabled, multiple permissive-policy warnings, unindexed foreign-key warnings and unused indexes. RLS is enabled, but the warnings need review before production authentication and transactional integration. The API's exact-origin CORS allowlist must be checked against both the mobile and Angular origins.
+
+The API Render service currently has Auto-Deploy enabled despite the repository Blueprint declaring it off. The user has instructed that Auto-Deploy remain disabled, but also prohibited changes to existing backend infrastructure and production services. No setting was changed; owner approval is required to reconcile this conflict.
+
+## Angular integration recommendation
+
+1. Reuse the existing Node API and Supabase project as the integration candidate; do not create another backend or database.
+2. Obtain an approved OpenAPI/contract snapshot and staging test account, and verify the live CORS origin before connecting Angular.
+3. Agree on role mapping and server-side authorization for Customer, Operator, Admin and Super Admin.
+4. Approve USD/KHR storage, price precision, service fees, exchange-rate policy (if any), booking lifecycle, availability holds, cancellation and refund rules.
+5. Approve the initial payment method and payment verification model. Manual ABA KHQR is the only implementation found.
+6. Reconcile Supabase migration versions and review the security-advisor findings.
+7. Obtain explicit approval before changing Render Auto-Deploy, CORS, environment variables, database schema, payment configuration or any production service.
+
+## Guardrails observed
+
+No new backend or database was selected or provisioned. No migration was applied. No Flutter source, Supabase setting, Render service, environment variable or production deployment was changed. Angular public pages use development-only fixtures; production builds hide those fixtures until a verified catalog integration is approved.
