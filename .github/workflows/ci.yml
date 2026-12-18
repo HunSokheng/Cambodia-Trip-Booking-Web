@@ -31,10 +31,6 @@ jobs:
         run: npm run typecheck
       - name: Lint
         run: npm run lint
-      - name: Temporary Prettier format inspection
-        run: |
-          npx prettier src/app/features/admin/admin-dashboard.page.ts --write
-          git diff -- src/app/features/admin/admin-dashboard.page.ts
       - name: Formatting
         run: npm run format:check
       - name: Unit and integration tests
