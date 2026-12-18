@@ -23,20 +23,21 @@ jobs:
         with:
           node-version: '26.15.0'
           cache: npm
-      - name: Generate lockfile and apply formatting
+      - name: Generate dependency lockfile
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Clean dependency installation
+        run: npm ci --no-audit --no-fund
+      - name: Apply formatting and commit lockfile
         run: |
-          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
           npm run format
           npm run format
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
           if ! git diff --cached --quiet; then
-            git commit -m 'build: align browser test dependency lockfile'
+            git commit -m 'build: lock browser test dependencies and formatting'
             git push
           fi
-      - name: Clean dependency installation
-        run: npm ci --no-audit --no-fund
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Type check
