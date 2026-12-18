@@ -1,0 +1,45 @@
+import { TestBed } from '@angular/core/testing';
+import { describe, expect, it } from 'vitest';
+import { AuthSessionStore } from './auth-session.store';
+
+describe('AuthSessionStore', () => {
+  it('accepts an unexpired session and its authorized roles', () => {
+    const store = TestBed.inject(AuthSessionStore);
+    store.establishSession({
+      user: {
+        id: 'user-1',
+        email: 'operator@example.test',
+        displayName: 'Test Operator',
+        roles: ['operator', 'admin'],
+      },
+      expiresAt: Date.now() + 60_000,
+    });
+
+    expect(store.hasValidSession()).toBe(true);
+    expect(store.hasAnyRole(['admin'])).toBe(true);
+    expect(store.hasAnyRole(['super_admin'])).toBe(false);
+  });
+
+  it('rejects expired sessions', () => {
+    const store = TestBed.inject(AuthSessionStore);
+    store.establishSession({
+      user: {
+        id: 'user-2',
+        email: 'expired@example.test',
+        displayName: 'Expired User',
+        roles: ['customer'],
+      },
+      expiresAt: Date.now() - 1,
+    });
+
+    expect(store.hasValidSession()).toBe(false);
+  });
+
+  it('clears session state on sign out', () => {
+    const store = TestBed.inject(AuthSessionStore);
+    store.clearSession();
+
+    expect(store.session()).toBeNull();
+    expect(store.user()).toBeNull();
+  });
+});
