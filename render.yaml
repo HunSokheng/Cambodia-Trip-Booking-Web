@@ -5,7 +5,7 @@ services:
     name: cambodia-trip-booking-web
     runtime: static
     branch: develop
-    autoDeployTrigger: checksPass
+    autoDeployTrigger: off
     buildCommand: npm ci && npm run build:production
     staticPublishPath: dist/cambodia-trip-booking-web/browser
     envVars:
