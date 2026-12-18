@@ -125,3 +125,12 @@ Routes below are recommendations, not a commitment to expose all modules in the 
 6. Implement booking lifecycle and availability only after inventory and cancellation rules are signed off.
 7. Build administration by permission domain, with server-side authorization and audit coverage.
 8. Integrate payment/refunds only after provider, webhook, reconciliation and refund policies are approved.
+## Owner-confirmed product baseline — 2026-12-19
+
+- Business model: direct travel booking.
+- Public and future portal languages: Khmer and English.
+- Supported currencies: USD and KHR; formatting may be implemented, but conversion and financial rounding rules are not yet approved.
+- Application roles: Customer, Operator, Admin and Super Admin only. Proposed separate content/support/finance roles are not approved.
+- Existing backend/payment services must be investigated before selecting replacements.
+
+The public scope remains Home, Destinations, Destination Details, Tour Packages, Trip Details, Search/Filtering, About, Contact, FAQ, Terms, Privacy and Not Found. These are frontend discovery/content routes only until a verified catalog API is available. Development fixtures must be visibly identified and isolated from production providers. Customer and administration transaction routes remain non-operational placeholders until identity, authorization and API contracts are approved.
