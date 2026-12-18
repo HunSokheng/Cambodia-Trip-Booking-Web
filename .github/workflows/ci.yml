@@ -51,7 +51,15 @@ jobs:
             docs/product/roles-permissions.md \
             docs/quality/implementation-progress.md \
             docs/quality/initial-audit-and-readiness.md \
-            docs/quality/requirements-traceability.md
+            docs/quality/requirements-traceability.md \
+            e2e/public-catalog.spec.ts \
+            src/app/core/i18n/localization.service.spec.ts \
+            src/app/core/i18n/localization.service.ts \
+            src/app/features/home/home.page.ts \
+            src/app/features/public/public-fixtures.ts \
+            src/app/features/public/public-layout.component.ts \
+            src/app/features/public/public-pages.ts \
+            src/app/features/public/public-ui.components.ts
       - name: Upload formatted documentation for diagnosis
         if: steps.format_check.outputs.passed == 'false'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -67,6 +75,14 @@ jobs:
             docs/quality/implementation-progress.md
             docs/quality/initial-audit-and-readiness.md
             docs/quality/requirements-traceability.md
+            e2e/public-catalog.spec.ts
+            src/app/core/i18n/localization.service.spec.ts
+            src/app/core/i18n/localization.service.ts
+            src/app/features/home/home.page.ts
+            src/app/features/public/public-fixtures.ts
+            src/app/features/public/public-layout.component.ts
+            src/app/features/public/public-pages.ts
+            src/app/features/public/public-ui.components.ts
           retention-days: 1
       - name: Enforce formatting result
         if: steps.format_check.outputs.passed == 'false'
