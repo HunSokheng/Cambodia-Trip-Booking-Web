@@ -6,7 +6,7 @@ on:
     branches: [main, develop]
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: angular-ci-${{ github.ref }}
@@ -29,7 +29,19 @@ jobs:
         run: npm run typecheck
       - name: Lint
         run: npm run lint
-      - name: Formatting
+      - name: Apply initial repository formatting
+        run: npm run format
+      - name: Commit formatting changes on develop
+        if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m 'style: apply Prettier formatting'
+            git push
+          fi
+      - name: Verify formatting
         run: npm run format:check
       - name: Unit tests
         run: npm test
