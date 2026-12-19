@@ -1,12 +1,13 @@
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
-import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { HttpTestingController } from '@angular/common/http/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { ApiClient } from './api-client.service';
-import { apiErrorInterceptor } from './api-error.interceptor';
 import { ApiError } from './api-error';
+import { ApiClient } from './api-client.service';
 import { API_BASE_URL } from './api.tokens';
+import { apiErrorInterceptor } from './api-error.interceptor';
 
 describe('FastAPI error responses', () => {
   let client: ApiClient;
