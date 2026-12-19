@@ -96,7 +96,7 @@ describe('AuthApiService', () => {
     http.expectNone('https://api.example.test/v1/profile');
   });
 
-  it('fails closed for the unapproved traveller-to-customer role mapping', async () => {
+  it('maps the backend traveller role to the owner-approved customer role', async () => {
     const response = firstValueFrom(api.signIn('test@example.org', 'correct-password'));
     http.expectOne('https://api.example.test/v1/login').flush({
       access_token: jwt({
@@ -107,15 +107,12 @@ describe('AuthApiService', () => {
       refresh_token: 'fixture-refresh-token',
     });
     flushIdentity('traveller');
-    await expect(response).rejects.toMatchObject({
-      status: 403,
-      code: 'AUTH_ROLE_UNSUPPORTED',
-    });
-    expect(sessions.isAuthenticated).toBe(false);
-    expect(sessions.accessToken()).toBeNull();
+    await expect(response).resolves.toBeUndefined();
+    expect(sessions.isAuthenticated).toBe(true);
+    expect(sessions.user()?.roles).toEqual(['customer']);
   });
 
-  it('fails closed for the unapproved owner-to-super-admin role mapping', async () => {
+  it('maps the legacy owner role to super admin while retaining admin navigation access', async () => {
     const response = firstValueFrom(api.signIn('owner@example.org', 'correct-password'));
     http.expectOne('https://api.example.test/v1/login').flush({
       access_token: jwt({
@@ -126,12 +123,39 @@ describe('AuthApiService', () => {
       refresh_token: 'fixture-refresh-token',
     });
     flushIdentity('owner', 'Platform Owner');
-    await expect(response).rejects.toMatchObject({
-      status: 403,
-      code: 'AUTH_ROLE_UNSUPPORTED',
+    await expect(response).resolves.toBeUndefined();
+    expect(sessions.isAuthenticated).toBe(true);
+    expect(sessions.user()?.roles).toEqual(['super_admin', 'admin']);
+  });
+
+  it('recognizes operator only when the backend explicitly returns that role', async () => {
+    const response = firstValueFrom(api.signIn('operator@example.org', 'correct-password'));
+    http.expectOne('https://api.example.test/v1/login').flush({
+      access_token: jwt({
+        sub: '66666666-6666-4666-8666-666666666666',
+        exp: Math.floor(Date.now() / 1000) + 3600,
+        email: 'operator@example.org',
+      }),
+      refresh_token: 'fixture-refresh-token',
     });
-    expect(sessions.isAuthenticated).toBe(false);
-    expect(sessions.accessToken()).toBeNull();
+    flushIdentity('operator', 'Test Operator');
+    await expect(response).resolves.toBeUndefined();
+    expect(sessions.user()?.roles).toEqual(['operator']);
+  });
+
+  it('maps a future explicit super_admin backend role to super admin and admin navigation', async () => {
+    const response = firstValueFrom(api.signIn('root@example.org', 'correct-password'));
+    http.expectOne('https://api.example.test/v1/login').flush({
+      access_token: jwt({
+        sub: '77777777-7777-4777-8777-777777777777',
+        exp: Math.floor(Date.now() / 1000) + 3600,
+        email: 'root@example.org',
+      }),
+      refresh_token: 'fixture-refresh-token',
+    });
+    flushIdentity('super_admin', 'Platform Super Admin');
+    await expect(response).resolves.toBeUndefined();
+    expect(sessions.user()?.roles).toEqual(['super_admin', 'admin']);
   });
 
   it('fails closed for an unknown backend role and clears the access token', async () => {
