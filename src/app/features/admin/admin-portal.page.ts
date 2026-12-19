@@ -1,5 +1,11 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import {
+  ActivatedRoute,
+  Router,
+  RouterLink,
+  RouterLinkActive,
+  RouterOutlet,
+} from '@angular/router';
 import { AuthApiService } from '../../core/auth/auth-api.service';
 import { LocalizationService } from '../../core/i18n/localization.service';
 import { ThemeService } from '../../core/theme/theme.service';
@@ -327,6 +333,7 @@ export class AdminPortalShell {
   }
 }
 
+// prettier-ignore
 @Component({
   selector: 'ctb-admin-portal-page',
   standalone: true,
