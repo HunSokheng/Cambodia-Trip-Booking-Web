@@ -67,6 +67,10 @@ const messages: Record<SupportedLocale, Record<string, string>> = {
     imageFallbackTrip: 'TRIP IMAGE',
     catalogUnavailable:
       'Live destination and trip listings will appear after the verified catalog service is connected.',
+    homeCatalogError: 'Featured destinations could not be loaded. Check your connection and try again.',
+    catalogRetry: 'Try again',
+    catalogEmptyTitle: 'No destinations are published yet',
+    catalogEmptyBody: 'Published destinations will appear here when the catalog is ready.',
     previewLabel: 'DEVELOPMENT PREVIEW',
     natureEscape: 'NATURE ESCAPE',
     termsIntro: 'Review the approved terms before using booking services.',
@@ -190,6 +194,10 @@ const messages: Record<SupportedLocale, Record<string, string>> = {
     imageFallbackTrip: 'រូបភាពដំណើរកម្សាន្ត',
     catalogUnavailable:
       'បញ្ជីគោលដៅ និងដំណើរកម្សាន្តពិតប្រាកដ នឹងបង្ហាញក្រោយពេលភ្ជាប់សេវាកាតាឡុកដែលបានផ្ទៀងផ្ទាត់រួចរាល់។',
+    homeCatalogError: 'មិនអាចផ្ទុកគោលដៅទេសចរណ៍បានទេ។ សូមពិនិត្យការតភ្ជាប់ ហើយព្យាយាមម្តងទៀត។',
+    catalogRetry: 'ព្យាយាមម្តងទៀត',
+    catalogEmptyTitle: 'មិនទាន់មានគោលដៅទេសចរណ៍ដែលបានផ្សព្វផ្សាយទេ',
+    catalogEmptyBody: 'គោលដៅទេសចរណ៍ដែលបានផ្សព្វផ្សាយ នឹងបង្ហាញនៅទីនេះ នៅពេលកាតាឡុករួចរាល់។',
     previewLabel: 'មាតិកាសាកល្បង',
     natureEscape: 'ស្វែងយល់ពីធម្មជាតិ',
     termsIntro: 'សូមពិនិត្យលក្ខខណ្ឌដែលបានអនុម័ត មុនពេលប្រើប្រាស់សេវាកក់។',
