@@ -221,6 +221,7 @@ export class CustomerPortalDataPage implements OnInit {
   }
 
   protected saveProfile(): void {
+    if (this.loading()) return;
     if (this.profileForm.invalid) {
       this.profileForm.markAllAsTouched();
       return;
@@ -245,6 +246,7 @@ export class CustomerPortalDataPage implements OnInit {
   }
 
   protected cancelBooking(id: string): void {
+    if (this.loading()) return;
     this.error.set('');
     this.trackRequest(this.api.cancelBooking(id)).subscribe({
       next: () => {
@@ -263,6 +265,7 @@ export class CustomerPortalDataPage implements OnInit {
   }
 
   protected submitPayment(): void {
+    if (this.loading()) return;
     const bookingId = this.selectedPaymentBookingId();
     if (!bookingId || this.paymentForm.invalid) {
       this.paymentForm.markAllAsTouched();
