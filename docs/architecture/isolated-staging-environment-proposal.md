@@ -336,7 +336,7 @@ The current project named `Cambodia-Trip-Booking-Web` has no public application 
 The inactive read-only adapter now has a runtime parser and DTO-to-domain mapper:
 - `src/app/core/api/existing-catalog.mapper.ts`
 - `src/app/core/api/existing-catalog-api.service.ts`
-- `src/app/core/api/existing-catalog-api.service.spec.ts`
+- `src/app/core/api/existing-catalog-api.service.spec.ts`\n- `src/app/core/api/existing-catalog.facade.ts`\n- `src/app/core/api/existing-catalog.facade.spec.ts`
 
 The adapter:
 - requests only GET destinations and trips;
@@ -345,9 +345,9 @@ The adapter:
 - throws shared `ApiError` with `API_RESPONSE_INVALID` for malformed payloads;
 - accepts an empty array as a real empty catalog;
 - does not create fallback inventory, prices, Khmer translations or availability;
-- supports request cancellation through Angular HttpClient observable unsubscription.
+- supports request cancellation through Angular HttpClient observable unsubscription.\n- exposes lazy loading/loaded/empty/error states through a catalog facade, with manual retry and cancellation methods.
 
-Existing code already contains a centralized `apiErrorInterceptor`, `ApiError`, `ctb-loading-state` and `ctb-empty-state`. Retry can be implemented by resubscribing to the cold HttpClient observable. These UI states are reusable but are not yet connected to public pages.
+Existing code already contains a centralized `apiErrorInterceptor`, `ApiError`, `ctb-loading-state` and `ctb-empty-state`. Retry can be implemented by resubscribing to the cold HttpClient observable. The facade and reusable UI states are prepared but are not yet connected to public pages; no request is made until a page explicitly calls a load method.
 
 ### Not activated
 
@@ -357,7 +357,7 @@ Existing code already contains a centralized `apiErrorInterceptor`, `ApiError`, 
 - No production API URL is configured.
 - No customer/auth/admin API calls are enabled.
 - Detail routes, search, filtering, pagination and availability remain unavailable from the current public API contracts.
-- The new Angular tests have been committed but have **not been executed in this environment**.
+- The new Angular mapper/facade tests have been committed but have **not been executed in this environment**.
 
 ### Remaining Angular work after staging API approval
 
