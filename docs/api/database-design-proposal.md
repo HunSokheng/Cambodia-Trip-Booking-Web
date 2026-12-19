@@ -113,3 +113,14 @@ Before database design is finalized, approve currency storage and rounding, exch
 This document remains a conceptual gap/design proposal, not approval to create a new database. A Supabase project already exists with `profiles`, `destinations`, `trips`, `booking_requests` and `favorites` tables and RLS enabled. The database has four recorded migrations. At assessment time there were no destination, trip, booking-request or favorite records.
 
 Reuse and extend this existing schema only after the role, currency, price, inventory, booking lifecycle, cancellation and refund rules are approved. The current booking RPC is USD-only and applies an unapproved 5% service fee rounded to whole USD units. Do not apply the conceptual schema as a duplicate migration. See [the backend reuse assessment](../architecture/backend-and-payment-reuse-assessment.md).
+
+
+## 8. Existing database assessment — not a new database proposal (2026-12-19)
+
+A read-only assessment verified that the existing Supabase project Cambodia-Trip-Booking-App is active and healthy (PostgreSQL 17). It already has application tables profiles, destinations, trips, booking_requests, favorites and private.user_roles, with Supabase Auth. Four migrations are recorded. No Edge Functions are deployed. This document remains a conceptual proposal for gaps/evolution of that existing database; it is not authorization to create a second database or apply migrations.
+
+Current reviewed row counts: 2 Auth users, 1 profile, 1 role assignment, 0 destinations, 0 trips, 0 booking requests and 0 favorites. Do not seed or modify production data as part of frontend implementation.
+
+The existing schema has USD/KHR checks on some trip and booking currency columns, but the booking RPC currently rejects KHR and applies a 5% service fee rounded to whole USD units. This is not an approved business rule and must not be carried into Angular pricing. Define exact monetary precision, price ownership, tax/fee rules, settlement currency and KHR rounding with the owner before transactional integration.
+
+Existing private.user_roles permits only owner and admin; the current API role function also returns traveller for standard users. This does not implement the approved four-role model. Role mapping and server-side policy changes require explicit approval and a reviewed migration plan. Existing migration timestamps differ between checked-in filenames and remote history; reconcile before any future migration push. No migration was applied during this assessment.

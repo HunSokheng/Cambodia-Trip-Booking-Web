@@ -263,3 +263,36 @@ A deployed Node API and the existing Supabase project were verified read-only. R
 ## RTM formatting complete — 2026-12-19
 
 The current requirements traceability evidence is formatted with the repository-pinned Prettier version. The temporary formatter job is removed and the standard CI workflow is restored.
+
+
+## Current continuation report — 2026-12-19
+
+**Current working branch:** develop  
+**Latest source commit:** 4a048121ae363ecd376be8e0bdac227e0845ae03  
+**Latest fully verified CI commit:** b49e22afa8979b95f22f0f3fa97118ab8cb7e932
+
+### Phase 1 — CI stabilization: completed
+
+The PR-specific Angular CI failure was investigated from the actual GitHub Actions job log. On failing commit 6948be608cbacc84f283f4002649484deb31c161, npm run format:check failed because Prettier flagged docs/quality/requirements-traceability.md. TypeScript and ESLint passed; later tests/build were skipped due to the failed format gate. After correcting formatting and restoring the standard workflow, both develop push and PR-specific workflows passed on b49e22afa8979b95f22f0f3fa97118ab8cb7e932: Angular CI and Security Scans. PR #1 remains open, draft and unmerged.
+
+Verified on b49e22afa8979b95f22f0f3fa97118ab8cb7e932: 5 Vitest files / 10 tests passed; 12 Playwright tests passed; all public routes rendered; responsive checks at 320–1440px; automated axe checks across all public routes in light/dark themes; Khmer locale route coverage; production build passed; dependency audit 0 vulnerabilities; Lighthouse 100 Performance / 100 Accessibility / 96 Best Practices / 100 SEO. Build warning NG8113 (unused RouterLink in PublicCatalogPage) was then corrected in 4a048121ae363ecd376be8e0bdac227e0845ae03; that commit's CI must be verified separately.
+
+### Phase 2 — Requirements baseline: reconciled
+
+The business baseline is direct travel booking, USD/KHR, Khmer/English and exactly four roles: Customer, Operator, Admin and Super Admin. The seven requested baseline documents are updated with current source status, backend compatibility, outstanding approvals and traceability. Earlier proposals with extra roles are superseded.
+
+### Phase 3/4 — Public website and localization: implemented, verification ongoing
+
+The existing Angular standalone app includes all requested public routes and reusable public shell/components. Khmer/English resources, persisted language choice, locale-aware digits and USD/KHR formatting are implemented. Public discovery uses development-only fixtures; production does not present fixture catalog as live data. The current public route E2E suite passed on the verified CI commit. Contact submission and approved legal content remain incomplete; USD/KHR formatting does not imply conversion or transaction pricing support.
+
+### Phase 5 — Backend assessment: completed read-only
+
+Verified existing Node API and Supabase project from the Flutter repository's feature/supabase-backend branch. Existing routes cover public catalog, auth, profile/role, booking request/cancellation, manual ABA KHQR submission/review and admin catalog CRUD. Supabase has five public application tables plus private.user_roles, four recorded migrations and no Edge Functions. No destinations/trips/booking/favorites data currently exists. API and database compatibility blockers are role mismatch, USD-only booking RPC, incomplete inventory/refunds, manual-only payment, CORS and migration/security review. No Flutter source, backend infrastructure, database, migration or production service was modified.
+
+### Phase 6 — Portals: not production-ready
+
+Customer portal and full administration workflows remain blocked or placeholders. Existing backend endpoints are not evidence that Angular integration, authentication or CRUD is complete. Do not claim fake transactional success.
+
+### Phase 7 — QA and release safeguards
+
+Automated CI evidence is recorded in the RTM. Manual accessibility review, broader browser/device matrix, runtime backend integration tests and production field performance are not executed. Angular Render static site Auto-Deploy is OFF and its Blueprint Auto-Sync is OFF/paused. The existing API and separate Flutter web service have Auto-Deploy enabled; they were not modified because backend/production infrastructure changes are prohibited. No deployment, Blueprint plan, migration or PR merge was performed.

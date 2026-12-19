@@ -108,3 +108,23 @@ The API Render service currently has Auto-Deploy enabled despite the repository 
 ## Guardrails observed
 
 No new backend or database was selected or provisioned. No migration was applied. No Flutter source, Supabase setting, Render service, environment variable or production deployment was changed. Angular public pages use development-only fixtures; production builds hide those fixtures until a verified catalog integration is approved.
+
+
+## 10. Live service state recheck — 2026-12-19
+
+The following read-only checks were repeated against the connected Render workspace and Supabase project; no service state or data was changed.
+
+- Supabase project Cambodia-Trip-Booking-App (acnrjhbupbbwjjidvkee) reports ACTIVE_HEALTHY on PostgreSQL 17.12.0.009 in ap-southeast-1.
+- The database has five public application tables (profiles, destinations, trips, booking_requests, favorites) and private.user_roles. Four migrations are recorded and zero Edge Functions are deployed.
+- Current counts: 2 Auth users, 1 profile, 1 role assignment, 0 destinations, 0 trips, 0 booking requests and 0 favorites.
+- Supabase checks report leaked-password protection disabled (warning); multiple permissive policies (5 findings); 2 unindexed foreign keys; 7 unused indexes. Security, performance and health checks report complete. These are findings to review, not changes made during this audit.
+- Render API service is live on commit 4f8328fac5486931c61520aab8e110b3965cd3b5; configured environment-variable names are SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY and WEB_ORIGIN (secret values were not read). Render currently reports Auto-Deploy enabled and no health-check path. The deployed service is in Oregon although the checked-in Blueprint describes different region/health-check settings.
+- The Angular static site is on develop with Auto-Deploy disabled. Its Angular Blueprint has Auto-Sync disabled and is paused. The separate Flutter web service has Auto-Deploy enabled.
+
+### Configuration conflict and no-change decision
+
+The owner requires Render Auto-Deploy disabled but also prohibits modifications to Flutter source, backend infrastructure and existing production services. The Angular static site and Angular Blueprint already satisfy the disabled settings. The existing API and Flutter web service do not. No changes were made to either service; explicit approval and a scoped change plan are required before reconciling those services. No Blueprint plan, deployment, restart or environment-variable mutation was initiated.
+
+### Updated integration recommendation
+
+Proceed with Angular public UI and development-only fixtures. For real catalog integration, obtain a non-production API environment and approved OpenAPI/contract, verify exact WEB_ORIGIN CORS behavior, and map the existing data DTOs. Do not enable authentication, bookings, payments, refunds or administration until role model, USD/KHR calculation rules, inventory lifecycle and payment/refund decisions are approved and server-enforced. Do not apply or replay migrations until remote migration history is reconciled.

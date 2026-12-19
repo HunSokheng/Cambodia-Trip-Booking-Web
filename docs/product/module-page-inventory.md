@@ -189,3 +189,31 @@ The baseline tables above are historical. The current Angular `develop` branch i
 ### Verified quality coverage
 
 On commit `479a25abb87a3177077a5eb503bbc3ee91b24b82`, 12 Playwright tests, 10 unit/integration tests, all-route axe checks in both themes, 70 responsive checks across both locales, production build, Lighthouse and security scans pass. Lighthouse scores: Performance 94, Accessibility 100, Best Practices 96, SEO 100. Manual accessibility review remains outstanding.
+
+
+## Current source-verified inventory — 2026-12-19
+
+This section supersedes the earlier baseline status table where it differs. Evidence: src/app/app.routes.ts, src/app/features/public/public-pages.ts, src/app/features/public/public-layout.component.ts and the current CI E2E run.
+
+| Public page / capability | Current status | Evidence / limitation |
+|---|---|---|
+| Home | Implemented | /; responsive localized landing page |
+| Destinations | Implemented | /destinations; fixture-backed development catalog and filters |
+| Destination details | Implemented | /destinations/:slug; safe invalid-slug state |
+| Tour packages | Implemented | /tour-packages; sample trip/package preview only |
+| Trip details | Implemented | /trips/:slug; no booking action or confirmed price/availability |
+| Search and filtering | Implemented | /search; client-side fixture search/filter, not live API search |
+| About | Implemented | /about; final copy needs owner approval |
+| Contact | Partial | /contact content route; no verified ticket/email submission backend |
+| FAQ | Implemented | /faq; final answers need owner approval |
+| Terms | Partial | /terms route and preview text; legal approval required |
+| Privacy | Partial | /privacy route and preview text; privacy/legal approval required |
+| Not Found | Implemented | Wildcard route |
+
+Responsive header/navigation, mobile navigation, footer, destination/trip cards, search/category controls, breadcrumbs, pagination, badges, form-control styling, loading/empty/error presentation, image fallbacks, language switcher and theme switcher are present. English/Khmer resources and persisted locale selection are implemented. USD/KHR display formatting exists without conversion. Light/dark preference is persisted. Development fixtures are guarded from production; production catalog pages show an unavailable-service message rather than fixture inventory.
+
+Customer registration, real login/session lifecycle, profile management, saved items, booking/payment history, notifications and support workflows remain missing or blocked. The sign-in route is a non-authenticated placeholder; the in-memory session store is not production authentication.
+
+The /admin route is a protected frontend placeholder only. Destination/package/trip CRUD, schedules/availability, booking/payment/refund, customer/user/role management, reports, audit logs and settings are not verified as working Angular workflows. Some corresponding backend endpoints exist, but Angular integration and approved role mapping are outstanding.
+
+Angular standalone routing, lazy public pages, typed API transport, normalized API errors, theme/localization services, fixture boundary, shared UI primitives, Vitest and Playwright CI are present. Client-side guards are UX only; backend authorization is authoritative.

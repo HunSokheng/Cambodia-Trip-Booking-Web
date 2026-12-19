@@ -243,3 +243,18 @@ Until these are approved and a real backend contract is verified, public pages m
 The preliminary backend note in section 11 is superseded by the deeper read-only assessment in [Existing Backend and Payment Reuse Assessment](../architecture/backend-and-payment-reuse-assessment.md). An existing Node API is deployed on Render and connects to an existing Supabase project. Reuse is preferred over creating a duplicate backend/database.
 
 The existing service is not yet compatible with all approved requirements: its role taxonomy differs from Customer/Operator/Admin/Super Admin; the booking RPC accepts USD only despite some schema columns allowing KHR; booking inventory, lifecycle and refunds are incomplete; and payment is manual ABA KHQR review only. The live catalog tables currently contain no destination or trip records. Angular transactional integration remains blocked until these gaps and the approval gates in section 12 are resolved.
+
+
+## 14. Current implementation and service baseline — 2026-12-19
+
+This section is authoritative where it supersedes older baseline references.
+
+Approved business baseline: direct travel booking; USD and KHR; Khmer and English; exactly four roles (Customer, Operator, Admin, Super Admin); investigate and reuse existing backend/payment services before selecting alternatives. No exchange rate, conversion, settlement or rounding rule is approved.
+
+The existing Angular standalone application now has routes for Home (/), Destinations, Destination Details, Tour Packages, Trip Details, Search, About, Contact, FAQ, Terms, Privacy and Not Found. The shared public shell includes responsive desktop/mobile navigation, footer, language/theme controls, destination/trip cards, breadcrumbs, pagination, badges, empty states and image fallbacks. Search/filter behavior and route-level page states use development fixtures. Fixtures are hidden from production builds; production catalog views disclose that the live catalog is not connected.
+
+Khmer/English locale resources and persisted locale preference exist. Currency formatting supports USD and KHR without conversion. This is frontend display support, not proof of transaction pricing compatibility.
+
+A live Node.js API is deployed from the Flutter repository's feature/supabase-backend branch and connects to the existing Supabase PostgreSQL/Auth project. Existing routes include public catalog, auth, profile, role, booking requests/cancellation, manual ABA KHQR payment submission/review and admin catalog CRUD. See the backend reuse assessment. No duplicate backend/database is authorized or required.
+
+Transactional Angular integration remains blocked by role mismatch, USD-only booking RPC, incomplete availability/holds/lifecycle/refunds, manual payment verification, CORS and security/migration review. Remaining approvals include role permissions, operator assignment, catalog publishing, capacity/hold expiry, booking confirmation, traveller rules, price/tax/fee/discount composition, USD/KHR storage/settlement/rounding, cancellation/no-show/penalties, refunds, payment verification, timezone, privacy retention, notifications and legal content.

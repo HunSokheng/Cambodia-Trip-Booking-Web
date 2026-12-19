@@ -77,3 +77,26 @@ The current Angular role model contains `customer`, `operator`, `admin` and `sup
 ## Existing backend role mismatch — 2026-12-19
 
 The approved Angular role taxonomy remains Customer, Operator, Admin and Super Admin. The existing Supabase backend currently stores elevated assignments as `owner` and `admin`, while `current_user_role()` returns `traveller` for other users. No approved mapping exists between those values and the four owner-approved roles. Do not infer that `owner` equals Super Admin or that `traveller` equals Customer without approval. Server-side policies and the Angular role model must be aligned before protected customer or administration actions are enabled.
+
+
+## 3. Owner-approved role taxonomy — authoritative baseline (2026-12-19)
+
+The application has exactly four roles: **Customer, Operator, Admin and Super Admin**. The extra Content Manager, Support Agent and Finance Operator roles described in the earlier proposal are not approved and must not be implemented as separate roles. Their capabilities, if needed, must be granular permissions assigned within the four approved roles.
+
+| Capability | Customer | Operator | Admin | Super Admin |
+|---|---|---|---|---|
+| Public catalogue | Read published | Read published | Read published | Read published |
+| Own profile/preferences | Read/update own | If enabled, own only | Limited support access by explicit permission | Limited support access by explicit permission |
+| Saved items | Manage own | — | — | — |
+| Own bookings | Request, view own, request cancellation | — | Manage within approved policy | Manage within approved policy |
+| Assigned trip operations | — | Read/update assigned records only | Manage within delegated scope | Manage all |
+| Catalogue content | — | No publishing by default | Create/update/archive/publish | Full control |
+| Booking operations | Own requests only | Assigned operations only | Operational management | Full control |
+| Payment/refund | View own; submit evidence only if approved | No verification by default | Review/approve within approved policy | Full control subject to dual control |
+| User management | Own account | — | Delegated administration | Full control |
+| Role assignment | — | — | No privilege escalation; only if delegated | Assign/revoke approved roles |
+| Reports/audit/settings | — | Assigned operational reports | Operational reports and permitted settings | Full privileged access |
+
+This is a conservative proposed baseline, not final authorization policy. Approve resource scope, operator assignment, catalogue publishing, payment review limits, refunds, privileged MFA and dual-approval requirements before enabling transactions or admin actions. Every permission must be enforced server-side; Angular guards are not security controls.
+
+The existing Supabase project stores only owner and admin in private.user_roles; users without those elevated assignments are returned as traveller by the current role function. This does not map one-to-one to the approved four-role model. Do not silently map owner to Super Admin or traveller to Customer, and do not change the production schema until a role mapping and migration plan are approved.

@@ -158,3 +158,18 @@ Frontend work may implement locale state, translation resources, currency format
 The earlier statement in section 11 that no deployed backend was verified is superseded. Read-only investigation found a live Node API on Render connected to an existing Supabase PostgreSQL/Auth project. The API exposes public catalog, profile, role, booking, payment-review and admin catalog routes and uses Supabase PostgREST/RPC with caller bearer tokens and RLS. No Edge Functions are deployed.
 
 The target Angular architecture should evaluate this existing Node API as the BFF and reuse the existing Supabase project. Do not create a duplicate backend or database. Before integration, resolve role mapping, USD/KHR booking support, availability and booking lifecycle, payment/refund policy, exact-origin CORS, migration-version reconciliation and Supabase security-advisor findings. See [the detailed backend reuse assessment](backend-and-payment-reuse-assessment.md).
+
+
+## 13. Current existing-service architecture — read-only verification (2026-12-19)
+
+The earlier “backend not currently verified” label is superseded by the read-only service assessment. The preferred integration candidate is the existing Node.js API at https://cambodia-trip-booking-app.onrender.com, deployed from HunSokheng/Cambodia-Trip-Booking-App branch feature/supabase-backend at commit 4f8328fac5486931c61520aab8e110b3965cd3b5. It uses the existing Supabase PostgreSQL/Auth project; no Edge Functions are deployed. Do not provision a duplicate backend/database.
+
+The Node API exposes public destination/trip reads, login/register/refresh/logout, profile and current-role endpoints, booking requests/cancellation, manual ABA KHQR payment-reference submission and admin payment review, plus admin destination/trip CRUD. The existing Angular ApiClient is only a generic transport boundary; no approved domain DTO/OpenAPI contract or Angular API integration is established yet.
+
+The Supabase project contains application tables profiles, destinations, trips, booking_requests, favorites and private.user_roles, alongside managed Auth schemas. Four project migrations are applied. Current catalog and booking tables have no records. There are no deployed Edge Functions.
+
+Before integration, resolve: four-role mapping versus backend owner/admin/traveller; USD-only booking RPC despite USD/KHR columns; missing complete inventory/hold and refund models; manual-only ABA KHQR; CORS allowlist; migration history timestamp mismatch; and current Supabase security/performance advisories. Use the existing service only through a verified staging contract and approved origin.
+
+### Render release boundary
+
+The Angular static site reports Auto-Deploy OFF and the Angular Blueprint reports Auto-Sync OFF / paused. The existing API service currently reports Auto-Deploy enabled, and the separate Flutter web service also reports Auto-Deploy enabled. Because the owner prohibits changes to Flutter source, backend infrastructure and existing production services, neither service was modified. This is a configuration conflict with the broad “Auto-Deploy disabled” requirement and needs a separate explicit decision before any change to those existing services. No deploy or Blueprint plan was initiated.

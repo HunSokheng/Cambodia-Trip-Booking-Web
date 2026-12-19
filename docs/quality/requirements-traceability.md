@@ -153,3 +153,23 @@ Verified commit: `479a25abb87a3177077a5eb503bbc3ee91b24b82`.
 | Manual accessibility        | NOT EXECUTED                 | Keyboard and screen-reader review still required                                                     |
 
 Lighthouse metrics on the CI-served production build: FCP 2.5 s, LCP 2.5 s, TBT 60 ms, CLS 0. This is not a measurement of the live production website.
+
+
+## Current traceability and CI evidence — 2026-12-19
+
+This section supersedes the initial-baseline CI failure statement above. The confirmed failure on commit 6948be608cbacc84f283f4002649484deb31c161 was the Prettier check for docs/quality/requirements-traceability.md. The job log shows typecheck and ESLint passed; formatting exited 1 and downstream tests/build/audit were skipped. The subsequent documentation/workflow correction restored the standard formatter gate; tests were not disabled and assertions were not weakened.
+
+Latest fully verified commit at this report point: b49e22afa8979b95f22f0f3fa97118ab8cb7e932.
+
+| Check | Push run | Pull request run | Result |
+|---|---:|---:|---|
+| Angular CI | 50364981082 | 50364989198 | PASS |
+| Security Scans | 50364981025 | 50364989415 | PASS |
+
+Angular CI details: TypeScript, ESLint and Prettier passed; 5 Vitest files / 10 tests passed; 12 Playwright tests passed; all public routes rendered; responsive checks covered 320–1440px; all public routes passed automated axe WCAG 2.2 A/AA checks in light and dark themes; Khmer locale was applied across public routes; production build and Render publish-directory check passed; production dependency audit found 0 vulnerabilities. Lighthouse scores: Performance 100, Accessibility 100, Best Practices 96, SEO 100. Reported FCP 0.6s, LCP 0.6s, TBT 30ms, CLS 0.
+
+The build emitted Angular warning NG8113 because RouterLink was included but unused in PublicCatalogPage. A focused source change removed only that unused import in commit 4a048121ae363ecd376be8e0bdac227e0845ae03. That commit's push and PR workflow results must be verified separately before it is marked PASS. Lighthouse is a CI lab measurement, not field Core Web Vitals. Manual accessibility review remains NOT EXECUTED.
+
+The public route matrix covers Home, Destinations, Destination Details, Tour Packages, Trip Details, Search, About, Contact, FAQ, Terms, Privacy and Not Found. Automated E2E validates route headings, mobile/desktop reflow, Khmer locale and axe checks in both themes. Contact submission, legal approval, real catalog data, live availability and booking remain unverified or blocked.
+
+Customer authentication, profile persistence, saved items, booking lifecycle, payment/refund processing, admin CRUD and server authorization remain BLOCKED for Angular integration pending approved API contracts, role mapping, USD/KHR rules, availability/refund policy, CORS and staging. The existing backend is verified; the blocker is compatibility/approval, not absence of a backend. See the backend reuse assessment.

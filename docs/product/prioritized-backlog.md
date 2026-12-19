@@ -110,3 +110,21 @@ Angular public discovery can continue with development-only fixtures and a produ
 **Blocked integration work:** connect Angular to the existing Node API/Supabase only after confirming CORS, API contract, approved role mapping, USD/KHR pricing/fee rules, inventory/booking lifecycle, migration reconciliation and security findings. Do not create a duplicate backend or database.
 
 **Not implemented:** functional customer and admin portals, live CRUD, real authentication, booking confirmation, availability holds, payment processing and refunds. The current manual ABA KHQR review flow is not an automated payment gateway.
+
+
+## Current backlog reconciliation — 2026-12-19
+
+This addendum supersedes earlier FND/public website estimates and stale CI blockers.
+
+Completed: FND-01 diagnosed. The actual PR job log confirms Prettier failed on docs/quality/requirements-traceability.md; TypeScript and ESLint passed (failed run 50364789791). FND-02 verified: Angular CI and Security Scans passed for both push and pull_request events on b49e22afa8979b95f22f0f3fa97118ab8cb7e932. Public discovery routes and fixture-backed catalog/search/detail pages are implemented; public route E2E is green. Khmer/English locale persistence and USD/KHR display formatting are implemented without conversion.
+
+Immediate next work:
+1. Verify push and PR CI for source commit 4a048121ae363ecd376be8e0bdac227e0845ae03, which removes an unused RouterLink import warning. Do not mark it PASS before workflows finish.
+2. Complete requirements and traceability reconciliation.
+3. Validate production route bundle and Render static publish configuration without deploying.
+4. Prepare a read-only API compatibility matrix and owner approval proposal for existing Node/Supabase services.
+5. Extend public page-specific tests and perform manual keyboard/screen-reader checks.
+
+Backend-dependent work remains blocked: approve the four-role mapping; USD/KHR pricing, precision, rounding and settlement; departure inventory, capacity holds, expiry, overbooking and booking lifecycle; payment verification and refunds; Angular CORS origin and staging contract; Supabase migration history reconciliation and security remediation. Only then implement real Angular authentication, customer transactions, booking/payment and admin integrations.
+
+No backend provisioning, migration, paid payment setup, Render configuration change, deployment or PR merge is included without separate approval.
