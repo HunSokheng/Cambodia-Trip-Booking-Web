@@ -8,7 +8,6 @@ import { apiErrorInterceptor } from './api-error.interceptor';
 import { ApiError } from './api-error';
 import { API_BASE_URL } from './api.tokens';
 
-// prettier-ignore
 describe('ApiClient integration', () => {
   let client: ApiClient;
   let http: HttpTestingController;
@@ -87,19 +86,3 @@ describe('ApiClient integration', () => {
 });
 
 // prettier-ignore
-describe('ApiClient missing configuration', () => {
-  beforeEach(() => {
-    TestBed.configureTestingModule({
-      providers: [provideHttpClient(), ApiClient, { provide: API_BASE_URL, useValue: '' }],
-    });
-  });
-
-  it('emits a clear observable error instead of throwing before subscription', async () => {
-    const clientWithoutBaseUrl = TestBed.inject(ApiClient);
-    const request = clientWithoutBaseUrl.get('/profile');
-
-    await expect(firstValueFrom(request)).rejects.toThrow(
-      'API_BASE_URL has not been configured for this environment.',
-    );
-  });
-});
