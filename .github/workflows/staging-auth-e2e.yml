@@ -10,6 +10,7 @@ on:
       - 'e2e/staging-*.spec.ts'
       - 'playwright.staging-*.config.ts'
       - 'src/**'
+      - 'public/**'
       - 'angular.json'
       - 'package.json'
       - 'package-lock.json'
