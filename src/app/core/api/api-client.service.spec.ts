@@ -86,6 +86,7 @@ describe('ApiClient integration', () => {
   });
 });
 
+// prettier-ignore
 describe('ApiClient missing configuration', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
