@@ -7,7 +7,14 @@ export class AuthSessionStore {
 
   readonly session = this.sessionState.asReadonly();
   readonly user = computed(() => this.sessionState()?.user ?? null);
-  readonly isAuthenticated = computed(() => this.sessionState() !== null);
+
+  /**
+   * Evaluate expiry whenever the value is read instead of caching a boolean
+   * that can remain true after the session's expiresAt timestamp has passed.
+   */
+  get isAuthenticated(): boolean {
+    return this.hasValidSession();
+  }
 
   hasValidSession(): boolean {
     const session = this.sessionState();
