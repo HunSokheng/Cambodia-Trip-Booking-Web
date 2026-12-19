@@ -17,11 +17,22 @@ The pinned Node.js version is recorded in `.nvmrc`, GitHub Actions, and the Rend
 
 ## Project status
 
-The current implementation provides the public landing page, shared UI foundations, an in-memory session boundary, a client-side role guard, a typed API transport boundary, and initial quality/security automation.
+The Angular application contains a **Staging integration** with the companion Supabase-backed API. Implemented flows include:
 
-**This is not yet a production booking application.** No verified production API, identity provider, or payment-provider contract is configured. Customer registration/login, real booking and cancellation, payment processing, customer account data, and administration CRUD are not enabled. The sign-in and administration screens intentionally disclose their setup state rather than simulating production operations.
+- Public destination and trip catalogue reads.
+- Customer registration, sign-in, session restoration, profile read/update, booking-request history, future booking cancellation, and ABA KHQR reference submission.
+- Admin booking-request listing, manual ABA payment-reference review, and destination/trip catalogue CRUD.
+- Role-based customer/admin route guards, with backend RLS and API authorization as the security boundary.
 
-Do not add production credentials, point this app at an unverified service, or enable real bookings/payments until the backend contract and environment are confirmed.
+The Staging browser validation currently verifies public-page smoke tests, sign-in, and customer/admin route separation. It does not yet prove every booking, profile, payment-review, or catalogue write against live test accounts. These are **booking requests**, not confirmed operator reservations. ABA KHQR references are reviewed manually; payment is not automatically verified and refunds are not supported.
+
+The following portal areas are still placeholders because the current backend does not provide the required data model, endpoints, or permission contract:
+
+- Customer saved items, notifications, and support.
+- Admin schedules, availability, customer directory, refunds, user/role management, reports, audit logs, and settings.
+- A separate Operator workspace and assignment-scoped Operator permissions.
+
+**Production is not ready.** `src/environments/environment.prod.ts` intentionally has an empty `apiBaseUrl`. The only verified API and Supabase project are currently used for Staging; no separate Production API/database pair or approved payment-provider workflow has been verified. Do not point Production at Staging or enable live bookings/payments until the production environment, role permissions, data, security settings, backups, and release gates are approved.
 
 ## Requirements
 
