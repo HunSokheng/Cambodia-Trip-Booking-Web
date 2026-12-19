@@ -56,4 +56,19 @@ describe('ApiClient integration', () => {
       traceId: 'trace-test',
     });
   });
+
+  it('uses the backend error field when the API returns its native error envelope', async () => {
+    const response = firstValueFrom(client.get('/destinations'));
+    const request = http.expectOne('https://api.example.test/v1/destinations');
+    request.flush(
+      { error: 'Service unavailable' },
+      { status: 503, statusText: 'Service Unavailable' },
+    );
+
+    await expect(response).rejects.toBeInstanceOf(ApiError);
+    await expect(response).rejects.toMatchObject({
+      message: 'Service unavailable',
+      status: 503,
+    });
+  });
 });
