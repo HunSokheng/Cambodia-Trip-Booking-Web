@@ -104,6 +104,7 @@ export const ADMIN_GAPS: Record<string, LocalizedText> = {
   ),
 };
 
+// prettier-ignore
 @Component({
   selector: 'ctb-admin-portal-shell',
   standalone: true,

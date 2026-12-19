@@ -29,6 +29,7 @@ export const CUSTOMER_PAGES: Record<string, LocalizedText> = {
   support: t('Customer support', 'ជំនួយអតិថិជន'),
 };
 
+// prettier-ignore
 @Component({
   selector: 'ctb-customer-portal-shell',
   standalone: true,
