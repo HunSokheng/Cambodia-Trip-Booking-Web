@@ -17,6 +17,10 @@ export class ApiClient {
     return this.http.post<TResponse>(this.url(path), body);
   }
 
+  patch<TResponse, TBody extends object>(path: string, body: TBody): Observable<TResponse> {
+    return this.http.patch<TResponse>(this.url(path), body);
+  }
+
   put<TResponse, TBody extends object>(path: string, body: TBody): Observable<TResponse> {
     return this.http.put<TResponse>(this.url(path), body);
   }
