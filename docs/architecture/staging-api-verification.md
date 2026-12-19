@@ -156,7 +156,6 @@ If provisioning or modifying a service is required, submit a separate impact/cos
 
 After staging is approved and verified, validate the catalog responses with runtime schemas and add only the supported read-only destinations/trips list integration. Keep detail pages, filtering, pagination, availability, authentication, booking, payment and administrative mutations unavailable until their contracts are verified and separately approved where required.
 
-
 ## 10. Follow-up API URL and staging infrastructure audit
 
 **Follow-up date:** 2026-12-19  
