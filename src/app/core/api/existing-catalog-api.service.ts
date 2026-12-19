@@ -1,21 +1,35 @@
 import { inject, Injectable } from '@angular/core';
 import type { Observable } from 'rxjs';
+import { map } from 'rxjs';
 import { ApiClient } from './api-client.service';
-import type { ExistingDestinationDto, ExistingTripDto } from './existing-backend.contracts';
+import {
+  parseDestinationCollection,
+  parseTripCollection,
+  toCatalogDestination,
+  toCatalogTrip,
+} from './existing-catalog.mapper';
+import type { CatalogDestination, CatalogTrip } from './existing-catalog.mapper';
 
 /**
  * Read-only catalog adapter for the existing Node API.
- * It is not called by the public pages and remains inactive while API_BASE_URL is empty.
+ * It remains dormant until an approved non-production API URL is configured.
+ * Unsubscribing from the returned HttpClient observable cancels the in-flight request.
  */
 @Injectable({ providedIn: 'root' })
 export class ExistingCatalogApi {
   private readonly api = inject(ApiClient);
 
-  getDestinations(): Observable<readonly ExistingDestinationDto[]> {
-    return this.api.get<readonly ExistingDestinationDto[]>('/v1/destinations');
+  getDestinations(): Observable<readonly CatalogDestination[]> {
+    return this.api.get<unknown>('/v1/destinations').pipe(
+      map(parseDestinationCollection),
+      map((items) => items.map(toCatalogDestination)),
+    );
   }
 
-  getTrips(): Observable<readonly ExistingTripDto[]> {
-    return this.api.get<readonly ExistingTripDto[]>('/v1/trips');
+  getTrips(): Observable<readonly CatalogTrip[]> {
+    return this.api.get<unknown>('/v1/trips').pipe(
+      map(parseTripCollection),
+      map((items) => items.map(toCatalogTrip)),
+    );
   }
 }
