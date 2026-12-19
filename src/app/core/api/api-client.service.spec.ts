@@ -84,3 +84,25 @@ describe('ApiClient integration', () => {
     });
   });
 });
+
+
+describe('ApiClient missing configuration', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(),
+        ApiClient,
+        { provide: API_BASE_URL, useValue: '' },
+      ],
+    });
+  });
+
+  it('emits a clear observable error instead of throwing before subscription', async () => {
+    const clientWithoutBaseUrl = TestBed.inject(ApiClient);
+    const request = clientWithoutBaseUrl.get('/profile');
+
+    await expect(firstValueFrom(request)).rejects.toThrow(
+      'API_BASE_URL has not been configured for this environment.',
+    );
+  });
+});
