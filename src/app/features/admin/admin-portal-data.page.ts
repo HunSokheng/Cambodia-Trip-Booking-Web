@@ -3,6 +3,7 @@ import type { OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { forkJoin } from 'rxjs';
+import type { Observable } from 'rxjs';
 import { PortalApiService } from '../../core/api/portal-api.service';
 import type { ExistingBookingRequestDto, ExistingDestinationDto, ExistingTripDto } from '../../core/api/existing-backend.contracts';
 import type { DestinationCreateInput, DestinationUpdateInput, TripCreateInput, TripUpdateInput } from '../../core/api/portal-api.service';
@@ -359,7 +360,7 @@ export class AdminPortalDataPage implements OnInit {
     this.runMutation(this.api.deleteTrip(id), () => this.loadCatalogForTrips(), this.isKhmer ? 'បានលុបកញ្ចប់ដំណើរ។' : 'Trip deleted.');
   }
 
-  private runMutation<T>(request: import('rxjs').Observable<T>, reload: () => void, message: string): void {
+  private runMutation<T>(request: Observable<T>, reload: () => void, message: string): void {
     this.loading.set(true);
     this.error.set('');
     this.success.set('');

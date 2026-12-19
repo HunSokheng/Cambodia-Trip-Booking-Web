@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import type { OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { forkJoin } from 'rxjs';
 import { PortalApiService } from '../../core/api/portal-api.service';
 import type { ExistingBookingRequestDto, ExistingProfileDto } from '../../core/api/existing-backend.contracts';
 import { AuthSessionStore } from '../../core/auth/auth-session.store';
@@ -72,7 +71,7 @@ import { CUSTOMER_PAGES } from './customer-portal.page';
                 <span>{{ isKhmer ? 'អ្នកដំណើរ' : 'Travellers' }}: {{ booking.travellers }}</span>
                 <strong>{{ booking.total_amount_snapshot }} {{ booking.currency }}</strong>
               </div>
-              @if (pageKey === 'payments' && booking.payment_status !== 'verified' && booking.status === 'requested') {
+              @if (pageKey === 'payments' && (booking.payment_status === 'unpaid' || booking.payment_status === 'rejected') && booking.status === 'requested') {
                 <button type="button" class="secondary" (click)="startPayment(booking.id)">{{ isKhmer ? 'បញ្ជូនលេខយោងទូទាត់' : 'Submit payment reference' }}</button>
               }
               @if ((pageKey === 'cancellation' || pageKey === 'bookings' || pageKey === 'bookingDetail') && canCancel(booking)) {
