@@ -1,0 +1,64 @@
+name: Staging Authentication E2E
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/staging-api-integration
+    paths:
+      - '.github/workflows/staging-auth-e2e.yml'
+      - 'e2e/staging-auth.spec.ts'
+      - 'playwright.staging.config.ts'
+      - 'src/**'
+      - 'angular.json'
+      - 'package.json'
+      - 'package-lock.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: staging-auth-e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  staging-auth:
+    name: Verify real Staging authentication and role access
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      STAGING_BASE_URL: https://cambodia-trip-booking-staging-web.onrender.com
+      STAGING_ADMIN_EMAIL: ${{ secrets.STAGING_ADMIN_EMAIL }}
+      STAGING_ADMIN_PASSWORD: ${{ secrets.STAGING_ADMIN_PASSWORD }}
+      STAGING_CUSTOMER_EMAIL: ${{ secrets.STAGING_CUSTOMER_EMAIL }}
+      STAGING_CUSTOMER_PASSWORD: ${{ secrets.STAGING_CUSTOMER_PASSWORD }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.15.0'
+          cache: npm
+      - name: Validate required staging secrets without printing values
+        shell: bash
+        run: |
+          missing=0
+          for name in STAGING_ADMIN_EMAIL STAGING_ADMIN_PASSWORD STAGING_CUSTOMER_EMAIL STAGING_CUSTOMER_PASSWORD; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error title=Missing GitHub Actions secret::Repository secret $name is missing or empty."
+              missing=1
+            fi
+          done
+          if [[ "$missing" -ne 0 ]]; then
+            echo "Add the four repository secrets in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build Staging configuration
+        run: npm run build:staging
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run authenticated Staging browser tests
+        run: npx playwright test --config=playwright.staging.config.ts
