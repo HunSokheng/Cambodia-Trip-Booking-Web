@@ -455,7 +455,7 @@ export class PublicCatalogPage implements OnInit, OnDestroy {
 @Component({
   selector: 'ctb-destination-detail-page',
   standalone: true,
-  imports: [RouterLink, BreadcrumbsComponent, EmptyStateComponent],
+  imports: [RouterLink, BreadcrumbsComponent, EmptyStateComponent, LoadingSkeletonComponent],
   template: `
     <section class="public-page">
       <ctb-breadcrumbs [items]="breadcrumbs()" />
@@ -490,10 +490,17 @@ export class PublicCatalogPage implements OnInit, OnDestroy {
             >
           </div>
         </div>
+      } @else if (!isFixture && apiConfigured && catalog.destinations().status === 'loading') {
+        <ctb-loading-skeleton />
+      } @else if (!isFixture && apiConfigured && catalog.destinations().status === 'error') {
+        <div class="catalog-error" role="alert">
+          <p>{{ i18n.t('catalogLoadError') }}</p>
+          <button type="button" (click)="retryCatalog()">{{ i18n.t('catalogRetry') }}</button>
+        </div>
       } @else {
         <ctb-empty-state
           [title]="i18n.t('pageUnavailable')"
-          [body]="i18n.t('catalogUnavailable')"
+          [body]="apiConfigured ? i18n.t('pageUnavailableBody') : i18n.t('catalogUnavailable')"
         />
       }
     </section>
@@ -586,6 +593,8 @@ export class DestinationDetailPage implements OnInit, OnDestroy {
   @Input() slug = '';
   protected readonly i18n = inject(LocalizationService);
   protected readonly catalog = inject(ExistingCatalogFacade);
+  protected readonly apiConfigured = inject(API_BASE_URL).trim().length > 0;
+  protected readonly isFixture = environment.developmentFixtures && !this.apiConfigured;
   protected imageFailed = false;
   protected readonly breadcrumbs = computed<BreadcrumbItem[]>(() => [
     { label: this.i18n.t('navHome'), link: '/' },
@@ -593,13 +602,16 @@ export class DestinationDetailPage implements OnInit, OnDestroy {
     { label: this.i18n.t('destinationDetail') },
   ]);
   ngOnInit(): void {
-    if (!environment.developmentFixtures) this.catalog.loadDestinations();
+    if (!this.isFixture && this.apiConfigured) this.catalog.loadDestinations();
   }
   ngOnDestroy(): void {
-    if (!environment.developmentFixtures) this.catalog.cancelDestinations();
+    if (!this.isFixture && this.apiConfigured) this.catalog.cancelDestinations();
+  }
+  protected retryCatalog(): void {
+    this.catalog.retryDestinations();
   }
   protected readonly destination = computed<DestinationPreview | null>(() => {
-    if (environment.developmentFixtures) {
+    if (this.isFixture) {
       return DESTINATIONS.find((item) => item.slug === this.slug) ?? null;
     }
     const item = this.catalog.destinations().data.find((entry) => entry.slug === this.slug);
@@ -656,10 +668,17 @@ export class DestinationDetailPage implements OnInit, OnDestroy {
             >
           </div>
         </div>
+      } @else if (!isFixture && apiConfigured && catalog.trips().status === 'loading') {
+        <ctb-loading-skeleton />
+      } @else if (!isFixture && apiConfigured && catalog.trips().status === 'error') {
+        <div class="catalog-error" role="alert">
+          <p>{{ i18n.t('catalogLoadError') }}</p>
+          <button type="button" (click)="retryCatalog()">{{ i18n.t('catalogRetry') }}</button>
+        </div>
       } @else {
         <ctb-empty-state
           [title]="i18n.t('pageUnavailable')"
-          [body]="i18n.t('catalogUnavailable')"
+          [body]="apiConfigured ? i18n.t('pageUnavailableBody') : i18n.t('catalogUnavailable')"
         />
       }
     </section>
@@ -754,6 +773,8 @@ export class TripDetailPage implements OnInit, OnDestroy {
   @Input() slug = '';
   protected readonly i18n = inject(LocalizationService);
   protected readonly catalog = inject(ExistingCatalogFacade);
+  protected readonly apiConfigured = inject(API_BASE_URL).trim().length > 0;
+  protected readonly isFixture = environment.developmentFixtures && !this.apiConfigured;
   protected imageFailed = false;
   protected readonly breadcrumbs = computed<BreadcrumbItem[]>(() => [
     { label: this.i18n.t('navHome'), link: '/' },
@@ -761,13 +782,16 @@ export class TripDetailPage implements OnInit, OnDestroy {
     { label: this.i18n.t('tripDetail') },
   ]);
   ngOnInit(): void {
-    if (!environment.developmentFixtures) this.catalog.loadTrips();
+    if (!this.isFixture && this.apiConfigured) this.catalog.loadTrips();
   }
   ngOnDestroy(): void {
-    if (!environment.developmentFixtures) this.catalog.cancelTrips();
+    if (!this.isFixture && this.apiConfigured) this.catalog.cancelTrips();
+  }
+  protected retryCatalog(): void {
+    this.catalog.retryTrips();
   }
   protected readonly trip = computed<TripPreview | null>(() => {
-    if (environment.developmentFixtures) {
+    if (this.isFixture) {
       return TRIPS.find((item) => item.slug === this.slug) ?? null;
     }
     const item = this.catalog.trips().data.find((entry) => entry.slug === this.slug);
