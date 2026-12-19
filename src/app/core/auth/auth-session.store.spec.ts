@@ -16,11 +16,12 @@ describe('AuthSessionStore', () => {
     });
 
     expect(store.hasValidSession()).toBe(true);
+    expect(store.isAuthenticated).toBe(true);
     expect(store.hasAnyRole(['admin'])).toBe(true);
     expect(store.hasAnyRole(['super_admin'])).toBe(false);
   });
 
-  it('rejects expired sessions', () => {
+  it('rejects expired sessions for both validity and authentication checks', () => {
     const store = TestBed.inject(AuthSessionStore);
     store.establishSession({
       user: {
@@ -33,13 +34,25 @@ describe('AuthSessionStore', () => {
     });
 
     expect(store.hasValidSession()).toBe(false);
+    expect(store.isAuthenticated).toBe(false);
   });
 
   it('clears session state on sign out', () => {
     const store = TestBed.inject(AuthSessionStore);
+    store.establishSession({
+      user: {
+        id: 'user-3',
+        email: 'customer@example.test',
+        displayName: 'Test Customer',
+        roles: ['customer'],
+      },
+      expiresAt: Date.now() + 60_000,
+    });
+
     store.clearSession();
 
     expect(store.session()).toBeNull();
     expect(store.user()).toBeNull();
+    expect(store.isAuthenticated).toBe(false);
   });
 });
