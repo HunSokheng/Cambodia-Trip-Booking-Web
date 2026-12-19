@@ -77,8 +77,8 @@ export class AuthApiService {
 
   private establishSession(tokens: ExistingAuthTokensDto, fallbackEmail: string): Observable<void> {
     const claims = readClaims(tokens.access_token);
-    if (!claims || typeof claims.sub !== 'string' || typeof claims.exp !== 'number' ||
-        !Number.isFinite(claims.exp) || claims.exp * 1000 <= Date.now()) {
+    const expiresAt = typeof claims?.exp === 'number' ? claims.exp * 1000 : 0;
+    if (!claims || typeof claims.sub !== 'string' || !Number.isFinite(expiresAt) || expiresAt <= Date.now()) {
       this.sessions.clearSession();
       return throwError(() => new ApiError('The identity provider returned an invalid or expired session.', 502, 'AUTH_SESSION_INVALID'));
     }
