@@ -34,7 +34,6 @@ The following portal areas are still placeholders because the current backend do
 
 **Production is not ready.** `src/environments/environment.prod.ts` intentionally has an empty `apiBaseUrl`. The only verified API and Supabase project are currently used for Staging; no separate Production API/database pair or approved payment-provider workflow has been verified. Do not point Production at Staging or enable live bookings/payments until the production environment, role permissions, data, security settings, backups, and release gates are approved.
 
-
 ## Requirements
 
 - Node.js 26.15.0 (see `.nvmrc`)
@@ -86,4 +85,3 @@ npm audit --audit-level=high
 ## Environment and secrets
 
 Only public, non-secret configuration belongs in `src/environments`. Never commit API keys, service-role keys, database passwords, payment credentials, or private signing keys. Browser-delivered Angular configuration is public.
-
