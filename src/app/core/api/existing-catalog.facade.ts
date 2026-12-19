@@ -1,5 +1,6 @@
 import { Injectable, signal } from '@angular/core';
-import type { Observable, Subscription } from 'rxjs';
+import { Subscription } from 'rxjs';
+import type { Observable } from 'rxjs';
 import { ApiError } from './api-error';
 import { ExistingCatalogApi } from './existing-catalog-api.service';
 import type { CatalogDestination, CatalogTrip } from './existing-catalog.mapper';
@@ -42,7 +43,7 @@ export class ExistingCatalogFacade {
     this.destinationRequest?.unsubscribe();
     this.destinations.set({ status: 'loading', data: [], error: null });
     this.destinationRequest = this.subscribe(
-      this.catalog.getDestinations(),
+      () => this.catalog.getDestinations(),
       (state) => this.destinations.set(state),
     );
   }
@@ -63,7 +64,7 @@ export class ExistingCatalogFacade {
     this.tripRequest?.unsubscribe();
     this.trips.set({ status: 'loading', data: [], error: null });
     this.tripRequest = this.subscribe(
-      this.catalog.getTrips(),
+      () => this.catalog.getTrips(),
       (state) => this.trips.set(state),
     );
   }
@@ -81,11 +82,11 @@ export class ExistingCatalogFacade {
   }
 
   private subscribe<T>(
-    request: Observable<readonly T[]>,
+    request: () => Observable<readonly T[]>,
     update: (state: CatalogLoadState<T>) => void,
   ): Subscription {
     try {
-      return request.subscribe({
+      return request().subscribe({
         next: (data) => update({
           status: data.length === 0 ? 'empty' : 'loaded',
           data,
@@ -103,7 +104,7 @@ export class ExistingCatalogFacade {
         data: [],
         error: normalizeError(error),
       });
-      return { closed: true, unsubscribe: () => undefined } as Subscription;
+      return new Subscription();
     }
   }
 }
