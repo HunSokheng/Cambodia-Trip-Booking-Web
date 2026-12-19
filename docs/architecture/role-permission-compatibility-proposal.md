@@ -61,7 +61,6 @@ The Angular application models `customer`, `operator`, `admin`, and `super_admin
 
 Business owner: Operator scope and Customer naming; whether owner maps to Super Admin; whether Admin may review payment/refunds; who grants roles; break-glass process. Security owner: MFA/session policy, privilege separation, audit retention. Database owner: migration order, compatibility window and rollback.
 
-
 ## Owner-approved role-name mapping — 2026-12-20
 
 The owner approved the product-role name compatibility mapping used by Angular:
