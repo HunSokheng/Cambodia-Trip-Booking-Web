@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import type { OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { forkJoin } from 'rxjs';
+import { finalize, forkJoin } from 'rxjs';
 import type { Observable } from 'rxjs';
 import { PortalApiService } from '../../core/api/portal-api.service';
 import type {
@@ -158,6 +158,7 @@ import { ADMIN_GAPS, ADMIN_PAGES } from './admin-portal.page';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AdminPortalDataPage implements OnInit {
+  private pendingRequests = 0;
   private readonly route = inject(ActivatedRoute);
   private readonly api = inject(PortalApiService);
   private readonly fb = inject(FormBuilder);
@@ -190,6 +191,17 @@ export class AdminPortalDataPage implements OnInit {
     maxGroupSize: [10, [Validators.required, Validators.min(1), Validators.max(100)]],
   });
 
+  private trackRequest<T>(request: Observable<T>): Observable<T> {
+    this.pendingRequests += 1;
+    this.loading.set(true);
+    return request.pipe(
+      finalize(() => {
+        this.pendingRequests = Math.max(0, this.pendingRequests - 1);
+        this.loading.set(this.pendingRequests > 0);
+      }),
+    );
+  }
+
   protected get locale(): 'en' | 'km' { return this.i18n.locale(); }
   protected get isKhmer(): boolean { return this.locale === 'km'; }
   protected get pendingPayments(): number {
@@ -214,10 +226,9 @@ export class AdminPortalDataPage implements OnInit {
 
   protected loadBookings(): void {
     this.loading.set(true);
-    this.api.getAdminBookings().subscribe({
+    this.trackRequest(this.api.getAdminBookings()).subscribe({
       next: (rows) => this.bookings.set(rows),
       error: () => {
-        this.loading.set(false);
         this.error.set(this.isKhmer ? 'មិនអាចផ្ទុកសំណើកក់បានទេ។' : 'Unable to load booking requests.');
       },
       complete: () => this.loading.set(false),
@@ -227,11 +238,11 @@ export class AdminPortalDataPage implements OnInit {
   protected reviewPayment(booking: ExistingBookingRequestDto, approved: boolean): void {
     this.loading.set(true);
     this.error.set('');
-    this.api.reviewPayment({
+    this.trackRequest(this.api.reviewPayment({
       p_booking_id: booking.id,
       p_approved: approved,
       p_note: this.reviewNote(),
-    }).subscribe({
+    })).subscribe({
       next: () => {
         this.success.set(approved ? (this.isKhmer ? 'បានអនុម័តការទូទាត់។' : 'Payment approved.') : (this.isKhmer ? 'បានបដិសេធការទូទាត់។' : 'Payment rejected.'));
         this.loadBookings();
@@ -245,7 +256,7 @@ export class AdminPortalDataPage implements OnInit {
 
   protected loadDestinations(): void {
     this.loading.set(true);
-    this.api.getAdminDestinations().subscribe({
+    this.trackRequest(this.api.getAdminDestinations()).subscribe({
       next: (rows) => this.destinations.set(rows),
       error: () => {
         this.loading.set(false);
@@ -257,10 +268,10 @@ export class AdminPortalDataPage implements OnInit {
 
   protected loadCatalogForTrips(): void {
     this.loading.set(true);
-    forkJoin({
+    this.trackRequest(forkJoin({
       destinations: this.api.getAdminDestinations(),
       trips: this.api.getAdminTrips(),
-    }).subscribe({
+    })).subscribe({
       next: ({ destinations, trips }) => {
         this.destinations.set(destinations);
         this.trips.set(trips);
@@ -382,7 +393,7 @@ export class AdminPortalDataPage implements OnInit {
     this.loading.set(true);
     this.error.set('');
     this.success.set('');
-    request.subscribe({
+    this.trackRequest(request).subscribe({
       next: () => {
         this.success.set(message);
         reload();
