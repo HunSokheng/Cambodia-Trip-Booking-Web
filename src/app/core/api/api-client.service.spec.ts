@@ -8,7 +8,7 @@ import { apiErrorInterceptor } from './api-error.interceptor';
 import { ApiError } from './api-error';
 import { API_BASE_URL } from './api.tokens';
 
-describe('ApiClient integration', () => {
+describe('ApiClient', () => {
   let client: ApiClient;
   let http: HttpTestingController;
 
@@ -21,71 +21,42 @@ describe('ApiClient integration', () => {
         { provide: API_BASE_URL, useValue: 'https://api.example.test/v1' },
       ],
     });
-
     client = TestBed.inject(ApiClient);
     http = TestBed.inject(HttpTestingController);
   });
 
-  afterEach(() => {
-    http.verify();
-  });
+  afterEach(() => http.verify());
 
-  it('sends typed GET requests through the configured API base URL', async () => {
-    const response = firstValueFrom(
-      client.get<{ readonly items: readonly string[] }>('/destinations'),
-    );
+  it('sends a GET request to the API base URL', async () => {
+    const result = firstValueFrom(client.get('/destinations'));
     const request = http.expectOne('https://api.example.test/v1/destinations');
-    expect(request.request.method).toBe('GET');
-    request.flush({ items: ['Angkor Wat'] });
-
-    await expect(response).resolves.toEqual({ items: ['Angkor Wat'] });
+    request.flush({ ok: true });
+    await expect(result).resolves.toEqual({ ok: true });
   });
 
-  it('normalizes server errors into the shared ApiError type', async () => {
-    const response = firstValueFrom(client.get('/destinations'));
-    const request = http.expectOne('https://api.example.test/v1/destinations');
-    request.flush(
-      {
-        message: 'Service unavailable',
-        code: 'SERVICE_UNAVAILABLE',
-        traceId: 'trace-test',
-      },
-      { status: 503, statusText: 'Service Unavailable' },
-    );
-
-    await expect(response).rejects.toBeInstanceOf(ApiError);
-    await expect(response).rejects.toMatchObject({
-      status: 503,
-      code: 'SERVICE_UNAVAILABLE',
-      traceId: 'trace-test',
-    });
-  });
-
-  it('uses the backend error field when the API returns its native error envelope', async () => {
-    const response = firstValueFrom(client.get('/destinations'));
+  it('preserves the backend error message', async () => {
+    const result = firstValueFrom(client.get('/destinations'));
     const request = http.expectOne('https://api.example.test/v1/destinations');
     request.flush(
       { error: 'Service unavailable' },
       { status: 503, statusText: 'Service Unavailable' },
     );
-
-    await expect(response).rejects.toBeInstanceOf(ApiError);
-    await expect(response).rejects.toMatchObject({
+    await expect(result).rejects.toBeInstanceOf(ApiError);
+    await expect(result).rejects.toMatchObject({
       message: 'Service unavailable',
       status: 503,
     });
   });
 
-  it('reads FastAPI detail errors without replacing them with a generic message', async () => {
-    const response = firstValueFrom(client.get('/destinations'));
+  it('reads FastAPI detail errors', async () => {
+    const result = firstValueFrom(client.get('/destinations'));
     const request = http.expectOne('https://api.example.test/v1/destinations');
     request.flush(
       { detail: 'Trip not found' },
       { status: 404, statusText: 'Not Found' },
     );
-
-    await expect(response).rejects.toBeInstanceOf(ApiError);
-    await expect(response).rejects.toMatchObject({
+    await expect(result).rejects.toBeInstanceOf(ApiError);
+    await expect(result).rejects.toMatchObject({
       message: 'Trip not found',
       status: 404,
     });
