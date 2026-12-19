@@ -1,4 +1,4 @@
-name: Staging Authentication E2E
+name: Staging Browser Validation
 
 on:
   workflow_dispatch:
@@ -7,8 +7,8 @@ on:
       - feature/staging-api-integration
     paths:
       - '.github/workflows/staging-auth-e2e.yml'
-      - 'e2e/staging-auth.spec.ts'
-      - 'playwright.staging.config.ts'
+      - 'e2e/staging-*.spec.ts'
+      - 'playwright.staging-*.config.ts'
       - 'src/**'
       - 'angular.json'
       - 'package.json'
@@ -18,14 +18,57 @@ permissions:
   contents: read
 
 concurrency:
-  group: staging-auth-e2e-${{ github.ref }}
-  cancel-in-progress: true
+  group: staging-browser-validation-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  staging-auth:
-    name: Verify real Staging authentication and role access
+  staging-smoke:
+    name: Build and verify public Staging pages
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      STAGING_BASE_URL: https://cambodia-trip-booking-staging-web.onrender.com
+      STAGING_ADMIN_EMAIL: ${{ secrets.STAGING_ADMIN_EMAIL }}
+      STAGING_ADMIN_PASSWORD: ${{ secrets.STAGING_ADMIN_PASSWORD }}
+      STAGING_CUSTOMER_EMAIL: ${{ secrets.STAGING_CUSTOMER_EMAIL }}
+      STAGING_CUSTOMER_PASSWORD: ${{ secrets.STAGING_CUSTOMER_PASSWORD }}
+    outputs:
+      auth_ready: ${{ steps.auth_secrets.outputs.ready }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.15.0'
+          cache: npm
+      - name: Check whether authenticated tests are configured
+        id: auth_secrets
+        shell: bash
+        run: |
+          ready=true
+          for name in STAGING_ADMIN_EMAIL STAGING_ADMIN_PASSWORD STAGING_CUSTOMER_EMAIL STAGING_CUSTOMER_PASSWORD; do
+            if [[ -z "${!name}" ]]; then
+              echo "::notice title=Authenticated tests not configured::Repository secret $name is missing or empty."
+              ready=false
+            fi
+          done
+          echo "ready=$ready" >> "$GITHUB_OUTPUT"
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build Staging configuration
+        run: npm run build:staging
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run public Staging browser smoke tests
+        run: npx playwright test --config=playwright.staging-smoke.config.ts
+
+  staging-auth:
+    name: Verify Staging sign-in and role authorization
+    needs: staging-smoke
+    if: needs.staging-smoke.outputs.auth_ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     env:
       STAGING_BASE_URL: https://cambodia-trip-booking-staging-web.onrender.com
       STAGING_ADMIN_EMAIL: ${{ secrets.STAGING_ADMIN_EMAIL }}
@@ -40,24 +83,8 @@ jobs:
         with:
           node-version: '26.15.0'
           cache: npm
-      - name: Validate required staging secrets without printing values
-        shell: bash
-        run: |
-          missing=0
-          for name in STAGING_ADMIN_EMAIL STAGING_ADMIN_PASSWORD STAGING_CUSTOMER_EMAIL STAGING_CUSTOMER_PASSWORD; do
-            if [[ -z "${!name}" ]]; then
-              echo "::error title=Missing GitHub Actions secret::Repository secret $name is missing or empty."
-              missing=1
-            fi
-          done
-          if [[ "$missing" -ne 0 ]]; then
-            echo "Add the four repository secrets in Settings > Secrets and variables > Actions."
-            exit 1
-          fi
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
-      - name: Build Staging configuration
-        run: npm run build:staging
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Run authenticated Staging browser tests
