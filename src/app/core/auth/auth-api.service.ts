@@ -1,39 +1,87 @@
 import { inject, Injectable } from '@angular/core';
-import { catchError, finalize, forkJoin, map, of, switchMap, throwError } from 'rxjs';
+import {
+  catchError,
+  finalize,
+  forkJoin,
+  map,
+  of,
+  switchMap,
+  throwError,
+} from 'rxjs';
 import type { Observable } from 'rxjs';
 import { ApiClient } from '../api/api-client.service';
 import { ApiError } from '../api/api-error';
-import type { ExistingAuthTokensDto, ExistingLoginRequest, ExistingProfileDto, ExistingRegisterRequest, ExistingRegistrationPendingDto } from '../api/existing-backend.contracts';
+import type {
+  ExistingAuthTokensDto,
+  ExistingLoginRequest,
+  ExistingProfileDto,
+  ExistingRegisterRequest,
+  ExistingRegistrationPendingDto,
+} from '../api/existing-backend.contracts';
 import type { AppRole, AuthSession } from './auth.models';
 import { AuthSessionStore } from './auth-session.store';
 
-interface JwtClaims { readonly sub?: unknown; readonly exp?: unknown; readonly email?: unknown; readonly user_metadata?: unknown; }
-const BACKEND_ROLE_MAP: Readonly<Record<string, AppRole>> = { traveller: 'customer', admin: 'admin', owner: 'super_admin' };
-function isRecord(value: unknown): value is Record<string, unknown> { return typeof value === 'object' && value !== null && !Array.isArray(value); }
+interface JwtClaims {
+  readonly sub?: unknown;
+  readonly exp?: unknown;
+  readonly email?: unknown;
+  readonly user_metadata?: unknown;
+}
+
+const BACKEND_ROLE_MAP: Readonly<Record<string, AppRole>> = {
+  traveller: 'customer',
+  admin: 'admin',
+  owner: 'super_admin',
+};
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
 function readClaims(token: string): JwtClaims | null {
   const payload = token.split('.')[1];
-  if (!payload) return null;
+  if (!payload) {
+    return null;
+  }
+
   try {
     const base64 = payload.replace(/-/g, '+').replace(/_/g, '/');
-    const binary = atob(base64.padEnd(Math.ceil(base64.length / 4) * 4, '='));
+    const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, '=');
+    const binary = atob(padded);
     const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
     const value: unknown = JSON.parse(new TextDecoder().decode(bytes));
-    return isRecord(value) ? value as JwtClaims : null;
-  } catch { return null; }
+    return isRecord(value) ? (value as JwtClaims) : null;
+  } catch {
+    return null;
+  }
 }
+
 function readBackendRole(value: unknown): string {
-  if (typeof value === 'string') return value;
-  if (Array.isArray(value) && typeof value[0] === 'string') return value[0];
+  if (typeof value === 'string') {
+    return value;
+  }
+
+  if (Array.isArray(value) && typeof value[0] === 'string') {
+    return value[0];
+  }
+
   return '';
 }
+
 function readProfile(value: unknown): ExistingProfileDto | null {
   const candidate = Array.isArray(value) ? value[0] : value;
-  if (!isRecord(candidate)) return null;
+  if (!isRecord(candidate)) {
+    return null;
+  }
+
   return {
-    display_name: typeof candidate['display_name'] === 'string' ? candidate['display_name'] : '',
+    display_name:
+      typeof candidate['display_name'] === 'string' ? candidate['display_name'] : '',
     phone: typeof candidate['phone'] === 'string' ? candidate['phone'] : '',
-    contact_email: typeof candidate['contact_email'] === 'string' ? candidate['contact_email'] : '',
-    home_country: typeof candidate['home_country'] === 'string' ? candidate['home_country'] : '',
+    contact_email:
+      typeof candidate['contact_email'] === 'string' ? candidate['contact_email'] : '',
+    home_country:
+      typeof candidate['home_country'] === 'string' ? candidate['home_country'] : '',
   };
 }
 
@@ -43,30 +91,61 @@ export class AuthApiService {
   private readonly sessions = inject(AuthSessionStore);
 
   signIn(email: string, password: string): Observable<void> {
-    const request: ExistingLoginRequest = { email: email.trim(), password };
-    return this.api.post<ExistingAuthTokensDto, ExistingLoginRequest>('/v1/login', request)
+    const request: ExistingLoginRequest = {
+      email: email.trim(),
+      password,
+    };
+
+    return this.api
+      .post<ExistingAuthTokensDto, ExistingLoginRequest>('/v1/login', request)
       .pipe(switchMap((tokens) => this.establishSession(tokens, request.email)));
   }
 
   register(fullName: string, email: string, password: string): Observable<boolean> {
-    const request: ExistingRegisterRequest = { fullName: fullName.trim(), email: email.trim(), password };
-    return this.api.post<ExistingAuthTokensDto | ExistingRegistrationPendingDto, ExistingRegisterRequest>('/v1/register', request)
-      .pipe(switchMap((response) => {
-        if ('requires_email_confirmation' in response && response.requires_email_confirmation) return of(true);
-        return this.establishSession(response as ExistingAuthTokensDto, request.email).pipe(map(() => false));
-      }));
+    const request: ExistingRegisterRequest = {
+      fullName: fullName.trim(),
+      email: email.trim(),
+      password,
+    };
+
+    return this.api
+      .post<
+        ExistingAuthTokensDto | ExistingRegistrationPendingDto,
+        ExistingRegisterRequest
+      >('/v1/register', request)
+      .pipe(
+        switchMap((response) => {
+          if (
+            'requires_email_confirmation' in response &&
+            response.requires_email_confirmation
+          ) {
+            return of(true);
+          }
+
+          return this.establishSession(response as ExistingAuthTokensDto, request.email).pipe(
+            map(() => false),
+          );
+        }),
+      );
   }
 
   requestPasswordRecovery(email: string): Observable<void> {
-    return this.api.post<unknown, { readonly email: string }>('/v1/password/recovery', { email: email.trim() }).pipe(map(() => undefined));
+    return this.api
+      .post<unknown, { readonly email: string }>('/v1/password/recovery', {
+        email: email.trim(),
+      })
+      .pipe(map(() => undefined));
   }
 
   completePasswordReset(accessToken: string, password: string): Observable<void> {
     this.sessions.setAccessToken(accessToken);
-    return this.api.post<unknown, { readonly password: string }>('/v1/password/update', { password }).pipe(
-      map(() => undefined),
-      finalize(() => this.sessions.clearSession()),
-    );
+
+    return this.api
+      .post<unknown, { readonly password: string }>('/v1/password/update', { password })
+      .pipe(
+        map(() => undefined),
+        finalize(() => this.sessions.clearSession()),
+      );
   }
 
   signOut(): Observable<void> {
@@ -76,30 +155,66 @@ export class AuthApiService {
     );
   }
 
-  private establishSession(tokens: ExistingAuthTokensDto, fallbackEmail: string): Observable<void> {
+  private establishSession(
+    tokens: ExistingAuthTokensDto,
+    fallbackEmail: string,
+  ): Observable<void> {
     const claims = readClaims(tokens.access_token);
     const expiresAt = typeof claims?.exp === 'number' ? claims.exp * 1000 : 0;
-    if (!claims || typeof claims.sub !== 'string' || !Number.isFinite(expiresAt) || expiresAt <= Date.now()) {
+
+    if (
+      !claims ||
+      typeof claims.sub !== 'string' ||
+      !Number.isFinite(expiresAt) ||
+      expiresAt <= Date.now()
+    ) {
       this.sessions.clearSession();
-      return throwError(() => new ApiError('The identity provider returned an invalid or expired session.', 502, 'AUTH_SESSION_INVALID'));
+      return throwError(
+        () =>
+          new ApiError(
+            'The identity provider returned an invalid or expired session.',
+            502,
+            'AUTH_SESSION_INVALID',
+          ),
+      );
     }
+
     this.sessions.setAccessToken(tokens.access_token);
+
     return forkJoin({
       role: this.api.get<unknown>('/v1/me/role'),
       profile: this.api.get<unknown>('/v1/profile'),
     }).pipe(
       map(({ role, profile }) => {
         const appRole = BACKEND_ROLE_MAP[readBackendRole(role)];
-        if (!appRole) throw new ApiError('This account does not have a supported application role.', 403, 'AUTH_ROLE_UNSUPPORTED');
+        if (!appRole) {
+          throw new ApiError(
+            'This account does not have a supported application role.',
+            403,
+            'AUTH_ROLE_UNSUPPORTED',
+          );
+        }
+
         const profileDto = readProfile(profile);
         const metadata = isRecord(claims.user_metadata) ? claims.user_metadata : {};
-        const email = (typeof claims.email === 'string' && claims.email) || profileDto?.contact_email || fallbackEmail;
-        const displayName = profileDto?.display_name ||
-          (typeof metadata['full_name'] === 'string' ? metadata['full_name'] : '') || email;
+        const email =
+          (typeof claims.email === 'string' && claims.email) ||
+          profileDto?.contact_email ||
+          fallbackEmail;
+        const displayName =
+          profileDto?.display_name ||
+          (typeof metadata['full_name'] === 'string' ? metadata['full_name'] : '') ||
+          email;
         const session: AuthSession = {
-          user: { id: claims.sub as string, email, displayName, roles: [appRole] },
+          user: {
+            id: claims.sub as string,
+            email,
+            displayName,
+            roles: [appRole],
+          },
           expiresAt,
         };
+
         this.sessions.establishSession(session, tokens.access_token);
       }),
       catchError((error: unknown) => {

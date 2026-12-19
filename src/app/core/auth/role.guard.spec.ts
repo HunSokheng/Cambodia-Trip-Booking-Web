@@ -24,6 +24,7 @@ describe('roleGuard', () => {
 
   it('allows an authenticated user with an allowed role', () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    // prettier-ignore
     TestBed.inject(AuthSessionStore).establishSession({
       user: {
         id: 'customer-1',
@@ -46,6 +47,7 @@ describe('roleGuard', () => {
 
   it('redirects authenticated users without an allowed role to the forbidden page', () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    // prettier-ignore
     TestBed.inject(AuthSessionStore).establishSession({
       user: {
         id: 'customer-2',
@@ -69,6 +71,7 @@ describe('roleGuard', () => {
 
   it('fails closed when a protected route has no role metadata', () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    // prettier-ignore
     TestBed.inject(AuthSessionStore).establishSession({
       user: {
         id: 'customer-3',
@@ -92,6 +95,7 @@ describe('roleGuard', () => {
 
   it('fails closed when a protected route declares an empty role list', () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    // prettier-ignore
     TestBed.inject(AuthSessionStore).establishSession({
       user: {
         id: 'customer-4',

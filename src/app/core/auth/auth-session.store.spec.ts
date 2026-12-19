@@ -5,6 +5,7 @@ import { AuthSessionStore } from './auth-session.store';
 describe('AuthSessionStore', () => {
   it('accepts an unexpired session and its authorized roles', () => {
     const store = TestBed.inject(AuthSessionStore);
+    // prettier-ignore
     store.establishSession({
       user: {
         id: 'user-1',
@@ -23,6 +24,7 @@ describe('AuthSessionStore', () => {
 
   it('rejects expired sessions for both validity and authentication checks', () => {
     const store = TestBed.inject(AuthSessionStore);
+    // prettier-ignore
     store.establishSession({
       user: {
         id: 'user-2',
@@ -39,6 +41,7 @@ describe('AuthSessionStore', () => {
 
   it('clears session state on sign out', () => {
     const store = TestBed.inject(AuthSessionStore);
+    // prettier-ignore
     store.establishSession({
       user: {
         id: 'user-3',

@@ -5,6 +5,7 @@ import { ApiError } from '../../core/api/api-error';
 import { AuthApiService } from '../../core/auth/auth-api.service';
 import { LocalizationService } from '../../core/i18n/localization.service';
 
+// prettier-ignore
 @Component({
   selector: 'ctb-sign-in-page',
   imports: [RouterLink, ReactiveFormsModule],
