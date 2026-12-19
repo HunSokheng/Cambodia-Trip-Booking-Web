@@ -23,6 +23,10 @@ jobs:
         with:
           node-version: '26.15.0'
           cache: npm
+      - name: Pin npm package manager
+        run: |
+          npm install --global npm@11.21.3
+          test "$(npm --version)" = "11.21.3"
       - name: Clean dependency installation
         run: npm ci --no-audit --no-fund
       - name: Type check
