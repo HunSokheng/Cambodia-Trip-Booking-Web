@@ -74,14 +74,14 @@ export class BreadcrumbsComponent {
     <article class="card">
       <a class="card-link" [routerLink]="['/destinations', destination.slug]">
         <div class="media">
-          <img
-            [src]="destination.imageUrl"
-            [alt]="i18n.locale() === 'km' ? destination.nameKm : destination.name"
-            loading="lazy"
-            (error)="imageFailed = true"
-            [hidden]="imageFailed"
-          />
-          @if (imageFailed) {
+          @if (destination.imageUrl && !imageFailed) {
+            <img
+              [src]="destination.imageUrl"
+              [alt]="i18n.locale() === 'km' ? destination.nameKm : destination.name"
+              loading="lazy"
+              (error)="imageFailed = true"
+            />
+          } @else {
             <div class="image-fallback" aria-hidden="true">
               {{ i18n.t('imageFallbackDestination') }}
             </div>
@@ -187,14 +187,14 @@ export class DestinationCardComponent {
     <article class="card">
       <a class="card-link" [routerLink]="['/trips', trip.slug]">
         <div class="media">
-          <img
-            [src]="trip.imageUrl"
-            [alt]="i18n.locale() === 'km' ? trip.titleKm : trip.title"
-            loading="lazy"
-            (error)="imageFailed = true"
-            [hidden]="imageFailed"
-          />
-          @if (imageFailed) {
+          @if (trip.imageUrl && !imageFailed) {
+            <img
+              [src]="trip.imageUrl"
+              [alt]="i18n.locale() === 'km' ? trip.titleKm : trip.title"
+              loading="lazy"
+              (error)="imageFailed = true"
+            />
+          } @else {
             <div class="image-fallback" aria-hidden="true">{{ i18n.t('imageFallbackTrip') }}</div>
           }
         </div>
