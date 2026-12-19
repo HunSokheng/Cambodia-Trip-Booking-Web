@@ -7,7 +7,7 @@ type LocalizedText = { en: string; km: string };
 const t = (en: string, km: string): LocalizedText => ({ en, km });
 
 export const ADMIN_NAV = [
-  { path: '/admin', exact: true, key: 'dashboard', label: t('Dashboard', 'ផ្ទាំងគ្រប់គ្រង') },
+  { path: '/admin', key: 'dashboard', label: t('Dashboard', 'ផ្ទាំងគ្រប់គ្រង') },
   { path: '/admin/destinations', key: 'destinations', label: t('Destinations', 'គោលដៅទេសចរណ៍') },
   { path: '/admin/packages', key: 'packages', label: t('Tour packages', 'កញ្ចប់ដំណើរកម្សាន្ត') },
   { path: '/admin/schedules', key: 'schedules', label: t('Trip schedules', 'កាលវិភាគដំណើរកម្សាន្ត') },
@@ -120,7 +120,7 @@ const ADMIN_GAPS: Record<string, LocalizedText> = {
           @for (item of navigation; track item.path) {
             <a
               [routerLink]="item.path"
-              [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+              [routerLinkActiveOptions]="{ exact: item.path === '/admin' }"
               routerLinkActive="active"
             >
               {{ label(item.label) }}

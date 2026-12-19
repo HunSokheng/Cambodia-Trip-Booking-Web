@@ -7,7 +7,7 @@ type LocalizedText = { en: string; km: string };
 const t = (en: string, km: string): LocalizedText => ({ en, km });
 
 export const CUSTOMER_NAV = [
-  { path: '/account', exact: true, label: t('Overview', 'ទិដ្ឋភាពទូទៅ') },
+  { path: '/account', label: t('Overview', 'ទិដ្ឋភាពទូទៅ') },
   { path: '/account/profile', label: t('My profile', 'ប្រវត្តិរូបរបស់ខ្ញុំ') },
   { path: '/account/saved', label: t('Saved trips', 'ដំណើរកម្សាន្តដែលបានរក្សាទុក') },
   { path: '/account/bookings', label: t('Booking history', 'ប្រវត្តិការកក់') },
@@ -42,7 +42,7 @@ export const CUSTOMER_PAGES: Record<string, LocalizedText> = {
           @for (item of navigation; track item.path) {
             <a
               [routerLink]="item.path"
-              [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+              [routerLinkActiveOptions]="{ exact: item.path === '/account' }"
               routerLinkActive="active"
             >
               {{ label(item.label) }}
