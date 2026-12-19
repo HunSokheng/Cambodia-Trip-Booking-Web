@@ -85,7 +85,6 @@ describe('ApiClient integration', () => {
   });
 });
 
-
 describe('ApiClient missing configuration', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
