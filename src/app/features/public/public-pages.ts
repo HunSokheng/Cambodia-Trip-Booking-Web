@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, Input, computed, inject, signal } f
 import type { OnDestroy, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LocalizationService } from '../../core/i18n/localization.service';
+import { API_BASE_URL } from '../../core/api/api.tokens';
 import { environment } from '../../../environments/environment';
 import { ExistingCatalogFacade } from '../../core/api/existing-catalog.facade';
 import type { CatalogDestination, CatalogTrip } from '../../core/api/existing-catalog.mapper';
@@ -30,6 +31,7 @@ type ContentPageKey = 'about' | 'contact' | 'faq' | 'terms' | 'privacy';
     EmptyStateComponent,
     PaginationComponent,
     StatusBadgeComponent,
+    LoadingSkeletonComponent,
   ],
   template: `
     <section class="public-page">
@@ -44,8 +46,6 @@ type ContentPageKey = 'about' | 'contact' | 'faq' | 'terms' | 'privacy';
         <div class="preview-banner">
           <ctb-status-badge [label]="i18n.t('previewLabel')" />{{ i18n.t('previewNotice') }}
         </div>
-      } @else {
-        <div class="preview-banner">{{ i18n.t('catalogUnavailable') }}</div>
       }
 
       <div class="catalog-controls">
@@ -80,19 +80,33 @@ type ContentPageKey = 'about' | 'contact' | 'faq' | 'terms' | 'privacy';
           <h2>{{ i18n.t('navDestinations') }}</h2>
           <span>{{ i18n.digits(filteredDestinations().length) }}</span>
         </div>
-        @if (visibleDestinations().length > 0) {
+        @if (!isFixture && catalog.destinations().status === 'loading') {
+          <ctb-loading-skeleton />
+        } @else if (!isFixture && catalog.destinations().status === 'error') {
+          <div class="catalog-error" role="alert">
+            <p>{{ i18n.t('catalogLoadError') }}</p>
+            <button type="button" (click)="catalog.retryDestinations()">
+              {{ i18n.t('catalogRetry') }}
+            </button>
+          </div>
+        } @else if (visibleDestinations().length > 0) {
           <div class="card-grid">
             @for (destination of visibleDestinations(); track destination.slug) {
               <ctb-destination-card [destination]="destination" />
             }
           </div>
+        } @else if (!isFixture && catalog.destinations().status === 'empty') {
+          <ctb-empty-state
+            [title]="i18n.t('catalogEmptyTitle')"
+            [body]="i18n.t('catalogEmptyBody')"
+          />
         } @else if (
           catalogType === 'destinations' ||
           (catalogType === 'all' && isFixture && visibleTrips().length === 0)
         ) {
           <ctb-empty-state
-            [title]="isFixture ? i18n.t('noResultsTitle') : i18n.t('pageUnavailable')"
-            [body]="isFixture ? i18n.t('noResultsBody') : i18n.t('catalogUnavailable')"
+            [title]="i18n.t('noResultsTitle')"
+            [body]="i18n.t('noResultsBody')"
           />
         }
       }
@@ -102,19 +116,33 @@ type ContentPageKey = 'about' | 'contact' | 'faq' | 'terms' | 'privacy';
           <h2>{{ i18n.t('navPackages') }}</h2>
           <span>{{ i18n.digits(filteredTrips().length) }}</span>
         </div>
-        @if (visibleTrips().length > 0) {
+        @if (!isFixture && catalog.trips().status === 'loading') {
+          <ctb-loading-skeleton />
+        } @else if (!isFixture && catalog.trips().status === 'error') {
+          <div class="catalog-error" role="alert">
+            <p>{{ i18n.t('catalogLoadError') }}</p>
+            <button type="button" (click)="catalog.retryTrips()">
+              {{ i18n.t('catalogRetry') }}
+            </button>
+          </div>
+        } @else if (visibleTrips().length > 0) {
           <div class="card-grid">
             @for (trip of visibleTrips(); track trip.slug) {
               <ctb-trip-card [trip]="trip" />
             }
           </div>
+        } @else if (!isFixture && catalog.trips().status === 'empty') {
+          <ctb-empty-state
+            [title]="i18n.t('catalogEmptyTitle')"
+            [body]="i18n.t('catalogEmptyBody')"
+          />
         } @else if (
           catalogType === 'packages' ||
           (catalogType === 'all' && isFixture && visibleDestinations().length === 0)
         ) {
           <ctb-empty-state
-            [title]="isFixture ? i18n.t('noResultsTitle') : i18n.t('pageUnavailable')"
-            [body]="isFixture ? i18n.t('noResultsBody') : i18n.t('catalogUnavailable')"
+            [title]="i18n.t('noResultsTitle')"
+            [body]="i18n.t('noResultsBody')"
           />
         }
       }
@@ -159,6 +187,31 @@ type ContentPageKey = 'about' | 'contact' | 'faq' | 'terms' | 'privacy';
         color: var(--color-muted);
         font-size: 10px;
         line-height: 1.7;
+      }
+      .catalog-error {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin: 20px 0;
+        padding: 16px;
+        border: 1px solid var(--color-danger-border);
+        background: var(--color-danger-bg);
+        color: var(--color-danger);
+        font-size: 11px;
+        line-height: 1.7;
+      }
+      .catalog-error p {
+        margin: 0;
+      }
+      .catalog-error button {
+        min-height: 38px;
+        padding: 0 12px;
+        border: 1px solid var(--color-danger-border);
+        background: transparent;
+        color: var(--color-danger);
+        font: inherit;
+        cursor: pointer;
       }
       .catalog-controls {
         display: flex;
@@ -255,7 +308,8 @@ export class PublicCatalogPage implements OnInit, OnDestroy {
 
   protected readonly i18n = inject(LocalizationService);
   protected readonly catalog = inject(ExistingCatalogFacade);
-  protected readonly isFixture = environment.developmentFixtures;
+  protected readonly apiConfigured = inject(API_BASE_URL).trim().length > 0;
+  protected readonly isFixture = environment.developmentFixtures && !this.apiConfigured;
   protected readonly searchQuery = signal('');
   protected readonly category = signal('all');
   protected readonly page = signal(1);
@@ -275,14 +329,14 @@ export class PublicCatalogPage implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     if (this.q) this.searchQuery.set(this.q);
-    if (!this.isFixture) {
+    if (!this.isFixture && this.apiConfigured) {
       if (this.showDestinations()) this.catalog.loadDestinations();
       if (this.showTrips()) this.catalog.loadTrips();
     }
   }
 
   ngOnDestroy(): void {
-    if (!this.isFixture) {
+    if (!this.isFixture && this.apiConfigured) {
       this.catalog.cancelDestinations();
       this.catalog.cancelTrips();
     }
