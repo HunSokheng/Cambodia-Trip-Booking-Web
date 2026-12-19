@@ -7,6 +7,7 @@ import { ApiClient } from './api-client.service';
 import { API_BASE_URL } from './api.tokens';
 import { PortalApiService } from './portal-api.service';
 
+// prettier-ignore
 describe('PortalApiService', () => {
   let api: PortalApiService;
   let http: HttpTestingController;

@@ -11,6 +11,7 @@ import type {
   ExistingTripDto,
 } from './existing-backend.contracts';
 
+// prettier-ignore
 export interface TravellerProfileInput {
   readonly p_name: string;
   readonly p_phone: string;
@@ -18,6 +19,7 @@ export interface TravellerProfileInput {
   readonly p_country: string;
 }
 
+// prettier-ignore
 export interface BookingRequestInput {
   readonly p_trip: string;
   readonly p_date: string;
@@ -29,14 +31,17 @@ export interface BookingRequestInput {
   readonly p_notes: string;
 }
 
+// prettier-ignore
 export type DestinationCreateInput = Pick<
   ExistingDestinationDto,
   'id' | 'name' | 'province' | 'category'
 > &
   Partial<Omit<ExistingDestinationDto, 'id' | 'name' | 'province' | 'category'>>;
 
+// prettier-ignore
 export type DestinationUpdateInput = Partial<Omit<ExistingDestinationDto, 'id'>>;
 
+// prettier-ignore
 export type TripCreateInput = Pick<
   ExistingTripDto,
   'id' | 'destination_id' | 'title' | 'price_per_person' | 'duration_days' | 'max_group_size'
@@ -48,8 +53,10 @@ export type TripCreateInput = Pick<
     >
   >;
 
+// prettier-ignore
 export type TripUpdateInput = Partial<Omit<ExistingTripDto, 'id'>>;
 
+// prettier-ignore
 @Injectable({ providedIn: 'root' })
 export class PortalApiService {
   private readonly api = inject(ApiClient);
