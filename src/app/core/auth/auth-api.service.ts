@@ -30,11 +30,15 @@ interface JwtClaims {
 }
 
 // prettier-ignore
-// Only map backend roles whose product-role equivalence is explicitly verified.
-// Keep traveller and owner unsupported until the backend contract and owner approval
-// explicitly authorize their mappings to Customer and Super Admin.
-const BACKEND_ROLE_MAP: Readonly<Record<string, AppRole>> = {
-  admin: 'admin',
+// Owner-approved compatibility mapping for the four product roles.
+// This normalizes the backend's legacy names; server-side RLS remains authoritative.
+const BACKEND_ROLE_MAP: Readonly<Record<string, readonly AppRole[]>> = {
+  traveller: ['customer'],
+  customer: ['customer'],
+  operator: ['operator'],
+  admin: ['admin'],
+  owner: ['super_admin', 'admin'],
+  super_admin: ['super_admin', 'admin'],
 };
 
 // prettier-ignore
@@ -234,8 +238,8 @@ export class AuthApiService {
       profile: this.api.get<unknown>('/v1/profile'),
     }).pipe(
       map(({ role, profile }) => {
-        const appRole = BACKEND_ROLE_MAP[readBackendRole(role)];
-        if (!appRole) {
+        const appRoles = BACKEND_ROLE_MAP[readBackendRole(role)];
+        if (!appRoles) {
           throw new ApiError(
             'This account does not have a supported application role.',
             403,
@@ -258,7 +262,7 @@ export class AuthApiService {
             id: claims.sub as string,
             email,
             displayName,
-            roles: [appRole],
+            roles: appRoles,
           },
           expiresAt,
         };
