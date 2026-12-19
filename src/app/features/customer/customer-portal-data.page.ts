@@ -60,7 +60,7 @@ import { CUSTOMER_PAGES } from './customer-portal.page';
             <input id="payment-reference" formControlName="reference" maxlength="120" />
             <div class="actions">
               <button type="submit" [disabled]="loading() || paymentForm.invalid">{{ isKhmer ? 'បញ្ជូនលេខយោង' : 'Submit reference' }}</button>
-              <button type="button" class="secondary" (click)="selectedPaymentBookingId.set(null)">{{ isKhmer ? 'បោះបង់' : 'Cancel' }}</button>
+              <button type="button" class="secondary" [disabled]="loading()" (click)="selectedPaymentBookingId.set(null)">{{ isKhmer ? 'បោះបង់' : 'Cancel' }}</button>
             </div>
           </form>
         }
@@ -77,7 +77,7 @@ import { CUSTOMER_PAGES } from './customer-portal.page';
                 <strong>{{ booking.total_amount_snapshot }} {{ booking.currency }}</strong>
               </div>
               @if (pageKey === 'payments' && (booking.payment_status === 'unpaid' || booking.payment_status === 'rejected') && booking.status === 'requested') {
-                <button type="button" class="secondary" (click)="startPayment(booking.id)">{{ isKhmer ? 'បញ្ជូនលេខយោងទូទាត់' : 'Submit payment reference' }}</button>
+                <button type="button" class="secondary" [disabled]="loading()" (click)="startPayment(booking.id)">{{ isKhmer ? 'បញ្ជូនលេខយោងទូទាត់' : 'Submit payment reference' }}</button>
               }
               @if ((pageKey === 'cancellation' || pageKey === 'bookings' || pageKey === 'bookingDetail') && canCancel(booking)) {
                 <button type="button" class="danger" [disabled]="loading()" (click)="cancelBooking(booking.id)">{{ isKhmer ? 'ស្នើលុបចោលការកក់' : 'Cancel booking' }}</button>
