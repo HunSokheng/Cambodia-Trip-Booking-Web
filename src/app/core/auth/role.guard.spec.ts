@@ -66,4 +66,50 @@ describe('roleGuard', () => {
     expect(result).not.toBe(true);
     expect(TestBed.inject(Router).serializeUrl(result as UrlTree)).toBe('/forbidden');
   });
+
+  it('fails closed when a protected route has no role metadata', () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    TestBed.inject(AuthSessionStore).establishSession({
+      user: {
+        id: 'customer-3',
+        email: 'customer@example.test',
+        displayName: 'Test Customer',
+        roles: ['customer', 'admin', 'super_admin'],
+      },
+      expiresAt: Date.now() + 60_000,
+    });
+
+    const result = TestBed.runInInjectionContext(() =>
+      roleGuard(
+        { data: {} } as unknown as ActivatedRouteSnapshot,
+        { url: '/misconfigured-protected-route' } as RouterStateSnapshot,
+      ),
+    );
+
+    expect(result).not.toBe(true);
+    expect(TestBed.inject(Router).serializeUrl(result as UrlTree)).toBe('/forbidden');
+  });
+
+  it('fails closed when a protected route declares an empty role list', () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    TestBed.inject(AuthSessionStore).establishSession({
+      user: {
+        id: 'customer-4',
+        email: 'customer@example.test',
+        displayName: 'Test Customer',
+        roles: ['customer', 'admin', 'super_admin'],
+      },
+      expiresAt: Date.now() + 60_000,
+    });
+
+    const result = TestBed.runInInjectionContext(() =>
+      roleGuard(
+        { data: { roles: [] } } as unknown as ActivatedRouteSnapshot,
+        { url: '/misconfigured-protected-route' } as RouterStateSnapshot,
+      ),
+    );
+
+    expect(result).not.toBe(true);
+    expect(TestBed.inject(Router).serializeUrl(result as UrlTree)).toBe('/forbidden');
+  });
 });
