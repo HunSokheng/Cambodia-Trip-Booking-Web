@@ -208,7 +208,6 @@ export class CustomerPortalDataPage implements OnInit {
       error: () => {
         this.error.set(this.isKhmer ? 'មិនអាចផ្ទុកព័ត៌មានប្រវត្តិរូបបានទេ។' : 'Unable to load your profile.');
       },
-      complete: () => this.loading.set(false),
     });
   }
 
@@ -218,10 +217,8 @@ export class CustomerPortalDataPage implements OnInit {
     this.trackRequest(this.api.getCustomerBookings()).subscribe({
       next: (rows) => this.bookings.set(rows),
       error: () => {
-        this.loading.set(false);
         this.error.set(this.isKhmer ? 'មិនអាចផ្ទុកប្រវត្តិការកក់បានទេ។' : 'Unable to load your bookings.');
       },
-      complete: () => this.loading.set(false),
     });
   }
 
@@ -245,7 +242,6 @@ export class CustomerPortalDataPage implements OnInit {
         this.loadProfile();
       },
       error: () => {
-        this.loading.set(false);
         this.error.set(this.isKhmer ? 'មិនអាចរក្សាទុកព័ត៌មានបានទេ។' : 'Unable to save your profile.');
       },
     });
@@ -260,7 +256,6 @@ export class CustomerPortalDataPage implements OnInit {
         this.loadBookings();
       },
       error: () => {
-        this.loading.set(false);
         this.error.set(this.isKhmer ? 'មិនអាចលុបចោលការកក់នេះបានទេ។' : 'This booking cannot be cancelled.');
       },
     });
@@ -288,7 +283,6 @@ export class CustomerPortalDataPage implements OnInit {
         this.loadBookings();
       },
       error: () => {
-        this.loading.set(false);
         this.error.set(this.isKhmer ? 'មិនអាចបញ្ជូនលេខយោងបានទេ។' : 'Unable to submit the payment reference.');
       },
     });
