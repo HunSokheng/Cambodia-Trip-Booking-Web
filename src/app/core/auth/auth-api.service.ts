@@ -1,5 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { catchError, finalize, forkJoin, map, Observable, of, switchMap, throwError } from 'rxjs';
+import type { Observable } from 'rxjs';
 import { ApiClient } from '../api/api-client.service';
 import { ApiError } from '../api/api-error';
 import type { ExistingAuthTokensDto, ExistingLoginRequest, ExistingProfileDto, ExistingRegisterRequest, ExistingRegistrationPendingDto } from '../api/existing-backend.contracts';
