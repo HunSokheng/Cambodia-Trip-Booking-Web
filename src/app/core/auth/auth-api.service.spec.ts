@@ -79,11 +79,13 @@ describe('AuthApiService', () => {
   });
 
   it('restores a persisted token and revalidates the role and profile with the backend', async () => {
-    sessions.setAccessToken(jwt({
-      sub: '44444444-4444-4444-8444-444444444444',
-      exp: Math.floor(Date.now() / 1000) + 3600,
-      email: 'restored@example.test',
-    }));
+    sessions.setAccessToken(
+      jwt({
+        sub: '44444444-4444-4444-8444-444444444444',
+        exp: Math.floor(Date.now() / 1000) + 3600,
+        email: 'restored@example.test',
+      }),
+    );
 
     const response = firstValueFrom(api.restoreSession());
     http.expectOne('https://api.example.test/v1/me/role').flush('admin');
