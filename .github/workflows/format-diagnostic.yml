@@ -25,6 +25,9 @@ jobs:
         run: |
           npx prettier --write \
             docs/architecture/angular-existing-backend-integration-proposal.md \
+            docs/quality/phase-2-customer-admin-portal-report.md \
+            docs/quality/phase-2-portal-traceability.md \
+            docs/product/phase-2-implementation-backlog.md \
             docs/architecture/target-architecture.md \
             docs/product/prioritized-backlog.md \
             docs/product/roles-permissions.md \
@@ -33,6 +36,7 @@ jobs:
             e2e/portal-shells.spec.ts \
             src/app/app.routes.ts \
             src/app/core/api/existing-backend.contracts.ts \
+            src/app/core/api/existing-catalog-api.service.ts \
             src/app/core/i18n/localized-title.service.ts \
             src/app/features/admin/admin-portal.page.ts \
             src/app/features/customer/customer-portal.page.ts
@@ -42,6 +46,9 @@ jobs:
           name: temporary-prettier-normalized
           path: |
             docs/architecture/angular-existing-backend-integration-proposal.md
+            docs/quality/phase-2-customer-admin-portal-report.md
+            docs/quality/phase-2-portal-traceability.md
+            docs/product/phase-2-implementation-backlog.md
             docs/architecture/target-architecture.md
             docs/product/prioritized-backlog.md
             docs/product/roles-permissions.md
@@ -50,6 +57,7 @@ jobs:
             e2e/portal-shells.spec.ts
             src/app/app.routes.ts
             src/app/core/api/existing-backend.contracts.ts
+            src/app/core/api/existing-catalog-api.service.ts
             src/app/core/i18n/localized-title.service.ts
             src/app/features/admin/admin-portal.page.ts
             src/app/features/customer/customer-portal.page.ts

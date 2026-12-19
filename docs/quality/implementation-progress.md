@@ -296,35 +296,3 @@ Customer portal and full administration workflows remain blocked or placeholders
 ### Phase 7 — QA and release safeguards
 
 Automated CI evidence is recorded in the RTM. Manual accessibility review, broader browser/device matrix, runtime backend integration tests and production field performance are not executed. Angular Render static site Auto-Deploy is OFF and its Blueprint Auto-Sync is OFF/paused. The existing API and separate Flutter web service have Auto-Deploy enabled; they were not modified because backend/production infrastructure changes are prohibited. No deployment, Blueprint plan, migration or PR merge was performed.
-
-
-## Continuation report — 2026-12-19 (Customer/Admin portal frontend)
-
-**Verified starting commit:** `c9f77bbc2f2fdfb854c9a5af23eaa8239d1cad20` — Angular CI push + PR PASS; Security Scans push + PR PASS. PR #1 remains open, draft and unmerged.
-
-### Public website completion
-
-- Existing destination/package/search/detail routes, responsive public navigation, FAQ and Contact placeholder pages, and Terms/Privacy legal approval placeholders were retained.
-- Added locale-aware browser titles for public, auth, customer and admin routes. Khmer titles follow the persisted locale.
-- Existing production build disables development catalog fixtures; no fixture data is exposed as live booking inventory.
-- Contact delivery and approved legal content remain blocked pending business inputs.
-
-### Customer portal frontend shell
-
-Added lazy-loaded Customer portal routes for dashboard, profile, saved trips, booking history/detail, cancellation requests, payment history, notifications and support. Added registration and password-recovery placeholder routes. Protected account routes use the existing UX role guard. All account data is intentionally empty and every backend-dependent workflow is marked unavailable; no credentials, booking requests, payment references or support tickets are collected or submitted.
-
-### Administration portal frontend shell
-
-Added a responsive, bilingual admin workspace with all 14 requested modules: dashboard, destinations, packages, schedules, availability, bookings, customers, payment verification, refunds, users, roles, reports, audit logs and settings. Pages show explicit integration blockers and empty verified-data states. No CRUD, payment review, refund, role assignment or settings mutation is exposed.
-
-### Backend integration preparation
-
-Added source-verified typed DTO and endpoint contract declarations, plus separate proposals for existing Node API/Supabase integration, role compatibility, and booking/currency/payment rules. The Node API source was inspected read-only. A live HTTP/CORS probe could not complete from this environment because external DNS resolution was unavailable; live response behavior remains NOT EXECUTED. Angular API base URL remains empty in both environments, so no API calls are activated.
-
-### Approval and safety gates
-
-The existing backend uses `traveller`, `owner`, and `admin`; the product roles Customer, Operator, Admin and Super Admin are not yet compatible. The current booking RPC is USD-only, requires whole-unit pricing and applies the existing 5% rounded fee; this behavior remains untouched. No inventory-hold model, refund workflow, automated ABA verification or evidence-upload contract was found. No Flutter, Node API, Supabase, database, Render or production configuration was changed. No migration or deployment was executed.
-
-### QA status for this commit
-
-CI was green on the starting commit. The new portal routes and title behavior have a new Playwright suite, but the suite and full build must pass on the resulting implementation commit before being marked PASS. Manual Khmer typography/screen-reader review remains NOT EXECUTED. Backend contract tests remain BLOCKED pending staging/CORS and owner approvals.

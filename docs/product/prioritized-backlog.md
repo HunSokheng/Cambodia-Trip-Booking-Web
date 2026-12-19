@@ -128,13 +128,3 @@ by the existing backend role mismatch, USD-only booking calculation, incomplete 
 and refund workflows, manual ABA KHQR verification, CORS approval and outstanding
 business rules. No replacement backend, migration, paid payment service, deployment,
 Render configuration change or PR merge is authorized by this backlog.
-
-
-## Customer/Admin portal continuation — 2026-12-19
-
-1. **Implemented frontend shells:** customer portal routes and registration/password-reset placeholders; responsive admin shell with all 14 requested modules. All account/administrative data states are empty until a verified API is connected. Mutating actions remain unavailable.
-2. **Public UX improvement:** locale-aware document titles now follow English/Khmer selection. Existing legal pages remain publication placeholders; contact form delivery is not configured.
-3. **Integration contract:** added typed source-level DTO/endpoint declarations and a separate integration proposal. Source was reviewed from the existing Node API branch. Live HTTP/CORS verification was not possible from this environment and remains NOT EXECUTED.
-4. **Role proposal:** Customer may map to existing `traveller`; Operator needs a new scoped server-side permission model; Admin is a candidate for existing `admin`; Super Admin may map to `owner` only after explicit approval. No role migration was made.
-5. **Financial/booking proposal:** preserve current USD-only booking RPC and 5% whole-USD fee behavior. No KHR booking, capacity hold, cancellation/refund policy or exchange rate is implemented by Angular.
-6. **Next gates:** pass new Playwright and full CI on the implementation SHA; approve OpenAPI/CORS/session/role/currency/inventory/ABA rules; validate on staging before activating read-only catalog integration.

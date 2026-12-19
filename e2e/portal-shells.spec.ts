@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-test('customer registration and password recovery pages explain the integration gate', async ({ page }) => {
+test('customer registration and password recovery pages explain the integration gate', async ({
+  page,
+}) => {
   await page.goto('/auth/register');
   await expect(page.getByRole('heading', { name: 'Create your customer account' })).toBeVisible();
   await expect(page.getByRole('status')).toContainText('Identity services are not connected');

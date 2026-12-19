@@ -40,27 +40,47 @@ const TITLES: Record<string, { en: string; km: string }> = {
   '/admin/settings': { en: 'System settings', km: 'ការកំណត់ប្រព័ន្ធ' },
   '/forbidden': { en: 'Access restricted', km: 'ការចូលប្រើត្រូវបានកំណត់' },
 };
+
 @Injectable({ providedIn: 'root' })
 export class LocalizedTitleService {
   private readonly router = inject(Router);
   private readonly i18n = inject(LocalizationService);
   private readonly document = inject(DOCUMENT);
+
   constructor() {
-    this.router.events.pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd)).subscribe(event => this.update(event.urlAfterRedirects));
+    this.router.events
+      .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
+      .subscribe((event) => this.update(event.urlAfterRedirects));
     effect(() => {
       this.i18n.locale();
       this.update(this.router.url);
     });
   }
+
   private update(url: string): void {
     const path = url.split(/[?#]/, 1)[0] || '/';
     const exact = TITLES[path];
-    const detail = path.startsWith('/destinations/') ? (this.i18n.locale() === 'km' ? 'ព័ត៌មានលម្អិតអំពីគោលដៅ' : 'Destination details')
-      : path.startsWith('/trips/') ? (this.i18n.locale() === 'km' ? 'ព័ត៌មានលម្អិតអំពីដំណើរកម្សាន្ត' : 'Trip details')
-      : path === '/account/bookings/cancellation' ? (this.i18n.locale() === 'km' ? 'សំណើលុបចោល' : 'Cancellation request')
-      : path.startsWith('/account/bookings/') ? (this.i18n.locale() === 'km' ? 'ព័ត៌មានលម្អិតការកក់' : 'Booking details')
-      : null;
-    const label = detail ?? exact?.[this.i18n.locale()] ?? (this.i18n.locale() === 'km' ? 'រកមិនឃើញទំព័រ' : 'Page not found');
+    const detail = path.startsWith('/destinations/')
+      ? this.i18n.locale() === 'km'
+        ? 'ព័ត៌មានលម្អិតអំពីគោលដៅ'
+        : 'Destination details'
+      : path.startsWith('/trips/')
+        ? this.i18n.locale() === 'km'
+          ? 'ព័ត៌មានលម្អិតអំពីដំណើរកម្សាន្ត'
+          : 'Trip details'
+        : path === '/account/bookings/cancellation'
+          ? this.i18n.locale() === 'km'
+            ? 'សំណើលុបចោល'
+            : 'Cancellation request'
+          : path.startsWith('/account/bookings/')
+            ? this.i18n.locale() === 'km'
+              ? 'ព័ត៌មានលម្អិតការកក់'
+              : 'Booking details'
+            : null;
+    const label =
+      detail ??
+      exact?.[this.i18n.locale()] ??
+      (this.i18n.locale() === 'km' ? 'រកមិនឃើញទំព័រ' : 'Page not found');
     this.document.title = `${label} | Cambodia Trip Booking`;
   }
 }
