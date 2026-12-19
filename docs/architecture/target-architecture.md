@@ -1,6 +1,6 @@
 # Target System Architecture
 
-**Status:** Proposed target architecture; no backend technology selected or provisioned.  
+**Status:** Proposed target architecture. Existing Node.js REST API + Supabase PostgreSQL/Auth were subsequently verified as the preferred reuse candidate; integration remains gated and no new backend is authorized.  
 **Frontend baseline:** Angular standalone application in this repository.
 
 ## 1. Architecture principles
@@ -172,3 +172,8 @@ Before integration, resolve: four-role mapping versus backend owner/admin/travel
 ### Render release boundary
 
 The Angular static site reports Auto-Deploy OFF and the Angular Blueprint reports Auto-Sync OFF / paused. The existing API service currently reports Auto-Deploy enabled, and the separate Flutter web service also reports Auto-Deploy enabled. Because the owner prohibits changes to Flutter source, backend infrastructure and existing production services, neither service was modified. This is a configuration conflict with the broad “Auto-Deploy disabled” requirement and needs a separate explicit decision before any change to those existing services. No deploy or Blueprint plan was initiated.
+
+
+## Existing backend reuse addendum — 2026-12-19
+
+The initial target diagram's generic backend/TBD labels are superseded by the read-only assessment: existing Node.js REST API on Render and Supabase PostgreSQL/Auth are present. Reuse is the preferred path; the API contract, exact CORS origin, session lifecycle, role mapping, USD/KHR calculation, inventory holds, refunds and security-advisor remediation are not yet approved or verified for Angular. See `angular-existing-backend-integration-proposal.md`. The Angular API base URL remains blank; no network integration is active.

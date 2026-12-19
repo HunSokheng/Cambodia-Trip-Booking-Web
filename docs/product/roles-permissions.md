@@ -99,3 +99,8 @@ The application has exactly four roles: **Customer, Operator, Admin and Super Ad
 This is a conservative proposed baseline, not final authorization policy. Approve resource scope, operator assignment, catalogue publishing, payment review limits, refunds, privileged MFA and dual-approval requirements before enabling transactions or admin actions. Every permission must be enforced server-side; Angular guards are not security controls.
 
 The existing Supabase project stores only owner and admin in private.user_roles; users without those elevated assignments are returned as traveller by the current role function. This does not map one-to-one to the approved four-role model. Do not silently map owner to Super Admin or traveller to Customer, and do not change the production schema until a role mapping and migration plan are approved.
+
+
+## Superseding four-role compatibility proposal — 2026-12-19
+
+The business-approved role names are exactly Customer, Operator, Admin and Super Admin. This document's earlier optional Visitor/Content Manager/Support Agent/Finance Operator columns are not approved product roles. Use `../architecture/role-permission-compatibility-proposal.md` as the current compatibility proposal against backend traveller/owner/admin. No production role or RLS policy is changed by this documentation.

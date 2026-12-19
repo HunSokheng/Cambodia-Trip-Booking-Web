@@ -172,3 +172,24 @@ The build emitted Angular warning NG8113 because RouterLink was included but unu
 The public route matrix covers Home, Destinations, Destination Details, Tour Packages, Trip Details, Search, About, Contact, FAQ, Terms, Privacy and Not Found. Automated E2E validates route headings, mobile/desktop reflow, Khmer locale and axe checks in both themes. Contact submission, legal approval, real catalog data, live availability and booking remain unverified or blocked.
 
 Customer authentication, profile persistence, saved items, booking lifecycle, payment/refund processing, admin CRUD and server authorization remain BLOCKED for Angular integration pending approved API contracts, role mapping, USD/KHR rules, availability/refund policy, CORS and staging. The existing backend is verified; the blocker is compatibility/approval, not absence of a backend. See the backend reuse assessment.
+
+
+## Portal and integration continuation — 2026-12-19
+
+Starting source commit for this increment: `c9f77bbc2f2fdfb854c9a5af23eaa8239d1cad20`; all four push/PR Angular CI and Security Scan workflows passed on that exact SHA. The implementation commit's CI evidence must be recorded separately after Actions completes.
+
+| Requirement IDs | Acceptance area                                                                 | Current status                           | Evidence / next gate                                                                                                |
+| --------------- | ------------------------------------------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| PUB-TITLE-01    | Locale-aware browser titles                                                     | IMPLEMENTED / CI PENDING                 | `localized-title.service.ts`; Playwright test added for Khmer title                                                 |
+| CUS-PORTAL-01   | Customer dashboard/profile/saved/bookings/payments/notifications/support routes | IMPLEMENTED AS FRONTEND SHELL            | `customer-portal.page.ts`; no real customer data or actions; protected routes tested for unauthenticated redirect   |
+| CUS-AUTH-01     | Registration and forgot-password pages                                          | PLACEHOLDER IMPLEMENTED                  | `CustomerAuthPage`; no credentials collected; identity provider integration BLOCKED                                 |
+| ADM-PORTAL-01   | Fourteen administration module routes                                           | IMPLEMENTED AS FRONTEND SHELL            | `admin-portal.page.ts`; no live data or mutations; role and server authorization approval BLOCKED                   |
+| API-CONTRACT-01 | Typed existing Node API DTO and endpoint inventory                              | SOURCE VERIFIED / LIVE HTTP NOT EXECUTED | `existing-backend.contracts.ts`; detailed proposal documents source contract and gaps                               |
+| IAM-MAP-01      | Customer/Operator/Admin/Super Admin compatibility                               | BLOCKED                                  | Existing traveller/owner/admin; owner mapping and Operator model require approval                                   |
+| BOOK-RULES-01   | Inventory, reservation lifecycle, cancellation and expiry                       | BLOCKED                                  | Proposal added; existing schema lacks departure inventory/holds and complete lifecycle                              |
+| CUR-RULES-01    | USD/KHR booking calculation                                                     | BLOCKED                                  | Existing booking RPC accepts USD only; keep financial behavior unchanged                                            |
+| PAY-ABA-01      | Manual ABA KHQR workflow                                                        | PARTIAL / NOT ENABLED IN ANGULAR         | Reference submission and Owner/Admin review source exists; no evidence upload, automated verification or refund API |
+| A11Y-MANUAL-01  | Manual keyboard, Khmer typography and screen-reader review                      | NOT EXECUTED                             | Requires manual review on a browser/device matrix                                                                   |
+| API-LIVE-01     | Live CORS, response, pagination and auth probe                                  | NOT EXECUTED                             | External DNS resolution unavailable during this run; staging probe required                                         |
+
+New Playwright coverage is added in `e2e/portal-shells.spec.ts`. Do not mark it PASS until the exact implementation commit's CI completes. No UI fixture is considered production data. Angular route guards are UX only; server-side RLS/API authorization remains mandatory.
