@@ -1,8 +1,5 @@
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
-import {
-  HttpTestingController,
-  provideHttpClientTesting,
-} from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -64,39 +61,33 @@ describe('ApiClient integration', () => {
     });
   });
 
-  it(
-    'uses the backend error field when the API returns its native error envelope',
-    async () => {
-      const response = firstValueFrom(client.get('/destinations'));
-      const request = http.expectOne('https://api.example.test/v1/destinations');
-      request.flush(
-        { error: 'Service unavailable' },
-        { status: 503, statusText: 'Service Unavailable' },
-      );
+  it('uses the backend error field when the API returns its native error envelope', async () => {
+    const response = firstValueFrom(client.get('/destinations'));
+    const request = http.expectOne('https://api.example.test/v1/destinations');
+    request.flush(
+      { error: 'Service unavailable' },
+      { status: 503, statusText: 'Service Unavailable' },
+    );
 
-      await expect(response).rejects.toBeInstanceOf(ApiError);
-      await expect(response).rejects.toMatchObject({
-        message: 'Service unavailable',
-        status: 503,
-      });
-    },
-  );
+    await expect(response).rejects.toBeInstanceOf(ApiError);
+    await expect(response).rejects.toMatchObject({
+      message: 'Service unavailable',
+      status: 503,
+    });
+  });
 
-  it(
-    'reads FastAPI detail errors without replacing them with a generic message',
-    async () => {
-      const response = firstValueFrom(client.get('/destinations'));
-      const request = http.expectOne('https://api.example.test/v1/destinations');
-      request.flush(
-        { detail: 'Trip not found' },
-        { status: 404, statusText: 'Not Found' },
-      );
+  it('reads FastAPI detail errors without replacing them with a generic message', async () => {
+    const response = firstValueFrom(client.get('/destinations'));
+    const request = http.expectOne('https://api.example.test/v1/destinations');
+    request.flush(
+      { detail: 'Trip not found' },
+      { status: 404, statusText: 'Not Found' },
+    );
 
-      await expect(response).rejects.toBeInstanceOf(ApiError);
-      await expect(response).rejects.toMatchObject({
-        message: 'Trip not found',
-        status: 404,
-      });
-    },
-  );
+    await expect(response).rejects.toBeInstanceOf(ApiError);
+    await expect(response).rejects.toMatchObject({
+      message: 'Trip not found',
+      status: 404,
+    });
+  });
 });
