@@ -1,20 +1,33 @@
 # Phase 2 Portal Traceability Addendum
 
-**Implementation commit:** 831dcaff2b41ad897ebe86472e6b108af923c84b  
-**Starting baseline:** c9f77bbc2f2fdfb854c9a5af23eaa8239d1cad20
+**Verified implementation commit:** `14b6c4a94a9b75952f5aa12d24abe1f1e02d10b3`
 
-| Requirement                 | Result                     | Evidence / next gate                                                                                |
-| --------------------------- | -------------------------- | --------------------------------------------------------------------------------------------------- |
-| Locale-aware browser titles | Implemented; CI pending    | localized-title.service.ts; Khmer title E2E added                                                   |
-| Customer routes             | Frontend shell implemented | customer-portal.page.ts; auth and account route tests added                                         |
-| Admin modules               | Frontend shell implemented | admin-portal.page.ts; all 14 module routes present                                                  |
-| Route authorization UX      | Implemented                | Existing roleGuard protects account/admin route trees; backend authorization remains required       |
-| Existing API contracts      | Source verified            | existing-backend.contracts.ts and integration proposal                                              |
-| Typed catalog adapter       | Prepared                   | ExistingCatalogApi uses read-only catalog DTOs; no page calls it and API base URL remains empty     |
-| Role mapping                | BLOCKED                    | Backend traveller/owner/admin does not match approved product roles                                 |
-| Booking/currency            | BLOCKED                    | Existing RPC USD-only; inventory, lifecycle and KHR rules require approval                          |
-| Manual ABA KHQR             | PARTIAL                    | Reference submission/review source exists; no evidence upload, automated verification or refund API |
-| Live API/CORS               | NOT EXECUTED               | External DNS unavailable; staging verification required                                             |
-| Manual accessibility        | NOT EXECUTED               | Keyboard, Khmer typography and screen-reader review pending                                         |
+| Requirement                           | Status                   | Evidence                                                                               |
+| ------------------------------------- | ------------------------ | -------------------------------------------------------------------------------------- |
+| Locale-aware browser titles           | PASS                     | Khmer title persistence E2E; Angular CI push and PR                                    |
+| Customer routes and auth placeholders | PASS                     | Playwright portal suite; no live authentication                                        |
+| Admin module routes (14)              | PASS                     | Playwright protected-route coverage; no production mutations                           |
+| Route authorization UX                | PASS                     | Unauthenticated routes redirect to sign-in; backend authorization still required       |
+| Existing API contracts                | SOURCE VERIFIED          | Typed DTOs, endpoint map and integration proposal                                      |
+| Read-only catalog adapter             | PREPARED / NOT ACTIVATED | API base URL empty; no page calls adapter                                              |
+| Role mapping                          | BLOCKED                  | Backend traveller/owner/admin differs from product role set                            |
+| Booking lifecycle/inventory           | BLOCKED                  | Capacity holds and complete lifecycle absent                                           |
+| USD/KHR transactional rules           | BLOCKED                  | Existing booking RPC accepts USD only                                                  |
+| Manual ABA KHQR                       | PARTIAL                  | Reference submission and Owner/Admin review; no evidence upload/automated verification |
+| Refund workflow                       | BLOCKED                  | No refund endpoint or ledger verified                                                  |
+| Live API/CORS                         | NOT EXECUTED             | DNS/network limitation; staging probe required                                         |
+| Automated accessibility               | PASS                     | Browser/accessibility CI suite; not a manual WCAG certification                        |
+| Manual accessibility                  | NOT EXECUTED             | Keyboard, Khmer typography and screen-reader review pending                            |
 
-The implementation commit's CI must complete before new portal tests can be marked PASS. No UI fixture is production data. Angular guards are UX only, not server authorization.
+## Exact CI evidence
+
+| Workflow       | Trigger      | Run ID      | Result |
+| -------------- | ------------ | ----------- | ------ |
+| Angular CI     | Push         | 50426146664 | PASS   |
+| Angular CI     | Pull request | 50426152367 | PASS   |
+| Security Scans | Push         | 50426146659 | PASS   |
+| Security Scans | Pull request | 50426152377 | PASS   |
+
+Unit/integration tests: 5 files, 10 tests passed. Playwright: 15 tests passed. Lighthouse: Performance 100, Accessibility 100, Best Practices 96, SEO 100. Dependency audit: zero vulnerabilities.
+
+Angular route guards are UX only. Server-side API authorization and Supabase RLS remain authoritative. No UI fixture is production data.

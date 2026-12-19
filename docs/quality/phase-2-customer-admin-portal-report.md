@@ -1,41 +1,71 @@
-# Phase 2–4 Progress Report: Customer and Administration Portals
+# Phase 2–10 Progress Report: Customer and Administration Portals
 
 **Branch:** develop  
-**Starting CI-verified commit:** c9f77bbc2f2fdfb854c9a5af23eaa8239d1cad20  
-**Implementation commit:** 831dcaff2b41ad897ebe86472e6b108af923c84b
+**Verified implementation commit:** `14b6c4a94a9b75952f5aa12d24abe1f1e02d10b3`  
+**PR #1:** Open, draft and unmerged
 
-## Phase 1 — CI baseline
+## Phase 1 — CI verification
 
-All four workflows passed on the starting commit: Angular CI push and PR, Security Scans push and PR. The implementation commit's typecheck and lint passed, but Prettier formatting failed; unit, browser and production-build steps were skipped by the workflow. Security Scans passed on push and PR. The formatting failure is being corrected without changing the CI gate.
+All four workflows passed on the exact implementation commit:
+
+| Workflow       | Trigger      | Run         | Result |
+| -------------- | ------------ | ----------- | ------ |
+| Angular CI     | develop push | 50426146664 | PASS   |
+| Angular CI     | PR #1        | 50426152367 | PASS   |
+| Security Scans | develop push | 50426146659 | PASS   |
+| Security Scans | PR #1        | 50426152377 | PASS   |
+
+A browser title test initially exposed Angular's static route TitleStrategy overriding the localized title. Static route titles were removed so the locale-aware title service is authoritative. The corrected browser suite passed.
 
 ## Phase 2 — Public website
 
-Existing discovery routes, responsive navigation, FAQ, Contact and legal placeholders were retained. Locale-aware browser titles were added for public, auth, customer and admin routes. The selected Khmer locale updates the title after navigation. Production still disables development fixtures; they are not live booking inventory. Contact delivery and approved legal content remain pending.
+Existing destinations, tour packages, trip details, search, responsive navigation, Contact and FAQ routes were retained. Locale-aware browser titles now follow English/Khmer selection, including detail and portal routes. Terms and Privacy remain legal approval placeholders. Contact message delivery remains unavailable. Development catalog fixtures are not live inventory.
 
 ## Phase 3 — Customer portal
 
-Implemented lazy-loaded frontend routes for registration, login, password recovery, dashboard, profile, saved trips, booking history/detail, cancellation, payment history, notifications and support. Account routes are protected by the existing UX role guard. No credentials, personal records, booking requests, payment references or support messages are collected or submitted. No live account data is displayed.
+Lazy-loaded frontend routes cover registration, login, password recovery, dashboard, profile, saved trips, booking history/detail, cancellation requests, payment history, notifications and support. Account routes are protected by the existing UX role guard. No credentials or transactional data are collected or submitted.
 
 ## Phase 4 — Administration portal
 
-Implemented a responsive workspace for all 14 modules: dashboard, destinations, packages, schedules, availability, bookings, customers, payment verification, refunds, users, roles, reports, audit logs and settings. Every page communicates its unavailable integration. No production metrics, records or mutations are fabricated.
+A responsive bilingual shell covers all 14 modules: dashboard, destinations, packages, schedules, availability, bookings, customers, payment verification, refunds, users, roles, reports, audit logs and settings. Pages show empty verified-data states and feature-specific integration blockers. No production CRUD, payment review, refund, role assignment or settings mutation is exposed.
 
-## Backend readiness
+## Phase 5 — Backend integration
 
-The existing Node.js API and Supabase source were inspected read-only. Typed DTO/endpoint contracts and a separate integration proposal were prepared. The Angular API base URL remains empty. Live HTTP/CORS verification was not executed because DNS resolution failed in the current environment.
+The existing Node.js REST API and Supabase source/migrations were inspected read-only. Typed DTOs, endpoint contracts, a read-only catalog adapter and a separate integration proposal were added. The Angular API base URL remains empty; the adapter is not called by public pages.
 
-The backend uses traveller/owner/admin, while the product roles are Customer/Operator/Admin/Super Admin. Booking RPC behavior remains USD-only, whole-unit pricing and the existing 5% rounded fee. No inventory holds, automated ABA verification, evidence upload or refund endpoint was verified. No backend or production behavior was changed.
+Live HTTP/CORS verification is NOT EXECUTED because external DNS resolution was unavailable in this environment. Staging verification is required before activating the catalog adapter.
 
-## Current QA status
+## Phases 6–8 — Roles, booking, currency and payments
 
-- Starting commit CI: PASS (all four workflows).
-- Implementation commit typecheck: PASS.
-- Implementation commit ESLint: PASS.
-- Implementation commit Prettier: FAIL (formatting only).
-- Implementation commit unit/E2E/build: NOT EXECUTED because formatting stopped the workflow.
-- Implementation commit Gitleaks/Semgrep/dependency scans: PASS on push and PR.
-- Manual Khmer typography and screen-reader review: NOT EXECUTED.
-- Live API/CORS probe: NOT EXECUTED.
-- Production integration/authentication/booking/payment/CRUD: BLOCKED pending approval and staging verification.
+The existing backend roles are traveller/owner/admin; Customer/Operator/Admin/Super Admin compatibility is a proposal only. Operator requires a new scoped server-side model. The existing booking RPC remains USD-only, whole-unit price and existing 5% rounded service fee. No inventory hold, complete lifecycle, KHR booking calculation or refund workflow is enabled. Manual ABA KHQR reference submission/review exists in the backend; automated verification and evidence upload were not found.
 
-No merge, deployment, migration, Render setting change or production configuration change was performed.
+No backend, Flutter, Supabase, database, Render or production configuration was changed.
+
+## Phase 9 — UI/UX and accessibility
+
+Responsive customer/admin shells support English/Khmer and the existing light/dark theme service. Automated browser/accessibility tests passed. Manual keyboard, Khmer typography, screen-reader and WCAG 2.2 AA review is NOT EXECUTED and remains required.
+
+## Phase 10 — QA evidence
+
+| Check                            | Result       | Evidence                                 |
+| -------------------------------- | ------------ | ---------------------------------------- |
+| TypeScript                       | PASS         | Angular CI                               |
+| ESLint                           | PASS         | Angular CI                               |
+| Prettier                         | PASS         | Angular CI                               |
+| Unit/integration tests           | PASS         | 5 files, 10 tests                        |
+| Playwright/browser/accessibility | PASS         | 15 tests                                 |
+| Production Angular build         | PASS         | Angular CI                               |
+| Lighthouse Performance           | PASS         | 100                                      |
+| Lighthouse Accessibility         | PASS         | 100                                      |
+| Lighthouse Best Practices        | PASS         | 96                                       |
+| Lighthouse SEO                   | PASS         | 100                                      |
+| FCP / LCP                        | PASS         | 0.6 s / 0.6 s                            |
+| TBT / CLS                        | PASS         | 20 ms / 0                                |
+| Gitleaks                         | PASS         | Security Scans                           |
+| Semgrep                          | PASS         | Security Scans                           |
+| Dependency audit                 | PASS         | 0 vulnerabilities                        |
+| Render static publish directory  | PASS         | Angular CI                               |
+| Manual accessibility review      | NOT EXECUTED | Requires manual browser/device review    |
+| Live API/CORS probe              | NOT EXECUTED | Requires approved staging network/origin |
+
+All four push/PR workflows passed on the exact SHA above. No merge, deployment, migration, paid service, Render setting change or production configuration change was performed.
