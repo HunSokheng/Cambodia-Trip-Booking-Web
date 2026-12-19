@@ -104,55 +104,55 @@ export const routes: Routes = [
         pathMatch: 'full',
         data: { pageKey: 'dashboard' },
         loadComponent: () =>
-          import('./features/customer/customer-portal.page').then((m) => m.CustomerPortalPage),
+          import('./features/customer/customer-portal-data.page').then((m) => m.CustomerPortalDataPage),
       },
       {
         path: 'profile',
         data: { pageKey: 'profile' },
         loadComponent: () =>
-          import('./features/customer/customer-portal.page').then((m) => m.CustomerPortalPage),
+          import('./features/customer/customer-portal-data.page').then((m) => m.CustomerPortalDataPage),
       },
       {
         path: 'saved',
         data: { pageKey: 'saved' },
         loadComponent: () =>
-          import('./features/customer/customer-portal.page').then((m) => m.CustomerPortalPage),
+          import('./features/customer/customer-portal-data.page').then((m) => m.CustomerPortalDataPage),
       },
       {
         path: 'bookings',
         data: { pageKey: 'bookings' },
         loadComponent: () =>
-          import('./features/customer/customer-portal.page').then((m) => m.CustomerPortalPage),
+          import('./features/customer/customer-portal-data.page').then((m) => m.CustomerPortalDataPage),
       },
       {
         path: 'bookings/cancellation',
         data: { pageKey: 'cancellation' },
         loadComponent: () =>
-          import('./features/customer/customer-portal.page').then((m) => m.CustomerPortalPage),
+          import('./features/customer/customer-portal-data.page').then((m) => m.CustomerPortalDataPage),
       },
       {
         path: 'bookings/:id',
         data: { pageKey: 'bookingDetail' },
         loadComponent: () =>
-          import('./features/customer/customer-portal.page').then((m) => m.CustomerPortalPage),
+          import('./features/customer/customer-portal-data.page').then((m) => m.CustomerPortalDataPage),
       },
       {
         path: 'payments',
         data: { pageKey: 'payments' },
         loadComponent: () =>
-          import('./features/customer/customer-portal.page').then((m) => m.CustomerPortalPage),
+          import('./features/customer/customer-portal-data.page').then((m) => m.CustomerPortalDataPage),
       },
       {
         path: 'notifications',
         data: { pageKey: 'notifications' },
         loadComponent: () =>
-          import('./features/customer/customer-portal.page').then((m) => m.CustomerPortalPage),
+          import('./features/customer/customer-portal-data.page').then((m) => m.CustomerPortalDataPage),
       },
       {
         path: 'support',
         data: { pageKey: 'support' },
         loadComponent: () =>
-          import('./features/customer/customer-portal.page').then((m) => m.CustomerPortalPage),
+          import('./features/customer/customer-portal-data.page').then((m) => m.CustomerPortalDataPage),
       },
     ],
   },
@@ -168,7 +168,7 @@ export const routes: Routes = [
         pathMatch: 'full',
         data: { pageKey: 'dashboard' },
         loadComponent: () =>
-          import('./features/admin/admin-portal.page').then((m) => m.AdminPortalPage),
+          import('./features/admin/admin-portal-data.page').then((m) => m.AdminPortalDataPage),
       },
       ...[
         'destinations',
@@ -188,7 +188,7 @@ export const routes: Routes = [
         path,
         data: { pageKey: path === 'audit-logs' ? 'audit' : path },
         loadComponent: () =>
-          import('./features/admin/admin-portal.page').then((m) => m.AdminPortalPage),
+          import('./features/admin/admin-portal-data.page').then((m) => m.AdminPortalDataPage),
       })),
     ],
   },

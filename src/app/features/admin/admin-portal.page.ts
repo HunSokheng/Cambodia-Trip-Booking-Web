@@ -44,7 +44,7 @@ export const ADMIN_PAGES: Record<string, LocalizedText> = {
   settings: t('System settings', 'ការកំណត់ប្រព័ន្ធ'),
 };
 
-const ADMIN_GAPS: Record<string, LocalizedText> = {
+export const ADMIN_GAPS: Record<string, LocalizedText> = {
   dashboard: t(
     'Live metrics require approved API access and role mapping.',
     'ស្ថិតិពិតប្រាកដត្រូវការ API និងការផ្គូផ្គងតួនាទីដែលបានអនុម័ត។',
