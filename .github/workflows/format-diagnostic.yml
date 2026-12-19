@@ -1,0 +1,56 @@
+name: Temporary Prettier normalization diagnostic
+
+on:
+  push:
+    branches:
+      - develop
+
+permissions:
+  contents: read
+
+jobs:
+  normalize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.15.0'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Normalize only the new implementation files
+        run: |
+          npx prettier --write \
+            docs/architecture/angular-existing-backend-integration-proposal.md \
+            docs/architecture/target-architecture.md \
+            docs/product/prioritized-backlog.md \
+            docs/product/roles-permissions.md \
+            docs/quality/implementation-progress.md \
+            docs/quality/requirements-traceability.md \
+            e2e/portal-shells.spec.ts \
+            src/app/app.routes.ts \
+            src/app/core/api/existing-backend.contracts.ts \
+            src/app/core/i18n/localized-title.service.ts \
+            src/app/features/admin/admin-portal.page.ts \
+            src/app/features/customer/customer-portal.page.ts
+      - name: Upload normalized files
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: temporary-prettier-normalized
+          path: |
+            docs/architecture/angular-existing-backend-integration-proposal.md
+            docs/architecture/target-architecture.md
+            docs/product/prioritized-backlog.md
+            docs/product/roles-permissions.md
+            docs/quality/implementation-progress.md
+            docs/quality/requirements-traceability.md
+            e2e/portal-shells.spec.ts
+            src/app/app.routes.ts
+            src/app/core/api/existing-backend.contracts.ts
+            src/app/core/i18n/localized-title.service.ts
+            src/app/features/admin/admin-portal.page.ts
+            src/app/features/customer/customer-portal.page.ts
+          retention-days: 1
