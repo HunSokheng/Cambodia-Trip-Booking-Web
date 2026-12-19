@@ -225,7 +225,6 @@ export class AdminPortalDataPage implements OnInit {
   }
 
   protected loadBookings(): void {
-    this.loading.set(true);
     this.trackRequest(this.api.getAdminBookings()).subscribe({
       next: (rows) => this.bookings.set(rows),
       error: () => {
@@ -235,7 +234,6 @@ export class AdminPortalDataPage implements OnInit {
   }
 
   protected reviewPayment(booking: ExistingBookingRequestDto, approved: boolean): void {
-    this.loading.set(true);
     this.error.set('');
     this.trackRequest(this.api.reviewPayment({
       p_booking_id: booking.id,
@@ -253,7 +251,6 @@ export class AdminPortalDataPage implements OnInit {
   }
 
   protected loadDestinations(): void {
-    this.loading.set(true);
     this.trackRequest(this.api.getAdminDestinations()).subscribe({
       next: (rows) => this.destinations.set(rows),
       error: () => {
@@ -263,7 +260,6 @@ export class AdminPortalDataPage implements OnInit {
   }
 
   protected loadCatalogForTrips(): void {
-    this.loading.set(true);
     this.trackRequest(forkJoin({
       destinations: this.api.getAdminDestinations(),
       trips: this.api.getAdminTrips(),
@@ -384,7 +380,6 @@ export class AdminPortalDataPage implements OnInit {
   }
 
   private runMutation<T>(request: Observable<T>, reload: () => void, message: string): void {
-    this.loading.set(true);
     this.error.set('');
     this.success.set('');
     this.trackRequest(request).subscribe({
