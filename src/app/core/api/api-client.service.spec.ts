@@ -89,11 +89,7 @@ describe('ApiClient integration', () => {
 describe('ApiClient missing configuration', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [
-        provideHttpClient(),
-        ApiClient,
-        { provide: API_BASE_URL, useValue: '' },
-      ],
+      providers: [provideHttpClient(), ApiClient, { provide: API_BASE_URL, useValue: '' }],
     });
   });
 
