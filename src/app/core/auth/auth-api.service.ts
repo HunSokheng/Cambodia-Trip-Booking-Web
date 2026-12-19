@@ -30,10 +30,12 @@ interface JwtClaims {
 }
 
 // prettier-ignore
+// Only map backend roles whose product-role equivalence is explicitly verified.
+// The existing backend's "traveller" and "owner" values have no approved mapping
+// to Customer or Super Admin. Keep them unsupported until the server contract
+// and owner approval are updated together.
 const BACKEND_ROLE_MAP: Readonly<Record<string, AppRole>> = {
-  traveller: 'customer',
   admin: 'admin',
-  owner: 'super_admin',
 };
 
 // prettier-ignore

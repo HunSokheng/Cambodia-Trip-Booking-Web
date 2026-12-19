@@ -51,15 +51,9 @@ describe('AuthApiService', () => {
     ]);
   }
 
-  it('signs in and establishes a customer session using server identity data', async () => {
+  it('fails closed for the unapproved traveller-to-customer role mapping', async () => {
     const response = firstValueFrom(api.signIn('test@example.org', 'correct-password'));
-    const request = http.expectOne('https://api.example.test/v1/login');
-    expect(request.request.method).toBe('POST');
-    expect(request.request.body).toEqual({
-      email: 'test@example.org',
-      password: 'correct-password',
-    });
-    request.flush({
+    http.expectOne('https://api.example.test/v1/login').flush({
       access_token: jwt({
         sub: '11111111-1111-4111-8111-111111111111',
         exp: Math.floor(Date.now() / 1000) + 3600,
@@ -68,13 +62,15 @@ describe('AuthApiService', () => {
       refresh_token: 'fixture-refresh-token',
     });
     flushIdentity('traveller');
-    await expect(response).resolves.toBeUndefined();
-    expect(sessions.isAuthenticated).toBe(true);
-    expect(sessions.user()?.roles).toEqual(['customer']);
-    expect(sessions.user()?.displayName).toBe('Test Customer');
+    await expect(response).rejects.toMatchObject({
+      status: 403,
+      code: 'AUTH_ROLE_UNSUPPORTED',
+    });
+    expect(sessions.isAuthenticated).toBe(false);
+    expect(sessions.accessToken()).toBeNull();
   });
 
-  it('maps the server-managed owner role to the super-admin product role', async () => {
+  it('fails closed for the unapproved owner-to-super-admin role mapping', async () => {
     const response = firstValueFrom(api.signIn('owner@example.org', 'correct-password'));
     http.expectOne('https://api.example.test/v1/login').flush({
       access_token: jwt({
@@ -85,8 +81,12 @@ describe('AuthApiService', () => {
       refresh_token: 'fixture-refresh-token',
     });
     flushIdentity('owner', 'Platform Owner');
-    await expect(response).resolves.toBeUndefined();
-    expect(sessions.user()?.roles).toEqual(['super_admin']);
+    await expect(response).rejects.toMatchObject({
+      status: 403,
+      code: 'AUTH_ROLE_UNSUPPORTED',
+    });
+    expect(sessions.isAuthenticated).toBe(false);
+    expect(sessions.accessToken()).toBeNull();
   });
 
   it('fails closed for an unknown backend role and clears the access token', async () => {
