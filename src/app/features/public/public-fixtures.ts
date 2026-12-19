@@ -4,7 +4,7 @@ export interface DestinationPreview {
   nameKm: string;
   province: string;
   provinceKm: string;
-  category: 'heritage' | 'island' | 'city' | 'nature';
+  category: 'heritage' | 'island' | 'city' | 'nature' | 'culture';
   summary: string;
   summaryKm: string;
   imageUrl: string;
