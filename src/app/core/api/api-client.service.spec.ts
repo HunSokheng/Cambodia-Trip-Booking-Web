@@ -71,4 +71,19 @@ describe('ApiClient integration', () => {
       status: 503,
     });
   });
+
+  it('uses FastAPI detail errors when the backend returns a validation response', async () => {
+    const response = firstValueFrom(client.get('/destinations'));
+    const request = http.expectOne('https://api.example.test/v1/destinations');
+    request.flush(
+      { detail: 'Trip not found' },
+      { status: 404, statusText: 'Not Found' },
+    );
+
+    await expect(response).rejects.toBeInstanceOf(ApiError);
+    await expect(response).rejects.toMatchObject({
+      message: 'Trip not found',
+      status: 404,
+    });
+  });
 });
