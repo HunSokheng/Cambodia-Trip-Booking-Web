@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ApiError } from '../../core/api/api-error';
 import { AuthApiService } from '../../core/auth/auth-api.service';
 import { LocalizationService } from '../../core/i18n/localization.service';
+import { finalize } from 'rxjs';
 
 // prettier-ignore
 @Component({
@@ -110,6 +111,7 @@ import { LocalizationService } from '../../core/i18n/localization.service';
 })
 export class CustomerAuthPage {
   private readonly route = inject(ActivatedRoute);
+  private readonly cdr = inject(ChangeDetectorRef);
   private readonly fb = inject(FormBuilder);
   private readonly auth = inject(AuthApiService);
   private readonly router = inject(Router);
@@ -139,7 +141,9 @@ export class CustomerAuthPage {
         return;
       }
       this.loading = true;
-      this.auth.requestPasswordRecovery(this.form.controls.email.value).subscribe({
+      this.auth.requestPasswordRecovery(this.form.controls.email.value).pipe(
+        finalize(() => { this.loading = false; this.cdr.markForCheck(); }),
+      ).subscribe({
         next: () => {
           this.successMessage = this.isKhmer
             ? 'ប្រសិនបើអ៊ីមែលនេះមានគណនី សារកំណត់ពាក្យសម្ងាត់នឹងត្រូវបានផ្ញើ។ សូមពិនិត្យ Inbox និង Spam។'
@@ -148,8 +152,8 @@ export class CustomerAuthPage {
         error: (error: unknown) => {
           this.errorMessage = error instanceof ApiError ? error.message : (this.isKhmer ? 'មិនអាចផ្ញើតំណបានទេ។' : 'Unable to send the reset link.');
           this.loading = false;
+          this.cdr.markForCheck();
         },
-        complete: () => { this.loading = false; },
       });
       return;
     }
@@ -159,12 +163,15 @@ export class CustomerAuthPage {
     }
     this.loading = true;
     const { fullName, email, password } = this.form.getRawValue();
-    this.auth.register(fullName, email, password).subscribe({
+    this.auth.register(fullName, email, password).pipe(
+      finalize(() => { this.loading = false; this.cdr.markForCheck(); }),
+    ).subscribe({
       next: (requiresEmailConfirmation) => {
         if (requiresEmailConfirmation) {
           this.successMessage = this.isKhmer
             ? 'សូមពិនិត្យអ៊ីមែល ដើម្បីបញ្ជាក់គណនី មុនពេលចូលប្រើ។'
             : 'Check your email to confirm your account before signing in.';
+          this.cdr.markForCheck();
         } else {
           void this.router.navigateByUrl('/account');
         }
