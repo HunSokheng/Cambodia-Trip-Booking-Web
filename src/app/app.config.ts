@@ -5,17 +5,14 @@ import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from 
 import { environment } from '../environments/environment';
 import { apiErrorInterceptor } from './core/api/api-error.interceptor';
 import { API_BASE_URL } from './core/api/api.tokens';
+import { authTokenInterceptor } from './core/auth/auth-token.interceptor';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
-    provideHttpClient(withInterceptors([apiErrorInterceptor])),
+    provideHttpClient(withInterceptors([authTokenInterceptor, apiErrorInterceptor])),
     { provide: API_BASE_URL, useValue: environment.apiBaseUrl },
-    provideRouter(
-      routes,
-      withComponentInputBinding(),
-      withInMemoryScrolling({ scrollPositionRestoration: 'top' }),
-    ),
+    provideRouter(routes, withComponentInputBinding(), withInMemoryScrolling({ scrollPositionRestoration: 'top' })),
   ],
 };

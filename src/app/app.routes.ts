@@ -76,6 +76,10 @@ export const routes: Routes = [
     loadComponent: () => import('./features/auth/sign-in.page').then((m) => m.SignInPage),
   },
   {
+    path: 'auth/reset-password',
+    loadComponent: () => import('./features/auth/password-reset.page').then((m) => m.PasswordResetPage),
+  },
+  {
     path: 'auth/register',
     data: { authPage: 'register' },
     loadComponent: () =>

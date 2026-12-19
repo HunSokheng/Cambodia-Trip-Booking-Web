@@ -1,10 +1,13 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ApiError } from '../../core/api/api-error';
+import { AuthApiService } from '../../core/auth/auth-api.service';
 import { LocalizationService } from '../../core/i18n/localization.service';
 
 @Component({
   selector: 'ctb-sign-in-page',
-  imports: [RouterLink],
+  imports: [RouterLink, ReactiveFormsModule],
   template: `
     <main>
       <section aria-labelledby="welcome">
@@ -12,42 +15,80 @@ import { LocalizationService } from '../../core/i18n/localization.service';
           <img src="/angkor-wat.jpg" alt="" />
           <figcaption>
             <strong>{{ km ? 'អង្គរវត្ត · សៀមរាប' : 'Angkor Wat · Siem Reap' }}</strong>
-            <a href="https://commons.wikimedia.org/wiki/File:Sunrise_at_Angkor_Wat_Cambodia.jpg"
-              >Vladimir Pankratov</a
-            >
+            <a href="https://commons.wikimedia.org/wiki/File:Sunrise_at_Angkor_Wat_Cambodia.jpg">Vladimir Pankratov</a>
             · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>
           </figcaption>
         </figure>
         <div class="panel">
           <header>
             <a routerLink="/" class="brand"><b aria-hidden="true">C</b>CambodiaTrip</a>
-            <button type="button" (click)="i18n.toggleLocale()">
-              {{ km ? 'English' : 'ខ្មែរ' }}
-            </button>
+            <button type="button" (click)="i18n.toggleLocale()">{{ km ? 'English' : 'ខ្មែរ' }}</button>
           </header>
           <h1 id="welcome">{{ km ? 'សូមស្វាគមន៍មកវិញ' : 'Welcome back.' }}</h1>
-          <p role="status">
-            {{
-              km
-                ? 'ការចូលគណនីមិនទាន់អាចប្រើបានទេ។ អ្នកអាចស្វែងរកគោលដៅ និងកញ្ចប់ទេសចរណ៍ដោយមិនចាំបាច់មានគណនី។'
-                : 'Sign-in is currently unavailable. You can still explore destinations and compare tours without an account.'
-            }}
-          </p>
-          <a class="primary" routerLink="/destinations"
-            >{{ km ? 'បន្តជាភ្ញៀវ' : 'Continue as guest' }} <span aria-hidden="true">→</span></a
-          >
-          <a class="secondary" routerLink="/tour-packages">{{ i18n.t('navPackages') }}</a>
+          <p>{{ km ? 'ចូលគណនីរបស់អ្នក ដើម្បីគ្រប់គ្រងការកក់ និងព័ត៌មានដំណើរកម្សាន្ត។' : 'Sign in to manage your bookings and travel account.' }}</p>
+          <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+            <label for="sign-in-email">{{ km ? 'អ៊ីមែល' : 'Email address' }}</label>
+            <input id="sign-in-email" type="email" autocomplete="username" formControlName="email" />
+            @if (form.controls.email.touched && form.controls.email.invalid) { <small class="field-error">{{ km ? 'សូមបញ្ចូលអ៊ីមែលត្រឹមត្រូវ។' : 'Enter a valid email address.' }}</small> }
+            <label for="sign-in-password">{{ km ? 'ពាក្យសម្ងាត់' : 'Password' }}</label>
+            <input id="sign-in-password" type="password" autocomplete="current-password" formControlName="password" />
+            @if (form.controls.password.touched && form.controls.password.invalid) { <small class="field-error">{{ km ? 'សូមបញ្ចូលពាក្យសម្ងាត់។' : 'Enter your password.' }}</small> }
+            @if (errorMessage) { <p class="form-error" role="alert">{{ errorMessage }}</p> }
+            <button class="primary" type="submit" [disabled]="loading || form.invalid">{{ loading ? (km ? 'កំពុងចូល...' : 'Signing in...') : (km ? 'ចូលគណនី' : 'Sign in') }}</button>
+          </form>
+          <a class="secondary" routerLink="/auth/register">{{ km ? 'បង្កើតគណនីថ្មី' : 'Create an account' }}</a>
+          <a class="forgot" routerLink="/auth/forgot-password">{{ km ? 'ភ្លេចពាក្យសម្ងាត់?' : 'Forgot password?' }}</a>
           <a class="home" routerLink="/">{{ km ? 'ត្រឡប់ទៅទំព័រដើម' : 'Back to home' }}</a>
         </div>
       </section>
     </main>
   `,
   styleUrl: './sign-in.page.scss',
+  styles: [`
+    form { display:grid; gap:9px; margin-top:24px; }
+    form label { margin-top:8px; color:var(--color-text); font-size:12px; font-weight:650; }
+    form input { width:100%; min-height:46px; padding:10px 12px; border:1px solid var(--color-border); border-radius:8px; background:var(--color-page); color:var(--color-text); font:inherit; }
+    form input:focus-visible,button:focus-visible,a:focus-visible { outline:2px solid var(--color-accent); outline-offset:3px; }
+    .primary { width:100%; justify-content:center; border:0; cursor:pointer; font:inherit; }
+    .primary:disabled { opacity:.6; cursor:not-allowed; }
+    .secondary { justify-content:center; border:1px solid var(--color-border); }
+    .forgot { display:block; margin-top:14px; text-align:right; color:var(--color-subtle); font-size:12px; }
+    .field-error,.form-error { color:var(--color-danger,#b42318); font-size:12px; }
+    .form-error { margin:8px 0 0; }
+  `],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SignInPage {
+  private readonly fb = inject(FormBuilder);
+  private readonly auth = inject(AuthApiService);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
   protected readonly i18n = inject(LocalizationService);
-  protected get km(): boolean {
-    return this.i18n.locale() === 'km';
+  protected readonly form = this.fb.nonNullable.group({
+    email: ['', [Validators.required, Validators.email, Validators.maxLength(254)]],
+    password: ['', [Validators.required, Validators.maxLength(1024)]],
+  });
+  protected loading = false;
+  protected errorMessage = '';
+  protected get km(): boolean { return this.i18n.locale() === 'km'; }
+
+  protected submit(): void {
+    this.errorMessage = '';
+    if (this.form.invalid) { this.form.markAllAsTouched(); return; }
+    this.loading = true;
+    const { email, password } = this.form.getRawValue();
+    this.auth.signIn(email, password).subscribe({
+      next: () => {
+        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') ?? '/account';
+        const safeUrl = returnUrl.startsWith('/') && !returnUrl.startsWith('//') ? returnUrl : '/account';
+        void this.router.navigateByUrl(safeUrl);
+      },
+      error: (error: unknown) => {
+        this.loading = false;
+        this.errorMessage = error instanceof ApiError ? error.message :
+          (this.km ? 'មិនអាចចូលគណនីបានទេ។ សូមពិនិត្យព័ត៌មាន ហើយព្យាយាមម្ដងទៀត។' : 'Unable to sign in. Check your details and try again.');
+      },
+      complete: () => { this.loading = false; },
+    });
   }
 }

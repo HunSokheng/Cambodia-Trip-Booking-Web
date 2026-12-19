@@ -32,7 +32,7 @@ describe('roleGuard', () => {
         roles: ['customer'],
       },
       expiresAt: Date.now() + 60_000,
-    });
+    }, 'test-access-token');
 
     const result = TestBed.runInInjectionContext(() =>
       roleGuard(
@@ -54,7 +54,7 @@ describe('roleGuard', () => {
         roles: ['customer'],
       },
       expiresAt: Date.now() + 60_000,
-    });
+    }, 'test-access-token');
 
     const result = TestBed.runInInjectionContext(() =>
       roleGuard(
@@ -77,7 +77,7 @@ describe('roleGuard', () => {
         roles: ['customer', 'admin', 'super_admin'],
       },
       expiresAt: Date.now() + 60_000,
-    });
+    }, 'test-access-token');
 
     const result = TestBed.runInInjectionContext(() =>
       roleGuard(
@@ -100,7 +100,7 @@ describe('roleGuard', () => {
         roles: ['customer', 'admin', 'super_admin'],
       },
       expiresAt: Date.now() + 60_000,
-    });
+    }, 'test-access-token');
 
     const result = TestBed.runInInjectionContext(() =>
       roleGuard(

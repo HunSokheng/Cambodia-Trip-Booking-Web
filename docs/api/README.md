@@ -1,76 +1,47 @@
-# API integration contract
+# Existing API integration
 
-**Status: not connected.** This document is an integration plan, not a description of a live API. The companion Flutter project's checked-in API and architecture documentation describes sample catalog data, locally stored demo bookings, and no existing backend API. The Angular frontend must not assume a production API, identity provider, payment integration, or unverified credentials.
+**Status: Staging integration in progress.** The Angular staging build targets the isolated Render API at `https://cambodia-trip-booking-staging-api.onrender.com`. Production continues to use an empty API base URL until a separate production integration approval and security review.
 
-No production API base URL is configured. Proposed paths below are illustrative only and must not be called until the backend owner approves a versioned contract.
+## Verified API routes
 
-## Proposed resource areas
+| Domain | Method and path | Purpose |
+|---|---|---|
+| Health | GET `/health/live`, GET `/health/ready` | Service health checks |
+| Public catalog | GET `/v1/destinations`, GET `/v1/trips` | Published destinations and trips |
+| Authentication | POST `/v1/login`, POST `/v1/register`, POST `/v1/refresh`, POST `/v1/logout` | Supabase Auth password sessions |
+| Password recovery | POST `/v1/password/recovery`, POST `/v1/password/update` | Send reset link and update password |
+| Profile | GET `/v1/profile`, POST `/v1/profile` | Current user's profile |
+| Role | GET `/v1/me/role` | Server-managed current role |
+| Customer bookings | GET `/v1/bookings`, POST `/v1/bookings`, POST `/v1/bookings/cancel` | Own booking requests and cancellation |
+| Customer payments | POST `/v1/bookings/payment` | Submit ABA KHQR payment reference |
+| Admin bookings | GET `/v1/admin/bookings`, POST `/v1/admin/bookings/payment` | Read bookings and review submitted payment references |
+| Admin catalog | GET/POST `/v1/admin/destinations`, PATCH/DELETE `/v1/admin/destinations/:id` | Destination management |
+| Admin catalog | GET/POST `/v1/admin/trips`, PATCH/DELETE `/v1/admin/trips/:id` | Trip management |
 
-The following route shapes are planning examples, not confirmed endpoints:
+## Role mapping
 
-- Public catalog: `GET /v1/destinations`, `GET /v1/trips`, and `GET /v1/trips/{tripId}`.
-- Customer identity: registration, login, logout, token refresh, password reset, session revocation, and optional MFA.
-- Customer profile: read/update the authenticated customer's own profile and preferences.
-- Bookings: create, read, list, and request cancellation of bookings.
-- Payments: create a provider-hosted checkout session, receive payment status through verified server-side webhooks, and request refunds through authorized backend workflows.
-- Administration: manage destinations, trips, booking operations, customer support, and role assignments through explicitly authorized administrative APIs.
-- Notifications: list notifications, update preferences, and record delivery outcomes.
-- Reporting and audit: paginated operational reports and access-controlled audit events.
+The API returns server-managed roles. Angular maps `traveller` to `customer`, `admin` to `admin`, and `owner` to `super_admin`. The frontend never accepts a role from registration form data or editable user metadata. Operator is not yet a backend role and is not granted by the frontend.
 
-## Contract requirements by domain
+Angular guards are navigation controls only. The API and Supabase RLS remain responsible for authorization and row ownership.
 
-### Authentication and sessions
+## Security boundaries
 
-Before connecting login or registration, document the identity provider, credential exchange, token format, issuer and audience validation, expiry, refresh-token rotation, logout/revocation behavior, password reset flow, MFA requirements, lockout policy, and session invalidation. Define safe error responses that do not disclose whether an account exists. Do not treat frontend route guards or the in-memory session store as authentication or authorization.
+- Access tokens remain in application memory and are attached only to requests for the configured API base URL.
+- No access token, refresh token, password, service-role key, or payment secret is written to browser storage.
+- Sessions are cleared on logout and when identity/role/profile validation fails.
+- Password recovery redirects only to the configured staging web origin.
+- Password updates require a bearer token from the recovery link.
+- Admin payment review and catalog writes rely on backend role checks and RLS; frontend role guards are not security boundaries.
+- Payment status is not inferred from a browser redirect. ABA KHQR verification remains a manual backend-admin workflow.
 
-### Profiles and customer data
+## Not yet implemented by the current API
 
-The backend must derive the customer identity from the verified session, not from a client-supplied owner ID. Define which profile fields are readable and writable, validation rules, privacy classification, retention, deletion/export processes, and audit requirements. Enforce ownership for every profile and booking resource.
+The current backend does not expose separate APIs for notifications, support tickets, refunds, user/role administration, reports, audit-log browsing, trip departure instances, or inventory availability. The Angular UI must keep these features clearly unavailable until approved backend contracts and server-side permission checks exist.
 
-### Destinations, trips, and availability
+## Staging and production
 
-Document stable resource identifiers, publication status, localized content, currencies, date/time zones, availability freshness, capacity rules, pricing components, and cancellation terms. Define pagination and filtering limits. The frontend must not infer availability or final prices from stale catalog data.
-
-### Booking lifecycle
-
-Define allowed state transitions, who may perform each transition, inventory reservation/expiry behavior, cancellation eligibility, refund linkage, and concurrency handling. Booking creation and other retryable mutations need server-enforced idempotency keys and documented conflict responses. A client success screen must be based on a confirmed backend state, not a local optimistic simulation.
-
-### Payments and refunds
-
-Use a provider-hosted or provider-tokenized checkout. The browser must never collect or store raw card numbers, CVV, payment secrets, or provider service credentials. The backend must verify webhook signatures, deduplicate webhook deliveries, validate amount/currency/booking association, and record auditable payment state transitions. Document refund authorization and reconciliation. A browser redirect is not proof that payment succeeded.
-
-### Administration and authorization
-
-Define roles and permission matrices for every administrative action. Enforce authorization and resource ownership on the server for every request; hiding a button or guarding an Angular route is not a security boundary. Require least privilege, audit sensitive changes, and protect role assignment and customer-data access.
-
-### Notifications and reporting
-
-Define notification channels, consent/preferences, delivery retries, deduplication, and failure handling. Reports and audit endpoints need explicit authorization, bounded date ranges, pagination, export limits, and redaction of secrets and unnecessary personal data.
-
-## Cross-cutting HTTP contract
-
-Before implementation, agree on:
-
-- Versioning and environment-specific base URLs.
-- Request/response schemas, required fields, field formats, and maximum payload sizes.
-- A stable error envelope with machine-readable codes, safe user-facing messages, and correlation IDs.
-- Pagination, sorting, filtering, and rate-limit headers.
-- UTC timestamp representation and explicit currency/decimal rules.
-- Timeout, retry, idempotency, and conflict semantics.
-- CORS allowlists for approved frontend origins.
-- CSRF protection when cookie-based sessions are used.
-- Server-side validation, output encoding, abuse prevention, and audit logging.
-- Data classification, retention, deletion, and incident-response ownership.
-
-## Required before production integration
-
-1. Confirm backend ownership, base URL, environments, API version, and deployment lifecycle.
-2. Obtain an approved OpenAPI specification or equivalent contract and validate every endpoint against a non-production environment.
-3. Document request/response schemas, pagination, error envelope, idempotency, and state transitions.
-4. Confirm authentication issuer, token lifetime, refresh/revocation strategy, MFA, and role claims.
-5. Define server-enforced authorization and customer/resource ownership boundaries.
-6. Confirm payment provider, hosted/tokenized checkout, signed webhooks, refunds, and reconciliation.
-7. Add contract, authorization, negative-path, and security tests against a non-production environment.
-8. Complete privacy, logging, monitoring, rate-limit, CORS, CSRF, and incident-response reviews.
-
-Never store passwords, payment card data, service-role credentials, or privileged backend secrets in browser storage or source control. Do not implement mock production authentication, booking transactions, payment processing, or privileged administration behavior while the real contract is unconfirmed.
+- Staging frontend URL: `https://cambodia-trip-booking-staging-web.onrender.com`
+- Staging API URL: `https://cambodia-trip-booking-staging-api.onrender.com`
+- Staging Supabase project: `qhgbofzxbemoojbkpllb`
+- Production API base URL remains unset. Do not point staging tests or sample data at production.
+- Render Auto-Deploy and Blueprint Auto-Sync remain disabled; deployments are manual.

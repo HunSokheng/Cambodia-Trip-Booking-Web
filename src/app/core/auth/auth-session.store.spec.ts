@@ -13,7 +13,7 @@ describe('AuthSessionStore', () => {
         roles: ['operator', 'admin'],
       },
       expiresAt: Date.now() + 60_000,
-    });
+    }, 'test-access-token');
 
     expect(store.hasValidSession()).toBe(true);
     expect(store.isAuthenticated).toBe(true);
@@ -31,7 +31,7 @@ describe('AuthSessionStore', () => {
         roles: ['customer'],
       },
       expiresAt: Date.now() - 1,
-    });
+    }, 'test-access-token');
 
     expect(store.hasValidSession()).toBe(false);
     expect(store.isAuthenticated).toBe(false);
@@ -47,7 +47,7 @@ describe('AuthSessionStore', () => {
         roles: ['customer'],
       },
       expiresAt: Date.now() + 60_000,
-    });
+    }, 'test-access-token');
 
     store.clearSession();
 
