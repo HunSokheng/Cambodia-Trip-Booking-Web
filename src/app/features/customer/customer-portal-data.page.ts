@@ -140,9 +140,9 @@ export class CustomerPortalDataPage implements OnInit {
   protected readonly success = signal('');
   protected readonly selectedPaymentBookingId = signal<string | null>(null);
   protected readonly profileForm = this.fb.nonNullable.group({
-    displayName: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(160)]],
+    displayName: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(120)]],
     contactEmail: ['', [Validators.required, Validators.email, Validators.maxLength(254)]],
-    phone: ['', [Validators.maxLength(40)]],
+    phone: ['', [Validators.maxLength(32)]],
     homeCountry: ['Cambodia', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(100)]],
   });
   protected readonly paymentForm = this.fb.nonNullable.group({
