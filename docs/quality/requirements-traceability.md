@@ -160,10 +160,10 @@ This section supersedes the initial-baseline CI failure statement above. The con
 
 Latest fully verified commit at this report point: b49e22afa8979b95f22f0f3fa97118ab8cb7e932.
 
-| Check | Push run | Pull request run | Result |
-|---|---:|---:|---|
-| Angular CI | 50364981082 | 50364989198 | PASS |
-| Security Scans | 50364981025 | 50364989415 | PASS |
+| Check          | Push run    | Pull request run | Result |
+| -------------- | ----------- | ---------------- | ------ |
+| Angular CI     | 50364981082 | 50364989198      | PASS   |
+| Security Scans | 50364981025 | 50364989415      | PASS   |
 
 Angular CI details: TypeScript, ESLint and Prettier passed; 5 Vitest files / 10 tests passed; 12 Playwright tests passed; all public routes rendered; responsive checks covered 320–1440px; all public routes passed automated axe WCAG 2.2 A/AA checks in light and dark themes; Khmer locale was applied across public routes; production build and Render publish-directory check passed; production dependency audit found 0 vulnerabilities. Lighthouse scores: Performance 100, Accessibility 100, Best Practices 96, SEO 100. Reported FCP 0.6s, LCP 0.6s, TBT 30ms, CLS 0.
 

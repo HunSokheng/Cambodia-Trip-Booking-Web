@@ -22,23 +22,23 @@ If separate Content Manager, Support Agent or Finance Operator roles are not app
 
 Legend: **R** = read; **C** = create; **U** = update; **A** = archive/disable; **X** = execute sensitive action; **—** = no access by default. All permissions are subject to resource scope, assignment, policy and server validation.
 
-| Resource / action            | Visitor |     Customer (own) | Operator (assigned) | Content manager | Support agent (assigned) | Finance operator |             Admin | Super admin |
-| ---------------------------- | ------: | -----------------: | ------------------: | --------------: | -----------------------: | ---------------: | ----------------: | ----------: |
-| Published destinations/trips |       R |                  R |                   R |               R |                        R |                R |                 R |           R |
-| Customer profile             |       — |                R/U |                   — |               — |                R limited |                — |         R limited |   R limited |
-| Saved items                  |       — |            R/C/U/A |                   — |               — |                        — |                — |                 — |           — |
-| Own bookings                 |       — | R/C/cancel request |        R/U assigned |               — |                R limited |        R limited |                 R |           R |
-| Assigned trip operations     |       — |                  — |                 R/U |               R |                R limited |                — |               R/U |         R/U |
-| Destination/package content  |       — |                  — |           R limited |         R/C/U/A |                        R |                — |           R/C/U/A |     R/C/U/A |
-| Availability/capacity        |       — |                  — |        R/U assigned |               — |                R limited |                — |               R/U |         R/U |
-| Customer support cases       |       — |            C/R own |                   — |               — |           R/C/U assigned |                — |                 R |           R |
-| Payment records              |       — |              R own |           R limited |               — |                R limited |                R |         R limited |           R |
-| Refund execution             |       — |       request only |                   — |               — |                        — |  X within limits |    X if delegated |           X |
-| User accounts                |       — |                  — |                   — |               — |                        — |                — | R/C/U/A delegated |     R/C/U/A |
-| Role/permission assignment   |       — |                  — |                   — |               — |                        — |                — | limited/delegated |           X |
-| Reports                      |       — |                  — |            R scoped | content reports |          support reports |  finance reports |                 R |           R |
-| Audit logs                   |       — |                  — |                   — |               — |                   scoped |   finance scoped |          R scoped |           R |
-| System settings              |       — |                  — |                   — |               — |                        — |   finance scoped |           limited |           X |
+| Resource / action            | Visitor | Customer (own)     | Operator (assigned) | Content manager | Support agent (assigned) | Finance operator | Admin             | Super admin |
+| ---------------------------- | ------- | ------------------ | ------------------- | --------------- | ------------------------ | ---------------- | ----------------- | ----------- |
+| Published destinations/trips | R       | R                  | R                   | R               | R                        | R                | R                 | R           |
+| Customer profile             | —       | R/U                | —                   | —               | R limited                | —                | R limited         | R limited   |
+| Saved items                  | —       | R/C/U/A            | —                   | —               | —                        | —                | —                 | —           |
+| Own bookings                 | —       | R/C/cancel request | R/U assigned        | —               | R limited                | R limited        | R                 | R           |
+| Assigned trip operations     | —       | —                  | R/U                 | R               | R limited                | —                | R/U               | R/U         |
+| Destination/package content  | —       | —                  | R limited           | R/C/U/A         | R                        | —                | R/C/U/A           | R/C/U/A     |
+| Availability/capacity        | —       | —                  | R/U assigned        | —               | R limited                | —                | R/U               | R/U         |
+| Customer support cases       | —       | C/R own            | —                   | —               | R/C/U assigned           | —                | R                 | R           |
+| Payment records              | —       | R own              | R limited           | —               | R limited                | R                | R limited         | R           |
+| Refund execution             | —       | request only       | —                   | —               | —                        | X within limits  | X if delegated    | X           |
+| User accounts                | —       | —                  | —                   | —               | —                        | —                | R/C/U/A delegated | R/C/U/A     |
+| Role/permission assignment   | —       | —                  | —                   | —               | —                        | —                | limited/delegated | X           |
+| Reports                      | —       | —                  | R scoped            | content reports | support reports          | finance reports  | R                 | R           |
+| Audit logs                   | —       | —                  | —                   | —               | scoped                   | finance scoped   | R scoped          | R           |
+| System settings              | —       | —                  | —                   | —               | —                        | finance scoped   | limited           | X           |
 
 ## 3. Mandatory authorization rules
 
@@ -82,19 +82,19 @@ The approved Angular role taxonomy remains Customer, Operator, Admin and Super A
 
 The application has exactly four roles: **Customer, Operator, Admin and Super Admin**. The extra Content Manager, Support Agent and Finance Operator roles described in the earlier proposal are not approved and must not be implemented as separate roles. Their capabilities, if needed, must be granular permissions assigned within the four approved roles.
 
-| Capability | Customer | Operator | Admin | Super Admin |
-|---|---|---|---|---|
-| Public catalogue | Read published | Read published | Read published | Read published |
-| Own profile/preferences | Read/update own | If enabled, own only | Limited support access by explicit permission | Limited support access by explicit permission |
-| Saved items | Manage own | — | — | — |
-| Own bookings | Request, view own, request cancellation | — | Manage within approved policy | Manage within approved policy |
-| Assigned trip operations | — | Read/update assigned records only | Manage within delegated scope | Manage all |
-| Catalogue content | — | No publishing by default | Create/update/archive/publish | Full control |
-| Booking operations | Own requests only | Assigned operations only | Operational management | Full control |
-| Payment/refund | View own; submit evidence only if approved | No verification by default | Review/approve within approved policy | Full control subject to dual control |
-| User management | Own account | — | Delegated administration | Full control |
-| Role assignment | — | — | No privilege escalation; only if delegated | Assign/revoke approved roles |
-| Reports/audit/settings | — | Assigned operational reports | Operational reports and permitted settings | Full privileged access |
+| Capability               | Customer                                   | Operator                          | Admin                                         | Super Admin                                   |
+| ------------------------ | ------------------------------------------ | --------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Public catalogue         | Read published                             | Read published                    | Read published                                | Read published                                |
+| Own profile/preferences  | Read/update own                            | If enabled, own only              | Limited support access by explicit permission | Limited support access by explicit permission |
+| Saved items              | Manage own                                 | —                                 | —                                             | —                                             |
+| Own bookings             | Request, view own, request cancellation    | —                                 | Manage within approved policy                 | Manage within approved policy                 |
+| Assigned trip operations | —                                          | Read/update assigned records only | Manage within delegated scope                 | Manage all                                    |
+| Catalogue content        | —                                          | No publishing by default          | Create/update/archive/publish                 | Full control                                  |
+| Booking operations       | Own requests only                          | Assigned operations only          | Operational management                        | Full control                                  |
+| Payment/refund           | View own; submit evidence only if approved | No verification by default        | Review/approve within approved policy         | Full control subject to dual control          |
+| User management          | Own account                                | —                                 | Delegated administration                      | Full control                                  |
+| Role assignment          | —                                          | —                                 | No privilege escalation; only if delegated    | Assign/revoke approved roles                  |
+| Reports/audit/settings   | —                                          | Assigned operational reports      | Operational reports and permitted settings    | Full privileged access                        |
 
 This is a conservative proposed baseline, not final authorization policy. Approve resource scope, operator assignment, catalogue publishing, payment review limits, refunds, privileged MFA and dual-approval requirements before enabling transactions or admin actions. Every permission must be enforced server-side; Angular guards are not security controls.
 
