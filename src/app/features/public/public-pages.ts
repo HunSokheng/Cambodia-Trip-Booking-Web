@@ -110,10 +110,7 @@ type ContentPageKey = 'about' | 'contact' | 'faq' | 'terms' | 'privacy';
           catalogType === 'destinations' ||
           (catalogType === 'all' && isFixture && visibleTrips().length === 0)
         ) {
-          <ctb-empty-state
-            [title]="i18n.t('noResultsTitle')"
-            [body]="i18n.t('noResultsBody')"
-          />
+          <ctb-empty-state [title]="i18n.t('noResultsTitle')" [body]="i18n.t('noResultsBody')" />
         }
       }
 
