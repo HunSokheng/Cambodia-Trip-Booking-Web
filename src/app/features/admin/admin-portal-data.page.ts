@@ -101,7 +101,7 @@ import { ADMIN_GAPS, ADMIN_PAGES } from './admin-portal.page';
             @for (destination of destinations(); track destination.id) { <option [value]="destination.id">{{ destination.name }}</option> }
           </select>
           <label for="trip-title">{{ isKhmer ? 'ចំណងជើង' : 'Title' }}</label><input id="trip-title" formControlName="title" />
-          <label for="trip-price">{{ isKhmer ? 'តម្លៃ USD' : 'Price (USD)' }}</label><input id="trip-price" type="number" min="0" step="0.01" formControlName="price" />
+          <label for="trip-price">{{ isKhmer ? 'តម្លៃ USD' : 'Price (USD)' }}</label><input id="trip-price" type="number" min="0" step="1" formControlName="price" />
           <label for="trip-days">{{ isKhmer ? 'រយៈពេលថ្ងៃ' : 'Duration (days)' }}</label><input id="trip-days" type="number" min="1" max="365" formControlName="durationDays" />
           <label for="trip-group">{{ isKhmer ? 'ចំនួនក្រុមអតិបរមា' : 'Maximum group size' }}</label><input id="trip-group" type="number" min="1" max="100" formControlName="maxGroupSize" />
           <div class="actions">
@@ -186,7 +186,7 @@ export class AdminPortalDataPage implements OnInit {
     id: ['', [Validators.required, Validators.pattern(/^[a-z0-9][a-z0-9_-]{0,79}$/)]],
     destinationId: ['', [Validators.required]],
     title: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(180)]],
-    price: [0, [Validators.required, Validators.min(0), Validators.max(99999999)]],
+    price: [0, [Validators.required, Validators.min(0), Validators.max(99999999), Validators.pattern(/^\d+$/)]],
     durationDays: [1, [Validators.required, Validators.min(1), Validators.max(365)]],
     maxGroupSize: [10, [Validators.required, Validators.min(1), Validators.max(100)]],
   });
