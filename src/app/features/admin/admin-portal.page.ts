@@ -93,8 +93,8 @@ export const ADMIN_GAPS: Record<string, LocalizedText> = {
     'មិនមាន Endpoint បញ្ជីអ្នកប្រើប្រាស់ ការអញ្ជើញ បិទគណនី និងគ្រប់គ្រង MFA ទេ។',
   ),
   roles: t(
-    'Backend roles are traveller, owner and admin; product role mapping is pending approval.',
-    'តួនាទី Backend គឺ traveller, owner និង admin។ ការផ្គូផ្គងតួនាទីផលិតផលរង់ចាំការអនុម័ត។',
+    'Role-name compatibility is approved, but user-role assignment and scoped permissions are not available in the current API.',
+    'បានអនុម័តការផ្គូផ្គងឈ្មោះតួនាទីហើយ ប៉ុន្តែ API បច្ចុប្បន្នមិនទាន់គាំទ្រការកំណត់តួនាទីអ្នកប្រើ និងសិទ្ធិតាមវិសាលភាពទេ។',
   ),
   reports: t(
     'Reporting endpoints and metric definitions are not available.',
