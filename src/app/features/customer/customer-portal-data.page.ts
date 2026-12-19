@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import type { OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { finalize } from 'rxjs';
+import type { Observable } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
 import { PortalApiService } from '../../core/api/portal-api.service';
 import type {
@@ -121,6 +123,7 @@ import { CUSTOMER_PAGES } from './customer-portal.page';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CustomerPortalDataPage implements OnInit {
+  private pendingRequests = 0;
   private readonly route = inject(ActivatedRoute);
   private readonly api = inject(PortalApiService);
   private readonly fb = inject(FormBuilder);
@@ -143,6 +146,17 @@ export class CustomerPortalDataPage implements OnInit {
   protected readonly paymentForm = this.fb.nonNullable.group({
     reference: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(120)]],
   });
+
+  private trackRequest<T>(request: Observable<T>): Observable<T> {
+    this.pendingRequests += 1;
+    this.loading.set(true);
+    return request.pipe(
+      finalize(() => {
+        this.pendingRequests = Math.max(0, this.pendingRequests - 1);
+        this.loading.set(this.pendingRequests > 0);
+      }),
+    );
+  }
 
   protected get locale(): 'en' | 'km' { return this.i18n.locale(); }
   protected get isKhmer(): boolean { return this.locale === 'km'; }
@@ -181,7 +195,7 @@ export class CustomerPortalDataPage implements OnInit {
   protected loadProfile(): void {
     this.loading.set(true);
     this.error.set('');
-    this.api.getProfile().subscribe({
+    this.trackRequest(this.api.getProfile()).subscribe({
       next: (profile) => {
         this.profile.set(profile);
         this.profileForm.patchValue({
@@ -192,7 +206,6 @@ export class CustomerPortalDataPage implements OnInit {
         });
       },
       error: () => {
-        this.loading.set(false);
         this.error.set(this.isKhmer ? 'មិនអាចផ្ទុកព័ត៌មានប្រវត្តិរូបបានទេ។' : 'Unable to load your profile.');
       },
       complete: () => this.loading.set(false),
@@ -202,7 +215,7 @@ export class CustomerPortalDataPage implements OnInit {
   protected loadBookings(): void {
     this.loading.set(true);
     this.error.set('');
-    this.api.getCustomerBookings().subscribe({
+    this.trackRequest(this.api.getCustomerBookings()).subscribe({
       next: (rows) => this.bookings.set(rows),
       error: () => {
         this.loading.set(false);
@@ -221,12 +234,12 @@ export class CustomerPortalDataPage implements OnInit {
     this.loading.set(true);
     this.error.set('');
     this.success.set('');
-    this.api.saveProfile({
+    this.trackRequest(this.api.saveProfile({
       p_name: value.displayName.trim(),
       p_phone: value.phone.trim(),
       p_email: value.contactEmail.trim(),
       p_country: value.homeCountry.trim(),
-    }).subscribe({
+    })).subscribe({
       next: () => {
         this.success.set(this.isKhmer ? 'បានរក្សាទុកព័ត៌មានប្រវត្តិរូប។' : 'Profile saved successfully.');
         this.loadProfile();
@@ -241,7 +254,7 @@ export class CustomerPortalDataPage implements OnInit {
   protected cancelBooking(id: string): void {
     this.loading.set(true);
     this.error.set('');
-    this.api.cancelBooking(id).subscribe({
+    this.trackRequest(this.api.cancelBooking(id)).subscribe({
       next: () => {
         this.success.set(this.isKhmer ? 'បានលុបចោលការកក់។' : 'Booking cancelled.');
         this.loadBookings();
@@ -265,10 +278,10 @@ export class CustomerPortalDataPage implements OnInit {
       return;
     }
     this.loading.set(true);
-    this.api.submitPaymentReference({
+    this.trackRequest(this.api.submitPaymentReference({
       p_booking_id: bookingId,
       p_reference: this.paymentForm.controls.reference.value.trim(),
-    }).subscribe({
+    })).subscribe({
       next: () => {
         this.selectedPaymentBookingId.set(null);
         this.success.set(this.isKhmer ? 'បានបញ្ជូនលេខយោងទូទាត់។' : 'Payment reference submitted.');
