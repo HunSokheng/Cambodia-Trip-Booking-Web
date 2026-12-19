@@ -45,7 +45,7 @@ describe('HomePage live catalog', () => {
     fixture.detectChanges();
 
     expect(facade.loadDestinations).toHaveBeenCalledOnce();
-    expect(fixture.nativeElement.textContent).toContain('Loading content');
+    expect(fixture.nativeElement.querySelector('[role="status"]')?.getAttribute('aria-label')).toBe('Loading content');
   });
 
   it('renders published destination cards from the API state', () => {
@@ -90,7 +90,7 @@ describe('HomePage live catalog', () => {
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('[role="alert"]')).not.toBeNull();
-    const retry = fixture.nativeElement.querySelector('button');
+    const retry = fixture.nativeElement.querySelector('.catalog-error button');
     expect(retry?.textContent).toContain('Try again');
     retry?.click();
     expect(facade.retryDestinations).toHaveBeenCalledOnce();
