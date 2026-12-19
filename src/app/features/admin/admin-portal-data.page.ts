@@ -177,15 +177,15 @@ export class AdminPortalDataPage implements OnInit {
   protected readonly reviewNote = signal('');
   protected readonly destinationForm = this.fb.nonNullable.group({
     id: ['', [Validators.required, Validators.pattern(/^[a-z0-9][a-z0-9_-]{0,79}$/)]],
-    name: ['', [Validators.required, Validators.maxLength(160)]],
-    province: ['', [Validators.required, Validators.maxLength(100)]],
+    name: ['', [Validators.required, Validators.pattern(/\\S/), Validators.maxLength(160)]],
+    province: ['', [Validators.required, Validators.pattern(/\\S/), Validators.maxLength(100)]],
     category: ['temples', [Validators.required]],
     isPublished: [true],
   });
   protected readonly tripForm = this.fb.nonNullable.group({
     id: ['', [Validators.required, Validators.pattern(/^[a-z0-9][a-z0-9_-]{0,79}$/)]],
     destinationId: ['', [Validators.required]],
-    title: ['', [Validators.required, Validators.maxLength(180)]],
+    title: ['', [Validators.required, Validators.pattern(/\\S/), Validators.maxLength(180)]],
     price: [0, [Validators.required, Validators.min(0), Validators.max(99999999)]],
     durationDays: [1, [Validators.required, Validators.min(1), Validators.max(365)]],
     maxGroupSize: [10, [Validators.required, Validators.min(1), Validators.max(100)]],
