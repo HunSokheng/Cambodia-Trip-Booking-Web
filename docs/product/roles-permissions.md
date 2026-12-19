@@ -99,3 +99,21 @@ The application has exactly four roles: **Customer, Operator, Admin and Super Ad
 This is a conservative proposed baseline, not final authorization policy. Approve resource scope, operator assignment, catalogue publishing, payment review limits, refunds, privileged MFA and dual-approval requirements before enabling transactions or admin actions. Every permission must be enforced server-side; Angular guards are not security controls.
 
 The existing Supabase project stores only owner and admin in private.user_roles; users without those elevated assignments are returned as traveller by the current role function. This does not map one-to-one to the approved four-role model. Do not silently map owner to Super Admin or traveller to Customer, and do not change the production schema until a role mapping and migration plan are approved.
+
+
+## Owner-approved backend role compatibility mapping — 2026-12-20
+
+The owner has approved the following name mapping for the four existing product roles:
+
+| Backend role returned by `/v1/me/role` | Angular product role |
+| --- | --- |
+| `traveller` | `customer` |
+| `customer` | `customer` (forward-compatible alias) |
+| `operator` | `operator` |
+| `admin` | `admin` |
+| `owner` | `super_admin` (legacy elevated-role mapping) |
+| `super_admin` | `super_admin` |
+
+Super Admin also receives the Admin navigation role in the Angular session so existing admin pages remain reachable. This is only client-side role-name normalization; backend RLS and API authorization remain the security boundary.
+
+**Current backend limitations remain:** the live `private.user_roles` constraint accepts only `owner` and `admin`; no Operator assignment or assignment-scope table exists. The current `private.is_admin()` treats legacy Owner and Admin as the same privileged class. Therefore this mapping does not create Operator permissions, distinguish Admin from Super Admin server-side, authorize role assignment, or approve refunds/MFA policy. Do not enable additional privileged actions until matching backend policies and negative authorization tests are implemented and verified.
