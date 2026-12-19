@@ -666,7 +666,7 @@ export class DestinationDetailPage implements OnInit, OnDestroy {
 @Component({
   selector: 'ctb-trip-detail-page',
   standalone: true,
-  imports: [RouterLink, BreadcrumbsComponent, EmptyStateComponent],
+  imports: [RouterLink, BreadcrumbsComponent, EmptyStateComponent, LoadingSkeletonComponent],
   template: `
     <section class="public-page">
       <ctb-breadcrumbs [items]="breadcrumbs()" />
