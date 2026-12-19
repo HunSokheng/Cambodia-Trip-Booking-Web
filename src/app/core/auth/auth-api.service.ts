@@ -97,7 +97,7 @@ export class AuthApiService {
           (typeof metadata['full_name'] === 'string' ? metadata['full_name'] : '') || email;
         const session: AuthSession = {
           user: { id: claims.sub as string, email, displayName, roles: [appRole] },
-          expiresAt: claims.exp * 1000,
+          expiresAt,
         };
         this.sessions.establishSession(session, tokens.access_token);
       }),
