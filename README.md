@@ -86,3 +86,4 @@ npm audit --audit-level=high
 ## Environment and secrets
 
 Only public, non-secret configuration belongs in `src/environments`. Never commit API keys, service-role keys, database passwords, payment credentials, or private signing keys. Browser-delivered Angular configuration is public.
+
