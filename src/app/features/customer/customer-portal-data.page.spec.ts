@@ -64,7 +64,10 @@ describe('CustomerPortalDataPage', () => {
       providers: [
         { provide: ActivatedRoute, useValue: route },
         { provide: PortalApiService, useValue: api },
-        { provide: AuthSessionStore, useValue: { user: () => ({ email: 'traveller@example.org' }) } },
+        {
+          provide: AuthSessionStore,
+          useValue: { user: () => ({ email: 'traveller@example.org' }) },
+        },
         { provide: LocalizationService, useValue: { locale: () => 'en' } },
       ],
     });
@@ -98,5 +101,4 @@ describe('CustomerPortalDataPage', () => {
 
     fixture.destroy();
   });
-
 });
