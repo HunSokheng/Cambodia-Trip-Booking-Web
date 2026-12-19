@@ -155,3 +155,52 @@ Before proceeding:
 If provisioning or modifying a service is required, submit a separate impact/cost/security proposal and wait for explicit approval. Do not alter the existing production API, production Supabase project, Flutter app, or other Render services.
 
 After staging is approved and verified, validate the catalog responses with runtime schemas and add only the supported read-only destinations/trips list integration. Keep detail pages, filtering, pagination, availability, authentication, booking, payment and administrative mutations unavailable until their contracts are verified and separately approved where required.
+
+
+## 10. Follow-up API URL and staging infrastructure audit
+
+**Follow-up date:** 2026-12-19  
+**Frontend branch inspected:** `develop` at `960880400857af33f4e3828b16854ce29cb5af2c`
+
+The earlier sections above are a historical snapshot from the initial inspection. A later read-only audit found that isolated staging services have since been created:
+
+### Render staging services
+
+| Resource | Current verified configuration |
+| --- | --- |
+| Staging API | `cambodia-trip-booking-staging-api` |
+| API URL | `https://cambodia-trip-booking-staging-api.onrender.com` |
+| API source | `HunSokheng/Cambodia-Trip-Booking-App`, branch `feature/supabase-backend`, root directory `hosting` |
+| API region / plan | Singapore / Free |
+| API health-check path | `/health/ready` |
+| API latest deployment | Live, commit `a2604fe00a7dcddd252bd20cf85b7596019f5eb4` |
+| API Auto-Deploy | Disabled |
+| Staging web | `cambodia-trip-booking-staging-web` |
+| Staging web URL | `https://cambodia-trip-booking-staging-web.onrender.com` |
+| Staging web source | This repository, branch `feature/staging-api-integration` |
+| Staging web latest deployment | Live, commit `a5adb9d820924b788bc265f815b80b772ca1d5d8` |
+| Staging web Auto-Deploy | Disabled |
+
+### Frontend API URL mapping
+
+- `src/environments/environment.staging.ts` in both `develop` and `feature/staging-api-integration` points to the exact Render staging API URL above.
+- `ApiClient` appends endpoint paths such as `/v1/trips`; the configured base URL correctly has no `/v1` suffix.
+- Development keeps an empty API base URL and local fixtures enabled.
+- Production keeps an empty API base URL and fixtures disabled. No production API was inferred or configured.
+- The production Render static site remains on `develop` with Auto-Deploy disabled. Its Blueprint Auto-Sync is disabled and the Blueprint is paused.
+
+### Supabase target requires confirmation
+
+The staging API service has the environment-variable names `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `WEB_ORIGIN`, and `NODE_VERSION`. Render's read-only environment listing exposes names only, not values.
+
+The backend repository's `render.yaml` currently references Supabase project ref `acnrjhbupbbwjjidvkee`. The connected Supabase account cannot inspect that project (permission denied). It can inspect a different project named `Cambodia-Trip-Booking-Web`, ref `qhgbofzxbemoojbkpllb`, in Singapore; that project is ACTIVE_HEALTHY and currently has five public tables with RLS enabled and four migration records. The migration names correspond to the backend's four migration files, although the remote version timestamps differ from the checked-in filenames.
+
+These facts do **not** prove which Supabase URL is currently stored in the live Render service. Do not change the service's `SUPABASE_URL` or replay/reconcile migrations until the owner confirms the intended staging project and the actual Render value. Never copy a service-role or database secret into Angular.
+
+### Remaining runtime verification
+
+- The API service is not suspended and its latest deployment is live.
+- The configured health-check path is `/health/ready`; direct HTTP inspection of the public host was not available in this audit session.
+- The Render environment listing confirms that `WEB_ORIGIN` exists, but its value is masked. It must equal the exact staging web origin `https://cambodia-trip-booking-staging-web.onrender.com` for browser CORS to work.
+- No matching API request/error logs were present in the inspected Render log window. Therefore CORS preflight and live catalog response schemas remain unverified.
+- No production service, staging service environment variable, Supabase schema, migration, or deployment was changed during this follow-up audit.
