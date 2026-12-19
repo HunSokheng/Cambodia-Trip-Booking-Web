@@ -234,6 +234,7 @@ export class AdminPortalDataPage implements OnInit {
   }
 
   protected reviewPayment(booking: ExistingBookingRequestDto, approved: boolean): void {
+    if (this.loading()) return;
     this.error.set('');
     this.trackRequest(this.api.reviewPayment({
       p_booking_id: booking.id,
@@ -294,6 +295,7 @@ export class AdminPortalDataPage implements OnInit {
   }
 
   protected saveDestination(): void {
+    if (this.loading()) return;
     if (this.destinationForm.invalid) {
       this.destinationForm.markAllAsTouched();
       return;
@@ -318,6 +320,7 @@ export class AdminPortalDataPage implements OnInit {
   }
 
   protected deleteDestination(id: string): void {
+    if (this.loading()) return;
     if (!window.confirm(this.isKhmer ? 'តើបងចង់លុបគោលដៅនេះមែនទេ?' : 'Delete this destination?')) return;
     this.runMutation(this.api.deleteDestination(id), () => this.loadDestinations(), this.isKhmer ? 'បានលុបគោលដៅ។' : 'Destination deleted.');
   }
@@ -347,6 +350,7 @@ export class AdminPortalDataPage implements OnInit {
   }
 
   protected saveTrip(): void {
+    if (this.loading()) return;
     if (this.tripForm.invalid) {
       this.tripForm.markAllAsTouched();
       return;
@@ -375,11 +379,13 @@ export class AdminPortalDataPage implements OnInit {
   }
 
   protected deleteTrip(id: string): void {
+    if (this.loading()) return;
     if (!window.confirm(this.isKhmer ? 'តើបងចង់លុបកញ្ចប់ដំណើរនេះមែនទេ?' : 'Delete this trip?')) return;
     this.runMutation(this.api.deleteTrip(id), () => this.loadCatalogForTrips(), this.isKhmer ? 'បានលុបកញ្ចប់ដំណើរ។' : 'Trip deleted.');
   }
 
   private runMutation<T>(request: Observable<T>, reload: () => void, message: string): void {
+    if (this.loading()) return;
     this.error.set('');
     this.success.set('');
     this.trackRequest(request).subscribe({
