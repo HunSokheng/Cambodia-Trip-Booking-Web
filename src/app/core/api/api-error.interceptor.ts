@@ -15,6 +15,7 @@ export const apiErrorInterceptor: HttpInterceptorFn = (request, next) =>
       const message =
         (typeof payload?.message === 'string' && payload.message) ||
         (typeof payload?.error === 'string' && payload.error) ||
+        (typeof payload?.detail === 'string' && payload.detail) ||
         (error.status === 0
           ? 'The service is currently unavailable. Please try again.'
           : 'The request could not be completed.');

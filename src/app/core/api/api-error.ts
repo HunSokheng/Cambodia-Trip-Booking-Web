@@ -1,5 +1,6 @@
 export interface ApiErrorPayload {
   readonly code?: string;
+  readonly detail?: string;
   readonly error?: string;
   readonly message?: string;
   readonly traceId?: string;
