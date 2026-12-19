@@ -80,7 +80,12 @@ type ContentPageKey = 'about' | 'contact' | 'faq' | 'terms' | 'privacy';
           <h2>{{ i18n.t('navDestinations') }}</h2>
           <span>{{ i18n.digits(filteredDestinations().length) }}</span>
         </div>
-        @if (!isFixture && catalog.destinations().status === 'loading') {
+        @if (!isFixture && !apiConfigured) {
+          <ctb-empty-state
+            [title]="i18n.t('pageUnavailable')"
+            [body]="i18n.t('catalogUnavailable')"
+          />
+        } @else if (!isFixture && catalog.destinations().status === 'loading') {
           <ctb-loading-skeleton />
         } @else if (!isFixture && catalog.destinations().status === 'error') {
           <div class="catalog-error" role="alert">
@@ -116,7 +121,12 @@ type ContentPageKey = 'about' | 'contact' | 'faq' | 'terms' | 'privacy';
           <h2>{{ i18n.t('navPackages') }}</h2>
           <span>{{ i18n.digits(filteredTrips().length) }}</span>
         </div>
-        @if (!isFixture && catalog.trips().status === 'loading') {
+        @if (!isFixture && !apiConfigured) {
+          <ctb-empty-state
+            [title]="i18n.t('pageUnavailable')"
+            [body]="i18n.t('catalogUnavailable')"
+          />
+        } @else if (!isFixture && catalog.trips().status === 'loading') {
           <ctb-loading-skeleton />
         } @else if (!isFixture && catalog.trips().status === 'error') {
           <div class="catalog-error" role="alert">
@@ -509,6 +519,31 @@ export class PublicCatalogPage implements OnInit, OnDestroy {
     `
       .public-page {
         padding: 36px 0 12px;
+      }
+      .catalog-error {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin: 20px 0;
+        padding: 16px;
+        border: 1px solid var(--color-danger-border);
+        background: var(--color-danger-bg);
+        color: var(--color-danger);
+        font-size: 11px;
+        line-height: 1.7;
+      }
+      .catalog-error p {
+        margin: 0;
+      }
+      .catalog-error button {
+        min-height: 38px;
+        padding: 0 12px;
+        border: 1px solid var(--color-danger-border);
+        background: transparent;
+        color: var(--color-danger);
+        font: inherit;
+        cursor: pointer;
       }
       .detail-layout {
         display: grid;
