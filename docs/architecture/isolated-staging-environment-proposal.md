@@ -25,11 +25,15 @@ Prices below are USD list prices checked against official platform pricing/docum
 |---|---:|---|
 | Render Hobby workspace | $0/month | 25 services, 5 GB outbound bandwidth, one workspace member; no full-stack preview environments |
 | Render Pro workspace | $25/month | 25 GB outbound bandwidth, full-stack previews, isolated environments, audit logs |
+| Render Scale workspace | $499/month | 1 TB outbound bandwidth, extended metrics retention, inbound IP rules, SAML SSO/SCIM |
+| Render Enterprise | Custom | Contractual SLAs and dedicated support |
 | Render Static Site | $0/month | Global CDN; bandwidth and pipeline minutes count against workspace allowance |
 | Render Free Web Service | $0/month | 512 MB RAM, less than 1 CPU; sleeps after 15 minutes idle; approximately one-minute cold start; ephemeral filesystem; 750 free instance hours/workspace/month |
 | Render Starter Web Service | $7/month | 512 MB RAM, 0.5 CPU; always-on paid service |
 | Supabase Free | $0/month | Two active free projects across organizations where user is owner/admin; 500 MB DB/project, shared CPU, up to 0.5 GB RAM, 50,000 MAU, 5 GB egress, 1 GB file storage; projects pause after one week of low activity |
 | Supabase Pro organization | $25/month | 100,000 MAU included; 8 GB disk/project, 250 GB egress, 100 GB file storage, daily backups retained 7 days; no inactivity pausing |
+| Supabase Team organization | $599/month | SSO, project-scoped/read-only access, SOC 2/ISO features, longer backup/log retention |
+| Supabase Enterprise | Custom | Enterprise support and contractual SLA options |
 | Supabase Micro compute | $0.01344/hour (~$9.81 per 730-hour month) | Dedicated project compute; 1 GB RAM |
 | Supabase preview branch compute | $0.01344/hour at default Micro | Branch compute billed independently; compute credits do not apply to branching compute |
 
@@ -132,7 +136,7 @@ Render Pro workspace ($25/month) is not included in the estimate. It is optional
 
 **Free-tier availability:** Branching requires Supabase Pro. A Free plan can deploy migrations via CLI/GitHub but does not include Supabase Branching.
 
-**Database storage:** Branch disk and egress are usage-billed like the parent project; the Pro plan's included disk quota is 8 GB/project, with $0.125/GB/month beyond the quota. The default Micro branch has 1 GB RAM.\n\n**Complexity:** High. Requires correct parent project selection, branch lifecycle, migration deployment, per-branch credentials, branch teardown, and strict protection against accidental branch-to-production merges. Preview branches may be automatically deleted when a PR is merged or closed. Persistent branches have separate lifecycle management.
+**Database storage:** Branch disk and egress are usage-billed like the parent project; the Pro plan's included disk quota is 8 GB/project, with $0.125/GB/month beyond the quota. The default Micro branch has 1 GB RAM on shared CPU (no dedicated vCPU).\n\n**Complexity:** High. Requires correct parent project selection, branch lifecycle, migration deployment, per-branch credentials, branch teardown, and strict protection against accidental branch-to-production merges. Preview branches may be automatically deleted when a PR is merged or closed. Persistent branches have separate lifecycle management.
 
 **Security risks:** Wrong parent project, accidental data cloning, incorrect preview env vars, branch credentials leaking into another environment, or accidental merge of database changes to the parent. Branching is not a replacement for a dedicated long-lived staging project.
 
