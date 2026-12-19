@@ -549,13 +549,21 @@ export class DestinationDetailPage implements OnInit, OnDestroy {
       return DESTINATIONS.find((item) => item.slug === this.slug) ?? null;
     }
     const item = this.catalog.destinations().data.find((entry) => entry.slug === this.slug);
-    return item ? {
-      slug: item.slug, name: item.name, nameKm: item.nameKm ?? item.name,
-      province: item.province, provinceKm: item.province,
-      category: item.category, summary: item.summary, summaryKm: item.summary,
-      imageUrl: item.imageAsset?.startsWith('https://') ? item.imageAsset : '',
-      highlights: [...item.highlights], highlightsKm: [...item.highlights],
-    } : null;
+    return item
+      ? {
+          slug: item.slug,
+          name: item.name,
+          nameKm: item.nameKm ?? item.name,
+          province: item.province,
+          provinceKm: item.province,
+          category: item.category,
+          summary: item.summary,
+          summaryKm: item.summary,
+          imageUrl: item.imageAsset?.startsWith('https://') ? item.imageAsset : '',
+          highlights: [...item.highlights],
+          highlightsKm: [...item.highlights],
+        }
+      : null;
   });
 }
 
@@ -712,9 +720,14 @@ export class TripDetailPage implements OnInit, OnDestroy {
     if (!item) return null;
     const duration = item.durationLabel ?? `${item.durationDays} days`;
     return {
-      slug: item.slug, title: item.title, titleKm: item.title,
-      destinationSlug: item.destinationSlug, duration, durationKm: duration,
-      summary: item.summary, summaryKm: item.summary,
+      slug: item.slug,
+      title: item.title,
+      titleKm: item.title,
+      destinationSlug: item.destinationSlug,
+      duration,
+      durationKm: duration,
+      summary: item.summary,
+      summaryKm: item.summary,
       imageUrl: item.imageAsset?.startsWith('https://') ? item.imageAsset : '',
     };
   });
