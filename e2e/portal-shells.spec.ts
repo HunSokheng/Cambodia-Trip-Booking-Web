@@ -42,7 +42,9 @@ test('customer and administration routes require an authenticated role', async (
 
   for (const route of protectedRoutes) {
     await page.goto(route);
-    await expect(page).toHaveURL(/\/auth\/sign-in$/);
+    await expect(page).toHaveURL(
+      (url) => url.pathname === '/auth/sign-in' && url.searchParams.get('returnUrl') === route,
+    );
     await expect(page.getByRole('heading', { name: 'Welcome back.' })).toBeVisible();
   }
 });
@@ -70,5 +72,7 @@ test('guest access works on mobile without creating a session', async ({ page })
   await page.getByRole('link', { name: 'Continue as guest' }).click();
   await expect(page).toHaveURL(/\/destinations$/);
   await page.goto('/account');
-  await expect(page).toHaveURL(/\/auth\/sign-in$/);
+  await expect(page).toHaveURL(
+    (url) => url.pathname === '/auth/sign-in' && url.searchParams.get('returnUrl') === '/account',
+  );
 });
