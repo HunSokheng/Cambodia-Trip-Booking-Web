@@ -17,14 +17,14 @@ The pinned Node.js version is recorded in `.nvmrc`, GitHub Actions, and the Rend
 
 ## Project status
 
-The Angular application has a working **Staging integration** with the companion Supabase-backed API. Verified connected flows include:
+The Angular application contains a **Staging integration** with the companion Supabase-backed API. Implemented flows include:
 
 - Public destination and trip catalogue reads.
 - Customer registration, sign-in, session restoration, profile read/update, booking-request history, future booking cancellation, and ABA KHQR reference submission.
 - Admin booking-request listing, manual ABA payment-reference review, and destination/trip catalogue CRUD.
 - Role-based customer/admin route guards, with backend RLS and API authorization as the security boundary.
 
-These are **booking requests**, not confirmed operator reservations. ABA KHQR references are reviewed manually; payment is not automatically verified and refunds are not supported.
+The Staging browser validation currently verifies public-page smoke tests, sign-in, and customer/admin route separation. It does not yet prove every booking, profile, payment-review, or catalogue write against live test accounts. These are **booking requests**, not confirmed operator reservations. ABA KHQR references are reviewed manually; payment is not automatically verified and refunds are not supported.
 
 The following portal areas are still placeholders because the current backend does not provide the required data model, endpoints, or permission contract:
 
