@@ -2,7 +2,7 @@ import { Injectable, signal } from '@angular/core';
 import { Subscription } from 'rxjs';
 import type { Observable } from 'rxjs';
 import { ApiError } from './api-error';
-import { ExistingCatalogApi } from './existing-catalog-api.service';
+import type { ExistingCatalogApi } from './existing-catalog-api.service';
 import type { CatalogDestination, CatalogTrip } from './existing-catalog.mapper';
 
 export type CatalogLoadStatus = 'idle' | 'loading' | 'loaded' | 'empty' | 'error';
