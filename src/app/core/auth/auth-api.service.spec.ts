@@ -22,6 +22,7 @@ describe('AuthApiService', () => {
   let http: HttpTestingController;
 
   beforeEach(() => {
+    sessionStorage.clear();
     TestBed.configureTestingModule({
       providers: [
         provideHttpClient(),
@@ -37,7 +38,10 @@ describe('AuthApiService', () => {
     http = TestBed.inject(HttpTestingController);
   });
 
-  afterEach(() => http.verify());
+  afterEach(() => {
+    http.verify();
+    sessionStorage.clear();
+  });
 
   function flushIdentity(role: string, name = 'Test Customer'): void {
     http.expectOne('https://api.example.test/v1/me/role').flush(role);
@@ -50,6 +54,47 @@ describe('AuthApiService', () => {
       },
     ]);
   }
+
+  it('restores a persisted admin token only after backend role and profile revalidation', async () => {
+    sessions.setAccessToken(
+      jwt({
+        sub: '44444444-4444-4444-8444-444444444444',
+        exp: Math.floor(Date.now() / 1000) + 3600,
+        email: 'restored@example.test',
+      }),
+    );
+
+    const response = firstValueFrom(api.restoreSession());
+    http.expectOne('https://api.example.test/v1/me/role').flush('admin');
+    http.expectOne('https://api.example.test/v1/profile').flush([
+      {
+        display_name: 'Restored Admin',
+        phone: '',
+        contact_email: 'restored@example.test',
+        home_country: 'Cambodia',
+      },
+    ]);
+
+    await expect(response).resolves.toBeUndefined();
+    expect(sessions.isAuthenticated).toBe(true);
+    expect(sessions.user()?.roles).toEqual(['admin']);
+    expect(sessions.user()?.displayName).toBe('Restored Admin');
+  });
+
+  it('clears an expired persisted token without making authenticated API requests', async () => {
+    sessions.setAccessToken(
+      jwt({
+        sub: '55555555-5555-4555-8555-555555555555',
+        exp: Math.floor(Date.now() / 1000) - 60,
+      }),
+    );
+
+    await expect(firstValueFrom(api.restoreSession())).resolves.toBeUndefined();
+    expect(sessions.accessToken()).toBeNull();
+    expect(sessions.isAuthenticated).toBe(false);
+    http.expectNone('https://api.example.test/v1/me/role');
+    http.expectNone('https://api.example.test/v1/profile');
+  });
 
   it('fails closed for the unapproved traveller-to-customer role mapping', async () => {
     const response = firstValueFrom(api.signIn('test@example.org', 'correct-password'));
