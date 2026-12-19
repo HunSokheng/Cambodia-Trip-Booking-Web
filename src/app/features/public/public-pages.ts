@@ -528,20 +528,35 @@ export class PublicCatalogPage implements OnInit, OnDestroy {
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DestinationDetailPage {
+export class DestinationDetailPage implements OnInit, OnDestroy {
   @Input() slug = '';
   protected readonly i18n = inject(LocalizationService);
+  protected readonly catalog = inject(ExistingCatalogFacade);
   protected imageFailed = false;
   protected readonly breadcrumbs = computed<BreadcrumbItem[]>(() => [
     { label: this.i18n.t('navHome'), link: '/' },
     { label: this.i18n.t('navDestinations'), link: '/destinations' },
     { label: this.i18n.t('destinationDetail') },
   ]);
-  protected readonly destination = computed(() =>
-    environment.developmentFixtures
-      ? (DESTINATIONS.find((item) => item.slug === this.slug) ?? null)
-      : null,
-  );
+  ngOnInit(): void {
+    if (!environment.developmentFixtures) this.catalog.loadDestinations();
+  }
+  ngOnDestroy(): void {
+    if (!environment.developmentFixtures) this.catalog.cancelDestinations();
+  }
+  protected readonly destination = computed<DestinationPreview | null>(() => {
+    if (environment.developmentFixtures) {
+      return DESTINATIONS.find((item) => item.slug === this.slug) ?? null;
+    }
+    const item = this.catalog.destinations().data.find((entry) => entry.slug === this.slug);
+    return item ? {
+      slug: item.slug, name: item.name, nameKm: item.nameKm ?? item.name,
+      province: item.province, provinceKm: item.province,
+      category: item.category, summary: item.summary, summaryKm: item.summary,
+      imageUrl: item.imageAsset?.startsWith('https://') ? item.imageAsset : '',
+      highlights: [...item.highlights], highlightsKm: [...item.highlights],
+    } : null;
+  });
 }
 
 @Component({
@@ -673,20 +688,36 @@ export class DestinationDetailPage {
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TripDetailPage {
+export class TripDetailPage implements OnInit, OnDestroy {
   @Input() slug = '';
   protected readonly i18n = inject(LocalizationService);
+  protected readonly catalog = inject(ExistingCatalogFacade);
   protected imageFailed = false;
   protected readonly breadcrumbs = computed<BreadcrumbItem[]>(() => [
     { label: this.i18n.t('navHome'), link: '/' },
     { label: this.i18n.t('navPackages'), link: '/tour-packages' },
     { label: this.i18n.t('tripDetail') },
   ]);
-  protected readonly trip = computed(() =>
-    environment.developmentFixtures
-      ? (TRIPS.find((item) => item.slug === this.slug) ?? null)
-      : null,
-  );
+  ngOnInit(): void {
+    if (!environment.developmentFixtures) this.catalog.loadTrips();
+  }
+  ngOnDestroy(): void {
+    if (!environment.developmentFixtures) this.catalog.cancelTrips();
+  }
+  protected readonly trip = computed<TripPreview | null>(() => {
+    if (environment.developmentFixtures) {
+      return TRIPS.find((item) => item.slug === this.slug) ?? null;
+    }
+    const item = this.catalog.trips().data.find((entry) => entry.slug === this.slug);
+    if (!item) return null;
+    const duration = item.durationLabel ?? `${item.durationDays} days`;
+    return {
+      slug: item.slug, title: item.title, titleKm: item.title,
+      destinationSlug: item.destinationSlug, duration, durationKm: duration,
+      summary: item.summary, summaryKm: item.summary,
+      imageUrl: item.imageAsset?.startsWith('https://') ? item.imageAsset : '',
+    };
+  });
 }
 
 @Component({
