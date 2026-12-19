@@ -267,14 +267,15 @@ The current requirements traceability evidence is formatted with the repository-
 ## Current continuation report — 2026-12-19
 
 **Current working branch:** develop  
-**Latest source commit:** 4a048121ae363ecd376be8e0bdac227e0845ae03  
-**Latest fully verified CI commit:** b49e22afa8979b95f22f0f3fa97118ab8cb7e932
+**Latest branch commit:** 121e7f7826e71ed4a17caa189770f124ab1fd335  
+**Latest code commit:** 4a048121ae363ecd376be8e0bdac227e0845ae03  
+**Latest fully verified CI commit:** 121e7f7826e71ed4a17caa189770f124ab1fd335
 
 ### Phase 1 — CI stabilization: completed
 
-The PR-specific Angular CI failure was investigated from the actual GitHub Actions job log. On failing commit 6948be608cbacc84f283f4002649484deb31c161, npm run format:check failed because Prettier flagged docs/quality/requirements-traceability.md. TypeScript and ESLint passed; later tests/build were skipped due to the failed format gate. After correcting formatting and restoring the standard workflow, both develop push and PR-specific workflows passed on b49e22afa8979b95f22f0f3fa97118ab8cb7e932: Angular CI and Security Scans. PR #1 remains open, draft and unmerged.
+The PR-specific Angular CI failure was investigated from the actual GitHub Actions job log. On failing commit 6948be608cbacc84f283f4002649484deb31c161, npm run format:check failed because Prettier flagged docs/quality/requirements-traceability.md. TypeScript and ESLint passed; later tests/build were skipped due to the failed format gate. After correcting formatting and restoring the standard workflow, both develop push and PR-specific workflows passed on b49e22afa8979b95f22f0f3fa97118ab8cb7e932. The subsequent code cleanup commit 4a048121ae363ecd376be8e0bdac227e0845ae03 and the latest documentation commit 121e7f7826e71ed4a17caa189770f124ab1fd335 also passed Angular CI and Security Scans on both push and PR events. PR #1 remains open, draft and unmerged.
 
-Verified on b49e22afa8979b95f22f0f3fa97118ab8cb7e932: 5 Vitest files / 10 tests passed; 12 Playwright tests passed; all public routes rendered; responsive checks at 320–1440px; automated axe checks across all public routes in light/dark themes; Khmer locale route coverage; production build passed; dependency audit 0 vulnerabilities; Lighthouse 100 Performance / 100 Accessibility / 96 Best Practices / 100 SEO. Build warning NG8113 (unused RouterLink in PublicCatalogPage) was then corrected in 4a048121ae363ecd376be8e0bdac227e0845ae03; that commit's CI must be verified separately.
+Verified on b49e22afa8979b95f22f0f3fa97118ab8cb7e932: 5 Vitest files / 10 tests passed; 12 Playwright tests passed; all public routes rendered; responsive checks at 320–1440px; automated axe checks across all public routes in light/dark themes; Khmer locale route coverage; production build passed; dependency audit 0 vulnerabilities; Lighthouse on the latest push run: 94 Performance / 100 Accessibility / 96 Best Practices / 100 SEO (lab scores vary between runs). Build warning NG8113 (unused RouterLink in PublicCatalogPage) was corrected in 4a048121ae363ecd376be8e0bdac227e0845ae03. The fix passed push and PR CI, and the latest build log contains no NG8113 warning.
 
 ### Phase 2 — Requirements baseline: reconciled
 

@@ -158,16 +158,16 @@ Lighthouse metrics on the CI-served production build: FCP 2.5 s, LCP 2.5 s, TBT 
 
 This section supersedes the initial-baseline CI failure statement above. The confirmed failure on commit 6948be608cbacc84f283f4002649484deb31c161 was the Prettier check for docs/quality/requirements-traceability.md. The job log shows typecheck and ESLint passed; formatting exited 1 and downstream tests/build/audit were skipped. The subsequent documentation/workflow correction restored the standard formatter gate; tests were not disabled and assertions were not weakened.
 
-Latest fully verified commit at this report point: b49e22afa8979b95f22f0f3fa97118ab8cb7e932.
+Latest fully verified commit: 121e7f7826e71ed4a17caa189770f124ab1fd335.
 
 | Check          | Push run    | Pull request run | Result |
 | -------------- | ----------- | ---------------- | ------ |
-| Angular CI     | 50364981082 | 50364989198      | PASS   |
-| Security Scans | 50364981025 | 50364989415      | PASS   |
+| Angular CI     | 50422958983 | 50422965492      | PASS   |
+| Security Scans | 50422958930 | 50422965568      | PASS   |
 
-Angular CI details: TypeScript, ESLint and Prettier passed; 5 Vitest files / 10 tests passed; 12 Playwright tests passed; all public routes rendered; responsive checks covered 320–1440px; all public routes passed automated axe WCAG 2.2 A/AA checks in light and dark themes; Khmer locale was applied across public routes; production build and Render publish-directory check passed; production dependency audit found 0 vulnerabilities. Lighthouse scores: Performance 100, Accessibility 100, Best Practices 96, SEO 100. Reported FCP 0.6s, LCP 0.6s, TBT 30ms, CLS 0.
+Angular CI details: TypeScript, ESLint and Prettier passed; 5 Vitest files / 10 tests passed; 12 Playwright tests passed; all public routes rendered; responsive checks covered 320–1440px; all public routes passed automated axe WCAG 2.2 A/AA checks in light and dark themes; Khmer locale was applied across public routes; production build and Render publish-directory check passed; production dependency audit found 0 vulnerabilities. Lighthouse scores on the latest push run: Performance 94, Accessibility 100, Best Practices 96, SEO 100. Reported FCP 2.5s, LCP 2.5s, TBT 30ms, CLS 0.
 
-The build emitted Angular warning NG8113 because RouterLink was included but unused in PublicCatalogPage. A focused source change removed only that unused import in commit 4a048121ae363ecd376be8e0bdac227e0845ae03. That commit's push and PR workflow results must be verified separately before it is marked PASS. Lighthouse is a CI lab measurement, not field Core Web Vitals. Manual accessibility review remains NOT EXECUTED.
+The build emitted Angular warning NG8113 because RouterLink was included but unused in PublicCatalogPage. A focused source change removed only that unused import in commit 4a048121ae363ecd376be8e0bdac227e0845ae03. Both push and PR Angular CI and Security Scans passed on that commit (runs 50422161030, 50422165368, 50422161039 and 50422165383). The warning no longer appears in the latest production build. The documentation reconciliation commit 121e7f7826e71ed4a17caa189770f124ab1fd335 also passed both triggers. Lighthouse is a CI lab measurement, not field Core Web Vitals. Manual accessibility review remains NOT EXECUTED.
 
 The public route matrix covers Home, Destinations, Destination Details, Tour Packages, Trip Details, Search, About, Contact, FAQ, Terms, Privacy and Not Found. Automated E2E validates route headings, mobile/desktop reflow, Khmer locale and axe checks in both themes. Contact submission, legal approval, real catalog data, live availability and booking remain unverified or blocked.
 

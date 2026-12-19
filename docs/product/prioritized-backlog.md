@@ -121,8 +121,7 @@ b49e22afa8979b95f22f0f3fa97118ab8cb7e932. The public discovery routes, fixture-b
 catalog/search/detail pages, Khmer/English locale persistence and USD/KHR display
 formatting are implemented. The display formatting does not perform currency conversion.
 
-The next engineering tasks are to validate the current documentation commit, complete
-the manual accessibility review, and prepare a read-only API compatibility proposal.
+The documentation reconciliation commit 121e7f7826e71ed4a17caa189770f124ab1fd335 passed push and PR Angular CI and Security Scans. Next tasks are manual accessibility review, locale-aware browser page titles, portal UI scaffolding with clearly marked development fixtures, and the approved API compatibility proposal.
 
 Real Angular authentication, booking, payment, refunds and administration remain blocked
 by the existing backend role mismatch, USD-only booking calculation, incomplete inventory
