@@ -216,7 +216,10 @@ export class AdminPortalDataPage implements OnInit {
     this.loading.set(true);
     this.api.getAdminBookings().subscribe({
       next: (rows) => this.bookings.set(rows),
-      error: () => this.error.set(this.isKhmer ? 'មិនអាចផ្ទុកសំណើកក់បានទេ។' : 'Unable to load booking requests.'),
+      error: () => {
+        this.loading.set(false);
+        this.error.set(this.isKhmer ? 'មិនអាចផ្ទុកសំណើកក់បានទេ។' : 'Unable to load booking requests.');
+      },
       complete: () => this.loading.set(false),
     });
   }
@@ -244,7 +247,10 @@ export class AdminPortalDataPage implements OnInit {
     this.loading.set(true);
     this.api.getAdminDestinations().subscribe({
       next: (rows) => this.destinations.set(rows),
-      error: () => this.error.set(this.isKhmer ? 'មិនអាចផ្ទុកគោលដៅបានទេ។' : 'Unable to load destinations.'),
+      error: () => {
+        this.loading.set(false);
+        this.error.set(this.isKhmer ? 'មិនអាចផ្ទុកគោលដៅបានទេ។' : 'Unable to load destinations.');
+      },
       complete: () => this.loading.set(false),
     });
   }
@@ -262,7 +268,10 @@ export class AdminPortalDataPage implements OnInit {
           this.tripForm.controls.destinationId.setValue(destinations[0].id);
         }
       },
-      error: () => this.error.set(this.isKhmer ? 'មិនអាចផ្ទុកកញ្ចប់ដំណើរបានទេ។' : 'Unable to load trips and destinations.'),
+      error: () => {
+        this.loading.set(false);
+        this.error.set(this.isKhmer ? 'មិនអាចផ្ទុកកញ្ចប់ដំណើរបានទេ។' : 'Unable to load trips and destinations.');
+      },
       complete: () => this.loading.set(false),
     });
   }
