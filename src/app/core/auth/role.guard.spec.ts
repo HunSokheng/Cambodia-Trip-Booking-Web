@@ -11,7 +11,7 @@ describe('roleGuard', () => {
 
     const result = TestBed.runInInjectionContext(() =>
       roleGuard(
-        { data: { roles: ['customer'] } } as ActivatedRouteSnapshot,
+        { data: { roles: ['customer'] } } as unknown as ActivatedRouteSnapshot,
         { url: '/account/bookings?status=pending' } as RouterStateSnapshot,
       ),
     );
@@ -36,7 +36,7 @@ describe('roleGuard', () => {
 
     const result = TestBed.runInInjectionContext(() =>
       roleGuard(
-        { data: { roles: ['customer'] } } as ActivatedRouteSnapshot,
+        { data: { roles: ['customer'] } } as unknown as ActivatedRouteSnapshot,
         { url: '/account' } as RouterStateSnapshot,
       ),
     );
@@ -58,7 +58,7 @@ describe('roleGuard', () => {
 
     const result = TestBed.runInInjectionContext(() =>
       roleGuard(
-        { data: { roles: ['admin'] } } as ActivatedRouteSnapshot,
+        { data: { roles: ['admin'] } } as unknown as ActivatedRouteSnapshot,
         { url: '/admin' } as RouterStateSnapshot,
       ),
     );
