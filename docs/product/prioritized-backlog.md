@@ -113,17 +113,19 @@ Angular public discovery can continue with development-only fixtures and a produ
 
 ## Current backlog reconciliation — 2026-12-19
 
-This addendum supersedes earlier FND/public website estimates and stale CI blockers.
+The PR-specific CI failure is diagnosed and corrected. The failing job was caused by
+Prettier formatting in the requirements traceability document; TypeScript and ESLint passed.
 
-Completed: FND-01 diagnosed. The actual PR job log confirms Prettier failed on docs/quality/requirements-traceability.md; TypeScript and ESLint passed (failed run 50364789791). FND-02 verified: Angular CI and Security Scans passed for both push and pull_request events on b49e22afa8979b95f22f0f3fa97118ab8cb7e932. Public discovery routes and fixture-backed catalog/search/detail pages are implemented; public route E2E is green. Khmer/English locale persistence and USD/KHR display formatting are implemented without conversion.
+Push and pull-request Angular CI and Security Scans passed on commit
+b49e22afa8979b95f22f0f3fa97118ab8cb7e932. The public discovery routes, fixture-backed
+catalog/search/detail pages, Khmer/English locale persistence and USD/KHR display
+formatting are implemented. The display formatting does not perform currency conversion.
 
-Immediate next work:
-1. Verify push and PR CI for source commit 4a048121ae363ecd376be8e0bdac227e0845ae03, which removes an unused RouterLink import warning. Do not mark it PASS before workflows finish.
-2. Complete requirements and traceability reconciliation.
-3. Validate production route bundle and Render static publish configuration without deploying.
-4. Prepare a read-only API compatibility matrix and owner approval proposal for existing Node/Supabase services.
-5. Extend public page-specific tests and perform manual keyboard/screen-reader checks.
+The next engineering tasks are to validate the current documentation commit, complete
+the manual accessibility review, and prepare a read-only API compatibility proposal.
 
-Backend-dependent work remains blocked: approve the four-role mapping; USD/KHR pricing, precision, rounding and settlement; departure inventory, capacity holds, expiry, overbooking and booking lifecycle; payment verification and refunds; Angular CORS origin and staging contract; Supabase migration history reconciliation and security remediation. Only then implement real Angular authentication, customer transactions, booking/payment and admin integrations.
-
-No backend provisioning, migration, paid payment setup, Render configuration change, deployment or PR merge is included without separate approval.
+Real Angular authentication, booking, payment, refunds and administration remain blocked
+by the existing backend role mismatch, USD-only booking calculation, incomplete inventory
+and refund workflows, manual ABA KHQR verification, CORS approval and outstanding
+business rules. No replacement backend, migration, paid payment service, deployment,
+Render configuration change or PR merge is authorized by this backlog.
