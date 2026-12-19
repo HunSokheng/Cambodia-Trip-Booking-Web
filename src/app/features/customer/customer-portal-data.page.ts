@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import type { OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { finalize } from 'rxjs';
+import { distinctUntilChanged, finalize } from 'rxjs';
 import type { Observable } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { PortalApiService } from '../../core/api/portal-api.service';
 import type {
@@ -125,6 +126,7 @@ import { CUSTOMER_PAGES } from './customer-portal.page';
 export class CustomerPortalDataPage implements OnInit {
   private pendingRequests = 0;
   private readonly route = inject(ActivatedRoute);
+  private readonly destroyRef = inject(DestroyRef);
   private readonly api = inject(PortalApiService);
   private readonly fb = inject(FormBuilder);
   protected readonly i18n = inject(LocalizationService);
@@ -170,7 +172,16 @@ export class CustomerPortalDataPage implements OnInit {
     } else if (this.pageKey === 'dashboard') {
       this.loadProfile();
       this.loadBookings();
-    } else if (['bookings', 'bookingDetail', 'cancellation', 'payments'].includes(this.pageKey)) {
+    } else if (this.pageKey === 'bookingDetail') {
+      // Angular reuses this route component when only the booking ID changes.
+      // Reload the collection so the detail view cannot keep showing stale data.
+      this.route.paramMap
+        .pipe(
+          distinctUntilChanged((previous, current) => previous.get('id') === current.get('id')),
+          takeUntilDestroyed(this.destroyRef),
+        )
+        .subscribe(() => this.loadBookings());
+    } else if (['bookings', 'cancellation', 'payments'].includes(this.pageKey)) {
       this.loadBookings();
     }
   }
