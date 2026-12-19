@@ -29,8 +29,6 @@ jobs:
         run: npm run typecheck
       - name: Lint
         run: npm run lint
-      - name: Temporary Prettier diagnostic
-        run: npx prettier src/app/core/api/api-client.service.spec.ts
       - name: Formatting
         run: npm run format:check
       - name: Unit and integration tests
