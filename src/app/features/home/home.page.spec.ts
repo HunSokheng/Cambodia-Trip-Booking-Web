@@ -45,7 +45,9 @@ describe('HomePage live catalog', () => {
     fixture.detectChanges();
 
     expect(facade.loadDestinations).toHaveBeenCalledOnce();
-    expect(fixture.nativeElement.querySelector('[role="status"]')?.getAttribute('aria-label')).toBe('Loading content');
+    expect(
+      fixture.nativeElement.querySelector('[role="status"]')?.getAttribute('aria-label'),
+    ).toBe('Loading content');
   });
 
   it('renders published destination cards from the API state', () => {
@@ -76,7 +78,9 @@ describe('HomePage live catalog', () => {
     fixture.detectChanges();
 
     expect(fixture.nativeElement.textContent).toContain('Angkor Wat');
-    expect(fixture.nativeElement.querySelector('a[href="/destinations/angkor-wat"]')).not.toBeNull();
+    expect(
+      fixture.nativeElement.querySelector('a[href="/destinations/angkor-wat"]'),
+    ).not.toBeNull();
   });
 
   it('shows an accessible error and allows the catalog request to be retried', () => {
