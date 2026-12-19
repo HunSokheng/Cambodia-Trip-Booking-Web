@@ -2,6 +2,7 @@ import type { Routes } from '@angular/router';
 import { roleGuard } from './core/auth/role.guard';
 import { PublicLayoutComponent } from './features/public/public-layout.component';
 
+// prettier-ignore
 export const routes: Routes = [
   {
     path: '',
