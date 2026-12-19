@@ -90,7 +90,7 @@ export const routes: Routes = [
     path: 'auth/forgot-password',
     data: { authPage: 'forgot' },
     loadComponent: () =>
-      import('./features/customer/customer-portal.page').then((m) => m.CustomerAuthPage),
+      import('./features/auth/customer-auth.page').then((m) => m.CustomerAuthPage),
   },
   {
     path: 'account',
