@@ -1,12 +1,22 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import type { OnDestroy, OnInit } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { LocalizationService } from '../../core/i18n/localization.service';
+import { ExistingCatalogFacade } from '../../core/api/existing-catalog.facade';
+import { API_BASE_URL } from '../../core/api/api.tokens';
+import type { CatalogDestination } from '../../core/api/existing-catalog.mapper';
+import type { DestinationPreview } from '../public/public-fixtures';
+import {
+  DestinationCardComponent,
+  EmptyStateComponent,
+  LoadingSkeletonComponent,
+} from '../public/public-ui.components';
 import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'ctb-home-page',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, DestinationCardComponent, EmptyStateComponent, LoadingSkeletonComponent],
   template: `
     <div class="page-shell">
       <section class="hero" id="discover">
@@ -103,19 +113,80 @@ import { environment } from '../../../environments/environment';
             </div>
           </a>
         </section>
+      } @else if (!apiConfigured) {
+        <div class="catalog-unavailable" role="status">{{ i18n.t('catalogUnavailable') }}</div>
       } @else {
-        <div class="catalog-unavailable">{{ i18n.t('catalogUnavailable') }}</div>
+        @switch (catalog.destinations().status) {
+          @case ('loading') {
+            <ctb-loading-skeleton />
+          }
+          @case ('error') {
+            <div class="catalog-error" role="alert">
+              <p>{{ i18n.t('homeCatalogError') }}</p>
+              <button type="button" (click)="retryCatalog()">{{ i18n.t('catalogRetry') }}</button>
+            </div>
+          }
+          @case ('empty') {
+            <ctb-empty-state
+              [title]="i18n.t('catalogEmptyTitle')"
+              [body]="i18n.t('catalogEmptyBody')"
+            />
+          }
+          @case ('loaded') {
+            @if (featuredDestinations().length > 0) {
+              <div class="catalog-card-grid" [attr.aria-label]="i18n.t('featuredEyebrow')">
+                @for (destination of featuredDestinations(); track destination.slug) {
+                  <ctb-destination-card [destination]="destination" />
+                }
+              </div>
+            } @else {
+              <ctb-empty-state
+                [title]="i18n.t('catalogEmptyTitle')"
+                [body]="i18n.t('catalogEmptyBody')"
+              />
+            }
+          }
+          @default {
+            <div class="catalog-unavailable" role="status">{{ i18n.t('catalogUnavailable') }}</div>
+          }
+        }
       }
     </div>
   `,
   styleUrl: './home.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class HomePage {
+export class HomePage implements OnInit, OnDestroy {
   protected readonly i18n = inject(LocalizationService);
+  protected readonly catalog = inject(ExistingCatalogFacade);
   protected readonly searchQuery = signal('');
-  protected readonly showFixtures = environment.developmentFixtures;
+  protected readonly apiConfigured = inject(API_BASE_URL).trim().length > 0;
+  protected readonly showFixtures = environment.developmentFixtures && !this.apiConfigured;
+  protected readonly featuredDestinations = computed<DestinationPreview[]>(() => {
+    const destinations = this.catalog.destinations().data;
+    const featured = destinations.filter((item) => item.featured);
+    return (featured.length > 0 ? featured : destinations)
+      .slice(0, 3)
+      .map((item) => this.toDestinationPreview(item));
+  });
+
   private readonly router = inject(Router);
+
+  ngOnInit(): void {
+    if (!this.showFixtures && this.apiConfigured) {
+      this.catalog.loadDestinations();
+    }
+  }
+
+  ngOnDestroy(): void {
+    if (!this.showFixtures && this.apiConfigured) {
+      this.catalog.cancelDestinations();
+    }
+  }
+
+  protected retryCatalog(): void {
+    this.catalog.retryDestinations();
+  }
 
   protected updateSearch(event: Event): void {
     this.searchQuery.set((event.target as HTMLInputElement).value);
@@ -125,5 +196,21 @@ export class HomePage {
     event.preventDefault();
     const query = this.searchQuery().trim();
     void this.router.navigate(['/search'], { queryParams: query ? { q: query } : {} });
+  }
+
+  private toDestinationPreview(item: CatalogDestination): DestinationPreview {
+    return {
+      slug: item.slug,
+      name: item.name,
+      nameKm: item.nameKm ?? item.name,
+      province: item.province,
+      provinceKm: item.province,
+      category: item.category,
+      summary: item.summary,
+      summaryKm: item.summary,
+      imageUrl: item.imageAsset?.startsWith('https://') ? item.imageAsset : '',
+      highlights: [...item.highlights],
+      highlightsKm: [...item.highlights],
+    };
   }
 }
