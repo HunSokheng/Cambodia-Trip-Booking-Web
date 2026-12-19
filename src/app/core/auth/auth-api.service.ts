@@ -1,15 +1,7 @@
 // prettier-ignore
 import { inject, Injectable } from '@angular/core';
 // prettier-ignore
-import {
-  catchError,
-  finalize,
-  forkJoin,
-  map,
-  of,
-  switchMap,
-  throwError,
-} from 'rxjs';
+import { catchError, finalize, forkJoin, map, of, switchMap, throwError } from 'rxjs';
 // prettier-ignore
 import type { Observable } from 'rxjs';
 // prettier-ignore
