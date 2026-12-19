@@ -47,6 +47,7 @@ describe('CustomerPortalDataPage', () => {
 
     fixture.destroy();
   });
+
   it('enforces profile field lengths that match the backend schema', () => {
     const initialParamMap = convertToParamMap({});
     const route = {
@@ -77,7 +78,9 @@ describe('CustomerPortalDataPage', () => {
 
     const name = fixture.nativeElement.querySelector('#profile-name') as HTMLInputElement;
     const phone = fixture.nativeElement.querySelector('#profile-phone') as HTMLInputElement;
-    const submit = fixture.nativeElement.querySelector('button[type="submit"]') as HTMLButtonElement;
+    const submit = fixture.nativeElement.querySelector(
+      'button[type="submit"]',
+    ) as HTMLButtonElement;
 
     name.value = 'N'.repeat(121);
     name.dispatchEvent(new Event('input'));
