@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { readRuntimeEnvironment } from './staging-env';
 
 const adminEmail = readRuntimeEnvironment('STAGING_ADMIN_EMAIL');
@@ -14,7 +15,7 @@ function requireCredential(value: string | undefined, name: string): string {
 }
 
 async function signIn(
-  page: import('@playwright/test').Page,
+  page: Page,
   email: string,
   password: string,
   returnUrl: '/admin' | '/account',
