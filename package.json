@@ -11,7 +11,8 @@
     "test": "ng test --watch=false --coverage=false",
     "test:e2e": "playwright test",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "build:staging": "ng build --configuration staging"
   },
   "dependencies": {
     "@angular/common": "22.3.3",
