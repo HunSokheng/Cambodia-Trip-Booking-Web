@@ -1,8 +1,8 @@
-import { Injectable, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { Subscription } from 'rxjs';
 import type { Observable } from 'rxjs';
 import { ApiError } from './api-error';
-import type { ExistingCatalogApi } from './existing-catalog-api.service';
+import { ExistingCatalogApi } from './existing-catalog-api.service';
 import type { CatalogDestination, CatalogTrip } from './existing-catalog.mapper';
 
 export type CatalogLoadStatus = 'idle' | 'loading' | 'loaded' | 'empty' | 'error';
@@ -37,7 +37,7 @@ export class ExistingCatalogFacade {
   private destinationRequest?: Subscription;
   private tripRequest?: Subscription;
 
-  constructor(private readonly catalog: ExistingCatalogApi) {}
+  private readonly catalog = inject(ExistingCatalogApi);
 
   loadDestinations(): void {
     this.destinationRequest?.unsubscribe();
