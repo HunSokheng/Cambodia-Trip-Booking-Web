@@ -22,6 +22,7 @@ describe('AuthApiService', () => {
   let http: HttpTestingController;
 
   beforeEach(() => {
+    sessionStorage.clear();
     TestBed.configureTestingModule({
       providers: [
         provideHttpClient(),
@@ -37,7 +38,10 @@ describe('AuthApiService', () => {
     http = TestBed.inject(HttpTestingController);
   });
 
-  afterEach(() => http.verify());
+  afterEach(() => {
+    http.verify();
+    sessionStorage.clear();
+  });
 
   function flushIdentity(role: string, name = 'Test Customer'): void {
     http.expectOne('https://api.example.test/v1/me/role').flush(role);
@@ -72,6 +76,30 @@ describe('AuthApiService', () => {
     expect(sessions.isAuthenticated).toBe(true);
     expect(sessions.user()?.roles).toEqual(['customer']);
     expect(sessions.user()?.displayName).toBe('Test Customer');
+  });
+
+  it('restores a persisted token and revalidates the role and profile with the backend', async () => {
+    sessions.setAccessToken(jwt({
+      sub: '44444444-4444-4444-8444-444444444444',
+      exp: Math.floor(Date.now() / 1000) + 3600,
+      email: 'restored@example.test',
+    }));
+
+    const response = firstValueFrom(api.restoreSession());
+    http.expectOne('https://api.example.test/v1/me/role').flush('admin');
+    http.expectOne('https://api.example.test/v1/profile').flush([
+      {
+        display_name: 'Restored Admin',
+        phone: '',
+        contact_email: 'restored@example.test',
+        home_country: 'Cambodia',
+      },
+    ]);
+
+    await expect(response).resolves.toBeUndefined();
+    expect(sessions.isAuthenticated).toBe(true);
+    expect(sessions.user()?.roles).toEqual(['admin']);
+    expect(sessions.user()?.displayName).toBe('Restored Admin');
   });
 
   it('maps the server-managed owner role to the super-admin product role', async () => {
