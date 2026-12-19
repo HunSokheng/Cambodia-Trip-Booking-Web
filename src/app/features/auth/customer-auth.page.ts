@@ -178,9 +178,8 @@ export class CustomerAuthPage {
       },
       error: (error: unknown) => {
         this.errorMessage = error instanceof ApiError ? error.message : (this.isKhmer ? 'មិនអាចបង្កើតគណនីបានទេ។' : 'Unable to create your account.');
-        this.loading = false;
+        this.cdr.markForCheck();
       },
-      complete: () => { this.loading = false; },
     });
   }
 }
