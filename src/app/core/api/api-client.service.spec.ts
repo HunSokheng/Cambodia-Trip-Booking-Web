@@ -8,6 +8,7 @@ import { apiErrorInterceptor } from './api-error.interceptor';
 import { ApiError } from './api-error';
 import { API_BASE_URL } from './api.tokens';
 
+// prettier-ignore
 describe('ApiClient integration', () => {
   let client: ApiClient;
   let http: HttpTestingController;
