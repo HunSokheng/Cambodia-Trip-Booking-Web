@@ -51,6 +51,17 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "staging": {
+              "optimization": true,
+              "outputHashing": "all",
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.staging.ts"
+                }
+              ],
+              "sourceMap": false
             }
           },
           "defaultConfiguration": "production"
@@ -58,6 +69,9 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "configurations": {
+            "staging": {
+              "buildTarget": "cambodia-trip-booking-web:build:staging"
+            },
             "production": {
               "buildTarget": "cambodia-trip-booking-web:build:production"
             },

@@ -40,6 +40,8 @@ npm start
 
 Open http://localhost:4200.
 
+The default server uses local fixtures. Run `npm run start:staging` to read trips and destinations from the staging API. The companion backend accepts one exact `WEB_ORIGIN` value. For local testing with a dedicated backend, use `http://localhost:4200`. For deployed staging, use the staging site origin. A 403 response with `Origin denied` indicates that the backend rejected that origin. Production has no API URL configured.
+
 ## Quality checks
 
 ```bash

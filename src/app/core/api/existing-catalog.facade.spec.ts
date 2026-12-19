@@ -1,7 +1,8 @@
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { apiErrorInterceptor } from './api-error.interceptor';
 import { ExistingCatalogFacade } from './existing-catalog.facade';
 import { API_BASE_URL } from './api.tokens';
 
@@ -31,7 +32,7 @@ describe('ExistingCatalogFacade', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        provideHttpClient(),
+        provideHttpClient(withInterceptors([apiErrorInterceptor])),
         provideHttpClientTesting(),
         ExistingCatalogFacade,
         { provide: API_BASE_URL, useValue: 'https://staging-api.example.test' },
@@ -58,10 +59,9 @@ describe('ExistingCatalogFacade', () => {
 
   it('exposes loaded data and supports a retry after an API failure', () => {
     facade.loadDestinations();
-    http.expectOne('https://staging-api.example.test/v1/destinations').flush(
-      { error: 'Request unsuccessful' },
-      { status: 503, statusText: 'Service Unavailable' },
-    );
+    http
+      .expectOne('https://staging-api.example.test/v1/destinations')
+      .flush({ error: 'Request unsuccessful' }, { status: 503, statusText: 'Service Unavailable' });
 
     expect(facade.destinations().status).toBe('error');
     expect(facade.destinations().error?.status).toBe(503);

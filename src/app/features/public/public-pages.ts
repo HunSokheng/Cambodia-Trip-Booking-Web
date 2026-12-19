@@ -1,9 +1,12 @@
 import { ChangeDetectionStrategy, Component, Input, computed, inject, signal } from '@angular/core';
-import type { OnInit } from '@angular/core';
+import type { OnDestroy, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LocalizationService } from '../../core/i18n/localization.service';
 import { environment } from '../../../environments/environment';
+import { ExistingCatalogFacade } from '../../core/api/existing-catalog.facade';
+import type { CatalogDestination, CatalogTrip } from '../../core/api/existing-catalog.mapper';
 import { DESTINATIONS, TRIPS } from './public-fixtures';
+import type { DestinationPreview, TripPreview } from './public-fixtures';
 import {
   BreadcrumbsComponent,
   DestinationCardComponent,
@@ -246,11 +249,12 @@ type ContentPageKey = 'about' | 'contact' | 'faq' | 'terms' | 'privacy';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PublicCatalogPage implements OnInit {
+export class PublicCatalogPage implements OnInit, OnDestroy {
   @Input() catalogType: CatalogType = 'destinations';
   @Input() q = '';
 
   protected readonly i18n = inject(LocalizationService);
+  protected readonly catalog = inject(ExistingCatalogFacade);
   protected readonly isFixture = environment.developmentFixtures;
   protected readonly searchQuery = signal('');
   protected readonly category = signal('all');
@@ -271,6 +275,48 @@ export class PublicCatalogPage implements OnInit {
 
   ngOnInit(): void {
     if (this.q) this.searchQuery.set(this.q);
+    if (!this.isFixture) {
+      if (this.showDestinations()) this.catalog.loadDestinations();
+      if (this.showTrips()) this.catalog.loadTrips();
+    }
+  }
+
+  ngOnDestroy(): void {
+    if (!this.isFixture) {
+      this.catalog.cancelDestinations();
+      this.catalog.cancelTrips();
+    }
+  }
+
+  private destinationPreview(item: CatalogDestination): DestinationPreview {
+    return {
+      slug: item.slug,
+      name: item.name,
+      nameKm: item.nameKm ?? item.name,
+      province: item.province,
+      provinceKm: item.province,
+      category: item.category,
+      summary: item.summary,
+      summaryKm: item.summary,
+      imageUrl: item.imageAsset?.startsWith('https://') ? item.imageAsset : '',
+      highlights: [...item.highlights],
+      highlightsKm: [...item.highlights],
+    };
+  }
+
+  private tripPreview(item: CatalogTrip): TripPreview {
+    const duration = item.durationLabel ?? `${item.durationDays} days`;
+    return {
+      slug: item.slug,
+      title: item.title,
+      titleKm: item.title,
+      destinationSlug: item.destinationSlug,
+      duration,
+      durationKm: duration,
+      summary: item.summary,
+      summaryKm: item.summary,
+      imageUrl: item.imageAsset?.startsWith('https://') ? item.imageAsset : '',
+    };
   }
 
   protected readonly title = computed(() => {
@@ -288,10 +334,12 @@ export class PublicCatalogPage implements OnInit {
   protected readonly showDestinations = computed(() => this.catalogType !== 'packages');
   protected readonly showTrips = computed(() => this.catalogType !== 'destinations');
 
-  protected readonly filteredDestinations = computed(() => {
-    if (!environment.developmentFixtures) return [];
+  protected readonly filteredDestinations = computed<readonly DestinationPreview[]>(() => {
+    const source = this.isFixture
+      ? DESTINATIONS
+      : this.catalog.destinations().data.map((item) => this.destinationPreview(item));
     const query = this.searchQuery().trim().toLocaleLowerCase();
-    return DESTINATIONS.filter((item) => {
+    return source.filter((item) => {
       const categoryMatches = this.category() === 'all' || item.category === this.category();
       const text = [item.name, item.nameKm, item.province, item.provinceKm, item.summary]
         .join(' ')
@@ -300,10 +348,12 @@ export class PublicCatalogPage implements OnInit {
     });
   });
 
-  protected readonly filteredTrips = computed(() => {
-    if (!environment.developmentFixtures) return [];
+  protected readonly filteredTrips = computed<readonly TripPreview[]>(() => {
+    const source = this.isFixture
+      ? TRIPS
+      : this.catalog.trips().data.map((item) => this.tripPreview(item));
     const query = this.searchQuery().trim().toLocaleLowerCase();
-    return TRIPS.filter((item) => {
+    return source.filter((item) => {
       const text = [item.title, item.titleKm, item.summary, item.summaryKm]
         .join(' ')
         .toLocaleLowerCase();
@@ -478,20 +528,43 @@ export class PublicCatalogPage implements OnInit {
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DestinationDetailPage {
+export class DestinationDetailPage implements OnInit, OnDestroy {
   @Input() slug = '';
   protected readonly i18n = inject(LocalizationService);
+  protected readonly catalog = inject(ExistingCatalogFacade);
   protected imageFailed = false;
   protected readonly breadcrumbs = computed<BreadcrumbItem[]>(() => [
     { label: this.i18n.t('navHome'), link: '/' },
     { label: this.i18n.t('navDestinations'), link: '/destinations' },
     { label: this.i18n.t('destinationDetail') },
   ]);
-  protected readonly destination = computed(() =>
-    environment.developmentFixtures
-      ? (DESTINATIONS.find((item) => item.slug === this.slug) ?? null)
-      : null,
-  );
+  ngOnInit(): void {
+    if (!environment.developmentFixtures) this.catalog.loadDestinations();
+  }
+  ngOnDestroy(): void {
+    if (!environment.developmentFixtures) this.catalog.cancelDestinations();
+  }
+  protected readonly destination = computed<DestinationPreview | null>(() => {
+    if (environment.developmentFixtures) {
+      return DESTINATIONS.find((item) => item.slug === this.slug) ?? null;
+    }
+    const item = this.catalog.destinations().data.find((entry) => entry.slug === this.slug);
+    return item
+      ? {
+          slug: item.slug,
+          name: item.name,
+          nameKm: item.nameKm ?? item.name,
+          province: item.province,
+          provinceKm: item.province,
+          category: item.category,
+          summary: item.summary,
+          summaryKm: item.summary,
+          imageUrl: item.imageAsset?.startsWith('https://') ? item.imageAsset : '',
+          highlights: [...item.highlights],
+          highlightsKm: [...item.highlights],
+        }
+      : null;
+  });
 }
 
 @Component({
@@ -623,20 +696,41 @@ export class DestinationDetailPage {
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TripDetailPage {
+export class TripDetailPage implements OnInit, OnDestroy {
   @Input() slug = '';
   protected readonly i18n = inject(LocalizationService);
+  protected readonly catalog = inject(ExistingCatalogFacade);
   protected imageFailed = false;
   protected readonly breadcrumbs = computed<BreadcrumbItem[]>(() => [
     { label: this.i18n.t('navHome'), link: '/' },
     { label: this.i18n.t('navPackages'), link: '/tour-packages' },
     { label: this.i18n.t('tripDetail') },
   ]);
-  protected readonly trip = computed(() =>
-    environment.developmentFixtures
-      ? (TRIPS.find((item) => item.slug === this.slug) ?? null)
-      : null,
-  );
+  ngOnInit(): void {
+    if (!environment.developmentFixtures) this.catalog.loadTrips();
+  }
+  ngOnDestroy(): void {
+    if (!environment.developmentFixtures) this.catalog.cancelTrips();
+  }
+  protected readonly trip = computed<TripPreview | null>(() => {
+    if (environment.developmentFixtures) {
+      return TRIPS.find((item) => item.slug === this.slug) ?? null;
+    }
+    const item = this.catalog.trips().data.find((entry) => entry.slug === this.slug);
+    if (!item) return null;
+    const duration = item.durationLabel ?? `${item.durationDays} days`;
+    return {
+      slug: item.slug,
+      title: item.title,
+      titleKm: item.title,
+      destinationSlug: item.destinationSlug,
+      duration,
+      durationKm: duration,
+      summary: item.summary,
+      summaryKm: item.summary,
+      imageUrl: item.imageAsset?.startsWith('https://') ? item.imageAsset : '',
+    };
+  });
 }
 
 @Component({

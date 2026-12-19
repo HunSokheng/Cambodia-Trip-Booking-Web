@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "start": "ng serve",
+    "start:staging": "ng serve --configuration staging",
     "build": "ng build",
     "build:production": "ng build --configuration production",
     "typecheck": "tsc --noEmit",
@@ -11,7 +12,8 @@
     "test": "ng test --watch=false --coverage=false",
     "test:e2e": "playwright test",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "build:staging": "ng build --configuration staging"
   },
   "dependencies": {
     "@angular/common": "22.3.3",

@@ -73,27 +73,31 @@ describe('ExistingCatalogApi', () => {
     const result = firstValueFrom(catalog.getDestinations());
     http.expectOne('https://staging-api.example.test/v1/destinations').flush([destination]);
 
-    await expect(result).resolves.toMatchObject([{
-      slug: 'angkor-wat',
-      name: 'Angkor Wat',
-      nameKm: 'អង្គរវត្ត',
-      category: 'heritage',
-      summary: 'A verified description.',
-      imageAsset: 'angkor.jpg',
-    }]);
+    await expect(result).resolves.toMatchObject([
+      {
+        slug: 'angkor-wat',
+        name: 'Angkor Wat',
+        nameKm: 'អង្គរវត្ត',
+        category: 'heritage',
+        summary: 'A verified description.',
+        imageAsset: 'angkor.jpg',
+      },
+    ]);
   });
 
   it('validates and maps trip DTOs while preserving the backend price and currency', async () => {
     const result = firstValueFrom(catalog.getTrips());
     http.expectOne('https://staging-api.example.test/v1/trips').flush([trip]);
 
-    await expect(result).resolves.toMatchObject([{
-      slug: 'angkor-day-tour',
-      destinationSlug: 'angkor-wat',
-      pricePerPerson: 45,
-      currency: 'USD',
-      maxGroupSize: 8,
-    }]);
+    await expect(result).resolves.toMatchObject([
+      {
+        slug: 'angkor-day-tour',
+        destinationSlug: 'angkor-wat',
+        pricePerPerson: 45,
+        currency: 'USD',
+        maxGroupSize: 8,
+      },
+    ]);
   });
 
   it('treats an empty backend array as a real empty catalog', async () => {
@@ -104,9 +108,9 @@ describe('ExistingCatalogApi', () => {
 
   it('rejects malformed destination responses instead of trusting TypeScript types', async () => {
     const result = firstValueFrom(catalog.getDestinations());
-    http.expectOne('https://staging-api.example.test/v1/destinations').flush([
-      { ...destination, price_per_person: 'not-a-price' },
-    ]);
+    http
+      .expectOne('https://staging-api.example.test/v1/destinations')
+      .flush([{ ...destination, name: 42 }]);
     await expect(result).rejects.toBeInstanceOf(ApiError);
     await expect(result).rejects.toMatchObject({ status: 502, code: 'API_RESPONSE_INVALID' });
   });

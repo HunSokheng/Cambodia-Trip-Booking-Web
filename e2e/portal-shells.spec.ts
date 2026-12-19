@@ -42,7 +42,9 @@ test('customer and administration routes require an authenticated role', async (
 
   for (const route of protectedRoutes) {
     await page.goto(route);
-    await expect(page).toHaveURL(/\/auth\/sign-in$/);
+    await expect(page).toHaveURL(
+      (url) => url.pathname === '/auth/sign-in' && url.searchParams.get('returnUrl') === route,
+    );
     await expect(page.getByRole('heading', { name: 'Welcome back.' })).toBeVisible();
   }
 });
@@ -53,4 +55,24 @@ test('browser title follows the selected Khmer locale', async ({ page }) => {
   await page.goto('/faq');
   await expect(page).toHaveTitle(/សំណួរញឹកញាប់/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'km');
+});
+
+test('guest access works on mobile without creating a session', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/auth/sign-in');
+  await expect(page.getByRole('status')).toContainText('Sign-in is currently unavailable');
+  await expect(page.locator('input')).toHaveCount(0);
+  await expect
+    .poll(() => page.locator('figure img').evaluate((el) => (el as HTMLImageElement).naturalWidth))
+    .toBeGreaterThan(0);
+  await page.getByRole('button', { name: 'ខ្មែរ' }).click();
+  await expect(page.getByRole('heading')).toHaveText('សូមស្វាគមន៍មកវិញ');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  await page.getByRole('button', { name: 'English' }).click();
+  await page.getByRole('link', { name: 'Continue as guest' }).click();
+  await expect(page).toHaveURL(/\/destinations$/);
+  await page.goto('/account');
+  await expect(page).toHaveURL(
+    (url) => url.pathname === '/auth/sign-in' && url.searchParams.get('returnUrl') === '/account',
+  );
 });
