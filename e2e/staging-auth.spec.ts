@@ -1,0 +1,54 @@
+import { expect, test } from '@playwright/test';
+
+const adminEmail = process.env['STAGING_ADMIN_EMAIL'];
+const adminPassword = process.env['STAGING_ADMIN_PASSWORD'];
+const customerEmail = process.env['STAGING_CUSTOMER_EMAIL'];
+const customerPassword = process.env['STAGING_CUSTOMER_PASSWORD'];
+
+function requireCredential(value: string | undefined, name: string): string {
+  if (!value) {
+    throw new Error(`Required GitHub Actions secret ${name} is missing or empty.`);
+  }
+  return value;
+}
+
+async function signIn(
+  page: import('@playwright/test').Page,
+  email: string,
+  password: string,
+  returnUrl: '/admin' | '/account',
+): Promise<void> {
+  await page.goto(`/auth/sign-in?returnUrl=${encodeURIComponent(returnUrl)}`);
+  await expect(page.getByRole('heading', { name: 'Welcome back.' })).toBeVisible();
+  await page.getByLabel('Email address').fill(email);
+  await page.getByLabel('Password').fill(password);
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await expect(page).toHaveURL((url) => url.pathname === returnUrl, { timeout: 30_000 });
+  await expect(page.locator('main')).toBeVisible();
+}
+
+test('Staging admin can sign in and customer-only access is denied', async ({ page }) => {
+  await signIn(
+    page,
+    requireCredential(adminEmail, 'STAGING_ADMIN_EMAIL'),
+    requireCredential(adminPassword, 'STAGING_ADMIN_PASSWORD'),
+    '/admin',
+  );
+
+  await page.goto('/account');
+  await expect(page).toHaveURL((url) => url.pathname === '/forbidden');
+  await expect(page.locator('main')).toBeVisible();
+});
+
+test('Staging customer can sign in and admin access is denied', async ({ page }) => {
+  await signIn(
+    page,
+    requireCredential(customerEmail, 'STAGING_CUSTOMER_EMAIL'),
+    requireCredential(customerPassword, 'STAGING_CUSTOMER_PASSWORD'),
+    '/account',
+  );
+
+  await page.goto('/admin');
+  await expect(page).toHaveURL((url) => url.pathname === '/forbidden');
+  await expect(page.locator('main')).toBeVisible();
+});
