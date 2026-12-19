@@ -244,7 +244,6 @@ The preliminary backend note in section 11 is superseded by the deeper read-only
 
 The existing service is not yet compatible with all approved requirements: its role taxonomy differs from Customer/Operator/Admin/Super Admin; the booking RPC accepts USD only despite some schema columns allowing KHR; booking inventory, lifecycle and refunds are incomplete; and payment is manual ABA KHQR review only. The live catalog tables currently contain no destination or trip records. Angular transactional integration remains blocked until these gaps and the approval gates in section 12 are resolved.
 
-
 ## 14. Current implementation and service baseline — 2026-12-19
 
 This section is authoritative where it supersedes older baseline references.

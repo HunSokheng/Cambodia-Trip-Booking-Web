@@ -109,7 +109,6 @@ The API Render service currently has Auto-Deploy enabled despite the repository 
 
 No new backend or database was selected or provisioned. No migration was applied. No Flutter source, Supabase setting, Render service, environment variable or production deployment was changed. Angular public pages use development-only fixtures; production builds hide those fixtures until a verified catalog integration is approved.
 
-
 ## 10. Live service state recheck — 2026-12-19
 
 The following read-only checks were repeated against the connected Render workspace and Supabase project; no service state or data was changed.

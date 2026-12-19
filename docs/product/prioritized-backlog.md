@@ -111,7 +111,6 @@ Angular public discovery can continue with development-only fixtures and a produ
 
 **Not implemented:** functional customer and admin portals, live CRUD, real authentication, booking confirmation, availability holds, payment processing and refunds. The current manual ABA KHQR review flow is not an automated payment gateway.
 
-
 ## Current backlog reconciliation — 2026-12-19
 
 This addendum supersedes earlier FND/public website estimates and stale CI blockers.

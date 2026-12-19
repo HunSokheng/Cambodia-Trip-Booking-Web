@@ -78,7 +78,6 @@ The current Angular role model contains `customer`, `operator`, `admin` and `sup
 
 The approved Angular role taxonomy remains Customer, Operator, Admin and Super Admin. The existing Supabase backend currently stores elevated assignments as `owner` and `admin`, while `current_user_role()` returns `traveller` for other users. No approved mapping exists between those values and the four owner-approved roles. Do not infer that `owner` equals Super Admin or that `traveller` equals Customer without approval. Server-side policies and the Angular role model must be aligned before protected customer or administration actions are enabled.
 
-
 ## 3. Owner-approved role taxonomy — authoritative baseline (2026-12-19)
 
 The application has exactly four roles: **Customer, Operator, Admin and Super Admin**. The extra Content Manager, Support Agent and Finance Operator roles described in the earlier proposal are not approved and must not be implemented as separate roles. Their capabilities, if needed, must be granular permissions assigned within the four approved roles.

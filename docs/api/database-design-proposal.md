@@ -114,7 +114,6 @@ This document remains a conceptual gap/design proposal, not approval to create a
 
 Reuse and extend this existing schema only after the role, currency, price, inventory, booking lifecycle, cancellation and refund rules are approved. The current booking RPC is USD-only and applies an unapproved 5% service fee rounded to whole USD units. Do not apply the conceptual schema as a duplicate migration. See [the backend reuse assessment](../architecture/backend-and-payment-reuse-assessment.md).
 
-
 ## 8. Existing database assessment — not a new database proposal (2026-12-19)
 
 A read-only assessment verified that the existing Supabase project Cambodia-Trip-Booking-App is active and healthy (PostgreSQL 17). It already has application tables profiles, destinations, trips, booking_requests, favorites and private.user_roles, with Supabase Auth. Four migrations are recorded. No Edge Functions are deployed. This document remains a conceptual proposal for gaps/evolution of that existing database; it is not authorization to create a second database or apply migrations.

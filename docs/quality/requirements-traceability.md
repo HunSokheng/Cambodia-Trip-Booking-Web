@@ -154,7 +154,6 @@ Verified commit: `479a25abb87a3177077a5eb503bbc3ee91b24b82`.
 
 Lighthouse metrics on the CI-served production build: FCP 2.5 s, LCP 2.5 s, TBT 60 ms, CLS 0. This is not a measurement of the live production website.
 
-
 ## Current traceability and CI evidence — 2026-12-19
 
 This section supersedes the initial-baseline CI failure statement above. The confirmed failure on commit 6948be608cbacc84f283f4002649484deb31c161 was the Prettier check for docs/quality/requirements-traceability.md. The job log shows typecheck and ESLint passed; formatting exited 1 and downstream tests/build/audit were skipped. The subsequent documentation/workflow correction restored the standard formatter gate; tests were not disabled and assertions were not weakened.

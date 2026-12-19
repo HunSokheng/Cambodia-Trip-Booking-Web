@@ -190,7 +190,6 @@ The baseline tables above are historical. The current Angular `develop` branch i
 
 On commit `479a25abb87a3177077a5eb503bbc3ee91b24b82`, 12 Playwright tests, 10 unit/integration tests, all-route axe checks in both themes, 70 responsive checks across both locales, production build, Lighthouse and security scans pass. Lighthouse scores: Performance 94, Accessibility 100, Best Practices 96, SEO 100. Manual accessibility review remains outstanding.
 
-
 ## Current source-verified inventory — 2026-12-19
 
 This section supersedes the earlier baseline status table where it differs. Evidence: src/app/app.routes.ts, src/app/features/public/public-pages.ts, src/app/features/public/public-layout.component.ts and the current CI E2E run.

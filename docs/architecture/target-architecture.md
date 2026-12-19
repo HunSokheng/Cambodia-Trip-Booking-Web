@@ -159,7 +159,6 @@ The earlier statement in section 11 that no deployed backend was verified is sup
 
 The target Angular architecture should evaluate this existing Node API as the BFF and reuse the existing Supabase project. Do not create a duplicate backend or database. Before integration, resolve role mapping, USD/KHR booking support, availability and booking lifecycle, payment/refund policy, exact-origin CORS, migration-version reconciliation and Supabase security-advisor findings. See [the detailed backend reuse assessment](backend-and-payment-reuse-assessment.md).
 
-
 ## 13. Current existing-service architecture — read-only verification (2026-12-19)
 
 The earlier “backend not currently verified” label is superseded by the read-only service assessment. The preferred integration candidate is the existing Node.js API at https://cambodia-trip-booking-app.onrender.com, deployed from HunSokheng/Cambodia-Trip-Booking-App branch feature/supabase-backend at commit 4f8328fac5486931c61520aab8e110b3965cd3b5. It uses the existing Supabase PostgreSQL/Auth project; no Edge Functions are deployed. Do not provision a duplicate backend/database.

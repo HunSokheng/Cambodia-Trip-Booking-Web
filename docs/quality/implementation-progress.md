@@ -264,7 +264,6 @@ A deployed Node API and the existing Supabase project were verified read-only. R
 
 The current requirements traceability evidence is formatted with the repository-pinned Prettier version. The temporary formatter job is removed and the standard CI workflow is restored.
 
-
 ## Current continuation report — 2026-12-19
 
 **Current working branch:** develop  
