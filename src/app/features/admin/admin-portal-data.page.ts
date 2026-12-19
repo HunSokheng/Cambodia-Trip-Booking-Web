@@ -5,8 +5,17 @@ import { ActivatedRoute } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import type { Observable } from 'rxjs';
 import { PortalApiService } from '../../core/api/portal-api.service';
-import type { ExistingBookingRequestDto, ExistingDestinationDto, ExistingTripDto } from '../../core/api/existing-backend.contracts';
-import type { DestinationCreateInput, DestinationUpdateInput, TripCreateInput, TripUpdateInput } from '../../core/api/portal-api.service';
+import type {
+  ExistingBookingRequestDto,
+  ExistingDestinationDto,
+  ExistingTripDto,
+} from '../../core/api/existing-backend.contracts';
+import type {
+  DestinationCreateInput,
+  DestinationUpdateInput,
+  TripCreateInput,
+  TripUpdateInput,
+} from '../../core/api/portal-api.service';
 import { LocalizationService } from '../../core/i18n/localization.service';
 import { ADMIN_GAPS, ADMIN_PAGES } from './admin-portal.page';
 

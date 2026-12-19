@@ -3,7 +3,10 @@ import type { OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { PortalApiService } from '../../core/api/portal-api.service';
-import type { ExistingBookingRequestDto, ExistingProfileDto } from '../../core/api/existing-backend.contracts';
+import type {
+  ExistingBookingRequestDto,
+  ExistingProfileDto,
+} from '../../core/api/existing-backend.contracts';
 import { AuthSessionStore } from '../../core/auth/auth-session.store';
 import { LocalizationService } from '../../core/i18n/localization.service';
 import { CUSTOMER_PAGES } from './customer-portal.page';
