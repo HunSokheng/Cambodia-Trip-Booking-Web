@@ -3,7 +3,7 @@ name: Angular CI
 on:
   pull_request:
   push:
-    branches: [main, develop]
+    branches: [main, develop, feature/staging-api-integration]
 
 permissions:
   contents: read
