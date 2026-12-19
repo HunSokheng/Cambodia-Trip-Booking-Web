@@ -60,8 +60,13 @@ test('browser title follows the selected Khmer locale', async ({ page }) => {
 test('guest access works on mobile without creating a session', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto('/auth/sign-in');
-  await expect(page.getByRole('status')).toContainText('Sign-in is currently unavailable');
-  await expect(page.locator('input')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Welcome back.' })).toBeVisible();
+  await expect(page.getByLabel('Email address')).toBeVisible();
+  await expect(page.getByLabel('Password')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Continue as guest' })).toHaveAttribute(
+    'href',
+    '/destinations',
+  );
   await expect
     .poll(() => page.locator('figure img').evaluate((el) => (el as HTMLImageElement).naturalWidth))
     .toBeGreaterThan(0);
