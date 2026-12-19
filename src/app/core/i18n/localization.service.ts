@@ -70,6 +70,7 @@ const messages: Record<SupportedLocale, Record<string, string>> = {
     homeCatalogError:
       'Featured destinations could not be loaded. Check your connection and try again.',
     catalogRetry: 'Try again',
+    catalogLoadError: 'The catalog could not be loaded. Check your connection and try again.',
     catalogEmptyTitle: 'No destinations are published yet',
     catalogEmptyBody: 'Published destinations will appear here when the catalog is ready.',
     previewLabel: 'DEVELOPMENT PREVIEW',
@@ -197,6 +198,7 @@ const messages: Record<SupportedLocale, Record<string, string>> = {
       'បញ្ជីគោលដៅ និងដំណើរកម្សាន្តពិតប្រាកដ នឹងបង្ហាញក្រោយពេលភ្ជាប់សេវាកាតាឡុកដែលបានផ្ទៀងផ្ទាត់រួចរាល់។',
     homeCatalogError: 'មិនអាចផ្ទុកគោលដៅទេសចរណ៍បានទេ។ សូមពិនិត្យការតភ្ជាប់ ហើយព្យាយាមម្តងទៀត។',
     catalogRetry: 'ព្យាយាមម្តងទៀត',
+    catalogLoadError: 'មិនអាចផ្ទុកកាតាឡុកបានទេ។ សូមពិនិត្យការតភ្ជាប់ ហើយព្យាយាមម្តងទៀត។',
     catalogEmptyTitle: 'មិនទាន់មានគោលដៅទេសចរណ៍ដែលបានផ្សព្វផ្សាយទេ',
     catalogEmptyBody: 'គោលដៅទេសចរណ៍ដែលបានផ្សព្វផ្សាយ នឹងបង្ហាញនៅទីនេះ នៅពេលកាតាឡុករួចរាល់។',
     previewLabel: 'មាតិកាសាកល្បង',
