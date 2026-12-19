@@ -3,6 +3,7 @@ import type { OnDestroy, OnInit } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { LocalizationService } from '../../core/i18n/localization.service';
 import { ExistingCatalogFacade } from '../../core/api/existing-catalog.facade';
+import { API_BASE_URL } from '../../core/api/api.tokens';
 import type { CatalogDestination } from '../../core/api/existing-catalog.mapper';
 import type { DestinationPreview } from '../public/public-fixtures';
 import {
@@ -159,8 +160,8 @@ export class HomePage implements OnInit, OnDestroy {
   protected readonly i18n = inject(LocalizationService);
   protected readonly catalog = inject(ExistingCatalogFacade);
   protected readonly searchQuery = signal('');
-  protected readonly showFixtures = environment.developmentFixtures;
-  protected readonly apiConfigured = environment.apiBaseUrl.trim().length > 0;
+  protected readonly apiConfigured = inject(API_BASE_URL).trim().length > 0;
+  protected readonly showFixtures = environment.developmentFixtures && !this.apiConfigured;
   protected readonly featuredDestinations = computed<DestinationPreview[]>(() => {
     const destinations = this.catalog.destinations().data;
     const featured = destinations.filter((item) => item.featured);
