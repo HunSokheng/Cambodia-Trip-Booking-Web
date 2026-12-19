@@ -30,8 +30,8 @@
     "@angular/build": "22.3.2",
     "@angular/cli": "22.3.2",
     "@angular/compiler-cli": "22.3.3",
-    "@eslint/js": "^9.39.0",
-    "eslint": "^9.39.0",
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.76.0",
     "prettier": "^3.8.1",
@@ -45,5 +45,6 @@
     "esbuild": false,
     "lmdb": false,
     "msgpackr-extract": false
-  }
+  },
+  "packageManager": "npm@11.21.3"
 }
