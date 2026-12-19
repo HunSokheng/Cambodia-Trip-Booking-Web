@@ -56,6 +56,7 @@ Sources:
 | Operational cost | Developer machine power, storage and maintenance |
 
 **Engineering resource estimate (not a vendor minimum):**
+- Allocate approximately 1–2 GB for the local Postgres data volume initially; Docker images, build cache, logs and test artifacts need additional space.
 - 4 CPU cores recommended; 2 cores may work slowly.
 - 8 GB RAM recommended for the full Supabase Docker stack, Node API, Angular dev server and browser tests.
 - 20 GB free SSD space recommended for images, containers, database volumes, npm cache and test artifacts.
@@ -63,7 +64,7 @@ Sources:
 - Angular development and browser tests: reserve roughly 1 CPU and 1–2 GB RAM.
 - Supabase local stack: allow approximately 4–6 GB RAM depending on enabled services.
 
-**Free-tier availability:** Local Supabase development is free and does not consume hosted project quotas. Docker-compatible container runtime and Supabase CLI are required.
+**Free-tier availability and storage:** Local Supabase development is free and does not consume hosted project quotas. Database storage is bounded by the local disk/volume, not a hosted Supabase quota; start with a 1–2 GB database volume and expand only as synthetic test data requires. Docker-compatible container runtime and Supabase CLI are required.
 
 **Complexity:** Medium. Each developer must install Docker-compatible runtime, Supabase CLI, Node 22 for API, and the Angular repository's CI-compatible Node 26.15.0 toolchain. Keep the two Node versions isolated with a version manager.
 
@@ -101,11 +102,11 @@ Render Pro workspace ($25/month) is not included in the estimate. It is optional
 
 **Region:** Render supports Singapore. Supabase project `Cambodia-Trip-Booking-Web` is in `ap-southeast-1` (Singapore). For a new staging API, choose Render Singapore to reduce cross-region API-to-database latency. Static sites use a global CDN and do not have a selectable region.
 
-**Complexity:** Medium-high. Requires service configuration, secret setup, DNS/TLS validation, CORS allowlisting, hosted Auth URL configuration, staging data lifecycle, logs, backups and access restrictions.
+**Database storage:** Supabase Free includes 500 MB database size; Pro includes 8 GB disk per project, then $0.125/GB/month for additional disk. File storage quotas are separate (1 GB Free / 100 GB Pro).\n\n**Complexity:** Medium-high. Requires service configuration, secret setup, DNS/TLS validation, CORS allowlisting, hosted Auth URL configuration, staging data lifecycle, logs, backups and access restrictions.
 
 **Security risks:** Misconfigured environment variables could connect staging to production; overly broad CORS; publicly accessible staging admin routes; weak test accounts; secrets in build output; accidental real customer data imports. Mitigate with distinct project refs/credentials, explicit URL allowlists, no production fallback, no production data, restricted admin test accounts, no service-role key in browser code, and a documented teardown procedure.
 
-**Limitations:** Costs are nonzero for always-on service and Pro Supabase; free-tier pauses/cold starts are unsuitable for reliable test runs. Render service is internet-facing unless a private service and appropriate network design are chosen. Staging still requires monitoring and maintenance.
+**Limitations:** Costs are nonzero for always-on service and Pro Supabase; free-tier pauses/cold starts are unsuitable for reliable test runs. Render service is internet-facing unless a private service and appropriate network design are chosen. Staging still requires monitoring and maintenance. The Pro database starts with 8 GB disk; overage is $0.125/GB/month. Keep staging data small and synthetic.
 
 **Use case:** Shared QA, browser testing, realistic HTTPS/CORS/Auth tests, product owner review, controlled acceptance testing.
 
@@ -131,7 +132,7 @@ Render Pro workspace ($25/month) is not included in the estimate. It is optional
 
 **Free-tier availability:** Branching requires Supabase Pro. A Free plan can deploy migrations via CLI/GitHub but does not include Supabase Branching.
 
-**Complexity:** High. Requires correct parent project selection, branch lifecycle, migration deployment, per-branch credentials, branch teardown, and strict protection against accidental branch-to-production merges. Preview branches may be automatically deleted when a PR is merged or closed. Persistent branches have separate lifecycle management.
+**Database storage:** Branch disk and egress are usage-billed like the parent project; the Pro plan's included disk quota is 8 GB/project, with $0.125/GB/month beyond the quota. The default Micro branch has 1 GB RAM.\n\n**Complexity:** High. Requires correct parent project selection, branch lifecycle, migration deployment, per-branch credentials, branch teardown, and strict protection against accidental branch-to-production merges. Preview branches may be automatically deleted when a PR is merged or closed. Persistent branches have separate lifecycle management.
 
 **Security risks:** Wrong parent project, accidental data cloning, incorrect preview env vars, branch credentials leaking into another environment, or accidental merge of database changes to the parent. Branching is not a replacement for a dedicated long-lived staging project.
 
