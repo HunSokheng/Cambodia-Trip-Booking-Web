@@ -193,7 +193,6 @@ export class CustomerPortalDataPage implements OnInit {
   }
 
   protected loadProfile(): void {
-    this.loading.set(true);
     this.error.set('');
     this.trackRequest(this.api.getProfile()).subscribe({
       next: (profile) => {
@@ -212,7 +211,6 @@ export class CustomerPortalDataPage implements OnInit {
   }
 
   protected loadBookings(): void {
-    this.loading.set(true);
     this.error.set('');
     this.trackRequest(this.api.getCustomerBookings()).subscribe({
       next: (rows) => this.bookings.set(rows),
@@ -228,7 +226,6 @@ export class CustomerPortalDataPage implements OnInit {
       return;
     }
     const value = this.profileForm.getRawValue();
-    this.loading.set(true);
     this.error.set('');
     this.success.set('');
     this.trackRequest(this.api.saveProfile({
@@ -248,7 +245,6 @@ export class CustomerPortalDataPage implements OnInit {
   }
 
   protected cancelBooking(id: string): void {
-    this.loading.set(true);
     this.error.set('');
     this.trackRequest(this.api.cancelBooking(id)).subscribe({
       next: () => {
@@ -272,7 +268,6 @@ export class CustomerPortalDataPage implements OnInit {
       this.paymentForm.markAllAsTouched();
       return;
     }
-    this.loading.set(true);
     this.trackRequest(this.api.submitPaymentReference({
       p_booking_id: bookingId,
       p_reference: this.paymentForm.controls.reference.value.trim(),
