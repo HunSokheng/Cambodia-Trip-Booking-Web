@@ -60,3 +60,18 @@ The Angular application models `customer`, `operator`, `admin`, and `super_admin
 ## Decisions needed
 
 Business owner: Operator scope and Customer naming; whether owner maps to Super Admin; whether Admin may review payment/refunds; who grants roles; break-glass process. Security owner: MFA/session policy, privilege separation, audit retention. Database owner: migration order, compatibility window and rollback.
+
+
+## Owner-approved role-name mapping — 2026-12-20
+
+The owner approved the product-role name compatibility mapping used by Angular:
+
+- `traveller` -> `customer`
+- `owner` -> `super_admin`
+- `admin` -> `admin`
+- `operator` -> `operator` only when the backend explicitly returns it
+- `super_admin` -> `super_admin` as a forward-compatible backend value
+
+The Angular session grants the `admin` navigation role alongside `super_admin` so existing administration pages remain reachable. Unknown backend role values continue to fail closed and clear the session.
+
+This approval is for role-name compatibility, not a grant of new backend privileges. The existing database still permits only `owner` and `admin` in `private.user_roles`, has no Operator assignment model, and uses one `private.is_admin()` predicate for both Owner and Admin. No Supabase schema, RLS policy, role assignment, production API URL, or deployment was changed by this frontend mapping. A separate backend migration and authorization test plan is required before the four-role model is fully operational.
