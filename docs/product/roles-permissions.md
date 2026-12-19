@@ -104,14 +104,14 @@ The existing Supabase project stores only owner and admin in private.user_roles;
 
 The owner has approved the following name mapping for the four existing product roles:
 
-| Backend role returned by `/v1/me/role` | Angular product role |
-| --- | --- |
-| `traveller` | `customer` |
-| `customer` | `customer` (forward-compatible alias) |
-| `operator` | `operator` |
-| `admin` | `admin` |
-| `owner` | `super_admin` (legacy elevated-role mapping) |
-| `super_admin` | `super_admin` |
+| Backend role returned by `/v1/me/role` | Angular product role                         |
+| -------------------------------------- | -------------------------------------------- |
+| `traveller`                            | `customer`                                   |
+| `customer`                             | `customer` (forward-compatible alias)        |
+| `operator`                             | `operator`                                   |
+| `admin`                                | `admin`                                      |
+| `owner`                                | `super_admin` (legacy elevated-role mapping) |
+| `super_admin`                          | `super_admin`                                |
 
 Super Admin also receives the Admin navigation role in the Angular session so existing admin pages remain reachable. This is only client-side role-name normalization; backend RLS and API authorization remain the security boundary.
 
