@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { ActivatedRoute, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { AuthApiService } from '../../core/auth/auth-api.service';
 import { LocalizationService } from '../../core/i18n/localization.service';
 import { ThemeService } from '../../core/theme/theme.service';
 
@@ -148,6 +149,7 @@ export const ADMIN_GAPS: Record<string, LocalizedText> = {
                     : 'Dark mode'
               }}
             </button>
+            <button type="button" (click)="signOut()">{{ isKhmer ? 'ចាកចេញ' : 'Sign out' }}</button>
           </div>
         </header>
         <router-outlet />
@@ -302,6 +304,8 @@ export const ADMIN_GAPS: Record<string, LocalizedText> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AdminPortalShell {
+  private readonly auth = inject(AuthApiService);
+  private readonly router = inject(Router);
   protected readonly i18n = inject(LocalizationService);
   protected readonly theme = inject(ThemeService);
   protected readonly navigation = ADMIN_NAV;
@@ -312,6 +316,13 @@ export class AdminPortalShell {
 
   protected label(value: LocalizedText): string {
     return value[this.i18n.locale()];
+  }
+
+  protected signOut(): void {
+    this.auth.signOut().subscribe({
+      next: () => void this.router.navigateByUrl('/auth/sign-in'),
+      error: () => void this.router.navigateByUrl('/auth/sign-in'),
+    });
   }
 }
 
