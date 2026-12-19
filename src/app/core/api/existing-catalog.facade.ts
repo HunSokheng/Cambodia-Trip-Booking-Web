@@ -22,7 +22,11 @@ const initialState = <T>(): CatalogLoadState<T> => ({
 function normalizeError(error: unknown): ApiError {
   return error instanceof ApiError
     ? error
-    : new ApiError('The catalog could not be loaded. Please try again.', 0, 'CATALOG_REQUEST_FAILED');
+    : new ApiError(
+        'The catalog could not be loaded. Please try again.',
+        0,
+        'CATALOG_REQUEST_FAILED',
+      );
 }
 
 /**
@@ -87,16 +91,18 @@ export class ExistingCatalogFacade {
   ): Subscription {
     try {
       return request().subscribe({
-        next: (data) => update({
-          status: data.length === 0 ? 'empty' : 'loaded',
-          data,
-          error: null,
-        }),
-        error: (error: unknown) => update({
-          status: 'error',
-          data: [],
-          error: normalizeError(error),
-        }),
+        next: (data) =>
+          update({
+            status: data.length === 0 ? 'empty' : 'loaded',
+            data,
+            error: null,
+          }),
+        error: (error: unknown) =>
+          update({
+            status: 'error',
+            data: [],
+            error: normalizeError(error),
+          }),
       });
     } catch (error) {
       update({

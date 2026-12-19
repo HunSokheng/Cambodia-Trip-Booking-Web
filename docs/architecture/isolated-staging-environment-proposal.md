@@ -21,23 +21,24 @@ No resources have been created, changed, or deployed.
 
 Prices below are USD list prices checked against official platform pricing/documentation on 2026-12-19. Usage, tax, bandwidth, storage, egress, email, custom domains, and overages may add charges. Supabase organization billing and existing account quotas must be checked in the billing dashboard before approval.
 
-| Component | Current published price | Relevant limits |
-|---|---:|---|
-| Render Hobby workspace | $0/month | 25 services, 5 GB outbound bandwidth, one workspace member; no full-stack preview environments |
-| Render Pro workspace | $25/month | 25 GB outbound bandwidth, full-stack previews, isolated environments, audit logs |
-| Render Scale workspace | $499/month | 1 TB outbound bandwidth, extended metrics retention, inbound IP rules, SAML SSO/SCIM |
-| Render Enterprise | Custom | Contractual SLAs and dedicated support |
-| Render Static Site | $0/month | Global CDN; bandwidth and pipeline minutes count against workspace allowance |
-| Render Free Web Service | $0/month | 512 MB RAM, less than 1 CPU; sleeps after 15 minutes idle; approximately one-minute cold start; ephemeral filesystem; 750 free instance hours/workspace/month |
-| Render Starter Web Service | $7/month | 512 MB RAM, 0.5 CPU; always-on paid service |
-| Supabase Free | $0/month | Two active free projects across organizations where user is owner/admin; 500 MB DB/project, shared CPU, up to 0.5 GB RAM, 50,000 MAU, 5 GB egress, 1 GB file storage; projects pause after one week of low activity |
-| Supabase Pro organization | $25/month | 100,000 MAU included; 8 GB disk/project, 250 GB egress, 100 GB file storage, daily backups retained 7 days; no inactivity pausing |
-| Supabase Team organization | $599/month | SSO, project-scoped/read-only access, SOC 2/ISO features, longer backup/log retention |
-| Supabase Enterprise | Custom | Enterprise support and contractual SLA options |
-| Supabase Micro compute | $0.01344/hour (~$9.81 per 730-hour month) | Dedicated project compute; 1 GB RAM |
-| Supabase preview branch compute | $0.01344/hour at default Micro | Branch compute billed independently; compute credits do not apply to branching compute |
+| Component                       |                   Current published price | Relevant limits                                                                                                                                                                                                     |
+| ------------------------------- | ----------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Render Hobby workspace          |                                  $0/month | 25 services, 5 GB outbound bandwidth, one workspace member; no full-stack preview environments                                                                                                                      |
+| Render Pro workspace            |                                 $25/month | 25 GB outbound bandwidth, full-stack previews, isolated environments, audit logs                                                                                                                                    |
+| Render Scale workspace          |                                $499/month | 1 TB outbound bandwidth, extended metrics retention, inbound IP rules, SAML SSO/SCIM                                                                                                                                |
+| Render Enterprise               |                                    Custom | Contractual SLAs and dedicated support                                                                                                                                                                              |
+| Render Static Site              |                                  $0/month | Global CDN; bandwidth and pipeline minutes count against workspace allowance                                                                                                                                        |
+| Render Free Web Service         |                                  $0/month | 512 MB RAM, less than 1 CPU; sleeps after 15 minutes idle; approximately one-minute cold start; ephemeral filesystem; 750 free instance hours/workspace/month                                                       |
+| Render Starter Web Service      |                                  $7/month | 512 MB RAM, 0.5 CPU; always-on paid service                                                                                                                                                                         |
+| Supabase Free                   |                                  $0/month | Two active free projects across organizations where user is owner/admin; 500 MB DB/project, shared CPU, up to 0.5 GB RAM, 50,000 MAU, 5 GB egress, 1 GB file storage; projects pause after one week of low activity |
+| Supabase Pro organization       |                                 $25/month | 100,000 MAU included; 8 GB disk/project, 250 GB egress, 100 GB file storage, daily backups retained 7 days; no inactivity pausing                                                                                   |
+| Supabase Team organization      |                                $599/month | SSO, project-scoped/read-only access, SOC 2/ISO features, longer backup/log retention                                                                                                                               |
+| Supabase Enterprise             |                                    Custom | Enterprise support and contractual SLA options                                                                                                                                                                      |
+| Supabase Micro compute          | $0.01344/hour (~$9.81 per 730-hour month) | Dedicated project compute; 1 GB RAM                                                                                                                                                                                 |
+| Supabase preview branch compute |            $0.01344/hour at default Micro | Branch compute billed independently; compute credits do not apply to branching compute                                                                                                                              |
 
 Sources:
+
 - Render pricing: https://render.com/pricing
 - Render free instances: https://render.com/docs/free
 - Render static sites: https://render.com/docs/static-sites
@@ -49,17 +50,18 @@ Sources:
 
 ### Option A — Local-only isolated environment
 
-| Element | Proposal |
-|---|---|
-| Angular | Existing Angular repository, local development server |
-| Node API | Existing `hosting/server.mjs` and `hosting/start.mjs`, local Node 22 |
-| Supabase | Supabase CLI local stack using Docker-compatible runtime |
-| Database | Local Postgres 17 instance and local Auth/Storage |
-| Isolation | Local containers, local credentials, local synthetic data; no production network credentials |
-| Monthly platform cost | $0 |
-| Operational cost | Developer machine power, storage and maintenance |
+| Element               | Proposal                                                                                     |
+| --------------------- | -------------------------------------------------------------------------------------------- |
+| Angular               | Existing Angular repository, local development server                                        |
+| Node API              | Existing `hosting/server.mjs` and `hosting/start.mjs`, local Node 22                         |
+| Supabase              | Supabase CLI local stack using Docker-compatible runtime                                     |
+| Database              | Local Postgres 17 instance and local Auth/Storage                                            |
+| Isolation             | Local containers, local credentials, local synthetic data; no production network credentials |
+| Monthly platform cost | $0                                                                                           |
+| Operational cost      | Developer machine power, storage and maintenance                                             |
 
 **Engineering resource estimate (not a vendor minimum):**
+
 - Allocate approximately 1–2 GB for the local Postgres data volume initially; Docker images, build cache, logs and test artifacts need additional space.
 - 4 CPU cores recommended; 2 cores may work slowly.
 - 8 GB RAM recommended for the full Supabase Docker stack, Node API, Angular dev server and browser tests.
@@ -80,23 +82,23 @@ Sources:
 
 ### Option B — Dedicated hosted staging
 
-| Element | Proposal |
-|---|---|
-| Angular | Separate staging static site on Render; reuse existing Angular source and build configuration |
-| Node API | Dedicated Render web service built from existing Node backend source in `HunSokheng/Cambodia-Trip-Booking-App`, branch `feature/supabase-backend` |
-| Supabase | Separate Supabase project, preferably Singapore region to align with existing Cambodia-Trip-Booking-Web project region |
-| Database | Dedicated empty staging DB; apply only reviewed migrations after a separate approval |
-| Isolation | Separate project ref, Auth users, database, publishable key, API service env vars and exact CORS origin |
+| Element   | Proposal                                                                                                                                          |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Angular   | Separate staging static site on Render; reuse existing Angular source and build configuration                                                     |
+| Node API  | Dedicated Render web service built from existing Node backend source in `HunSokheng/Cambodia-Trip-Booking-App`, branch `feature/supabase-backend` |
+| Supabase  | Separate Supabase project, preferably Singapore region to align with existing Cambodia-Trip-Booking-Web project region                            |
+| Database  | Dedicated empty staging DB; apply only reviewed migrations after a separate approval                                                              |
+| Isolation | Separate project ref, Auth users, database, publishable key, API service env vars and exact CORS origin                                           |
 
 **Estimated monthly cost scenarios:**
 
-| Scenario | Render static | Render API | Supabase | Estimated total |
-|---|---:|---:|---:|---:|
-| Free preview only | $0 | $0 Free | $0 Free, if project quota available | **$0** |
-| Always-on API + eligible Free Supabase | $0 | $7 Starter | $0 | **$7** |
-| Always-on API + additional project in an existing Pro organization | $0 | $7 Starter | ~$10 additional Micro compute | **~$17 incremental/month** |
-| New dedicated Pro organization with one Micro staging project | $0 | $7 Starter | $25 plan + $10 compute − $10 monthly compute credits = $25 | **~$32/month total** |
-| Upgrade current E-Commerce organization with its two existing Micro projects | $0 | $7 Starter | $25 plan + $20 compute − $10 monthly compute credits = $35 | **~$42/month total** |
+| Scenario                                                                     | Render static | Render API |                                                   Supabase |            Estimated total |
+| ---------------------------------------------------------------------------- | ------------: | ---------: | ---------------------------------------------------------: | -------------------------: |
+| Free preview only                                                            |            $0 |    $0 Free |                        $0 Free, if project quota available |                     **$0** |
+| Always-on API + eligible Free Supabase                                       |            $0 | $7 Starter |                                                         $0 |                     **$7** |
+| Always-on API + additional project in an existing Pro organization           |            $0 | $7 Starter |                              ~$10 additional Micro compute | **~$17 incremental/month** |
+| New dedicated Pro organization with one Micro staging project                |            $0 | $7 Starter | $25 plan + $10 compute − $10 monthly compute credits = $25 |       **~$32/month total** |
+| Upgrade current E-Commerce organization with its two existing Micro projects |            $0 | $7 Starter | $25 plan + $20 compute − $10 monthly compute credits = $35 |       **~$42/month total** |
 
 The current Supabase account inspection showed two active projects in the same `E-Commerce` organization: `Cambodia-Trip-Booking-Web` and the unrelated `HengHengFixing` project. Supabase Free allows two active projects across organizations where the account is Owner/Admin, so do not assume another Free project can be created. The organization plan and invoice are not visible through the connected account metadata and must be checked in the billing dashboard. Upgrading the existing `E-Commerce` organization to Pro would affect both projects and bill compute for both; it is not a staging-only cost change. A separate dedicated Pro organization with one Micro staging project is estimated at $25/month after the $10 compute credit, and avoids changing the unrelated project. The existing project named `Cambodia-Trip-Booking-Web` may be reusable if confirmed as staging; it is currently active but has zero public tables and zero migration records.
 
@@ -116,15 +118,16 @@ Render Pro workspace ($25/month) is not included in the estimate. It is optional
 
 ### Option C — Supabase Branching
 
-| Element | Proposal |
-|---|---|
-| Angular | Separate staging static site |
-| Node API | Dedicated Render API |
-| Supabase | Supabase Preview or persistent branch of an approved base project |
-| Database | Isolated branch database, Auth and storage environment |
+| Element   | Proposal                                                                                               |
+| --------- | ------------------------------------------------------------------------------------------------------ |
+| Angular   | Separate staging static site                                                                           |
+| Node API  | Dedicated Render API                                                                                   |
+| Supabase  | Supabase Preview or persistent branch of an approved base project                                      |
+| Database  | Isolated branch database, Auth and storage environment                                                 |
 | Isolation | Independent branch project credentials and services; branch defaults to schema-only/no production data |
 
 **Estimated monthly cost:**
+
 - Render static site: $0.
 - Render Starter API: $7/month.
 - Supabase Pro organization: $25/month.
@@ -184,17 +187,17 @@ flowchart TD
 
 No actual secrets are included here. Values must be created separately at implementation time.
 
-| Variable | Angular staging | Node staging API | Supabase staging | Sensitivity |
-|---|---|---|---|---|
-| `API_BASE_URL` / Angular `apiBaseUrl` | Staging API HTTPS URL only | — | — | Public config |
-| `developmentFixtures` | `false` | — | — | Public config |
-| `SUPABASE_URL` | — | Staging project HTTPS URL | Project endpoint | Public endpoint |
-| `SUPABASE_PUBLISHABLE_KEY` | — | Staging publishable key | Publishable key | Public/publishable; still environment-scoped |
-| `WEB_ORIGIN` | — | Exact Angular staging origin, no trailing slash | Auth site URL/redirects configured separately | Public config |
-| `PORT` | — | Render-provided port; server defaults to 10000 | — | Non-secret |
-| `NODE_VERSION` | Angular CI currently uses 26.15.0 | Backend README specifies Node 22 | — | Non-secret |
-| `SUPABASE_SERVICE_ROLE_KEY` | **Must not exist** | **Must not be supplied** | Never expose | Privileged secret |
-| Database password / direct DB URL | **Must not exist** | **Must not be supplied to this API** | Dashboard/CLI only, restricted | Privileged secret |
+| Variable                              | Angular staging                   | Node staging API                                | Supabase staging                              | Sensitivity                                  |
+| ------------------------------------- | --------------------------------- | ----------------------------------------------- | --------------------------------------------- | -------------------------------------------- |
+| `API_BASE_URL` / Angular `apiBaseUrl` | Staging API HTTPS URL only        | —                                               | —                                             | Public config                                |
+| `developmentFixtures`                 | `false`                           | —                                               | —                                             | Public config                                |
+| `SUPABASE_URL`                        | —                                 | Staging project HTTPS URL                       | Project endpoint                              | Public endpoint                              |
+| `SUPABASE_PUBLISHABLE_KEY`            | —                                 | Staging publishable key                         | Publishable key                               | Public/publishable; still environment-scoped |
+| `WEB_ORIGIN`                          | —                                 | Exact Angular staging origin, no trailing slash | Auth site URL/redirects configured separately | Public config                                |
+| `PORT`                                | —                                 | Render-provided port; server defaults to 10000  | —                                             | Non-secret                                   |
+| `NODE_VERSION`                        | Angular CI currently uses 26.15.0 | Backend README specifies Node 22                | —                                             | Non-secret                                   |
+| `SUPABASE_SERVICE_ROLE_KEY`           | **Must not exist**                | **Must not be supplied**                        | Never expose                                  | Privileged secret                            |
+| Database password / direct DB URL     | **Must not exist**                | **Must not be supplied to this API**            | Dashboard/CLI only, restricted                | Privileged secret                            |
 
 The Angular application must not embed Supabase service-role keys, direct database credentials, or other privileged secrets. If future server-side privileged operations are required, design a separate restricted server-side capability and obtain approval first.
 
@@ -205,24 +208,24 @@ The Angular application must not embed Supabase service-role keys, direct databa
 **API source:** `hosting/server.mjs`  
 **Entrypoint:** `hosting/start.mjs`
 
-| Area | Source finding | Staging proposal |
-|---|---|---|
-| Runtime | Backend README specifies Node 22 | Pin a tested Node 22 LTS patch for first staging release |
-| Package dependencies | No third-party runtime packages in the API; Node built-ins and global fetch | No `npm install` required for the API service |
-| Build/validation | `node --test hosting/server.test.mjs`; `node --check hosting/server.mjs` | Use syntax checks and API tests as build gate |
-| Start | `node hosting/start.mjs` | Use as Render start command |
-| Bind | Reads `PORT` default 10000 and binds `0.0.0.0` | Render-compatible |
-| Required env | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `WEB_ORIGIN`; Render supplies `PORT` | Separate staging-only values |
-| HTTPS validation | API startup requires HTTPS Supabase URL ending in `.supabase.co` and `sb_publishable_` key | Good fail-fast guard; add explicit staging project-ref allowlist |
-| CORS | Exact `WEB_ORIGIN` comparison; allows Authorization and Content-Type; GET/POST/PATCH/DELETE/HEAD/OPTIONS | Test exact origin and reject all other origins |
-| Health | `GET /health/live` process liveness; `GET /health/ready` catalog read | Verify both against staging |
-| Timeouts | Request/headers timeouts and 7-second upstream timeout | Retain and monitor |
-| Body validation | JSON content-type and bounded body size; catalog payload validation for admin routes | Add runtime response validation in Angular; keep server validation |
-| Supabase access | Uses publishable key and forwards user bearer JWT for authenticated routes | No service-role key required by current API source |
-| Auth | Supabase Auth password login/register/refresh/logout; API returns access and refresh tokens in JSON | Browser token persistence is an unresolved security design gate |
-| Migrations | Four checked-in SQL files, local Supabase CI; no staging history verified | Replay only on approved isolated staging after migration review |
-| Roles | traveller, admin, owner; private user_roles table; admin policy includes owner/admin | No Operator role or granular admin permission model |
-| Rate limiting | No application-level rate limiter identified in inspected server source | Add ingress/API rate-limit proposal before exposing registration/login to public traffic |
+| Area                 | Source finding                                                                                           | Staging proposal                                                                         |
+| -------------------- | -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Runtime              | Backend README specifies Node 22                                                                         | Pin a tested Node 22 LTS patch for first staging release                                 |
+| Package dependencies | No third-party runtime packages in the API; Node built-ins and global fetch                              | No `npm install` required for the API service                                            |
+| Build/validation     | `node --test hosting/server.test.mjs`; `node --check hosting/server.mjs`                                 | Use syntax checks and API tests as build gate                                            |
+| Start                | `node hosting/start.mjs`                                                                                 | Use as Render start command                                                              |
+| Bind                 | Reads `PORT` default 10000 and binds `0.0.0.0`                                                           | Render-compatible                                                                        |
+| Required env         | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `WEB_ORIGIN`; Render supplies `PORT`                         | Separate staging-only values                                                             |
+| HTTPS validation     | API startup requires HTTPS Supabase URL ending in `.supabase.co` and `sb_publishable_` key               | Good fail-fast guard; add explicit staging project-ref allowlist                         |
+| CORS                 | Exact `WEB_ORIGIN` comparison; allows Authorization and Content-Type; GET/POST/PATCH/DELETE/HEAD/OPTIONS | Test exact origin and reject all other origins                                           |
+| Health               | `GET /health/live` process liveness; `GET /health/ready` catalog read                                    | Verify both against staging                                                              |
+| Timeouts             | Request/headers timeouts and 7-second upstream timeout                                                   | Retain and monitor                                                                       |
+| Body validation      | JSON content-type and bounded body size; catalog payload validation for admin routes                     | Add runtime response validation in Angular; keep server validation                       |
+| Supabase access      | Uses publishable key and forwards user bearer JWT for authenticated routes                               | No service-role key required by current API source                                       |
+| Auth                 | Supabase Auth password login/register/refresh/logout; API returns access and refresh tokens in JSON      | Browser token persistence is an unresolved security design gate                          |
+| Migrations           | Four checked-in SQL files, local Supabase CI; no staging history verified                                | Replay only on approved isolated staging after migration review                          |
+| Roles                | traveller, admin, owner; private user_roles table; admin policy includes owner/admin                     | No Operator role or granular admin permission model                                      |
+| Rate limiting        | No application-level rate limiter identified in inspected server source                                  | Add ingress/API rate-limit proposal before exposing registration/login to public traffic |
 
 ### Proposed Render service configuration (not applied)
 
@@ -244,30 +247,31 @@ The Angular application must not embed Supabase service-role keys, direct databa
 
 The following routes are source-verified in `hosting/server.mjs`. They have not all been runtime-verified against a dedicated staging backend.
 
-| Method and path | Purpose | Current integration status |
-|---|---|---|
-| GET `/health/live` | Process liveness | Read-only test candidate |
-| GET `/health/ready` | Supabase catalog readiness | Read-only test candidate |
-| GET `/v1/destinations` | Published destination list | Read-only candidate; no pagination/search |
-| GET `/v1/trips` | Published trips joined to published destinations | Read-only candidate; no pagination/search/departure inventory |
-| POST `/v1/register` | Supabase Auth signup | Staging Auth test only |
-| POST `/v1/login` | Password login | Staging Auth test only |
-| POST `/v1/refresh` | Refresh session | Staging Auth test only |
-| POST `/v1/logout` | Revoke current session | Staging Auth test only |
-| GET/POST `/v1/profile` | Read/save traveller profile | Staging only; POST writes |
-| GET `/v1/me/role` | Current role | Staging only |
-| GET `/v1/bookings` | Customer bookings | Staging only; ownership/RLS tests required |
-| POST `/v1/bookings` | Create booking request | Transactional; disabled pending approval |
-| POST `/v1/bookings/cancel` | Cancel booking | Transactional; disabled pending approval |
-| POST `/v1/bookings/payment` | Submit ABA KHQR reference | Financial workflow; disabled pending approval |
-| GET `/v1/admin/bookings` | Admin booking list | Privileged; disabled pending approval |
-| POST `/v1/admin/bookings/payment` | Approve/reject payment | Financial/privileged; disabled pending approval |
-| GET/POST `/v1/admin/destinations` | Admin destination list/create | Privileged CRUD; disabled pending approval |
-| PATCH/DELETE `/v1/admin/destinations/:id` | Admin destination update/delete | Privileged CRUD; disabled pending approval |
-| GET/POST `/v1/admin/trips` | Admin trip list/create | Privileged CRUD; disabled pending approval |
-| PATCH/DELETE `/v1/admin/trips/:id` | Admin trip update/delete | Privileged CRUD; disabled pending approval |
+| Method and path                           | Purpose                                          | Current integration status                                    |
+| ----------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------- |
+| GET `/health/live`                        | Process liveness                                 | Read-only test candidate                                      |
+| GET `/health/ready`                       | Supabase catalog readiness                       | Read-only test candidate                                      |
+| GET `/v1/destinations`                    | Published destination list                       | Read-only candidate; no pagination/search                     |
+| GET `/v1/trips`                           | Published trips joined to published destinations | Read-only candidate; no pagination/search/departure inventory |
+| POST `/v1/register`                       | Supabase Auth signup                             | Staging Auth test only                                        |
+| POST `/v1/login`                          | Password login                                   | Staging Auth test only                                        |
+| POST `/v1/refresh`                        | Refresh session                                  | Staging Auth test only                                        |
+| POST `/v1/logout`                         | Revoke current session                           | Staging Auth test only                                        |
+| GET/POST `/v1/profile`                    | Read/save traveller profile                      | Staging only; POST writes                                     |
+| GET `/v1/me/role`                         | Current role                                     | Staging only                                                  |
+| GET `/v1/bookings`                        | Customer bookings                                | Staging only; ownership/RLS tests required                    |
+| POST `/v1/bookings`                       | Create booking request                           | Transactional; disabled pending approval                      |
+| POST `/v1/bookings/cancel`                | Cancel booking                                   | Transactional; disabled pending approval                      |
+| POST `/v1/bookings/payment`               | Submit ABA KHQR reference                        | Financial workflow; disabled pending approval                 |
+| GET `/v1/admin/bookings`                  | Admin booking list                               | Privileged; disabled pending approval                         |
+| POST `/v1/admin/bookings/payment`         | Approve/reject payment                           | Financial/privileged; disabled pending approval               |
+| GET/POST `/v1/admin/destinations`         | Admin destination list/create                    | Privileged CRUD; disabled pending approval                    |
+| PATCH/DELETE `/v1/admin/destinations/:id` | Admin destination update/delete                  | Privileged CRUD; disabled pending approval                    |
+| GET/POST `/v1/admin/trips`                | Admin trip list/create                           | Privileged CRUD; disabled pending approval                    |
+| PATCH/DELETE `/v1/admin/trips/:id`        | Admin trip update/delete                         | Privileged CRUD; disabled pending approval                    |
 
 Catalog constraints:
+
 - Public API returns published rows only.
 - No public detail-by-ID route was found.
 - No query contract for search, filtering, sorting or pagination was found.
@@ -279,14 +283,15 @@ Catalog constraints:
 
 ### Repository migration inventory
 
-| Migration | Purpose | Key observations |
-|---|---|---|
-| `20261218000100_create_trip_booking_core.sql` | Core profiles, destinations, trips, booking_requests, favorites | Enables RLS; initial policies; USD/KHR schema values; empty schedules mean no weekday restriction only after migration 003 correction |
-| `20261218000200_harden_access.sql` | Grants, profile contact fields, catalog publication, booking RPC and FK indexes | File header says proposed only; adds `request_trip`, `cancel_trip_request`; one open request per user/trip/date |
-| `20261218000300_admin_aba_khqr_payments.sql` | Owner/Admin RBAC, booking payment metadata, ABA reference and review functions | Creates private role table and functions; adds multiple role-aware policies; preserves manual review |
-| `20261218000400_current_user_role.sql` | RLS-scoped role discovery | Adds own-role select policy and invoker function defaulting to traveller |
+| Migration                                     | Purpose                                                                         | Key observations                                                                                                                      |
+| --------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `20261218000100_create_trip_booking_core.sql` | Core profiles, destinations, trips, booking_requests, favorites                 | Enables RLS; initial policies; USD/KHR schema values; empty schedules mean no weekday restriction only after migration 003 correction |
+| `20261218000200_harden_access.sql`            | Grants, profile contact fields, catalog publication, booking RPC and FK indexes | File header says proposed only; adds `request_trip`, `cancel_trip_request`; one open request per user/trip/date                       |
+| `20261218000300_admin_aba_khqr_payments.sql`  | Owner/Admin RBAC, booking payment metadata, ABA reference and review functions  | Creates private role table and functions; adds multiple role-aware policies; preserves manual review                                  |
+| `20261218000400_current_user_role.sql`        | RLS-scoped role discovery                                                       | Adds own-role select policy and invoker function defaulting to traveller                                                              |
 
 Other facts:
+
 - `supabase/config.toml` targets Postgres major version 17.
 - Local seed file is intentionally empty; it explicitly prohibits publishing mock inventory.
 - Local Supabase CI starts the stack, runs `supabase db reset`, checks migration history and runs database tests.
@@ -318,18 +323,18 @@ The current project named `Cambodia-Trip-Booking-Web` has no public application 
 
 ### Current `Cambodia-Trip-Booking-Web` project finding
 
-| Finding | Root cause/evidence | Impact | Proposed remediation | Flutter compatibility | Change/test/rollback |
-|---|---|---|---|---|---|
+| Finding                                     | Root cause/evidence                                                                                                                                      | Impact                                                                                                                                                          | Proposed remediation                                                                                                                                       | Flutter compatibility                                                    | Change/test/rollback                                                                                                                                        |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `rls_auto_enable()` callable grant advisory | SECURITY DEFINER event-trigger function in public schema; ACL includes PUBLIC, anon, authenticated; function enables RLS for newly created public tables | Overbroad EXECUTE ACL is flagged by advisor. Function returns event_trigger, so verify PostgREST exposure and event-trigger attachment; do not drop it casually | Preserve event trigger/function but revoke unnecessary EXECUTE from PUBLIC/anon/authenticated if confirmed safe; keep owner/event trigger operation intact | No expected client API dependency; verify Flutter does not call this RPC | Staging-only grant test, create a test table and confirm event trigger still enables RLS; rollback by restoring prior grants if DDL trigger behavior breaks |
 
 ### Migration-derived risks requiring staging advisor checks
 
-| Finding | Likely source-level cause | Impact | Recommended review/remediation | Compatibility and tests |
-|---|---|---|---|---|
-| Leaked-password protection disabled (previously reported, not currently confirmed on the correct project) | Supabase Auth setting; official docs state feature is available on Pro and above | Compromised passwords may be accepted | On the owner-confirmed staging project, enable in Auth settings if plan supports it; do not change production Auth | Flutter and Angular use same Auth service; test signup/password update with known synthetic compromised-password test cases without recording actual user passwords |
-| Multiple permissive RLS policies | Migration 003 adds admin SELECT policies alongside owner/public SELECT policies for profiles, booking_requests, destinations and trips | PostgreSQL permissive policies combine with OR; an unintended broad policy can expand access | Do not consolidate automatically. Document each role/action and prove policy OR semantics; consider a single combined policy only if behavior is identical and reviewed | Two-user tests, anonymous catalog tests, Admin/Owner tests, hidden destination/trip tests |
-| Unindexed foreign keys | Migration 003 adds `booking_requests.payment_verified_by` and `private.user_roles.granted_by` FKs without explicit indexes; other core FKs are indexed in migrations 001/002 | Slower joins/deletes and referential checks under growth | Add indexes only after query/constraint workload review and staging EXPLAIN/ANALYZE; preserve existing indexes | No API contract change; validate index plans and migration rollback |
-| Unused indexes | No current target usage stats available; migration set creates multiple partial, unique and owner-history indexes | Removing an index prematurely can degrade filtering, uniqueness or FK operations | Keep all indexes until representative staging workload and pg_stat_user_indexes evidence exist over a meaningful period; do not drop solely to clear an advisory | Compare query plans, uniqueness tests, FK delete/update checks, rollback by recreating exact index |
+| Finding                                                                                                   | Likely source-level cause                                                                                                                                                    | Impact                                                                                       | Recommended review/remediation                                                                                                                                          | Compatibility and tests                                                                                                                                             |
+| --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Leaked-password protection disabled (previously reported, not currently confirmed on the correct project) | Supabase Auth setting; official docs state feature is available on Pro and above                                                                                             | Compromised passwords may be accepted                                                        | On the owner-confirmed staging project, enable in Auth settings if plan supports it; do not change production Auth                                                      | Flutter and Angular use same Auth service; test signup/password update with known synthetic compromised-password test cases without recording actual user passwords |
+| Multiple permissive RLS policies                                                                          | Migration 003 adds admin SELECT policies alongside owner/public SELECT policies for profiles, booking_requests, destinations and trips                                       | PostgreSQL permissive policies combine with OR; an unintended broad policy can expand access | Do not consolidate automatically. Document each role/action and prove policy OR semantics; consider a single combined policy only if behavior is identical and reviewed | Two-user tests, anonymous catalog tests, Admin/Owner tests, hidden destination/trip tests                                                                           |
+| Unindexed foreign keys                                                                                    | Migration 003 adds `booking_requests.payment_verified_by` and `private.user_roles.granted_by` FKs without explicit indexes; other core FKs are indexed in migrations 001/002 | Slower joins/deletes and referential checks under growth                                     | Add indexes only after query/constraint workload review and staging EXPLAIN/ANALYZE; preserve existing indexes                                                          | No API contract change; validate index plans and migration rollback                                                                                                 |
+| Unused indexes                                                                                            | No current target usage stats available; migration set creates multiple partial, unique and owner-history indexes                                                            | Removing an index prematurely can degrade filtering, uniqueness or FK operations             | Keep all indexes until representative staging workload and pg_stat_user_indexes evidence exist over a meaningful period; do not drop solely to clear an advisory        | Compare query plans, uniqueness tests, FK delete/update checks, rollback by recreating exact index                                                                  |
 
 **Important:** Current account advisors on the empty Cambodia-Trip-Booking-Web project reported the event-trigger function grant finding, not the previous leaked-password/multiple-policy/index findings. The latter remain source-derived or previously reported and require revalidation on the correct project. No production policy, function, Auth setting, index or table has been modified.
 
@@ -338,11 +343,13 @@ The current project named `Cambodia-Trip-Booking-Web` has no public application 
 ### Changes prepared on `develop`
 
 The inactive read-only adapter now has a runtime parser and DTO-to-domain mapper:
+
 - `src/app/core/api/existing-catalog.mapper.ts`
 - `src/app/core/api/existing-catalog-api.service.ts`
 - `src/app/core/api/existing-catalog-api.service.spec.ts`\n- `src/app/core/api/existing-catalog.facade.ts`\n- `src/app/core/api/existing-catalog.facade.spec.ts`
 
 The adapter:
+
 - requests only GET destinations and trips;
 - validates required field types, bounds, category/currency/status enums, weekday arrays and itinerary shape;
 - maps API DTOs into separate catalog domain models;
@@ -376,37 +383,37 @@ Existing code already contains a centralized `apiErrorInterceptor`, `ApiError`, 
 
 ### Currently executable without new infrastructure
 
-| Test | Method | Result status |
-|---|---|---|
-| Source contract inspection | Read backend routes and Angular DTOs | PASS (source inspection only) |
-| Local backend API unit tests | `node --test hosting/server.test.mjs` with mocked upstream | Not executed in this preparation |
-| Local Supabase migration replay | Supabase CLI local stack + `supabase db reset` | Not executed in this preparation |
-| Database SQL tests | `supabase test db` on local stack | Not executed in this preparation |
-| Angular mapper tests | ExistingCatalogApi unit tests with HttpTestingController | Committed; not executed |
-| Typecheck/lint/production build | Angular CI scripts | Not executed for new commits |
-| Static code security scans | Existing GitHub security workflow | Not executed for new commits |
+| Test                            | Method                                                     | Result status                    |
+| ------------------------------- | ---------------------------------------------------------- | -------------------------------- |
+| Source contract inspection      | Read backend routes and Angular DTOs                       | PASS (source inspection only)    |
+| Local backend API unit tests    | `node --test hosting/server.test.mjs` with mocked upstream | Not executed in this preparation |
+| Local Supabase migration replay | Supabase CLI local stack + `supabase db reset`             | Not executed in this preparation |
+| Database SQL tests              | `supabase test db` on local stack                          | Not executed in this preparation |
+| Angular mapper tests            | ExistingCatalogApi unit tests with HttpTestingController   | Committed; not executed          |
+| Typecheck/lint/production build | Angular CI scripts                                         | Not executed for new commits     |
+| Static code security scans      | Existing GitHub security workflow                          | Not executed for new commits     |
 
 ### Requires an approved staging endpoint/project
 
-| Test | Procedure | Expected result |
-|---|---|---|
-| DNS | Resolve staging frontend/API hostnames | Correct DNS records; no production alias |
-| HTTPS/TLS | Verify certificate chain, hostname and protocol | Valid TLS, no downgrade |
-| GET /health/live | Anonymous request | HTTP 200 and `{status:"alive"}` |
-| GET /health/ready | Anonymous request | HTTP 200 when Supabase read succeeds; empty catalog still valid |
-| GET /v1/destinations | Anonymous request | Valid array; empty array accepted |
-| GET /v1/trips | Anonymous request | Valid array; no fabricated availability |
-| CORS preflight | OPTIONS with exact staging Origin and Authorization/Content-Type | 204, exact Access-Control-Allow-Origin, expected methods/headers |
-| Wrong-origin CORS | OPTIONS/request from unapproved Origin | 403; no allow-origin header |
-| Runtime schema | Feed valid and malformed synthetic payloads through Angular mapper | Valid payload maps; malformed payload becomes API_RESPONSE_INVALID |
-| Signup/login/refresh/logout | Dedicated synthetic users only | Correct Auth lifecycle; token rotation; logout revocation |
-| Profile ownership | Two synthetic customers | User A cannot read/update user B |
-| Booking ownership | Two synthetic customers | Cross-account booking access denied |
-| RBAC | Traveller/Admin/Owner/Operator synthetic identities | Server-side deny-by-default; no privilege escalation |
-| Booking lifecycle | Approved staging-only test data | Status transitions follow verified rules |
-| Concurrent booking | Parallel requests for same user/trip/date | Idempotency/unique constraint behavior verified; capacity not oversold |
-| ABA KHQR | Synthetic payment references only | Pending state; Admin review only; never auto-verified |
-| Flutter compatibility | Existing Flutter client against staging only | Auth/catalog/profile behavior unchanged; no Flutter source modifications |
+| Test                        | Procedure                                                          | Expected result                                                          |
+| --------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| DNS                         | Resolve staging frontend/API hostnames                             | Correct DNS records; no production alias                                 |
+| HTTPS/TLS                   | Verify certificate chain, hostname and protocol                    | Valid TLS, no downgrade                                                  |
+| GET /health/live            | Anonymous request                                                  | HTTP 200 and `{status:"alive"}`                                          |
+| GET /health/ready           | Anonymous request                                                  | HTTP 200 when Supabase read succeeds; empty catalog still valid          |
+| GET /v1/destinations        | Anonymous request                                                  | Valid array; empty array accepted                                        |
+| GET /v1/trips               | Anonymous request                                                  | Valid array; no fabricated availability                                  |
+| CORS preflight              | OPTIONS with exact staging Origin and Authorization/Content-Type   | 204, exact Access-Control-Allow-Origin, expected methods/headers         |
+| Wrong-origin CORS           | OPTIONS/request from unapproved Origin                             | 403; no allow-origin header                                              |
+| Runtime schema              | Feed valid and malformed synthetic payloads through Angular mapper | Valid payload maps; malformed payload becomes API_RESPONSE_INVALID       |
+| Signup/login/refresh/logout | Dedicated synthetic users only                                     | Correct Auth lifecycle; token rotation; logout revocation                |
+| Profile ownership           | Two synthetic customers                                            | User A cannot read/update user B                                         |
+| Booking ownership           | Two synthetic customers                                            | Cross-account booking access denied                                      |
+| RBAC                        | Traveller/Admin/Owner/Operator synthetic identities                | Server-side deny-by-default; no privilege escalation                     |
+| Booking lifecycle           | Approved staging-only test data                                    | Status transitions follow verified rules                                 |
+| Concurrent booking          | Parallel requests for same user/trip/date                          | Idempotency/unique constraint behavior verified; capacity not oversold   |
+| ABA KHQR                    | Synthetic payment references only                                  | Pending state; Admin review only; never auto-verified                    |
+| Flutter compatibility       | Existing Flutter client against staging only                       | Auth/catalog/profile behavior unchanged; no Flutter source modifications |
 
 ### Explicitly blocked or unsupported
 
@@ -448,6 +455,7 @@ Existing code already contains a centralized `apiErrorInterceptor`, `ApiError`, 
 ## 11. Required approval checklist
 
 Before any staging infrastructure action, obtain explicit approval for:
+
 - [ ] Confirm whether existing Supabase project `Cambodia-Trip-Booking-Web` is intended as staging.
 - [ ] Confirm organization plan and approve any Pro upgrade or additional project compute.
 - [ ] Approve Render Starter API service at $7/month, or explicitly accept Free cold-start limitations.

@@ -22,6 +22,7 @@ Read-only inspection only. No production API writes, booking creation, payment o
 ## 3. Render environment discovery
 
 The Render workspace contains an Angular static-site candidate:
+
 - Service: cambodia-trip-booking-web-2fqq
 - Branch: develop
 - Auto-Deploy: disabled
@@ -29,6 +30,7 @@ The Render workspace contains an Angular static-site candidate:
 - Service is not suspended; runtime serving status was not independently checked.
 
 The Angular Blueprint:
+
 - Name: Cambodia Trip Booking Web - Angular
 - Branch: develop
 - Auto-Sync: disabled
@@ -37,6 +39,7 @@ The Angular Blueprint:
 No isolated staging Node.js API service or staging Supabase project was identified.
 
 The existing Node API service is:
+
 - Service: Cambodia-Trip-Booking-App
 - Repository: HunSokheng/Cambodia-Trip-Booking-App
 - Branch: feature/supabase-backend
@@ -51,6 +54,7 @@ This is the existing shared backend service, not a verified isolated staging env
 ## 4. Source-verified API contracts
 
 The Node server source implements:
+
 - GET /health/live
 - GET /health/ready
 - GET /v1/destinations
@@ -82,6 +86,7 @@ These findings establish source-code implementation, not successful live endpoin
 ## 5. DNS, HTTPS, runtime and CORS verification
 
 A direct inspection-channel request to the backend health and catalog URLs was attempted, but the inspection client could not access the host. Consequently:
+
 - DNS resolution: NOT VERIFIED
 - TLS certificate/HTTPS handshake: NOT VERIFIED
 - HTTP status and response schemas: NOT VERIFIED
@@ -94,6 +99,7 @@ The Node server source enforces an exact WEB_ORIGIN match for requests carrying 
 ## 6. Supabase and security findings
 
 The previous read-only backend assessment reported:
+
 - Supabase project status: ACTIVE_HEALTHY
 - Five application tables: profiles, destinations, trips, booking_requests, favorites
 - RLS enabled on reviewed application tables
@@ -118,27 +124,28 @@ Migration history timestamps differed between checked-in files and remote record
 
 ## 8. Phase 1 result matrix
 
-| Check | Result |
-|---|---|
-| Repository and baseline | PASS |
-| Angular architecture inspection | PASS |
-| Render Angular Auto-Deploy off | PASS |
-| Angular Blueprint Auto-Sync off | PASS |
-| Isolated staging API identified | BLOCKED |
-| Isolated staging Supabase identified | BLOCKED |
-| API route source inspection | PASS |
-| DNS resolution | NOT VERIFIED |
-| HTTPS/TLS runtime | NOT VERIFIED |
-| Live health/readiness | NOT VERIFIED |
-| Live response schema validation | NOT VERIFIED |
-| CORS preflight | NOT VERIFIED |
-| Supabase schema/RLS source assessment | PARTIAL |
-| Current staging security-advisor recheck | BLOCKED |
-| Read-only catalog activation | BLOCKED |
+| Check                                    | Result       |
+| ---------------------------------------- | ------------ |
+| Repository and baseline                  | PASS         |
+| Angular architecture inspection          | PASS         |
+| Render Angular Auto-Deploy off           | PASS         |
+| Angular Blueprint Auto-Sync off          | PASS         |
+| Isolated staging API identified          | BLOCKED      |
+| Isolated staging Supabase identified     | BLOCKED      |
+| API route source inspection              | PASS         |
+| DNS resolution                           | NOT VERIFIED |
+| HTTPS/TLS runtime                        | NOT VERIFIED |
+| Live health/readiness                    | NOT VERIFIED |
+| Live response schema validation          | NOT VERIFIED |
+| CORS preflight                           | NOT VERIFIED |
+| Supabase schema/RLS source assessment    | PARTIAL      |
+| Current staging security-advisor recheck | BLOCKED      |
+| Read-only catalog activation             | BLOCKED      |
 
 ## 9. Approval gate and next actions
 
 Before proceeding:
+
 1. Owner identifies/provides an existing isolated staging API and Supabase project, or explicitly approves provisioning them.
 2. Confirm whether the existing Angular static-site candidate is the intended staging frontend.
 3. Approve the staging origin to be allowlisted in the staging API CORS configuration.

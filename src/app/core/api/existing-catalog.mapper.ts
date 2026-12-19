@@ -50,16 +50,22 @@ const isText = (value: unknown, min = 0, max = 10000): value is string =>
 const isNullableText = (value: unknown, max = 10000): value is string | null =>
   value === null || isText(value, 0, max);
 const isStringArray = (value: unknown, maxItems = 100, maxLength = 2000): value is string[] =>
-  Array.isArray(value) && value.length <= maxItems && value.every((item) => isText(item, 0, maxLength));
+  Array.isArray(value) &&
+  value.length <= maxItems &&
+  value.every((item) => isText(item, 0, maxLength));
 const isSlug = (value: unknown): value is string =>
   typeof value === 'string' && /^[a-z0-9][a-z0-9_-]{0,79}$/.test(value);
 const isCategory = (value: unknown): value is string =>
-  value === 'temples' || value === 'beaches' || value === 'nature' ||
-  value === 'city' || value === 'culture';
+  value === 'temples' ||
+  value === 'beaches' ||
+  value === 'nature' ||
+  value === 'city' ||
+  value === 'culture';
 
 function isDestination(value: unknown): value is ExistingDestinationDto {
   if (!isRecord(value)) return false;
-  return isSlug(value['id']) &&
+  return (
+    isSlug(value['id']) &&
     isText(value['name'], 1, 160) &&
     isNullableText(value['khmer_name'], 160) &&
     isText(value['province'], 1, 100) &&
@@ -74,14 +80,16 @@ function isDestination(value: unknown): value is ExistingDestinationDto {
     isStringArray(value['highlights'], 30, 500) &&
     isStringArray(value['travel_tips'], 30, 500) &&
     typeof value['is_featured'] === 'boolean' &&
-    typeof value['is_published'] === 'boolean';
+    typeof value['is_published'] === 'boolean'
+  );
 }
 
 function isTrip(value: unknown): value is ExistingTripDto {
   if (!isRecord(value)) return false;
   const weekdays = value['departure_weekdays'];
   const itinerary = value['itinerary'];
-  return isSlug(value['id']) &&
+  return (
+    isSlug(value['id']) &&
     isSlug(value['destination_id']) &&
     isText(value['title'], 1, 180) &&
     isNullableText(value['summary'], 5000) &&
@@ -96,7 +104,8 @@ function isTrip(value: unknown): value is ExistingTripDto {
     (value['duration_days'] as number) <= 365 &&
     isNullableText(value['departure_point'], 240) &&
     isNullableText(value['departure_time'], 30) &&
-    Array.isArray(weekdays) && weekdays.length <= 7 &&
+    Array.isArray(weekdays) &&
+    weekdays.length <= 7 &&
     weekdays.every((day) => Number.isInteger(day) && day >= 1 && day <= 7) &&
     new Set(weekdays).size === weekdays.length &&
     Number.isInteger(value['max_group_size']) &&
@@ -107,14 +116,21 @@ function isTrip(value: unknown): value is ExistingTripDto {
     isStringArray(value['languages'], 30, 120) &&
     isStringArray(value['included'], 30, 240) &&
     isStringArray(value['not_included'], 30, 240) &&
-    Array.isArray(itinerary) && itinerary.length <= 50 &&
-    itinerary.every((step) => isRecord(step) &&
-      Object.keys(step).every((key) => ['time', 'title', 'detail'].includes(key)) &&
-      isText(step['title'], 1, 240) &&
-      (step['time'] === undefined || isText(step['time'], 0, 40)) &&
-      (step['detail'] === undefined || isText(step['detail'], 0, 1000))) &&
+    Array.isArray(itinerary) &&
+    itinerary.length <= 50 &&
+    itinerary.every(
+      (step) =>
+        isRecord(step) &&
+        Object.keys(step).every((key) => ['time', 'title', 'detail'].includes(key)) &&
+        isText(step['title'], 1, 240) &&
+        (step['time'] === undefined || isText(step['time'], 0, 40)) &&
+        (step['detail'] === undefined || isText(step['detail'], 0, 1000)),
+    ) &&
     typeof value['is_popular'] === 'boolean' &&
-    (value['status'] === 'draft' || value['status'] === 'published' || value['status'] === 'archived');
+    (value['status'] === 'draft' ||
+      value['status'] === 'published' ||
+      value['status'] === 'archived')
+  );
 }
 
 function invalidResponse(resource: string): never {
