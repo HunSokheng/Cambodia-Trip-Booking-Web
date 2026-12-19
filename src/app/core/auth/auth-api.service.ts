@@ -21,6 +21,7 @@ import type {
 import type { AppRole, AuthSession } from './auth.models';
 import { AuthSessionStore } from './auth-session.store';
 
+// prettier-ignore
 interface JwtClaims {
   readonly sub?: unknown;
   readonly exp?: unknown;
@@ -28,16 +29,19 @@ interface JwtClaims {
   readonly user_metadata?: unknown;
 }
 
+// prettier-ignore
 const BACKEND_ROLE_MAP: Readonly<Record<string, AppRole>> = {
   traveller: 'customer',
   admin: 'admin',
   owner: 'super_admin',
 };
 
+// prettier-ignore
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+// prettier-ignore
 function readClaims(token: string): JwtClaims | null {
   const payload = token.split('.')[1];
   if (!payload) {
@@ -56,6 +60,7 @@ function readClaims(token: string): JwtClaims | null {
   }
 }
 
+// prettier-ignore
 function readBackendRole(value: unknown): string {
   if (typeof value === 'string') {
     return value;
@@ -68,6 +73,7 @@ function readBackendRole(value: unknown): string {
   return '';
 }
 
+// prettier-ignore
 function readProfile(value: unknown): ExistingProfileDto | null {
   const candidate = Array.isArray(value) ? value[0] : value;
   if (!isRecord(candidate)) {
@@ -85,6 +91,7 @@ function readProfile(value: unknown): ExistingProfileDto | null {
   };
 }
 
+// prettier-ignore
 @Injectable({ providedIn: 'root' })
 export class AuthApiService {
   private readonly api = inject(ApiClient);

@@ -1,6 +1,7 @@
 import { computed, Injectable, signal } from '@angular/core';
 import type { AuthSession, AppRole } from './auth.models';
 
+// prettier-ignore
 @Injectable({ providedIn: 'root' })
 export class AuthSessionStore {
   private readonly sessionState = signal<AuthSession | null>(null);
