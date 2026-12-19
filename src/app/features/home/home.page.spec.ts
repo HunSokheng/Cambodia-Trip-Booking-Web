@@ -3,13 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('../../../environments/environment', () => ({
-  environment: {
-    apiBaseUrl: 'https://api.example.test',
-    developmentFixtures: false,
-  },
-}));
-
+import { API_BASE_URL } from '../../core/api/api.tokens';
 import { ExistingCatalogFacade } from '../../core/api/existing-catalog.facade';
 import type { CatalogDestination } from '../../core/api/existing-catalog.mapper';
 import type { CatalogLoadState } from '../../core/api/existing-catalog.facade';
@@ -36,7 +30,11 @@ describe('HomePage live catalog', () => {
 
     TestBed.configureTestingModule({
       imports: [HomePage],
-      providers: [provideRouter([]), { provide: ExistingCatalogFacade, useValue: facade }],
+      providers: [
+        provideRouter([]),
+        { provide: API_BASE_URL, useValue: 'https://api.example.test' },
+        { provide: ExistingCatalogFacade, useValue: facade },
+      ],
     });
   });
 
