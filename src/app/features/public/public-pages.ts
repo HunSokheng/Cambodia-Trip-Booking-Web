@@ -12,6 +12,7 @@ import {
   BreadcrumbsComponent,
   DestinationCardComponent,
   EmptyStateComponent,
+  LoadingSkeletonComponent,
   PaginationComponent,
   StatusBadgeComponent,
   TripCardComponent,
