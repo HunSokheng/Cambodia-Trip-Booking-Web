@@ -39,5 +39,11 @@
     "jsdom": "^29.1.1",
     "@playwright/test": "1.66.1",
     "@axe-core/playwright": "4.14.1"
+  },
+  "allowScripts": {
+    "@parcel/watcher": false,
+    "esbuild": false,
+    "lmdb": false,
+    "msgpackr-extract": false
   }
 }
