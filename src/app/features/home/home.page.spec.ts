@@ -25,6 +25,9 @@ describe('HomePage live catalog', () => {
   beforeEach(() => {
     destinations.set({ status: 'idle', data: [], error: null });
     facade.loadDestinations.mockClear();
+    facade.loadDestinations.mockImplementation(() => {
+      destinations.set({ status: 'loading', data: [], error: null });
+    });
     facade.cancelDestinations.mockClear();
     facade.retryDestinations.mockClear();
 
