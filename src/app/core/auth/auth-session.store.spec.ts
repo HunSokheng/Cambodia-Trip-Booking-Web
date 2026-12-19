@@ -1,8 +1,11 @@
 import { TestBed } from '@angular/core/testing';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { AuthSessionStore } from './auth-session.store';
 
 describe('AuthSessionStore', () => {
+  beforeEach(() => sessionStorage.clear());
+  afterEach(() => sessionStorage.clear());
+
   it('accepts an unexpired session and its authorized roles', () => {
     const store = TestBed.inject(AuthSessionStore);
     // prettier-ignore
@@ -20,6 +23,23 @@ describe('AuthSessionStore', () => {
     expect(store.isAuthenticated).toBe(true);
     expect(store.hasAnyRole(['admin'])).toBe(true);
     expect(store.hasAnyRole(['super_admin'])).toBe(false);
+    expect(sessionStorage.getItem('cambodia-trip-booking.auth.access-token')).toBe(
+      'test-access-token',
+    );
+  });
+
+  it('restores the access token when a new store instance is created after reload', () => {
+    const store = TestBed.inject(AuthSessionStore);
+    store.setAccessToken('persisted-access-token');
+
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [AuthSessionStore] });
+
+    const restored = TestBed.inject(AuthSessionStore);
+    expect(restored.accessToken()).toBe('persisted-access-token');
+    // The token alone is not enough to authorize a protected route. The app
+    // initializer must revalidate the token and reload the server-managed role.
+    expect(restored.isAuthenticated).toBe(false);
   });
 
   it('rejects expired sessions for both validity and authentication checks', () => {
@@ -56,6 +76,8 @@ describe('AuthSessionStore', () => {
 
     expect(store.session()).toBeNull();
     expect(store.user()).toBeNull();
+    expect(store.accessToken()).toBeNull();
     expect(store.isAuthenticated).toBe(false);
+    expect(sessionStorage.getItem('cambodia-trip-booking.auth.access-token')).toBeNull();
   });
 });

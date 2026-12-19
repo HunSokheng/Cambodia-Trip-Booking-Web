@@ -31,9 +31,8 @@ interface JwtClaims {
 
 // prettier-ignore
 // Only map backend roles whose product-role equivalence is explicitly verified.
-// The existing backend's "traveller" and "owner" values have no approved mapping
-// to Customer or Super Admin. Keep them unsupported until the server contract
-// and owner approval are updated together.
+// Keep traveller and owner unsupported until the backend contract and owner approval
+// explicitly authorize their mappings to Customer and Super Admin.
 const BACKEND_ROLE_MAP: Readonly<Record<string, AppRole>> = {
   admin: 'admin',
 };
@@ -108,6 +107,38 @@ export class AuthApiService {
     return this.api
       .post<ExistingAuthTokensDto, ExistingLoginRequest>('/v1/login', request)
       .pipe(switchMap((tokens) => this.establishSession(tokens, request.email)));
+  }
+
+  /**
+   * Rehydrates the current tab's session after a page reload. The access token
+   * is restored from sessionStorage, then the backend is queried for the
+   * authoritative role and profile before protected routes are activated.
+   */
+  restoreSession(): Observable<void> {
+    const accessToken = this.sessions.accessToken();
+    if (!accessToken) {
+      return of(undefined);
+    }
+
+    const claims = readClaims(accessToken);
+    const expiresAt = typeof claims?.exp === 'number' ? claims.exp * 1000 : 0;
+    if (
+      !claims ||
+      typeof claims.sub !== 'string' ||
+      !Number.isFinite(expiresAt) ||
+      expiresAt <= Date.now()
+    ) {
+      this.sessions.clearSession();
+      return of(undefined);
+    }
+
+    const fallbackEmail = typeof claims.email === 'string' ? claims.email : '';
+    return this.loadSession(accessToken, claims, expiresAt, fallbackEmail).pipe(
+      catchError(() => {
+        this.sessions.clearSession();
+        return of(undefined);
+      }),
+    );
   }
 
   register(fullName: string, email: string, password: string): Observable<boolean> {
@@ -189,7 +220,15 @@ export class AuthApiService {
     }
 
     this.sessions.setAccessToken(tokens.access_token);
+    return this.loadSession(tokens.access_token, claims, expiresAt, fallbackEmail);
+  }
 
+  private loadSession(
+    accessToken: string,
+    claims: JwtClaims,
+    expiresAt: number,
+    fallbackEmail: string,
+  ): Observable<void> {
     return forkJoin({
       role: this.api.get<unknown>('/v1/me/role'),
       profile: this.api.get<unknown>('/v1/profile'),
@@ -224,7 +263,7 @@ export class AuthApiService {
           expiresAt,
         };
 
-        this.sessions.establishSession(session, tokens.access_token);
+        this.sessions.establishSession(session, accessToken);
       }),
       catchError((error: unknown) => {
         this.sessions.clearSession();
