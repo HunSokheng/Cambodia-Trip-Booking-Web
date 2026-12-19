@@ -45,9 +45,9 @@ describe('HomePage live catalog', () => {
     fixture.detectChanges();
 
     expect(facade.loadDestinations).toHaveBeenCalledOnce();
-    expect(
-      fixture.nativeElement.querySelector('[role="status"]')?.getAttribute('aria-label'),
-    ).toBe('Loading content');
+    expect(fixture.nativeElement.querySelector('[role="status"]')?.getAttribute('aria-label')).toBe(
+      'Loading content',
+    );
   });
 
   it('renders published destination cards from the API state', () => {
