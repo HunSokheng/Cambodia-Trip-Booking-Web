@@ -1,6 +1,7 @@
 import { defineConfig } from '@playwright/test';
+import { readRuntimeEnvironment } from './e2e/staging-env';
 
-const baseURL = process.env['STAGING_BASE_URL'];
+const baseURL = readRuntimeEnvironment('STAGING_BASE_URL');
 
 if (!baseURL) {
   throw new Error('STAGING_BASE_URL must be set to the deployed staging website URL.');

@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test';
+import { readRuntimeEnvironment } from './staging-env';
 
-const adminEmail = process.env['STAGING_ADMIN_EMAIL'];
-const adminPassword = process.env['STAGING_ADMIN_PASSWORD'];
-const customerEmail = process.env['STAGING_CUSTOMER_EMAIL'];
-const customerPassword = process.env['STAGING_CUSTOMER_PASSWORD'];
+const adminEmail = readRuntimeEnvironment('STAGING_ADMIN_EMAIL');
+const adminPassword = readRuntimeEnvironment('STAGING_ADMIN_PASSWORD');
+const customerEmail = readRuntimeEnvironment('STAGING_CUSTOMER_EMAIL');
+const customerPassword = readRuntimeEnvironment('STAGING_CUSTOMER_PASSWORD');
 
 function requireCredential(value: string | undefined, name: string): string {
   if (!value) {
