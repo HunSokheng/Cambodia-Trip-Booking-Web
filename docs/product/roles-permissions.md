@@ -100,7 +100,6 @@ This is a conservative proposed baseline, not final authorization policy. Approv
 
 The existing Supabase project stores only owner and admin in private.user_roles; users without those elevated assignments are returned as traveller by the current role function. This does not map one-to-one to the approved four-role model. Do not silently map owner to Super Admin or traveller to Customer, and do not change the production schema until a role mapping and migration plan are approved.
 
-
 ## Owner-approved backend role compatibility mapping — 2026-12-20
 
 The owner has approved the following name mapping for the four existing product roles:
