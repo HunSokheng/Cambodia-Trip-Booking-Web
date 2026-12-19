@@ -39,6 +39,7 @@ import { LocalizationService } from '../../core/i18n/localization.service';
           </form>
           <a class="secondary" routerLink="/auth/register">{{ km ? 'បង្កើតគណនីថ្មី' : 'Create an account' }}</a>
           <a class="forgot" routerLink="/auth/forgot-password">{{ km ? 'ភ្លេចពាក្យសម្ងាត់?' : 'Forgot password?' }}</a>
+          <a class="guest" routerLink="/destinations">{{ km ? 'បន្តក្នុងនាមជាភ្ញៀវ' : 'Continue as guest' }}</a>
           <a class="home" routerLink="/">{{ km ? 'ត្រឡប់ទៅទំព័រដើម' : 'Back to home' }}</a>
         </div>
       </section>
