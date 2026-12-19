@@ -21,7 +21,6 @@ type ContentPageKey = 'about' | 'contact' | 'faq' | 'terms' | 'privacy';
   selector: 'ctb-public-catalog-page',
   standalone: true,
   imports: [
-    RouterLink,
     BreadcrumbsComponent,
     DestinationCardComponent,
     TripCardComponent,
