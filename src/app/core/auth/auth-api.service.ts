@@ -1,4 +1,6 @@
+// prettier-ignore
 import { inject, Injectable } from '@angular/core';
+// prettier-ignore
 import {
   catchError,
   finalize,
@@ -8,9 +10,13 @@ import {
   switchMap,
   throwError,
 } from 'rxjs';
+// prettier-ignore
 import type { Observable } from 'rxjs';
+// prettier-ignore
 import { ApiClient } from '../api/api-client.service';
+// prettier-ignore
 import { ApiError } from '../api/api-error';
+// prettier-ignore
 import type {
   ExistingAuthTokensDto,
   ExistingLoginRequest,
@@ -18,7 +24,9 @@ import type {
   ExistingRegisterRequest,
   ExistingRegistrationPendingDto,
 } from '../api/existing-backend.contracts';
+// prettier-ignore
 import type { AppRole, AuthSession } from './auth.models';
+// prettier-ignore
 import { AuthSessionStore } from './auth-session.store';
 
 // prettier-ignore
