@@ -137,7 +137,7 @@ export class CustomerPortalDataPage implements OnInit {
   protected readonly profileForm = this.fb.nonNullable.group({
     displayName: ['', [Validators.required, Validators.maxLength(160)]],
     contactEmail: ['', [Validators.required, Validators.email, Validators.maxLength(254)]],
-    phone: ['', [Validators.maxLength(40)]],
+    phone: ['', [Validators.maxLength(32)]],
     homeCountry: ['Cambodia', [Validators.required, Validators.maxLength(100)]],
   });
   protected readonly paymentForm = this.fb.nonNullable.group({
