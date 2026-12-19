@@ -9,6 +9,7 @@ on:
       - '.github/workflows/staging-auth-e2e.yml'
       - 'e2e/staging-*.spec.ts'
       - 'playwright.staging-*.config.ts'
+      - 'playwright.config.ts'
       - 'src/**'
       - 'public/**'
       - 'angular.json'
