@@ -191,7 +191,10 @@ export class CustomerPortalDataPage implements OnInit {
           homeCountry: profile?.home_country ?? 'Cambodia',
         });
       },
-      error: () => this.error.set(this.isKhmer ? 'មិនអាចផ្ទុកព័ត៌មានប្រវត្តិរូបបានទេ។' : 'Unable to load your profile.'),
+      error: () => {
+        this.loading.set(false);
+        this.error.set(this.isKhmer ? 'មិនអាចផ្ទុកព័ត៌មានប្រវត្តិរូបបានទេ។' : 'Unable to load your profile.');
+      },
       complete: () => this.loading.set(false),
     });
   }
@@ -201,7 +204,10 @@ export class CustomerPortalDataPage implements OnInit {
     this.error.set('');
     this.api.getCustomerBookings().subscribe({
       next: (rows) => this.bookings.set(rows),
-      error: () => this.error.set(this.isKhmer ? 'មិនអាចផ្ទុកប្រវត្តិការកក់បានទេ។' : 'Unable to load your bookings.'),
+      error: () => {
+        this.loading.set(false);
+        this.error.set(this.isKhmer ? 'មិនអាចផ្ទុកប្រវត្តិការកក់បានទេ។' : 'Unable to load your bookings.');
+      },
       complete: () => this.loading.set(false),
     });
   }
