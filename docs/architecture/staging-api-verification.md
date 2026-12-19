@@ -166,20 +166,18 @@ The earlier sections above are a historical snapshot from the initial inspection
 
 ### Render staging services
 
-| Resource | Current verified configuration |
-| --- | --- |
-| Staging API | `cambodia-trip-booking-staging-api` |
-| API URL | `https://cambodia-trip-booking-staging-api.onrender.com` |
-| API source | `HunSokheng/Cambodia-Trip-Booking-App`, branch `feature/supabase-backend`, root directory `hosting` |
-| API region / plan | Singapore / Free |
-| API health-check path | `/health/ready` |
-| API latest deployment | Live, commit `a2604fe00a7dcddd252bd20cf85b7596019f5eb4` |
-| API Auto-Deploy | Disabled |
-| Staging web | `cambodia-trip-booking-staging-web` |
-| Staging web URL | `https://cambodia-trip-booking-staging-web.onrender.com` |
-| Staging web source | This repository, branch `feature/staging-api-integration` |
-| Staging web latest deployment | Live, commit `a5adb9d820924b788bc265f815b80b772ca1d5d8` |
-| Staging web Auto-Deploy | Disabled |
+- **Staging API service:** `cambodia-trip-booking-staging-api`
+- **API URL:** `https://cambodia-trip-booking-staging-api.onrender.com`
+- **API source:** `HunSokheng/Cambodia-Trip-Booking-App`, branch `feature/supabase-backend`, root directory `hosting`.
+- **API region / plan:** Singapore / Free.
+- **API health-check path:** `/health/ready`.
+- **API latest deployment:** Live, commit `a2604fe00a7dcddd252bd20cf85b7596019f5eb4`.
+- **API Auto-Deploy:** Disabled.
+- **Staging web service:** `cambodia-trip-booking-staging-web`.
+- **Staging web URL:** `https://cambodia-trip-booking-staging-web.onrender.com`.
+- **Staging web source:** This repository, branch `feature/staging-api-integration`.
+- **Staging web latest deployment:** Live, commit `a5adb9d820924b788bc265f815b80b772ca1d5d8`.
+- **Staging web Auto-Deploy:** Disabled.
 
 ### Frontend API URL mapping
 
