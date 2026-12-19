@@ -15,5 +15,11 @@ export const roleGuard: CanActivateFn = (route, state) => {
     });
   }
 
+  // Protected routes must declare at least one allowed role. Fail closed when
+  // route metadata is missing or empty so a configuration mistake cannot grant access.
+  if (allowedRoles.length === 0) {
+    return router.createUrlTree(['/forbidden']);
+  }
+
   return auth.hasAnyRole(allowedRoles) ? true : router.createUrlTree(['/forbidden']);
 };
