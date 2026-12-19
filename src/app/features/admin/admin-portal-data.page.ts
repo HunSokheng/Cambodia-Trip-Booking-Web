@@ -231,7 +231,6 @@ export class AdminPortalDataPage implements OnInit {
       error: () => {
         this.error.set(this.isKhmer ? 'មិនអាចផ្ទុកសំណើកក់បានទេ។' : 'Unable to load booking requests.');
       },
-      complete: () => this.loading.set(false),
     });
   }
 
@@ -248,7 +247,6 @@ export class AdminPortalDataPage implements OnInit {
         this.loadBookings();
       },
       error: () => {
-        this.loading.set(false);
         this.error.set(this.isKhmer ? 'មិនអាចពិនិត្យការទូទាត់បានទេ។' : 'Unable to review this payment.');
       },
     });
@@ -259,10 +257,8 @@ export class AdminPortalDataPage implements OnInit {
     this.trackRequest(this.api.getAdminDestinations()).subscribe({
       next: (rows) => this.destinations.set(rows),
       error: () => {
-        this.loading.set(false);
         this.error.set(this.isKhmer ? 'មិនអាចផ្ទុកគោលដៅបានទេ។' : 'Unable to load destinations.');
       },
-      complete: () => this.loading.set(false),
     });
   }
 
@@ -280,10 +276,8 @@ export class AdminPortalDataPage implements OnInit {
         }
       },
       error: () => {
-        this.loading.set(false);
         this.error.set(this.isKhmer ? 'មិនអាចផ្ទុកកញ្ចប់ដំណើរបានទេ។' : 'Unable to load trips and destinations.');
       },
-      complete: () => this.loading.set(false),
     });
   }
 
@@ -399,7 +393,6 @@ export class AdminPortalDataPage implements OnInit {
         reload();
       },
       error: () => {
-        this.loading.set(false);
         this.error.set(this.isKhmer ? 'ប្រតិបត្តិការបរាជ័យ។ សូមពិនិត្យទិន្នន័យ និងសិទ្ធិរបស់អ្នក។' : 'The operation failed. Check the data and your permissions.');
       },
     });
