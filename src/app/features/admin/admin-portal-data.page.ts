@@ -61,8 +61,8 @@ import { ADMIN_GAPS, ADMIN_PAGES } from './admin-portal.page';
                   <td>
                     @if (booking.payment_status === 'pending') {
                       <div class="actions">
-                        <button type="button" (click)="reviewPayment(booking, true)">{{ isKhmer ? 'អនុម័ត' : 'Approve' }}</button>
-                        <button type="button" class="danger" (click)="reviewPayment(booking, false)">{{ isKhmer ? 'បដិសេធ' : 'Reject' }}</button>
+                        <button type="button" [disabled]="loading()" (click)="reviewPayment(booking, true)">{{ isKhmer ? 'អនុម័ត' : 'Approve' }}</button>
+                        <button type="button" class="danger" [disabled]="loading()" (click)="reviewPayment(booking, false)">{{ isKhmer ? 'បដិសេធ' : 'Reject' }}</button>
                       </div>
                     } @else { <span class="muted">—</span> }
                   </td>
@@ -89,7 +89,7 @@ import { ADMIN_GAPS, ADMIN_PAGES } from './admin-portal.page';
         </form>
         <div class="list">
           @for (destination of destinations(); track destination.id) {
-            <article><div><strong>{{ destination.name }}</strong><small>{{ destination.province }} · {{ destination.category }} · {{ destination.is_published ? 'Published' : 'Draft' }}</small></div><div class="actions"><button type="button" class="secondary" (click)="editDestination(destination)">{{ isKhmer ? 'កែប្រែ' : 'Edit' }}</button><button type="button" class="danger" (click)="deleteDestination(destination.id)">{{ isKhmer ? 'លុប' : 'Delete' }}</button></div></article>
+            <article><div><strong>{{ destination.name }}</strong><small>{{ destination.province }} · {{ destination.category }} · {{ destination.is_published ? 'Published' : 'Draft' }}</small></div><div class="actions"><button type="button" class="secondary" (click)="editDestination(destination)">{{ isKhmer ? 'កែប្រែ' : 'Edit' }}</button><button type="button" class="danger" [disabled]="loading()" (click)="deleteDestination(destination.id)">{{ isKhmer ? 'លុប' : 'Delete' }}</button></div></article>
           } @empty { <p class="empty">{{ isKhmer ? 'មិនមានគោលដៅទេ។' : 'No destinations found.' }}</p> }
         </div>
       } @else if (pageKey === 'packages') {
@@ -111,7 +111,7 @@ import { ADMIN_GAPS, ADMIN_PAGES } from './admin-portal.page';
         </form>
         <div class="list">
           @for (trip of trips(); track trip.id) {
-            <article><div><strong>{{ trip.title }}</strong><small>{{ trip.id }} · {{ trip.price_per_person }} {{ trip.currency }} · {{ trip.duration_days }} days</small></div><div class="actions"><button type="button" class="secondary" (click)="editTrip(trip)">{{ isKhmer ? 'កែប្រែ' : 'Edit' }}</button><button type="button" class="danger" (click)="deleteTrip(trip.id)">{{ isKhmer ? 'លុប' : 'Delete' }}</button></div></article>
+            <article><div><strong>{{ trip.title }}</strong><small>{{ trip.id }} · {{ trip.price_per_person }} {{ trip.currency }} · {{ trip.duration_days }} days</small></div><div class="actions"><button type="button" class="secondary" (click)="editTrip(trip)">{{ isKhmer ? 'កែប្រែ' : 'Edit' }}</button><button type="button" class="danger" [disabled]="loading()" (click)="deleteTrip(trip.id)">{{ isKhmer ? 'លុប' : 'Delete' }}</button></div></article>
           } @empty { <p class="empty">{{ isKhmer ? 'មិនមានកញ្ចប់ដំណើរទេ។' : 'No trips found.' }}</p> }
         </div>
       } @else {
