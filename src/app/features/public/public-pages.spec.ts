@@ -5,8 +5,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { API_BASE_URL } from '../../core/api/api.tokens';
 import { ExistingCatalogFacade } from '../../core/api/existing-catalog.facade';
 import type { CatalogLoadState } from '../../core/api/existing-catalog.facade';
-import type { CatalogDestination } from '../../core/api/existing-catalog.mapper';
-import { PublicCatalogPage } from './public-pages';
+import type { CatalogDestination, CatalogTrip } from '../../core/api/existing-catalog.mapper';
+import { DestinationDetailPage, PublicCatalogPage, TripDetailPage } from './public-pages';
 
 describe('PublicCatalogPage API states', () => {
   const destinations = signal<CatalogLoadState<CatalogDestination>>({
@@ -16,7 +16,7 @@ describe('PublicCatalogPage API states', () => {
   });
   const facade = {
     destinations,
-    trips: signal({ status: 'idle' as const, data: [], error: null }),
+    trips: signal<CatalogLoadState<CatalogTrip>>({ status: 'idle', data: [], error: null }),
     loadDestinations: vi.fn(),
     loadTrips: vi.fn(),
     cancelDestinations: vi.fn(),
@@ -32,6 +32,11 @@ describe('PublicCatalogPage API states', () => {
       destinations.set({ status: 'loading', data: [], error: null });
     });
     facade.retryDestinations.mockClear();
+    facade.loadTrips.mockClear();
+    facade.loadTrips.mockImplementation(() => {
+      facade.trips.set({ status: 'loading', data: [], error: null });
+    });
+    facade.retryTrips.mockClear();
 
     TestBed.configureTestingModule({
       imports: [PublicCatalogPage],
@@ -82,6 +87,26 @@ describe('PublicCatalogPage API states', () => {
     expect(fixture.nativeElement.textContent).not.toContain(
       'Live destination and trip listings will appear',
     );
+  });
+
+  it('keeps destination detail in a loading state while the API request is pending', () => {
+    const fixture = TestBed.createComponent(DestinationDetailPage);
+    fixture.componentRef.setInput('slug', 'not-yet-loaded');
+    fixture.detectChanges();
+
+    expect(facade.loadDestinations).toHaveBeenCalledOnce();
+    expect(fixture.nativeElement.querySelector('[role="status"]')).not.toBeNull();
+    expect(fixture.nativeElement.textContent).not.toContain('This page is not available yet.');
+  });
+
+  it('keeps trip detail in a loading state while the API request is pending', () => {
+    const fixture = TestBed.createComponent(TripDetailPage);
+    fixture.componentRef.setInput('slug', 'not-yet-loaded');
+    fixture.detectChanges();
+
+    expect(facade.loadTrips).toHaveBeenCalledOnce();
+    expect(fixture.nativeElement.querySelector('[role="status"]')).not.toBeNull();
+    expect(fixture.nativeElement.textContent).not.toContain('This page is not available yet.');
   });
 
   it('shows an accessible API error and retries the destination request', () => {
