@@ -53,7 +53,7 @@ const isStringArray = (value: unknown, maxItems = 100, maxLength = 2000): value 
   Array.isArray(value) && value.length <= maxItems && value.every((item) => isText(item, 0, maxLength));
 const isSlug = (value: unknown): value is string =>
   typeof value === 'string' && /^[a-z0-9][a-z0-9_-]{0,79}$/.test(value);
-const isCategory = (value: unknown): value is CatalogDestinationCategory =>
+const isCategory = (value: unknown): value is string =>
   value === 'temples' || value === 'beaches' || value === 'nature' ||
   value === 'city' || value === 'culture';
 
