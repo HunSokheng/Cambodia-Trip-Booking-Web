@@ -32,6 +32,7 @@ const trip = (slug: string, imageUrl: string): TripPreview => ({
   imageUrl,
 });
 
+// Dispatch a native image error to exercise the component fallback handler.
 const triggerImageError = (nativeElement: HTMLElement): void => {
   const image = nativeElement.querySelector('img');
   if (!(image instanceof HTMLImageElement)) {
