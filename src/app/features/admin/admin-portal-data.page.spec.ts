@@ -246,7 +246,7 @@ describe('AdminPortalDataPage', () => {
     });
 
     expect(api.getAdminBookings).toHaveBeenCalledOnce();
-    expect(fixture.nativeElement.textContent).toContain('Total booking requests');
+    expect(fixture.nativeElement.textContent).toContain('Loaded booking requests');
     expect(fixture.nativeElement.textContent).toContain('Active requests');
     expect(fixture.nativeElement.textContent).toContain('Cancelled requests');
     expect(fixture.nativeElement.textContent).toContain('Verified payments');
