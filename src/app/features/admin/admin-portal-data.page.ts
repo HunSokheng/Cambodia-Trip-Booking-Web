@@ -93,6 +93,7 @@ import { ADMIN_GAPS, ADMIN_PAGES } from './admin-portal.page';
           </table>
         </div>
 
+      } @else if (pageKey === 'customers') {
         <p class="intro">{{ isKhmer ? 'បញ្ជីអតិថិជនសម្រាប់អ្នកគ្រប់គ្រងដែលមានសិទ្ធិ។ ទំព័រនេះអានតែប៉ុណ្ណោះ។' : 'Customer directory for authorized administrators. This page is read-only.' }}</p>
         <div class="table-wrap">
           <table>
@@ -328,7 +329,7 @@ export class AdminPortalDataPage implements OnInit {
   ngOnInit(): void {
     if (this.pageKey === 'customers') {
       this.loadCustomers();
-    } else if (['dashboard', 'bookings', 'payments'].includes(this.pageKey)) {
+    } else if (['dashboard', 'bookings', 'payments', 'reports'].includes(this.pageKey)) {
       this.loadBookings();
     } else if (this.pageKey === 'destinations') {
       this.loadDestinations();
