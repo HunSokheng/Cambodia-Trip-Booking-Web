@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ApiError } from '../../core/api/api-error';
@@ -61,6 +61,7 @@ import { LocalizationService } from '../../core/i18n/localization.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SignInPage {
+  private readonly cdr = inject(ChangeDetectorRef);
   private readonly fb = inject(FormBuilder);
   private readonly auth = inject(AuthApiService);
   private readonly router = inject(Router);
@@ -78,6 +79,7 @@ export class SignInPage {
     this.errorMessage = '';
     if (this.form.invalid) { this.form.markAllAsTouched(); return; }
     this.loading = true;
+    this.cdr.markForCheck();
     const { email, password } = this.form.getRawValue();
     this.auth.signIn(email, password).subscribe({
       next: () => {
@@ -89,8 +91,9 @@ export class SignInPage {
         this.loading = false;
         this.errorMessage = error instanceof ApiError ? error.message :
           (this.km ? 'មិនអាចចូលគណនីបានទេ។ សូមពិនិត្យព័ត៌មាន ហើយព្យាយាមម្ដងទៀត។' : 'Unable to sign in. Check your details and try again.');
+        this.cdr.markForCheck();
       },
-      complete: () => { this.loading = false; },
+      complete: () => { this.loading = false; this.cdr.markForCheck(); },
     });
   }
 }

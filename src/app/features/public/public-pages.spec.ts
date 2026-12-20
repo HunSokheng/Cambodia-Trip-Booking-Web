@@ -129,4 +129,153 @@ describe('PublicCatalogPage API states', () => {
     expect(fixture.nativeElement.textContent).toContain('No destinations are published yet');
     expect(fixture.nativeElement.querySelector('[role="alert"]')).toBeNull();
   });
+
+  // prettier-ignore
+  it('syncs a changed search query when the catalog route is reused', () => {
+    const fixture = TestBed.createComponent(PublicCatalogPage);
+    fixture.componentRef.setInput('q', 'Koh Rong');
+    fixture.detectChanges();
+
+    const search = fixture.nativeElement.querySelector('input[type="search"]') as HTMLInputElement;
+    expect(search.value).toBe('Koh Rong');
+
+    fixture.componentRef.setInput('q', 'Angkor');
+    fixture.detectChanges();
+    expect(search.value).toBe('Angkor');
+    fixture.destroy();
+  });
+
+  // prettier-ignore
+  it('updates destination detail and resets image fallback when the slug changes', () => {
+    destinations.set({
+      status: 'loaded',
+      data: [
+        {
+          slug: 'angkor-wat',
+          name: 'Angkor Wat',
+          nameKm: 'អង្គរវត្ត',
+          province: 'Siem Reap',
+          category: 'heritage',
+          summary: 'Angkor summary',
+          imageAsset: 'https://images.example.test/angkor.jpg',
+          bestTimeToVisit: null,
+          suggestedStay: null,
+          gettingThere: null,
+          entryInfo: null,
+          highlights: [],
+          travelTips: [],
+          featured: true,
+        },
+        {
+          slug: 'koh-rong',
+          name: 'Koh Rong',
+          nameKm: 'កោះរ៉ុង',
+          province: 'Preah Sihanouk',
+          category: 'island',
+          summary: 'Island summary',
+          imageAsset: 'https://images.example.test/koh-rong.jpg',
+          bestTimeToVisit: null,
+          suggestedStay: null,
+          gettingThere: null,
+          entryInfo: null,
+          highlights: [],
+          travelTips: [],
+          featured: false,
+        },
+      ],
+      error: null,
+    });
+
+    facade.loadDestinations.mockImplementationOnce(() => {});
+    const fixture = TestBed.createComponent(DestinationDetailPage);
+    fixture.componentRef.setInput('slug', 'angkor-wat');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain('Angkor Wat');
+
+    const image = fixture.nativeElement.querySelector('img') as HTMLImageElement;
+    image.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+    expect(image.hidden).toBe(true);
+
+    fixture.componentRef.setInput('slug', 'koh-rong');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain('Koh Rong');
+    const updatedImage = fixture.nativeElement.querySelector('img') as HTMLImageElement;
+    expect(updatedImage.hidden).toBe(false);
+    expect(updatedImage.getAttribute('src')).toContain('koh-rong.jpg');
+    fixture.destroy();
+  });
+
+  // prettier-ignore
+  it('updates trip detail and resets image fallback when the slug changes', () => {
+    facade.trips.set({
+      status: 'loaded',
+      data: [
+        {
+          slug: 'angkor-cultural-discovery',
+          destinationSlug: 'angkor-wat',
+          title: 'Angkor cultural discovery',
+          summary: 'Angkor trip summary',
+          imageAsset: 'https://images.example.test/angkor-trip.jpg',
+          pricePerPerson: 99,
+          currency: 'USD',
+          durationLabel: null,
+          durationDays: 1,
+          departurePoint: null,
+          departureTime: null,
+          departureWeekdays: [],
+          maxGroupSize: 10,
+          hostName: null,
+          hostBio: null,
+          languages: [],
+          included: [],
+          notIncluded: [],
+          itinerary: [],
+          popular: false,
+        },
+        {
+          slug: 'koh-rong-escape',
+          destinationSlug: 'koh-rong',
+          title: 'Koh Rong escape',
+          summary: 'Island trip summary',
+          imageAsset: 'https://images.example.test/koh-rong-trip.jpg',
+          pricePerPerson: 120,
+          currency: 'USD',
+          durationLabel: null,
+          durationDays: 2,
+          departurePoint: null,
+          departureTime: null,
+          departureWeekdays: [],
+          maxGroupSize: 8,
+          hostName: null,
+          hostBio: null,
+          languages: [],
+          included: [],
+          notIncluded: [],
+          itinerary: [],
+          popular: false,
+        },
+      ],
+      error: null,
+    });
+
+    facade.loadTrips.mockImplementationOnce(() => {});
+    const fixture = TestBed.createComponent(TripDetailPage);
+    fixture.componentRef.setInput('slug', 'angkor-cultural-discovery');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain('Angkor cultural discovery');
+
+    const image = fixture.nativeElement.querySelector('img') as HTMLImageElement;
+    image.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+    expect(image.hidden).toBe(true);
+
+    fixture.componentRef.setInput('slug', 'koh-rong-escape');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain('Koh Rong escape');
+    const updatedImage = fixture.nativeElement.querySelector('img') as HTMLImageElement;
+    expect(updatedImage.hidden).toBe(false);
+    expect(updatedImage.getAttribute('src')).toContain('koh-rong-trip.jpg');
+    fixture.destroy();
+  });
 });

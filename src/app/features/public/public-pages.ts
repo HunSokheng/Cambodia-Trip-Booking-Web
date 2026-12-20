@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, Input, computed, inject, signal } from '@angular/core';
-import type { OnDestroy, OnInit } from '@angular/core';
+import type { OnChanges, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LocalizationService } from '../../core/i18n/localization.service';
 import { API_BASE_URL } from '../../core/api/api.tokens';
@@ -307,7 +307,7 @@ type ContentPageKey = 'about' | 'contact' | 'faq' | 'terms' | 'privacy';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PublicCatalogPage implements OnInit, OnDestroy {
+export class PublicCatalogPage implements OnChanges, OnInit, OnDestroy {
   @Input() catalogType: CatalogType = 'destinations';
   @Input() q = '';
 
@@ -332,8 +332,14 @@ export class PublicCatalogPage implements OnInit, OnDestroy {
     },
   ]);
 
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['q']) {
+      this.searchQuery.set(this.q ?? '');
+      this.page.set(1);
+    }
+  }
+
   ngOnInit(): void {
-    if (this.q) this.searchQuery.set(this.q);
     if (!this.isFixture && this.apiConfigured) {
       if (this.showDestinations()) this.catalog.loadDestinations();
       if (this.showTrips()) this.catalog.loadTrips();
@@ -619,8 +625,9 @@ export class PublicCatalogPage implements OnInit, OnDestroy {
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DestinationDetailPage implements OnInit, OnDestroy {
+export class DestinationDetailPage implements OnChanges, OnInit, OnDestroy {
   @Input() slug = '';
+  private readonly slugState = signal('');
   protected readonly i18n = inject(LocalizationService);
   protected readonly catalog = inject(ExistingCatalogFacade);
   protected readonly apiConfigured = inject(API_BASE_URL).trim().length > 0;
@@ -631,6 +638,12 @@ export class DestinationDetailPage implements OnInit, OnDestroy {
     { label: this.i18n.t('navDestinations'), link: '/destinations' },
     { label: this.i18n.t('destinationDetail') },
   ]);
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['slug']) {
+      this.slugState.set(this.slug);
+      this.imageFailed = false;
+    }
+  }
   ngOnInit(): void {
     if (!this.isFixture && this.apiConfigured) this.catalog.loadDestinations();
   }
@@ -642,9 +655,9 @@ export class DestinationDetailPage implements OnInit, OnDestroy {
   }
   protected readonly destination = computed<DestinationPreview | null>(() => {
     if (this.isFixture) {
-      return DESTINATIONS.find((item) => item.slug === this.slug) ?? null;
+      return DESTINATIONS.find((item) => item.slug === this.slugState()) ?? null;
     }
-    const item = this.catalog.destinations().data.find((entry) => entry.slug === this.slug);
+    const item = this.catalog.destinations().data.find((entry) => entry.slug === this.slugState());
     return item
       ? {
           slug: item.slug,
@@ -799,8 +812,9 @@ export class DestinationDetailPage implements OnInit, OnDestroy {
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TripDetailPage implements OnInit, OnDestroy {
+export class TripDetailPage implements OnChanges, OnInit, OnDestroy {
   @Input() slug = '';
+  private readonly slugState = signal('');
   protected readonly i18n = inject(LocalizationService);
   protected readonly catalog = inject(ExistingCatalogFacade);
   protected readonly apiConfigured = inject(API_BASE_URL).trim().length > 0;
@@ -811,6 +825,12 @@ export class TripDetailPage implements OnInit, OnDestroy {
     { label: this.i18n.t('navPackages'), link: '/tour-packages' },
     { label: this.i18n.t('tripDetail') },
   ]);
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['slug']) {
+      this.slugState.set(this.slug);
+      this.imageFailed = false;
+    }
+  }
   ngOnInit(): void {
     if (!this.isFixture && this.apiConfigured) this.catalog.loadTrips();
   }
@@ -822,9 +842,9 @@ export class TripDetailPage implements OnInit, OnDestroy {
   }
   protected readonly trip = computed<TripPreview | null>(() => {
     if (this.isFixture) {
-      return TRIPS.find((item) => item.slug === this.slug) ?? null;
+      return TRIPS.find((item) => item.slug === this.slugState()) ?? null;
     }
-    const item = this.catalog.trips().data.find((entry) => entry.slug === this.slug);
+    const item = this.catalog.trips().data.find((entry) => entry.slug === this.slugState());
     if (!item) return null;
     const duration = item.durationLabel ?? `${item.durationDays} days`;
     return {

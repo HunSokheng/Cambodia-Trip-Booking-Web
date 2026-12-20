@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { ApiError } from '../../core/api/api-error';
@@ -53,6 +53,7 @@ import { LocalizationService } from '../../core/i18n/localization.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PasswordResetPage {
+  private readonly cdr = inject(ChangeDetectorRef);
   private readonly fb = inject(FormBuilder);
   private readonly auth = inject(AuthApiService);
   private readonly router = inject(Router);
@@ -69,13 +70,15 @@ export class PasswordResetPage {
     this.errorMessage = '';
     if (!this.token || this.form.invalid) { this.form.markAllAsTouched(); return; }
     this.loading = true;
+    this.cdr.markForCheck();
     this.auth.completePasswordReset(this.token, this.form.controls.password.value).subscribe({
       next: () => void this.router.navigate(['/auth/sign-in'], { queryParams: { reset: 'success' } }),
       error: (error: unknown) => {
         this.loading = false;
         this.errorMessage = error instanceof ApiError ? error.message : (this.km ? 'មិនអាចកំណត់ពាក្យសម្ងាត់បានទេ។' : 'Unable to update your password.');
+        this.cdr.markForCheck();
       },
-      complete: () => { this.loading = false; },
+      complete: () => { this.loading = false; this.cdr.markForCheck(); },
     });
   }
 
