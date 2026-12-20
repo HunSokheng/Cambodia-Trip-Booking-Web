@@ -424,12 +424,29 @@ export class AdminPortalDataPage implements OnInit {
         this.customers.update((rows) => [customer, ...rows.filter((row) => row.id !== customer.id)]);
         this.loadCustomers();
       },
-      error: () => {
-        this.error.set(
-          this.isKhmer
-            ? 'មិនអាចបង្កើតអតិថិជនបានទេ។ សូមពិនិត្យសិទ្ធិ Admin និងការកំណត់ API។'
-            : 'Unable to invite this customer. Check administrator access and API configuration.',
-        );
+      error: (error: unknown) => {
+        const apiError = error as { status?: number; error?: { code?: string } };
+        const message =
+          apiError.error?.code === 'ADMIN_CREATE_NOT_CONFIGURED'
+            ? this.isKhmer
+              ? 'ការអញ្ជើញអតិថិជនមិនទាន់ត្រូវបានកំណត់ទេ។ សូមកំណត់ SUPABASE_SERVICE_ROLE_KEY នៅក្នុង Environment Variables របស់ Backend Render API។ កុំដាក់ Secret នេះក្នុង Frontend។'
+              : 'Customer invitations are not configured. Add SUPABASE_SERVICE_ROLE_KEY to the backend Render API environment. Never place this secret in the frontend.'
+            : apiError.status === 403
+              ? this.isKhmer
+                ? 'ត្រូវការសិទ្ធិ Admin ដើម្បីអញ្ជើញអតិថិជន។'
+                : 'Administrator permission is required to invite customers.'
+              : apiError.status === 409
+                ? this.isKhmer
+                  ? 'អ៊ីមែលនេះមានគណនីរួចហើយ។'
+                  : 'An account with this email already exists.'
+                : apiError.status === 429
+                  ? this.isKhmer
+                    ? 'មានសំណើច្រើនពេក។ សូមរង់ចាំបន្តិច ហើយព្យាយាមម្ដងទៀត។'
+                    : 'Too many attempts. Wait a moment and try again.'
+                  : this.isKhmer
+                    ? 'មិនអាចបង្កើតអតិថិជនបានទេ។ សូមពិនិត្យសិទ្ធិ Admin និងការកំណត់ API។'
+                    : 'Unable to invite this customer. Check administrator access and API configuration.';
+        this.error.set(message);
       },
     });
   }
