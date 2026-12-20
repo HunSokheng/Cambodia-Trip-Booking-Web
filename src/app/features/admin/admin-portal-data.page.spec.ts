@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
-import { of, throwError } from 'rxjs';
+import { BehaviorSubject, of, throwError } from 'rxjs';
 import { describe, expect, it, vi } from 'vitest';
 import type {
   ExistingBookingRequestDto,
@@ -49,6 +49,7 @@ const destination: ExistingDestinationDto = {
 };
 
 function createPage(pageKey: string, overrides: Record<string, unknown> = {}) {
+  const routeData = new BehaviorSubject({ pageKey });
   const api = {
     getAdminBookings: vi.fn(() => of([booking])),
     getAdminCustomers: vi.fn(() => of([])),
@@ -67,7 +68,7 @@ function createPage(pageKey: string, overrides: Record<string, unknown> = {}) {
   TestBed.configureTestingModule({
     imports: [AdminPortalDataPage],
     providers: [
-      { provide: ActivatedRoute, useValue: { snapshot: { data: { pageKey } } } },
+      { provide: ActivatedRoute, useValue: { snapshot: { data: { pageKey } }, data: routeData.asObservable() } },
       { provide: PortalApiService, useValue: api },
       { provide: LocalizationService, useValue: { locale: () => 'en' } },
     ],
@@ -75,7 +76,7 @@ function createPage(pageKey: string, overrides: Record<string, unknown> = {}) {
 
   const fixture = TestBed.createComponent(AdminPortalDataPage);
   fixture.detectChanges();
-  return { fixture, api };
+  return { fixture, api, routeData };
 }
 
 function setInput(
@@ -90,6 +91,19 @@ function setInput(
 }
 
 describe('AdminPortalDataPage', () => {
+  it('updates the active page and loads the correct data when Angular reuses the admin component', () => {
+    const { fixture, api, routeData } = createPage('dashboard');
+
+    expect(api.getAdminBookings).toHaveBeenCalledOnce();
+    routeData.next({ pageKey: 'customers' });
+    fixture.detectChanges();
+
+    expect(api.getAdminCustomers).toHaveBeenCalledOnce();
+    expect(fixture.nativeElement.textContent).toContain('Customer directory');
+    fixture.destroy();
+  });
+
+
   it('loads real dashboard booking data and calculates pending payments', () => {
     const { fixture, api } = createPage('dashboard');
 
