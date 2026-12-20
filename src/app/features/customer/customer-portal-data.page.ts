@@ -164,8 +164,8 @@ export class CustomerPortalDataPage implements OnInit {
   private readonly fb = inject(FormBuilder);
   protected readonly i18n = inject(LocalizationService);
   protected readonly sessions = inject(AuthSessionStore);
-  protected readonly pageKey = String(this.route.snapshot.data['pageKey'] ?? 'dashboard');
-  protected readonly pageTitle = CUSTOMER_PAGES[this.pageKey] ?? CUSTOMER_PAGES['dashboard'];
+  protected pageKey = String(this.route.snapshot.data['pageKey'] ?? 'dashboard');
+  protected pageTitle = CUSTOMER_PAGES[this.pageKey] ?? CUSTOMER_PAGES['dashboard'];
   protected readonly profile = signal<ExistingProfileDto | null>(null);
   protected readonly bookings = signal<readonly ExistingBookingRequestDto[]>([]);
   protected readonly favorites = signal<readonly ExistingFavoriteDto[]>([]);
@@ -201,6 +201,31 @@ export class CustomerPortalDataPage implements OnInit {
   }
 
   ngOnInit(): void {
+    this.route.data
+      .pipe(
+        distinctUntilChanged((previous, current) => previous['pageKey'] === current['pageKey']),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe((data) => {
+        this.pageKey = String(data['pageKey'] ?? 'dashboard');
+        this.pageTitle = CUSTOMER_PAGES[this.pageKey] ?? CUSTOMER_PAGES['dashboard'];
+        this.error.set('');
+        this.success.set('');
+        this.selectedPaymentBookingId.set(null);
+        this.loadPage();
+      });
+
+    this.route.paramMap
+      .pipe(
+        distinctUntilChanged((previous, current) => previous.get('id') === current.get('id')),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe(() => {
+        if (this.pageKey === 'bookingDetail') this.loadBookings();
+      });
+  }
+
+  private loadPage(): void {
     if (this.pageKey === 'profile') {
       this.loadProfile();
     } else if (this.pageKey === 'saved') {
@@ -208,16 +233,7 @@ export class CustomerPortalDataPage implements OnInit {
     } else if (this.pageKey === 'dashboard') {
       this.loadProfile();
       this.loadBookings();
-    } else if (this.pageKey === 'bookingDetail') {
-      // Angular reuses this route component when only the booking ID changes.
-      // Reload the collection so the detail view cannot keep showing stale data.
-      this.route.paramMap
-        .pipe(
-          distinctUntilChanged((previous, current) => previous.get('id') === current.get('id')),
-          takeUntilDestroyed(this.destroyRef),
-        )
-        .subscribe(() => this.loadBookings());
-    } else if (['bookings', 'cancellation', 'payments'].includes(this.pageKey)) {
+    } else if (['bookingDetail', 'bookings', 'cancellation', 'payments'].includes(this.pageKey)) {
       this.loadBookings();
     }
   }
