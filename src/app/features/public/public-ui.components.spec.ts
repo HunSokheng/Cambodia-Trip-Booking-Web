@@ -81,9 +81,9 @@ describe('Public catalog image handling', () => {
       destination('angkor-wat', 'https://cdn.test/angkor.jpg'),
     );
     fixture.detectChanges();
-    (fixture.nativeElement.querySelector('img') as HTMLImageElement).dispatchEvent(
-      new Event('error'),
-    );
+    (
+      fixture.nativeElement.querySelector('img') as HTMLImageElement
+    ).dispatchEvent(new Event('error'));
     fixture.detectChanges();
 
     fixture.componentRef.setInput(
@@ -107,9 +107,9 @@ describe('Public catalog image handling', () => {
     );
     fixture.detectChanges();
 
-    (fixture.nativeElement.querySelector('img') as HTMLImageElement).dispatchEvent(
-      new Event('error'),
-    );
+    (
+      fixture.nativeElement.querySelector('img') as HTMLImageElement
+    ).dispatchEvent(new Event('error'));
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('img')).toBeNull();
@@ -126,9 +126,9 @@ describe('Public catalog image handling', () => {
       trip('angkor-trip', 'https://cdn.test/angkor-trip.jpg'),
     );
     fixture.detectChanges();
-    (fixture.nativeElement.querySelector('img') as HTMLImageElement).dispatchEvent(
-      new Event('error'),
-    );
+    (
+      fixture.nativeElement.querySelector('img') as HTMLImageElement
+    ).dispatchEvent(new Event('error'));
     fixture.detectChanges();
 
     fixture.componentRef.setInput(
