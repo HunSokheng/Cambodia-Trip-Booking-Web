@@ -368,6 +368,4 @@ describe('PublicCatalogPage API states', () => {
     expect(fixture.nativeElement.querySelector('a[routerLink="/account/bookings"]')).not.toBeNull();
     fixture.destroy();
   });
-
-
 });
