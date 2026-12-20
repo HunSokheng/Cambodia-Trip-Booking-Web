@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import type { OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -19,7 +20,7 @@ import { CUSTOMER_PAGES } from './customer-portal.page';
 @Component({
   selector: 'ctb-customer-portal-data-page',
   standalone: true,
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, DatePipe],
   template: `
     <section class="page">
       <p class="eyebrow">{{ isKhmer ? 'តំបន់អតិថិជន' : 'CUSTOMER WORKSPACE' }}</p>
