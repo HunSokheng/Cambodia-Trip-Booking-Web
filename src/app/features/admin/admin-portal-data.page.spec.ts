@@ -219,4 +219,44 @@ describe('AdminPortalDataPage', () => {
 
     fixture.destroy();
   });
+  it('reports verified payment snapshots separately by currency without claiming net revenue', () => {
+    const rows = [
+      booking,
+      {
+        ...booking,
+        id: 'booking-verified-usd',
+        payment_status: 'verified' as const,
+        total_amount_snapshot: 208,
+      },
+      {
+        ...booking,
+        id: 'booking-verified-khr',
+        currency: 'KHR' as const,
+        payment_status: 'verified' as const,
+        total_amount_snapshot: 500000,
+      },
+      {
+        ...booking,
+        id: 'booking-cancelled',
+        status: 'cancelled' as const,
+      },
+    ];
+    const { fixture, api } = createPage('reports', {
+      getAdminBookings: vi.fn(() => of(rows)),
+    });
+
+    expect(api.getAdminBookings).toHaveBeenCalledOnce();
+    expect(fixture.nativeElement.textContent).toContain('Total booking requests');
+    expect(fixture.nativeElement.textContent).toContain('Active requests');
+    expect(fixture.nativeElement.textContent).toContain('Cancelled requests');
+    expect(fixture.nativeElement.textContent).toContain('Verified payments');
+    expect(fixture.nativeElement.textContent).toContain('USD 208');
+    expect(fixture.nativeElement.textContent).toContain('KHR 500000');
+    expect(fixture.nativeElement.textContent).toContain('not net revenue');
+    expect(fixture.nativeElement.textContent).toContain('refunds are not deducted');
+
+    fixture.destroy();
+  });
+
+
 });
