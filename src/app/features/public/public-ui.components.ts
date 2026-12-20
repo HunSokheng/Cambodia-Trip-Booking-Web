@@ -6,6 +6,7 @@ import {
   Output,
   inject,
 } from '@angular/core';
+import type { OnChanges, SimpleChanges } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LocalizationService } from '../../core/i18n/localization.service';
 import type { DestinationPreview, TripPreview } from './public-fixtures';
@@ -173,10 +174,14 @@ export class BreadcrumbsComponent {
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DestinationCardComponent {
+export class DestinationCardComponent implements OnChanges {
   @Input({ required: true }) destination!: DestinationPreview;
   protected readonly i18n = inject(LocalizationService);
   protected imageFailed = false;
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['destination']) this.imageFailed = false;
+  }
 }
 
 @Component({
@@ -283,10 +288,14 @@ export class DestinationCardComponent {
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TripCardComponent {
+export class TripCardComponent implements OnChanges {
   @Input({ required: true }) trip!: TripPreview;
   protected readonly i18n = inject(LocalizationService);
   protected imageFailed = false;
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['trip']) this.imageFailed = false;
+  }
 }
 
 @Component({
