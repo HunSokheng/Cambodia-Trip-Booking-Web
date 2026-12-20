@@ -11,6 +11,7 @@ import type { CatalogLoadState } from '../../core/api/existing-catalog.facade';
 import type { CatalogDestination, CatalogTrip } from '../../core/api/existing-catalog.mapper';
 import { DestinationDetailPage, PublicCatalogPage, TripDetailPage } from './public-pages';
 
+// prettier-ignore
 describe('PublicCatalogPage API states', () => {
   const destinations = signal<CatalogLoadState<CatalogDestination>>({
     status: 'idle',
