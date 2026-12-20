@@ -425,9 +425,10 @@ export class AdminPortalDataPage implements OnInit {
         this.loadCustomers();
       },
       error: (error: unknown) => {
-        const apiError = error as { status?: number; error?: { code?: string } };
+        const apiError = error as { status?: number; code?: string; error?: { code?: string } };
+        const errorCode = apiError.code ?? apiError.error?.code;
         const message =
-          apiError.error?.code === 'ADMIN_CREATE_NOT_CONFIGURED'
+          errorCode === 'ADMIN_CREATE_NOT_CONFIGURED'
             ? this.isKhmer
               ? 'ការអញ្ជើញអតិថិជនមិនទាន់ត្រូវបានកំណត់ទេ។ សូមកំណត់ SUPABASE_SERVICE_ROLE_KEY នៅក្នុង Environment Variables របស់ Backend Render API។ កុំដាក់ Secret នេះក្នុង Frontend។'
               : 'Customer invitations are not configured. Add SUPABASE_SERVICE_ROLE_KEY to the backend Render API environment. Never place this secret in the frontend.'
