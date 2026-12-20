@@ -7,6 +7,7 @@ import { AuthSessionStore } from '../../core/auth/auth-session.store';
 import { LocalizationService } from '../../core/i18n/localization.service';
 import { CustomerPortalDataPage } from './customer-portal-data.page';
 
+// prettier-ignore
 describe('CustomerPortalDataPage', () => {
   it('updates the active page and loads data when Angular reuses the portal component', () => {
     const routeData = new BehaviorSubject({ pageKey: 'saved' });
