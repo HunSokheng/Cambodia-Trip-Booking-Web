@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import type { OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -6,6 +7,7 @@ import { finalize, forkJoin } from 'rxjs';
 import type { Observable } from 'rxjs';
 import { PortalApiService } from '../../core/api/portal-api.service';
 import type {
+  ExistingAdminCustomerDto,
   ExistingBookingRequestDto,
   ExistingDestinationDto,
   ExistingTripDto,
@@ -23,7 +25,7 @@ import { ADMIN_GAPS, ADMIN_PAGES } from './admin-portal.page';
 @Component({
   selector: 'ctb-admin-portal-data-page',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, DatePipe],
   template: `
     <section class="page">
       <p class="eyebrow">{{ isKhmer ? 'ប្រតិបត្តិការសហគ្រាស' : 'ENTERPRISE OPERATIONS' }}</p>
@@ -44,6 +46,32 @@ import { ADMIN_GAPS, ADMIN_PAGES } from './admin-portal.page';
               @for (booking of bookings().slice(0, 8); track booking.id) {
                 <tr><td>{{ booking.id.slice(0, 8) }}</td><td>{{ booking.departure_date }}</td><td>{{ booking.payment_status }}</td></tr>
               } @empty { <tr><td colspan="3">{{ isKhmer ? 'មិនមានសំណើកក់ទេ។' : 'No booking requests found.' }}</td></tr> }
+            </tbody>
+          </table>
+        </div>
+      } @else if (pageKey === 'customers') {
+        <p class="intro">{{ isKhmer ? 'បញ្ជីអតិថិជនសម្រាប់អ្នកគ្រប់គ្រងដែលមានសិទ្ធិ។ ទំព័រនេះអានតែប៉ុណ្ណោះ។' : 'Customer directory for authorized administrators. This page is read-only.' }}</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>{{ isKhmer ? 'អតិថិជន' : 'Customer' }}</th>
+              <th>{{ isKhmer ? 'អ៊ីមែល' : 'Email' }}</th>
+              <th>{{ isKhmer ? 'ទូរស័ព្ទ' : 'Phone' }}</th>
+              <th>{{ isKhmer ? 'ប្រទេស' : 'Country' }}</th>
+              <th>{{ isKhmer ? 'ថ្ងៃចុះឈ្មោះ' : 'Joined' }}</th>
+            </tr></thead>
+            <tbody>
+              @for (customer of customers(); track customer.id) {
+                <tr>
+                  <td>{{ customer.display_name || '—' }}</td>
+                  <td>{{ customer.contact_email || '—' }}</td>
+                  <td>{{ customer.phone || '—' }}</td>
+                  <td>{{ customer.home_country || '—' }}</td>
+                  <td>{{ customer.created_at | date:'mediumDate' }}</td>
+                </tr>
+              } @empty {
+                <tr><td colspan="5">{{ isKhmer ? 'មិនមានអតិថិជនទេ។' : 'No customers found.' }}</td></tr>
+              }
             </tbody>
           </table>
         </div>
@@ -186,6 +214,7 @@ export class AdminPortalDataPage implements OnInit {
   protected readonly pageTitle = ADMIN_PAGES[this.pageKey] ?? ADMIN_PAGES['dashboard'];
   protected readonly gap = ADMIN_GAPS[this.pageKey] ?? ADMIN_GAPS['dashboard'];
   protected readonly bookings = signal<readonly ExistingBookingRequestDto[]>([]);
+  protected readonly customers = signal<readonly ExistingAdminCustomerDto[]>([]);
   protected readonly destinations = signal<readonly ExistingDestinationDto[]>([]);
   protected readonly trips = signal<readonly ExistingTripDto[]>([]);
   protected readonly loading = signal(false);
@@ -229,7 +258,9 @@ export class AdminPortalDataPage implements OnInit {
   }
 
   ngOnInit(): void {
-    if (['dashboard', 'bookings', 'payments'].includes(this.pageKey)) {
+    if (this.pageKey === 'customers') {
+      this.loadCustomers();
+    } else if (['dashboard', 'bookings', 'payments'].includes(this.pageKey)) {
       this.loadBookings();
     } else if (this.pageKey === 'destinations') {
       this.loadDestinations();
@@ -242,6 +273,18 @@ export class AdminPortalDataPage implements OnInit {
     return this.pageKey === 'payments'
       ? this.bookings().filter((booking) => booking.payment_status === 'pending')
       : this.bookings();
+  }
+
+  protected loadCustomers(): void {
+    this.error.set('');
+    this.trackRequest(this.api.getAdminCustomers()).subscribe({
+      next: (rows) => this.customers.set(rows),
+      error: () => {
+        this.error.set(
+          this.isKhmer ? 'មិនអាចផ្ទុកបញ្ជីអតិថិជនបានទេ។' : 'Unable to load the customer directory.',
+        );
+      },
+    });
   }
 
   protected loadBookings(): void {
