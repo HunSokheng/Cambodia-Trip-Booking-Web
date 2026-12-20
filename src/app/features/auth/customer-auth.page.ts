@@ -117,7 +117,7 @@ export class CustomerAuthPage {
   private readonly router = inject(Router);
   protected readonly i18n = inject(LocalizationService);
   protected readonly form = this.fb.nonNullable.group({
-    fullName: ['', [Validators.required, Validators.pattern(/\\S/), Validators.minLength(2), Validators.maxLength(120)]],
+    fullName: ['', [Validators.required, Validators.pattern(/\S/), Validators.minLength(2), Validators.maxLength(120)]],
     email: ['', [Validators.required, Validators.email, Validators.maxLength(254)]],
     password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(1024)]],
   });
