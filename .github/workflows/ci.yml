@@ -41,6 +41,8 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Browser and accessibility tests
         run: npm run test:e2e
+      - name: Authenticated portal page tests
+        run: npx playwright test --config=playwright.portal.config.ts
       - name: Production build
         run: npm run build:production
       - name: Lighthouse performance audit

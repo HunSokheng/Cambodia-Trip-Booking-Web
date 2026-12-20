@@ -98,6 +98,7 @@ export const CUSTOMER_PAGES: Record<string, LocalizedText> = {
         min-height: 100vh;
       }
       .sidebar {
+        min-width: 0;
         position: sticky;
         top: 0;
         display: flex;
@@ -132,6 +133,8 @@ export const CUSTOMER_PAGES: Record<string, LocalizedText> = {
         color: var(--color-page);
       }
       nav {
+        min-width: 0;
+        max-width: 100%;
         display: grid;
         gap: 4px;
       }
@@ -185,6 +188,7 @@ export const CUSTOMER_PAGES: Record<string, LocalizedText> = {
           grid-template-columns: 1fr;
         }
         .sidebar {
+          min-width: 0;
           position: relative;
           height: auto;
           padding: 14px 16px;
@@ -207,7 +211,16 @@ export const CUSTOMER_PAGES: Record<string, LocalizedText> = {
           display: none;
         }
         .main {
+          min-width: 0;
           padding: 0 16px 36px;
+        }
+        .topbar {
+          flex-wrap: wrap;
+          gap: 12px;
+          padding: 10px 0;
+        }
+        .tools {
+          flex-wrap: wrap;
         }
       }
     `,

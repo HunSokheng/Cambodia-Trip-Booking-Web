@@ -1,9 +1,10 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import type { OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
-import { finalize, forkJoin } from 'rxjs';
+import { distinctUntilChanged, finalize, forkJoin } from 'rxjs';
 import type { Observable } from 'rxjs';
 import { PortalApiService } from '../../core/api/portal-api.service';
 import type {
@@ -251,12 +252,13 @@ import { ADMIN_GAPS, ADMIN_PAGES } from './admin-portal.page';
 export class AdminPortalDataPage implements OnInit {
   private pendingRequests = 0;
   private readonly route = inject(ActivatedRoute);
+  private readonly destroyRef = inject(DestroyRef);
   private readonly api = inject(PortalApiService);
   private readonly fb = inject(FormBuilder);
   protected readonly i18n = inject(LocalizationService);
-  protected readonly pageKey = String(this.route.snapshot.data['pageKey'] ?? 'dashboard');
-  protected readonly pageTitle = ADMIN_PAGES[this.pageKey] ?? ADMIN_PAGES['dashboard'];
-  protected readonly gap = ADMIN_GAPS[this.pageKey] ?? ADMIN_GAPS['dashboard'];
+  protected pageKey = String(this.route.snapshot.data['pageKey'] ?? 'dashboard');
+  protected pageTitle = ADMIN_PAGES[this.pageKey] ?? ADMIN_PAGES['dashboard'];
+  protected gap = ADMIN_GAPS[this.pageKey] ?? ADMIN_GAPS['dashboard'];
   protected readonly bookings = signal<readonly ExistingBookingRequestDto[]>([]);
   protected readonly customers = signal<readonly ExistingAdminCustomerDto[]>([]);
   protected readonly destinations = signal<readonly ExistingDestinationDto[]>([]);
@@ -327,6 +329,25 @@ export class AdminPortalDataPage implements OnInit {
   }
 
   ngOnInit(): void {
+    this.route.data
+      .pipe(
+        distinctUntilChanged((previous, current) => previous['pageKey'] === current['pageKey']),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe((data) => {
+        this.pageKey = String(data['pageKey'] ?? 'dashboard');
+        this.pageTitle = ADMIN_PAGES[this.pageKey] ?? ADMIN_PAGES['dashboard'];
+        this.gap = ADMIN_GAPS[this.pageKey] ?? ADMIN_GAPS['dashboard'];
+        this.error.set('');
+        this.success.set('');
+        this.reviewNote.set('');
+        this.resetDestinationForm();
+        this.resetTripForm();
+        this.loadPage();
+      });
+  }
+
+  private loadPage(): void {
     if (this.pageKey === 'customers') {
       this.loadCustomers();
     } else if (['dashboard', 'bookings', 'payments', 'reports'].includes(this.pageKey)) {

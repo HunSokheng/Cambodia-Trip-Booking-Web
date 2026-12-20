@@ -7,7 +7,44 @@ import { AuthSessionStore } from '../../core/auth/auth-session.store';
 import { LocalizationService } from '../../core/i18n/localization.service';
 import { CustomerPortalDataPage } from './customer-portal-data.page';
 
+// prettier-ignore
 describe('CustomerPortalDataPage', () => {
+  it('updates the active page and loads data when Angular reuses the portal component', () => {
+    const routeData = new BehaviorSubject({ pageKey: 'saved' });
+    const route = {
+      snapshot: { data: { pageKey: 'saved' }, paramMap: convertToParamMap({}) },
+      data: routeData.asObservable(),
+      paramMap: of(convertToParamMap({})),
+    };
+    const api = {
+      getCustomerFavorites: vi.fn(() => of([])),
+      getProfile: vi.fn(() => of(null)),
+    };
+
+    TestBed.configureTestingModule({
+      imports: [CustomerPortalDataPage],
+      providers: [
+        { provide: ActivatedRoute, useValue: route },
+        { provide: PortalApiService, useValue: api },
+        { provide: AuthSessionStore, useValue: { user: () => ({ email: 'traveller@example.org' }) } },
+        { provide: LocalizationService, useValue: { locale: () => 'en' } },
+      ],
+    });
+
+    const fixture = TestBed.createComponent(CustomerPortalDataPage);
+    fixture.detectChanges();
+    expect(api.getCustomerFavorites).toHaveBeenCalledOnce();
+    expect(fixture.nativeElement.textContent).toContain('Saved destinations and trips');
+
+    routeData.next({ pageKey: 'profile' });
+    fixture.detectChanges();
+
+    expect(api.getProfile).toHaveBeenCalledOnce();
+    expect(fixture.nativeElement.textContent).toContain('Personal information');
+    fixture.destroy();
+  });
+
+
   it('reloads booking data when the booking detail route parameter changes', () => {
     const initialParamMap = convertToParamMap({ id: 'booking-a' });
     const paramMap = new BehaviorSubject(initialParamMap);
@@ -16,6 +53,7 @@ describe('CustomerPortalDataPage', () => {
         data: { pageKey: 'bookingDetail' },
         paramMap: initialParamMap,
       },
+      data: of({ pageKey: 'bookingDetail' }),
       paramMap: paramMap.asObservable(),
     };
     const api = {
@@ -65,7 +103,12 @@ describe('CustomerPortalDataPage', () => {
       getCustomerFavorites: vi.fn(() => of([favorite])),
       removeFavorite: vi.fn(() => of([])),
     };
-    const route = { snapshot: { data: { pageKey: 'saved' }, paramMap: convertToParamMap({}) } };
+    const emptyParamMap = convertToParamMap({});
+    const route = {
+      snapshot: { data: { pageKey: 'saved' }, paramMap: emptyParamMap },
+      data: of({ pageKey: 'saved' }),
+      paramMap: of(emptyParamMap),
+    };
 
     TestBed.configureTestingModule({
       imports: [CustomerPortalDataPage],
@@ -102,6 +145,8 @@ describe('CustomerPortalDataPage', () => {
         data: { pageKey: 'profile' },
         paramMap: initialParamMap,
       },
+      data: of({ pageKey: 'profile' }),
+      paramMap: of(initialParamMap),
     };
     const api = {
       getProfile: vi.fn(() => of(null)),
@@ -174,7 +219,12 @@ describe('CustomerPortalDataPage', () => {
       getCustomerBookings: vi.fn(() => of([booking])),
       cancelBooking: vi.fn(() => of(booking)),
     };
-    const route = { snapshot: { data: { pageKey: 'bookings' } } };
+    const emptyParamMap = convertToParamMap({});
+    const route = {
+      snapshot: { data: { pageKey: 'bookings' }, paramMap: emptyParamMap },
+      data: of({ pageKey: 'bookings' }),
+      paramMap: of(emptyParamMap),
+    };
 
     TestBed.configureTestingModule({
       imports: [CustomerPortalDataPage],
