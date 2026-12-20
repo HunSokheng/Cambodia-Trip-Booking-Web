@@ -51,7 +51,10 @@ describe('Public catalog image handling', () => {
 
   it('shows a readable fallback when a destination image fails', () => {
     const fixture = TestBed.createComponent(DestinationCardComponent);
-    fixture.componentRef.setInput('destination', destination('angkor-wat', 'https://cdn.test/angkor.jpg'));
+    fixture.componentRef.setInput(
+      'destination',
+      destination('angkor-wat', 'https://cdn.test/angkor.jpg'),
+    );
     fixture.detectChanges();
 
     const image = fixture.nativeElement.querySelector('img') as HTMLImageElement;
@@ -69,10 +72,15 @@ describe('Public catalog image handling', () => {
     const fixture = TestBed.createComponent(DestinationCardComponent);
     fixture.componentRef.setInput('destination', destination('angkor-wat', 'https://cdn.test/angkor.jpg'));
     fixture.detectChanges();
-    (fixture.nativeElement.querySelector('img') as HTMLImageElement).dispatchEvent(new Event('error'));
+    (fixture.nativeElement.querySelector('img') as HTMLImageElement).dispatchEvent(
+      new Event('error'),
+    );
     fixture.detectChanges();
 
-    fixture.componentRef.setInput('destination', destination('koh-rong', 'https://cdn.test/koh-rong.jpg'));
+    fixture.componentRef.setInput(
+      'destination',
+      destination('koh-rong', 'https://cdn.test/koh-rong.jpg'),
+    );
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('img')?.getAttribute('src')).toBe(
@@ -84,7 +92,10 @@ describe('Public catalog image handling', () => {
 
   it('shows a readable fallback when a trip image fails', () => {
     const fixture = TestBed.createComponent(TripCardComponent);
-    fixture.componentRef.setInput('trip', trip('angkor-trip', 'https://cdn.test/angkor-trip.jpg'));
+    fixture.componentRef.setInput(
+      'trip',
+      trip('angkor-trip', 'https://cdn.test/angkor-trip.jpg'),
+    );
     fixture.detectChanges();
 
     (fixture.nativeElement.querySelector('img') as HTMLImageElement).dispatchEvent(new Event('error'));
@@ -104,7 +115,10 @@ describe('Public catalog image handling', () => {
     (fixture.nativeElement.querySelector('img') as HTMLImageElement).dispatchEvent(new Event('error'));
     fixture.detectChanges();
 
-    fixture.componentRef.setInput('trip', trip('island-trip', 'https://cdn.test/island-trip.jpg'));
+    fixture.componentRef.setInput(
+      'trip',
+      trip('island-trip', 'https://cdn.test/island-trip.jpg'),
+    );
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('img')?.getAttribute('src')).toBe(
