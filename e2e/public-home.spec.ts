@@ -33,9 +33,9 @@ test.describe('Public website', () => {
     expect(response.ok()).toBeTruthy();
     expect(response.headers()['content-type']).toContain('image/jpeg');
 
-    const backgroundImage = await page.locator('.hero-visual').evaluate((element) =>
-      getComputedStyle(element).backgroundImage,
-    );
+    const backgroundImage = await page
+      .locator('.hero-visual')
+      .evaluate((element) => getComputedStyle(element).backgroundImage);
     expect(backgroundImage).toContain('/angkor-wat.jpg');
   });
 
