@@ -198,7 +198,8 @@ describe('PublicCatalogPage API states', () => {
     const image = fixture.nativeElement.querySelector('img') as HTMLImageElement;
     image.dispatchEvent(new Event('error'));
     fixture.detectChanges();
-    expect(image.hidden).toBe(true);
+    expect(fixture.nativeElement.querySelector('.image-fallback')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('img')).toBeNull();
 
     fixture.componentRef.setInput('slug', 'koh-rong');
     fixture.detectChanges();
@@ -522,4 +523,72 @@ describe('PublicCatalogPage API states', () => {
     expect(fixture.nativeElement.textContent).not.toContain('Angkor Wat');
     fixture.destroy();
   });
+  it('renders a destination fallback without requesting an empty image URL', () => {
+    destinations.set({
+      status: 'loaded',
+      data: [{
+        slug: 'no-image',
+        name: 'No image destination',
+        nameKm: 'គោលដៅគ្មានរូបភាព',
+        province: 'Cambodia',
+        category: 'culture',
+        summary: 'A destination without an image.',
+        imageAsset: null,
+        bestTimeToVisit: null,
+        suggestedStay: null,
+        gettingThere: null,
+        entryInfo: null,
+        highlights: [],
+        travelTips: [],
+        featured: false,
+      }],
+      error: null,
+    });
+    facade.loadDestinations.mockImplementationOnce(() => {});
+    const fixture = TestBed.createComponent(DestinationDetailPage);
+    fixture.componentRef.setInput('slug', 'no-image');
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('img')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.image-fallback')).not.toBeNull();
+    fixture.destroy();
+  });
+
+  it('renders a trip fallback without requesting an empty image URL', () => {
+    facade.trips.set({
+      status: 'loaded',
+      data: [{
+        slug: 'no-image-trip',
+        destinationSlug: 'no-image',
+        title: 'No image trip',
+        summary: 'A trip without an image.',
+        imageAsset: null,
+        pricePerPerson: 50,
+        currency: 'USD',
+        durationLabel: '1 day',
+        durationDays: 1,
+        departurePoint: null,
+        departureTime: null,
+        departureWeekdays: [],
+        maxGroupSize: 5,
+        hostName: null,
+        hostBio: null,
+        languages: [],
+        included: [],
+        notIncluded: [],
+        itinerary: [],
+        popular: false,
+      }],
+      error: null,
+    });
+    facade.loadTrips.mockImplementationOnce(() => {});
+    const fixture = TestBed.createComponent(TripDetailPage);
+    fixture.componentRef.setInput('slug', 'no-image-trip');
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('img')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.image-fallback')).not.toBeNull();
+    fixture.destroy();
+  });
+
 });
