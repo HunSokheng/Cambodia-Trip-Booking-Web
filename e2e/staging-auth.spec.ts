@@ -56,6 +56,7 @@ test('Staging customer can sign in and admin access is denied', async ({ page })
 });
 
 
+// prettier-ignore
 test('Staging admin can navigate every administration page without stale route content', async ({ page }) => {
   test.setTimeout(180_000);
   await signIn(
@@ -93,6 +94,7 @@ test('Staging admin can navigate every administration page without stale route c
   }
 });
 
+// prettier-ignore
 test('Staging customer can navigate every customer page without stale route content', async ({ page }) => {
   test.setTimeout(180_000);
   await signIn(
