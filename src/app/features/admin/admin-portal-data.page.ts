@@ -48,6 +48,17 @@ import { ADMIN_GAPS, ADMIN_PAGES } from './admin-portal.page';
           </table>
         </div>
       } @else if (pageKey === 'bookings' || pageKey === 'payments') {
+        @if (pageKey === 'payments') {
+          <div class="review-note">
+            <label for="payment-review-note">{{ isKhmer ? 'កំណត់ចំណាំពិនិត្យ (ជាជម្រើស)' : 'Payment review note (optional)' }}</label>
+            <textarea
+              id="payment-review-note"
+              maxlength="500"
+              [value]="reviewNote()"
+              (input)="reviewNote.set($any($event.target).value)"
+            ></textarea>
+          </div>
+        }
         <div class="table-wrap">
           <table>
             <thead><tr><th>{{ isKhmer ? 'លេខកក់' : 'Booking' }}</th><th>{{ isKhmer ? 'ថ្ងៃ' : 'Date' }}</th><th>{{ isKhmer ? 'ចំនួន' : 'Amount' }}</th><th>{{ isKhmer ? 'ស្ថានភាព' : 'Status' }}</th><th>{{ isKhmer ? 'សកម្មភាព' : 'Action' }}</th></tr></thead>
@@ -104,6 +115,12 @@ import { ADMIN_GAPS, ADMIN_PAGES } from './admin-portal.page';
           <label for="trip-price">{{ isKhmer ? 'តម្លៃ USD' : 'Price (USD)' }}</label><input id="trip-price" type="number" min="0" step="1" formControlName="price" />
           <label for="trip-days">{{ isKhmer ? 'រយៈពេលថ្ងៃ' : 'Duration (days)' }}</label><input id="trip-days" type="number" min="1" max="365" formControlName="durationDays" />
           <label for="trip-group">{{ isKhmer ? 'ចំនួនក្រុមអតិបរមា' : 'Maximum group size' }}</label><input id="trip-group" type="number" min="1" max="100" formControlName="maxGroupSize" />
+          <label for="trip-status">{{ isKhmer ? 'ស្ថានភាពផ្សព្វផ្សាយ' : 'Publication status' }}</label>
+          <select id="trip-status" formControlName="status">
+            <option value="draft">{{ isKhmer ? 'សេចក្តីព្រាង' : 'Draft' }}</option>
+            <option value="published">{{ isKhmer ? 'ផ្សព្វផ្សាយ' : 'Published' }}</option>
+            <option value="archived">{{ isKhmer ? 'ទុកក្នុងប័ណ្ណសារ' : 'Archived' }}</option>
+          </select>
           <div class="actions">
             <button type="submit" [disabled]="loading() || tripForm.invalid">{{ isKhmer ? 'រក្សាទុក' : 'Save trip' }}</button>
             @if (editingTripId()) { <button type="button" class="secondary" [disabled]="loading()" (click)="resetTripForm()">{{ isKhmer ? 'បោះបង់' : 'Cancel edit' }}</button> }
@@ -139,7 +156,9 @@ import { ADMIN_GAPS, ADMIN_PAGES } from './admin-portal.page';
     th { color:var(--color-muted); font-weight:650; }
     .panel { display:grid; gap:9px; max-width:680px; margin:22px 0; }
     label { margin-top:6px; font-size:12px; font-weight:650; }
-    input,select { min-height:42px; padding:8px 10px; border:1px solid var(--color-border); background:var(--color-page); color:var(--color-text); font:inherit; }
+    input,select,textarea { min-height:42px; padding:8px 10px; border:1px solid var(--color-border); background:var(--color-page); color:var(--color-text); font:inherit; }
+    textarea { width:100%; min-height:88px; resize:vertical; }
+    .review-note { display:grid; gap:8px; max-width:680px; margin-top:18px; }
     .check { display:flex; align-items:center; gap:8px; }
     .check input { min-height:auto; }
     button { min-height:38px; padding:8px 12px; border:0; background:var(--color-accent); color:var(--color-accent-contrast); cursor:pointer; font:inherit; font-size:11px; }
@@ -180,7 +199,7 @@ export class AdminPortalDataPage implements OnInit {
     name: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(160)]],
     province: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(100)]],
     category: ['temples', [Validators.required]],
-    isPublished: [true],
+    isPublished: [false],
   });
   protected readonly tripForm = this.fb.nonNullable.group({
     id: ['', [Validators.required, Validators.pattern(/^[a-z0-9][a-z0-9_-]{0,79}$/)]],
@@ -189,6 +208,7 @@ export class AdminPortalDataPage implements OnInit {
     price: [0, [Validators.required, Validators.min(0), Validators.max(99999999), Validators.pattern(/^\d+$/)]],
     durationDays: [1, [Validators.required, Validators.min(1), Validators.max(365)]],
     maxGroupSize: [10, [Validators.required, Validators.min(1), Validators.max(100)]],
+    status: ['draft' as ExistingTripDto['status'], [Validators.required]],
   });
 
   private trackRequest<T>(request: Observable<T>): Observable<T> {
@@ -235,14 +255,25 @@ export class AdminPortalDataPage implements OnInit {
 
   protected reviewPayment(booking: ExistingBookingRequestDto, approved: boolean): void {
     if (this.loading()) return;
+    const bookingReference = booking.id.slice(0, 8);
+    const confirmation = approved
+      ? (this.isKhmer
+          ? `តើបងបានផ្ទៀងផ្ទាត់ប្រតិបត្តិការ ABA សម្រាប់ការកក់ ${bookingReference} ហើយឬនៅ?`
+          : `Confirm you verified the ABA transaction for booking ${bookingReference} in ABA Merchant App and want to mark it as verified?`)
+      : (this.isKhmer
+          ? `តើបងចង់បដិសេធលេខយោងទូទាត់សម្រាប់ការកក់ ${bookingReference} មែនទេ?`
+          : `Reject the payment reference for booking ${bookingReference}?`);
+    if (!window.confirm(confirmation)) return;
     this.error.set('');
+    this.success.set('');
     this.trackRequest(this.api.reviewPayment({
       p_booking_id: booking.id,
       p_approved: approved,
-      p_note: this.reviewNote(),
+      p_note: this.reviewNote().trim(),
     })).subscribe({
       next: () => {
         this.success.set(approved ? (this.isKhmer ? 'បានអនុម័តការទូទាត់។' : 'Payment approved.') : (this.isKhmer ? 'បានបដិសេធការទូទាត់។' : 'Payment rejected.'));
+        this.reviewNote.set('');
         this.loadBookings();
       },
       error: () => {
@@ -291,7 +322,7 @@ export class AdminPortalDataPage implements OnInit {
 
   protected resetDestinationForm(): void {
     this.editingDestinationId.set(null);
-    this.destinationForm.reset({ id: '', name: '', province: '', category: 'temples', isPublished: true });
+    this.destinationForm.reset({ id: '', name: '', province: '', category: 'temples', isPublished: false });
   }
 
   protected saveDestination(): void {
@@ -334,6 +365,7 @@ export class AdminPortalDataPage implements OnInit {
       price: trip.price_per_person,
       durationDays: trip.duration_days,
       maxGroupSize: trip.max_group_size,
+      status: trip.status,
     });
   }
 
@@ -346,6 +378,7 @@ export class AdminPortalDataPage implements OnInit {
       price: 0,
       durationDays: 1,
       maxGroupSize: 10,
+      status: 'draft',
     });
   }
 
@@ -362,6 +395,7 @@ export class AdminPortalDataPage implements OnInit {
       price_per_person: Number(value.price),
       duration_days: Number(value.durationDays),
       max_group_size: Number(value.maxGroupSize),
+      status: value.status,
     };
     const request = this.editingTripId()
       ? this.api.updateTrip(this.editingTripId()!, update)
@@ -373,7 +407,7 @@ export class AdminPortalDataPage implements OnInit {
           duration_days: Number(value.durationDays),
           max_group_size: Number(value.maxGroupSize),
           currency: 'USD',
-          status: 'published',
+          status: value.status,
         } satisfies TripCreateInput);
     this.runMutation(request, () => this.loadCatalogForTrips(), this.isKhmer ? 'បានរក្សាទុកកញ្ចប់ដំណើរ។' : 'Trip saved.');
   }
