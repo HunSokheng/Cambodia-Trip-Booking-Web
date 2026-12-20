@@ -1,7 +1,7 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { LocalizationService } from '../../core/i18n/localization.service';
 import type { DestinationPreview, TripPreview } from './public-fixtures';
 import { DestinationCardComponent, TripCardComponent } from './public-ui.components';
