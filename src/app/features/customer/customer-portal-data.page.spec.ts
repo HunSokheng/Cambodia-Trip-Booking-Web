@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { ActivatedRoute, convertToParamMap } from '@angular/router';
+import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { BehaviorSubject, of } from 'rxjs';
 import { describe, expect, it, vi } from 'vitest';
 import { PortalApiService } from '../../core/api/portal-api.service';
@@ -44,6 +44,53 @@ describe('CustomerPortalDataPage', () => {
     route.snapshot.paramMap = convertToParamMap({ id: 'booking-b' });
     paramMap.next(route.snapshot.paramMap);
     expect(api.getCustomerBookings).toHaveBeenCalledTimes(2);
+
+    fixture.destroy();
+  });
+
+  it('loads saved trips and removes a favorite through the API', () => {
+    const favorite = {
+      id: 'favorite-1',
+      created_at: '2026-12-20T00:00:00.000Z',
+      destination_id: null,
+      trip_id: 'angkor_temple',
+      trips: {
+        id: 'angkor_temple',
+        title: 'Angkor Temple Tour',
+        destination_id: 'angkor_wat',
+        image_asset: null,
+      },
+    };
+    const api = {
+      getCustomerFavorites: vi.fn(() => of([favorite])),
+      removeFavorite: vi.fn(() => of([])),
+    };
+    const route = { snapshot: { data: { pageKey: 'saved' }, paramMap: convertToParamMap({}) } };
+
+    TestBed.configureTestingModule({
+      imports: [CustomerPortalDataPage],
+      providers: [
+        provideRouter([]),
+        { provide: ActivatedRoute, useValue: route },
+        { provide: PortalApiService, useValue: api },
+        { provide: LocalizationService, useValue: { locale: () => 'en' } },
+      ],
+    });
+
+    const fixture = TestBed.createComponent(CustomerPortalDataPage);
+    fixture.detectChanges();
+
+    expect(api.getCustomerFavorites).toHaveBeenCalledOnce();
+    expect(fixture.nativeElement.textContent).toContain('Angkor Temple Tour');
+
+    const removeButton = fixture.nativeElement.querySelector('button.danger') as HTMLButtonElement;
+    expect(removeButton).not.toBeNull();
+    removeButton.click();
+    fixture.detectChanges();
+
+    expect(api.removeFavorite).toHaveBeenCalledWith('favorite-1');
+    expect(api.getCustomerFavorites).toHaveBeenCalledTimes(2);
+    expect(fixture.nativeElement.textContent).toContain('Removed from your saved list.');
 
     fixture.destroy();
   });
