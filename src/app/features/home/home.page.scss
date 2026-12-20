@@ -221,9 +221,7 @@ h2 span {
   min-height: 510px;
   height: 100%;
   overflow: hidden;
-  background: var(--color-surface)
-    url('/angkor-wat.jpg')
-    center/cover;
+  background: var(--color-surface) url('/angkor-wat.jpg') center/cover;
 }
 .visual-overlay {
   position: absolute;
