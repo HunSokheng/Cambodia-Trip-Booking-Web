@@ -157,7 +157,7 @@ import { ADMIN_GAPS, ADMIN_PAGES } from './admin-portal.page';
     .panel { display:grid; gap:9px; max-width:680px; margin:22px 0; }
     label { margin-top:6px; font-size:12px; font-weight:650; }
     input,select,textarea { min-height:42px; padding:8px 10px; border:1px solid var(--color-border); background:var(--color-page); color:var(--color-text); font:inherit; }
-    textarea { min-height:88px; resize:vertical; }
+    textarea { width:100%; min-height:88px; resize:vertical; }
     .review-note { display:grid; gap:8px; max-width:680px; margin-top:18px; }
     .check { display:flex; align-items:center; gap:8px; }
     .check input { min-height:auto; }
