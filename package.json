@@ -13,7 +13,9 @@
     "test:e2e": "playwright test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "build:staging": "ng build --configuration staging"
+    "build:staging": "ng build --configuration staging",
+    "security:audit": "node scripts/security-audit.mjs",
+    "security:audit:self-test": "node scripts/security-audit.mjs --self-test"
   },
   "dependencies": {
     "@angular/common": "22.3.3",
