@@ -33,10 +33,6 @@ jobs:
         run: npm run typecheck
       - name: Lint
         run: npm run lint
-      - name: Diagnose Prettier output
-        run: |
-          npx prettier --write src/app/features/auth/customer-auth.page.spec.ts
-          git diff -- src/app/features/auth/customer-auth.page.spec.ts
       - name: Formatting
         run: npm run format:check
       - name: Unit and integration tests
