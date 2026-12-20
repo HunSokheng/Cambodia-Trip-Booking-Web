@@ -4,10 +4,11 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { distinctUntilChanged, finalize } from 'rxjs';
 import type { Observable } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { PortalApiService } from '../../core/api/portal-api.service';
 import type {
   ExistingBookingRequestDto,
+  ExistingFavoriteDto,
   ExistingProfileDto,
 } from '../../core/api/existing-backend.contracts';
 import { AuthSessionStore } from '../../core/auth/auth-session.store';
@@ -18,7 +19,7 @@ import { CUSTOMER_PAGES } from './customer-portal.page';
 @Component({
   selector: 'ctb-customer-portal-data-page',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   template: `
     <section class="page">
       <p class="eyebrow">{{ isKhmer ? 'តំបន់អតិថិជន' : 'CUSTOMER WORKSPACE' }}</p>
@@ -48,7 +49,37 @@ import { CUSTOMER_PAGES } from './customer-portal.page';
           <input id="profile-country" formControlName="homeCountry" autocomplete="country-name" />
           <button type="submit" [disabled]="loading() || profileForm.invalid">{{ isKhmer ? 'រក្សាទុកព័ត៌មាន' : 'Save profile' }}</button>
         </form>
-      } @else if (pageKey === 'saved' || pageKey === 'notifications' || pageKey === 'support') {
+      } @else if (pageKey === 'saved') {
+        <div class="booking-list">
+          @for (favorite of favorites(); track favorite.id) {
+            <article class="booking">
+              <div class="booking-head">
+                <strong>{{ favorite.destinations?.name ?? favorite.trips?.title ?? (isKhmer ? 'ធាតុដែលបានរក្សាទុក' : 'Saved item') }}</strong>
+                <span class="status">{{ favorite.created_at | date:'mediumDate' }}</span>
+              </div>
+              <div class="details">
+                @if (favorite.destinations) {
+                  <span>{{ favorite.destinations.province }}</span>
+                } @else if (favorite.trips) {
+                  <span>{{ isKhmer ? 'ដំណើរកម្សាន្ត' : 'Tour package' }}</span>
+                }
+              </div>
+              <div class="actions">
+                @if (favorite.trip_id) {
+                  <a [routerLink]="['/trips', favorite.trip_id]">{{ isKhmer ? 'មើលដំណើរកម្សាន្ត' : 'View trip' }}</a>
+                } @else if (favorite.destination_id) {
+                  <a [routerLink]="['/destinations', favorite.destination_id]">{{ isKhmer ? 'មើលគោលដៅ' : 'View destination' }}</a>
+                }
+                <button type="button" class="danger" [disabled]="loading()" (click)="removeFavorite(favorite.id)">
+                  {{ isKhmer ? 'ដកចេញ' : 'Remove' }}
+                </button>
+              </div>
+            </article>
+          } @empty {
+            <div class="empty">{{ isKhmer ? 'មិនទាន់មានធាតុដែលបានរក្សាទុកទេ។' : 'You have no saved trips or destinations yet.' }}</div>
+          }
+        </div>
+      } @else if (pageKey === 'notifications' || pageKey === 'support') {
         <div class="unavailable">
           <strong>{{ isKhmer ? 'មិនទាន់មាន API សម្រាប់មុខងារនេះទេ' : 'This service is not available yet' }}</strong>
           <p>{{ isKhmer ? 'Backend មិនទាន់ផ្តល់ API និងសិទ្ធិចូលប្រើសម្រាប់មុខងារនេះទេ។' : 'The existing backend does not yet expose a verified API and permission model for this feature.' }}</p>
@@ -111,6 +142,7 @@ import { CUSTOMER_PAGES } from './customer-portal.page';
     button.danger { margin-top:12px; background:var(--color-danger,#b42318); color:white; }
     .booking-list { display:grid; gap:10px; margin-top:18px; }
     .booking-head,.details,.actions { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+    .actions a { align-self:center; color:var(--color-accent-text); font-size:11px; }
     .booking-head strong { font-size:13px; }
     .status { color:var(--color-muted); font-size:10px; }
     .details { margin-top:14px; color:var(--color-muted); font-size:11px; }
@@ -135,6 +167,7 @@ export class CustomerPortalDataPage implements OnInit {
   protected readonly pageTitle = CUSTOMER_PAGES[this.pageKey] ?? CUSTOMER_PAGES['dashboard'];
   protected readonly profile = signal<ExistingProfileDto | null>(null);
   protected readonly bookings = signal<readonly ExistingBookingRequestDto[]>([]);
+  protected readonly favorites = signal<readonly ExistingFavoriteDto[]>([]);
   protected readonly loading = signal(false);
   protected readonly error = signal('');
   protected readonly success = signal('');
@@ -169,6 +202,8 @@ export class CustomerPortalDataPage implements OnInit {
   ngOnInit(): void {
     if (this.pageKey === 'profile') {
       this.loadProfile();
+    } else if (this.pageKey === 'saved') {
+      this.loadFavorites();
     } else if (this.pageKey === 'dashboard') {
       this.loadProfile();
       this.loadBookings();
@@ -217,6 +252,31 @@ export class CustomerPortalDataPage implements OnInit {
       },
       error: () => {
         this.error.set(this.isKhmer ? 'មិនអាចផ្ទុកព័ត៌មានប្រវត្តិរូបបានទេ។' : 'Unable to load your profile.');
+      },
+    });
+  }
+
+  protected loadFavorites(): void {
+    this.error.set('');
+    this.trackRequest(this.api.getCustomerFavorites()).subscribe({
+      next: (rows) => this.favorites.set(rows),
+      error: () => {
+        this.error.set(this.isKhmer ? 'មិនអាចផ្ទុកធាតុដែលបានរក្សាទុកបានទេ។' : 'Unable to load your saved trips.');
+      },
+    });
+  }
+
+  protected removeFavorite(id: string): void {
+    if (this.loading()) return;
+    this.error.set('');
+    this.success.set('');
+    this.trackRequest(this.api.removeFavorite(id)).subscribe({
+      next: () => {
+        this.success.set(this.isKhmer ? 'បានដកធាតុចេញពីបញ្ជីដែលបានរក្សាទុក។' : 'Removed from your saved list.');
+        this.loadFavorites();
+      },
+      error: () => {
+        this.error.set(this.isKhmer ? 'មិនអាចដកធាតុនេះចេញបានទេ។' : 'Unable to remove this saved item.');
       },
     });
   }
