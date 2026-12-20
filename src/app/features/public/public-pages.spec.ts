@@ -402,7 +402,9 @@ describe('PublicCatalogPage API states', () => {
     fixture.componentRef.setInput('slug', 'angkor-wat');
     fixture.detectChanges();
 
-    const saveButton = fixture.nativeElement.querySelector('button.save-button') as HTMLButtonElement;
+    const saveButton = fixture.nativeElement.querySelector(
+      'button.save-button',
+    ) as HTMLButtonElement;
     expect(saveButton).not.toBeNull();
     saveButton.click();
     fixture.detectChanges();
@@ -452,7 +454,9 @@ describe('PublicCatalogPage API states', () => {
     fixture.componentRef.setInput('slug', 'angkor-cultural-discovery');
     fixture.detectChanges();
 
-    const saveButton = fixture.nativeElement.querySelector('button.save-button') as HTMLButtonElement;
+    const saveButton = fixture.nativeElement.querySelector(
+      'button.save-button',
+    ) as HTMLButtonElement;
     expect(saveButton).not.toBeNull();
     saveButton.click();
     fixture.detectChanges();
@@ -461,6 +465,4 @@ describe('PublicCatalogPage API states', () => {
     expect(fixture.nativeElement.textContent).toContain('Trip saved to your account.');
     fixture.destroy();
   });
-
-
 });
