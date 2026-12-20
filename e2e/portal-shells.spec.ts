@@ -89,6 +89,7 @@ test('guest access works on mobile without creating a session', async ({ page })
   );
 });
 
+// prettier-ignore
 test('sign-in displays API failures and returns the form to an enabled state', async ({ page }) => {
   await page.goto('/auth/sign-in');
   await page.getByLabel('Email address').fill('customer@example.org');
