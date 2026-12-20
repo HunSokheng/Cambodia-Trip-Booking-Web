@@ -136,6 +136,29 @@ describe('PortalApiService', () => {
     ]);
   });
 
+  it('creates a customer through the protected admin invitation endpoint', async () => {
+    const input = {
+      email: 'new.customer@example.com',
+      fullName: 'New Customer',
+      phone: '+85512345678',
+      homeCountry: 'Cambodia',
+    };
+    const result = firstValueFrom(api.createAdminCustomer(input));
+    const request = http.expectOne('https://api.example.test/v1/admin/customers');
+    expect(request.request.method).toBe('POST');
+    expect(request.request.body).toEqual(input);
+    const customer = {
+      id: 'customer-new',
+      display_name: 'New Customer',
+      contact_email: 'new.customer@example.com',
+      phone: '+85512345678',
+      home_country: 'Cambodia',
+      created_at: '2026-12-20T00:00:00.000Z',
+    };
+    request.flush(customer);
+    await expect(result).resolves.toEqual(customer);
+  });
+
   it('loads admin booking data and submits payment review decisions', async () => {
     const bookingsResponse = firstValueFrom(api.getAdminBookings());
     http.expectOne('https://api.example.test/v1/admin/bookings').flush([]);

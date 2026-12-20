@@ -34,6 +34,13 @@ export interface BookingRequestInput {
   readonly p_notes: string;
 }
 
+export interface AdminCustomerCreateInput {
+  readonly email: string;
+  readonly fullName: string;
+  readonly phone: string;
+  readonly homeCountry: string;
+}
+
 // prettier-ignore
 export type DestinationCreateInput = Pick<
   ExistingDestinationDto,
@@ -114,6 +121,13 @@ export class PortalApiService {
 
   getAdminCustomers(): Observable<ExistingAdminCustomerDto[]> {
     return this.api.get<ExistingAdminCustomerDto[]>('/v1/admin/customers');
+  }
+
+  createAdminCustomer(input: AdminCustomerCreateInput): Observable<ExistingAdminCustomerDto> {
+    return this.api.post<ExistingAdminCustomerDto, AdminCustomerCreateInput>(
+      '/v1/admin/customers',
+      input,
+    );
   }
 
   getAdminBookings(): Observable<ExistingBookingRequestDto[]> {
