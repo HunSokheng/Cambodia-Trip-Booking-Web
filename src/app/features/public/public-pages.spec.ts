@@ -277,7 +277,8 @@ describe('PublicCatalogPage API states', () => {
     const image = fixture.nativeElement.querySelector('img') as HTMLImageElement;
     image.dispatchEvent(new Event('error'));
     fixture.detectChanges();
-    expect(image.hidden).toBe(true);
+    expect(fixture.nativeElement.querySelector('.image-fallback')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('img')).toBeNull();
 
     fixture.componentRef.setInput('slug', 'koh-rong-escape');
     fixture.detectChanges();
