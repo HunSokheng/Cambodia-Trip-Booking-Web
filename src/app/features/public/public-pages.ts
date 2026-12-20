@@ -480,13 +480,13 @@ export class PublicCatalogPage implements OnChanges, OnInit, OnDestroy {
       @if (destination(); as item) {
         <div class="detail-layout">
           <div class="detail-image">
-            <img
-              [src]="item.imageUrl"
-              [alt]="i18n.locale() === 'km' ? item.nameKm : item.name"
-              (error)="imageFailed = true"
-              [hidden]="imageFailed"
-            />
-            @if (imageFailed) {
+            @if (item.imageUrl && !imageFailed) {
+              <img
+                [src]="item.imageUrl"
+                [alt]="i18n.locale() === 'km' ? item.nameKm : item.name"
+                (error)="imageFailed = true"
+              />
+            } @else {
               <div class="image-fallback">{{ i18n.t('imageFallbackDestination') }}</div>
             }
           </div>
@@ -794,13 +794,13 @@ export class DestinationDetailPage implements OnChanges, OnInit, OnDestroy {
       @if (trip(); as item) {
         <div class="detail-layout">
           <div class="detail-image">
-            <img
-              [src]="item.imageUrl"
-              [alt]="i18n.locale() === 'km' ? item.titleKm : item.title"
-              (error)="imageFailed = true"
-              [hidden]="imageFailed"
-            />
-            @if (imageFailed) {
+            @if (item.imageUrl && !imageFailed) {
+              <img
+                [src]="item.imageUrl"
+                [alt]="i18n.locale() === 'km' ? item.titleKm : item.title"
+                (error)="imageFailed = true"
+              />
+            } @else {
               <div class="image-fallback">{{ i18n.t('imageFallbackTrip') }}</div>
             }
           </div>
