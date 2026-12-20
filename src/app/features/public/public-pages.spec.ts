@@ -337,7 +337,8 @@ describe('PublicCatalogPage API states', () => {
     fixture.detectChanges();
 
     const setValue = (selector: string, value: string): void => {
-      const input = fixture.nativeElement.querySelector(selector) as HTMLInputElement | HTMLTextAreaElement;
+      const input = fixture.nativeElement.querySelector(selector) as
+        HTMLInputElement | HTMLTextAreaElement;
       input.value = value;
       input.dispatchEvent(new Event('input', { bubbles: true }));
     };
