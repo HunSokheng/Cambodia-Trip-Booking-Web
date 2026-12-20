@@ -39,7 +39,7 @@ The current Angular application has the route shells for all listed pages. A sub
 |---|---|---|
 | `/account` | Profile and recent booking overview | Authenticated account-data E2E coverage |
 | `/account/profile` | Read/update profile through API | Authenticated profile CRUD validation |
-| `/account/saved` | Explicit unavailable state | Add favorites API integration; verify existing favorites table/RLS first |
+| `/account/saved` | API-backed saved destinations and trips; customers can view and remove favorites | Customer saved-items component/API regression tests; merged in PR #29 |
 | `/account/bookings` | Booking request history | Authenticated lifecycle tests |
 | `/account/bookings/cancellation` | Filters cancellable requests | Confirmation guard and component regression test |
 | `/account/bookings/:id` | Filters the signed-in user's bookings by ID | Authenticated detail tests |
@@ -59,7 +59,7 @@ The current Angular application has the route shells for all listed pages. A sub
 | `/admin/payments` | Manual ABA reference review | Confirmation and optional review note added; component regression test |
 | `/admin/schedules` | Explicit unavailable state | No departure-instance scheduling API |
 | `/admin/availability` | Explicit unavailable state | No inventory/hold model or concurrency-safe availability API |
-| `/admin/customers` | Explicit unavailable state | No scoped customer-directory API/privacy review |
+| `/admin/customers` | Read-only customer directory loaded through the authenticated admin API | Admin customer-directory component test; merged in PR #29 |
 | `/admin/refunds` | Explicit unavailable state | No refund endpoint, ledger, or payment-provider execution flow |
 | `/admin/users` | Explicit unavailable state | No user directory/invitation/disable/MFA administration API |
 | `/admin/roles` | Explicit unavailable state | Role-name mapping exists; user-role assignment and scoped permissions do not |
@@ -69,6 +69,8 @@ The current Angular application has the route shells for all listed pages. A sub
 
 ## Release and safety notes
 
+- PR #28 (booking request form), PR #29 (saved items and admin customer directory), and PR #32 (saved-item detail-action regression tests) are merged into `develop`.
+- The PR #32 validation reported Angular CI #737, Security Scans #610, and Staging Browser Validation #89 as passed. These checks validate the PR head; re-check the current `develop` head before a release.
 - Angular CI, Security Scans, and Staging browser validation are required for each code change.
 - Staging tests do not deploy Staging or change its branch/configuration.
 - Production and Staging Render Auto-Deploy remain disabled.

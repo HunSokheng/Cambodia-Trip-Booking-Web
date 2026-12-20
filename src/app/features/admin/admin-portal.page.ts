@@ -53,11 +53,11 @@ export const ADMIN_PAGES: Record<string, LocalizedText> = {
 
 export const ADMIN_GAPS: Record<string, LocalizedText> = {
   dashboard: t(
-    'Live metrics require approved API access and role mapping.',
+    'Booking and pending-payment overview is API-backed; broader operational metrics still require approved endpoints and definitions.',
     'ស្ថិតិពិតប្រាកដត្រូវការ API និងការផ្គូផ្គងតួនាទីដែលបានអនុម័ត។',
   ),
   destinations: t(
-    'Editing is disabled until admin authorization and destination DTOs are verified.',
+    'Destination CRUD is connected to the admin API; keep server-side authorization and live staging CRUD validation in the release checklist.',
     'ការកែប្រែត្រូវបានបិទ រហូតដល់ផ្ទៀងផ្ទាត់សិទ្ធិ Admin និង DTO គោលដៅ។',
   ),
   packages: t(
@@ -77,7 +77,7 @@ export const ADMIN_GAPS: Record<string, LocalizedText> = {
     'API ផ្តល់សំណើកក់ មិនមែនវដ្តជីវិតការកក់ពេញលេញទេ។',
   ),
   customers: t(
-    'A scoped customer directory endpoint and privacy review are required.',
+    'The read-only customer directory is connected to the authenticated admin API; retain least-privilege access and privacy checks.',
     'ត្រូវការ Endpoint បញ្ជីអតិថិជនតាមសិទ្ធិ និងការពិនិត្យឯកជនភាព។',
   ),
   payments: t(
