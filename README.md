@@ -32,7 +32,7 @@ The following portal areas are still placeholders because the current backend do
 - Admin schedules, availability, customer directory, refunds, user/role management, reports, audit logs, and settings.
 - A separate Operator workspace and assignment-scoped Operator permissions.
 
-**Production is not ready.** `src/environments/environment.prod.ts` intentionally has an empty `apiBaseUrl`. The only verified API and Supabase project are currently used for Staging; no separate Production API/database pair or approved payment-provider workflow has been verified. Do not point Production at Staging or enable live bookings/payments until the production environment, role permissions, data, security settings, backups, and release gates are approved.
+**Production is not ready.** `src/environments/environment.prod.ts` currently configures the public Cloudflare Worker API edge URL. This confirms only the frontend's configured API entry point; it does **not** prove that the Worker routes to a dedicated Production backend or that the backend uses a separate Production Supabase database. The Render API environment and database target must be verified independently before any live data operation. The currently verified Supabase project is used for Staging, and no approved Production API/database pair or payment-provider workflow has been confirmed. Do not enable live bookings/payments or point Production at Staging until the Production routing, database, role permissions, data, security settings, backups, and release gates are approved.
 
 ## Requirements
 
