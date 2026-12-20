@@ -169,8 +169,8 @@ export class CustomerAuthPage {
       next: (requiresEmailConfirmation) => {
         if (requiresEmailConfirmation) {
           this.successMessage = this.isKhmer
-            ? 'សូមពិនិត្យអ៊ីមែល ដើម្បីបញ្ជាក់គណនី មុនពេលចូលប្រើ។'
-            : 'Check your email to confirm your account before signing in.';
+            ? 'ប្រសិនបើអ៊ីមែលនេះជាអ៊ីមែលថ្មី សូមពិនិត្យ Inbox និង Spam ដើម្បីបញ្ជាក់គណនី។ ប្រសិនបើអ្នកមានគណនីរួចហើយ សូមចូលគណនី ឬស្នើកំណត់ពាក្យសម្ងាត់ឡើងវិញ។'
+            : 'If this is a new email address, check your inbox and spam folder for a confirmation link. If you already have an account, sign in or request a password reset instead.';
           this.cdr.markForCheck();
         } else {
           void this.router.navigateByUrl('/account');
