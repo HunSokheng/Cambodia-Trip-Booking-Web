@@ -112,7 +112,9 @@ describe('AdminPortalDataPage', () => {
     const approve = Array.from(
       fixture.nativeElement.querySelectorAll('button') as NodeListOf<HTMLButtonElement>,
     ).find((button: HTMLButtonElement) => button.textContent.trim() === 'Approve');
-    expect(approve).toBeTruthy();
+    if (!approve) {
+      throw new Error('The pending payment approval action should be available.');
+    }
     approve.click();
     expect(confirmation).toHaveBeenCalledOnce();
     expect(api.reviewPayment).not.toHaveBeenCalled();
