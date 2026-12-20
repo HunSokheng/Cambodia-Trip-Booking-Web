@@ -685,7 +685,13 @@ export class DestinationDetailPage implements OnChanges, OnInit, OnDestroy {
 @Component({
   selector: 'ctb-trip-detail-page',
   standalone: true,
-  imports: [RouterLink, ReactiveFormsModule, BreadcrumbsComponent, EmptyStateComponent, LoadingSkeletonComponent],
+  imports: [
+    RouterLink,
+    ReactiveFormsModule,
+    BreadcrumbsComponent,
+    EmptyStateComponent,
+    LoadingSkeletonComponent,
+  ],
   template: `
     <section class="public-page">
       <ctb-breadcrumbs [items]="breadcrumbs()" />
@@ -711,7 +717,8 @@ export class DestinationDetailPage implements OnChanges, OnInit, OnDestroy {
             <p class="description">{{ i18n.locale() === 'km' ? item.summaryKm : item.summary }}</p>
             <div class="price-note">
               @if (item.pricePerPerson !== undefined && item.currency) {
-                {{ item.currency }} {{ item.pricePerPerson }} {{ i18n.locale() === 'km' ? 'ក្នុងម្នាក់' : 'per traveller' }}
+                {{ item.currency }} {{ item.pricePerPerson }}
+                {{ i18n.locale() === 'km' ? 'ក្នុងម្នាក់' : 'per traveller' }}
               } @else {
                 {{ i18n.t('pricePending') }}
               }
@@ -722,54 +729,123 @@ export class DestinationDetailPage implements OnChanges, OnInit, OnDestroy {
               >{{ i18n.t('backToPackages') }} <span aria-hidden="true">→</span></a
             >
             @if (sessions.hasValidSession()) {
-              @if (item.pricePerPerson !== undefined && item.currency === 'USD' && item.maxGroupSize) {
+              @if (
+                item.pricePerPerson !== undefined && item.currency === 'USD' && item.maxGroupSize
+              ) {
                 <section class="booking-panel" aria-labelledby="booking-heading">
-                  <h2 id="booking-heading">{{ i18n.locale() === 'km' ? 'ស្នើសុំការកក់' : 'Request this trip' }}</h2>
+                  <h2 id="booking-heading">
+                    {{ i18n.locale() === 'km' ? 'ស្នើសុំការកក់' : 'Request this trip' }}
+                  </h2>
                   <p class="booking-note">
-                    {{ i18n.locale() === 'km' ? 'នេះជាសំណើកក់ មិនមែនជាការបញ្ជាក់កៅអី ឬការទូទាត់ទេ។' : 'This submits a booking request only; it does not confirm availability or payment.' }}
+                    {{
+                      i18n.locale() === 'km'
+                        ? 'នេះជាសំណើកក់ មិនមែនជាការបញ្ជាក់កៅអី ឬការទូទាត់ទេ។'
+                        : 'This submits a booking request only; it does not confirm availability or payment.'
+                    }}
                   </p>
-                  <form class="booking-form" [formGroup]="bookingForm" (ngSubmit)="submitBooking(item)">
+                  <form
+                    class="booking-form"
+                    [formGroup]="bookingForm"
+                    (ngSubmit)="submitBooking(item)"
+                  >
                     <label>
                       {{ i18n.locale() === 'km' ? 'កាលបរិច្ឆេទចេញដំណើរ' : 'Departure date' }}
-                      <input type="date" formControlName="departureDate" [min]="minDepartureDate" required />
+                      <input
+                        type="date"
+                        formControlName="departureDate"
+                        [min]="minDepartureDate"
+                        required
+                      />
                     </label>
                     <label>
                       {{ i18n.locale() === 'km' ? 'ចំនួនអ្នកដំណើរ' : 'Travellers' }}
-                      <input type="number" formControlName="travellers" min="1" [max]="item.maxGroupSize" required />
+                      <input
+                        type="number"
+                        formControlName="travellers"
+                        min="1"
+                        [max]="item.maxGroupSize"
+                        required
+                      />
                     </label>
                     <label>
                       {{ i18n.locale() === 'km' ? 'ឈ្មោះពេញ' : 'Full name' }}
-                      <input type="text" formControlName="fullName" autocomplete="name" maxlength="120" required />
+                      <input
+                        type="text"
+                        formControlName="fullName"
+                        autocomplete="name"
+                        maxlength="120"
+                        required
+                      />
                     </label>
                     <label>
                       {{ i18n.locale() === 'km' ? 'អ៊ីមែល' : 'Email' }}
-                      <input type="email" formControlName="email" autocomplete="email" maxlength="254" required />
+                      <input
+                        type="email"
+                        formControlName="email"
+                        autocomplete="email"
+                        maxlength="254"
+                        required
+                      />
                     </label>
                     <label>
                       {{ i18n.locale() === 'km' ? 'លេខទូរស័ព្ទ' : 'Phone' }}
-                      <input type="tel" formControlName="phone" autocomplete="tel" maxlength="32" required />
+                      <input
+                        type="tel"
+                        formControlName="phone"
+                        autocomplete="tel"
+                        maxlength="32"
+                        required
+                      />
                     </label>
                     <label>
-                      {{ i18n.locale() === 'km' ? 'សំណើពិសេស (ជាជម្រើស)' : 'Special requests (optional)' }}
+                      {{
+                        i18n.locale() === 'km' ? 'សំណើពិសេស (ជាជម្រើស)' : 'Special requests (optional)'
+                      }}
                       <textarea formControlName="notes" maxlength="300" rows="3"></textarea>
                     </label>
-                    @if (bookingError()) { <p class="booking-error" role="alert">{{ bookingError() }}</p> }
+                    @if (bookingError()) {
+                      <p class="booking-error" role="alert">{{ bookingError() }}</p>
+                    }
                     @if (bookingSuccess()) {
                       <p class="booking-success" role="status">{{ bookingSuccess() }}</p>
                       @if (createdBookingId()) {
-                        <a routerLink="/account/bookings">{{ i18n.locale() === 'km' ? 'មើលការកក់របស់ខ្ញុំ' : 'View my bookings' }}</a>
+                        <a routerLink="/account/bookings">{{
+                          i18n.locale() === 'km' ? 'មើលការកក់របស់ខ្ញុំ' : 'View my bookings'
+                        }}</a>
                       }
                     }
-                    <button class="booking-submit" type="submit" [disabled]="bookingPending() || bookingForm.invalid">
-                      {{ bookingPending() ? (i18n.locale() === 'km' ? 'កំពុងផ្ញើ...' : 'Submitting...') : (i18n.locale() === 'km' ? 'ផ្ញើសំណើកក់' : 'Submit booking request') }}
+                    <button
+                      class="booking-submit"
+                      type="submit"
+                      [disabled]="bookingPending() || bookingForm.invalid"
+                    >
+                      {{
+                        bookingPending()
+                          ? i18n.locale() === 'km'
+                            ? 'កំពុងផ្ញើ...'
+                            : 'Submitting...'
+                          : i18n.locale() === 'km'
+                            ? 'ផ្ញើសំណើកក់'
+                            : 'Submit booking request'
+                      }}
                     </button>
                   </form>
                 </section>
               } @else {
-                <p class="booking-note">{{ i18n.locale() === 'km' ? 'ការកក់តាមអ៊ីនធឺណិតមិនទាន់មានសម្រាប់ដំណើរកម្សាន្តនេះទេ។' : 'Online booking is not available for this listing yet.' }}</p>
+                <p class="booking-note">
+                  {{
+                    i18n.locale() === 'km'
+                      ? 'ការកក់តាមអ៊ីនធឺណិតមិនទាន់មានសម្រាប់ដំណើរកម្សាន្តនេះទេ។'
+                      : 'Online booking is not available for this listing yet.'
+                  }}
+                </p>
               }
             } @else {
-              <a class="booking-signin" routerLink="/auth/sign-in" [queryParams]="{ returnUrl: '/trips/' + item.slug }">
+              <a
+                class="booking-signin"
+                routerLink="/auth/sign-in"
+                [queryParams]="{ returnUrl: '/trips/' + item.slug }"
+              >
                 {{ i18n.locale() === 'km' ? 'ចូលគណនីដើម្បីកក់' : 'Sign in to request this trip' }}
               </a>
             }
@@ -854,11 +930,28 @@ export class DestinationDetailPage implements OnChanges, OnInit, OnDestroy {
         border: 1px solid var(--color-border);
         background: var(--color-surface);
       }
-      .booking-panel h2 { margin: 0 0 8px; font-size: 18px; }
-      .booking-note { color: var(--color-text-muted); font-size: 12px; line-height: 1.6; }
-      .booking-form { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
-      .booking-form label { display: grid; gap: 6px; color: var(--color-text-secondary); font-size: 11px; }
-      .booking-form input,.booking-form textarea {
+      .booking-panel h2 {
+        margin: 0 0 8px;
+        font-size: 18px;
+      }
+      .booking-note {
+        color: var(--color-text-muted);
+        font-size: 12px;
+        line-height: 1.6;
+      }
+      .booking-form {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .booking-form label {
+        display: grid;
+        gap: 6px;
+        color: var(--color-text-secondary);
+        font-size: 11px;
+      }
+      .booking-form input,
+      .booking-form textarea {
         width: 100%;
         min-width: 0;
         padding: 10px 11px;
@@ -869,9 +962,20 @@ export class DestinationDetailPage implements OnChanges, OnInit, OnDestroy {
         font: inherit;
         font-size: 12px;
       }
-      .booking-form label:nth-of-type(6),.booking-form .booking-error,.booking-form .booking-success,.booking-form .booking-submit { grid-column: 1 / -1; }
-      .booking-error { color: var(--color-danger,#b42318); font-size: 12px; }
-      .booking-success { color: var(--color-success,#16803c); font-size: 12px; }
+      .booking-form label:nth-of-type(6),
+      .booking-form .booking-error,
+      .booking-form .booking-success,
+      .booking-form .booking-submit {
+        grid-column: 1 / -1;
+      }
+      .booking-error {
+        color: var(--color-danger, #b42318);
+        font-size: 12px;
+      }
+      .booking-success {
+        color: var(--color-success, #16803c);
+        font-size: 12px;
+      }
       .booking-submit {
         min-height: 42px;
         padding: 10px 14px;
@@ -882,9 +986,21 @@ export class DestinationDetailPage implements OnChanges, OnInit, OnDestroy {
         font-size: 12px;
         cursor: pointer;
       }
-      .booking-submit:disabled { opacity: 0.6; cursor: not-allowed; }
-      .booking-signin { display: inline-block; margin-top: 16px; color: var(--color-accent-text); font-size: 12px; }
-      @media (max-width: 560px) { .booking-form { grid-template-columns: 1fr; } }
+      .booking-submit:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .booking-signin {
+        display: inline-block;
+        margin-top: 16px;
+        color: var(--color-accent-text);
+        font-size: 12px;
+      }
+      @media (max-width: 560px) {
+        .booking-form {
+          grid-template-columns: 1fr;
+        }
+      }
       .primary-link {
         display: inline-flex;
         gap: 14px;
@@ -923,10 +1039,22 @@ export class TripDetailPage implements OnChanges, OnInit, OnDestroy {
   protected readonly createdBookingId = signal('');
   protected readonly bookingForm = new FormGroup({
     departureDate: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
-    travellers: new FormControl(1, { nonNullable: true, validators: [Validators.required, Validators.min(1)] }),
-    fullName: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.maxLength(120)] }),
-    email: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email, Validators.maxLength(254)] }),
-    phone: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.pattern(/^[+0-9 ()-]{7,32}$/)] }),
+    travellers: new FormControl(1, {
+      nonNullable: true,
+      validators: [Validators.required, Validators.min(1)],
+    }),
+    fullName: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.maxLength(120)],
+    }),
+    email: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.email, Validators.maxLength(254)],
+    }),
+    phone: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.pattern(/^[+0-9 ()-]{7,32}$/)],
+    }),
     notes: new FormControl('', { nonNullable: true, validators: [Validators.maxLength(300)] }),
   });
 
@@ -977,21 +1105,39 @@ export class TripDetailPage implements OnChanges, OnInit, OnDestroy {
     this.bookingSuccess.set('');
     this.createdBookingId.set('');
     this.bookingForm.markAllAsTouched();
-    if (!this.sessions.hasValidSession() || this.bookingPending() || this.bookingForm.invalid) return;
-    if (item.currency !== 'USD' || item.pricePerPerson === undefined || !Number.isInteger(item.pricePerPerson) || !item.maxGroupSize) {
-      this.bookingError.set(this.i18n.locale() === 'km' ? 'ព័ត៌មានតម្លៃ ឬក្រុមមិនត្រឹមត្រូវទេ។' : 'This trip does not have a valid online booking price.');
+    if (!this.sessions.hasValidSession() || this.bookingPending() || this.bookingForm.invalid)
+      return;
+    if (
+      item.currency !== 'USD' ||
+      item.pricePerPerson === undefined ||
+      !Number.isInteger(item.pricePerPerson) ||
+      !item.maxGroupSize
+    ) {
+      this.bookingError.set(
+        this.i18n.locale() === 'km'
+          ? 'ព័ត៌មានតម្លៃ ឬក្រុមមិនត្រឹមត្រូវទេ។'
+          : 'This trip does not have a valid online booking price.',
+      );
       return;
     }
     const values = this.bookingForm.getRawValue();
     if (values.departureDate < this.minDepartureDate || values.travellers > item.maxGroupSize) {
-      this.bookingError.set(this.i18n.locale() === 'km' ? 'សូមពិនិត្យកាលបរិច្ឆេទ និងចំនួនអ្នកដំណើរ។' : 'Choose a future departure date and a valid traveller count.');
+      this.bookingError.set(
+        this.i18n.locale() === 'km'
+          ? 'សូមពិនិត្យកាលបរិច្ឆេទ និងចំនួនអ្នកដំណើរ។'
+          : 'Choose a future departure date and a valid traveller count.',
+      );
       return;
     }
     if (item.departureWeekdays?.length) {
       const [year, month, day] = values.departureDate.split('-').map(Number);
       const weekday = new Date(Date.UTC(year, month - 1, day)).getUTCDay() || 7;
       if (!item.departureWeekdays.includes(weekday)) {
-        this.bookingError.set(this.i18n.locale() === 'km' ? 'កាលបរិច្ឆេទនេះមិនមែនជាថ្ងៃចេញដំណើរដែលបានកំណត់ទេ។' : 'This date is not one of the published departure weekdays.');
+        this.bookingError.set(
+          this.i18n.locale() === 'km'
+            ? 'កាលបរិច្ឆេទនេះមិនមែនជាថ្ងៃចេញដំណើរដែលបានកំណត់ទេ។'
+            : 'This date is not one of the published departure weekdays.',
+        );
         return;
       }
     }
@@ -1027,7 +1173,6 @@ export class TripDetailPage implements OnChanges, OnInit, OnDestroy {
         },
       });
   }
-
 
   protected readonly trip = computed<TripPreview | null>(() => {
     if (this.isFixture) {
