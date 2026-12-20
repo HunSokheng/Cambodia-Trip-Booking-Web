@@ -35,8 +35,8 @@ jobs:
         run: npm run lint
       - name: Diagnose staging browser test formatting
         run: |
-          npx prettier --write e2e/staging-auth.spec.ts
-          git diff -- e2e/staging-auth.spec.ts
+          npx prettier --write e2e/staging-auth.spec.ts e2e/portal-pages.spec.ts playwright.portal.config.ts
+          git diff -- e2e/staging-auth.spec.ts e2e/portal-pages.spec.ts playwright.portal.config.ts
       - name: Formatting
         run: npm run format:check
       - name: Unit and integration tests
@@ -45,6 +45,8 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Browser and accessibility tests
         run: npm run test:e2e
+      - name: Authenticated portal page tests
+        run: npx playwright test --config=playwright.portal.config.ts
       - name: Production build
         run: npm run build:production
       - name: Lighthouse performance audit
