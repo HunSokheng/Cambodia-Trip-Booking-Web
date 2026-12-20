@@ -53,14 +53,16 @@ function createPage(pageKey: string, overrides: Record<string, unknown> = {}) {
   const api = {
     getAdminBookings: vi.fn(() => of([booking])),
     getAdminCustomers: vi.fn(() => of([])),
-    createAdminCustomer: vi.fn(() => of({
-      id: 'customer-new',
-      display_name: 'New Customer',
-      contact_email: 'new.customer@example.com',
-      phone: '+85512345678',
-      home_country: 'Cambodia',
-      created_at: '2026-12-20T00:00:00.000Z',
-    })),
+    createAdminCustomer: vi.fn(() =>
+      of({
+        id: 'customer-new',
+        display_name: 'New Customer',
+        contact_email: 'new.customer@example.com',
+        phone: '+85512345678',
+        home_country: 'Cambodia',
+        created_at: '2026-12-20T00:00:00.000Z',
+      }),
+    ),
     reviewPayment: vi.fn(() => of(undefined)),
     getAdminDestinations: vi.fn(() => of([destination])),
     createDestination: vi.fn(() => of([destination])),
@@ -245,7 +247,9 @@ describe('AdminPortalDataPage', () => {
     expect(fixture.nativeElement.textContent).toContain('+855 123 4567');
     expect(fixture.nativeElement.textContent).toContain('Cambodia');
     expect(fixture.nativeElement.querySelector('#customer-email')).not.toBeNull();
-    expect(fixture.nativeElement.querySelector('button[type="submit"]')?.textContent).toContain('Send invitation');
+    expect(
+      fixture.nativeElement.querySelector('button[type="submit"]')?.textContent,
+    ).toContain('Send invitation');
 
     fixture.destroy();
   });
