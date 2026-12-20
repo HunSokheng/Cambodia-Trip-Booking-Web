@@ -4,16 +4,6 @@ import type { Page } from '@playwright/test';
 const API_ORIGIN = 'https://cambodia-trip-booking-staging-api.onrender.com';
 
 async function authenticateAs(page: Page, role: 'admin' | 'traveller'): Promise<void> {
-  page.on('console', (message) => {
-    if (message.type() === 'error') {
-      console.log(`Browser console error: ${message.text()}`);
-    }
-  });
-  page.on('pageerror', (error) => console.log(`Browser page error: ${error.message}`));
-  page.on('requestfailed', (request) => {
-    console.log(`Browser request failed: ${request.url()} - ${request.failure()?.errorText}`);
-  });
-
   await page.addInitScript(() => {
     const claims = {
       sub: 'portal-e2e-user',
@@ -33,7 +23,6 @@ async function authenticateAs(page: Page, role: 'admin' | 'traveller'): Promise<
 
   await page.route(`${API_ORIGIN}/**`, async (route) => {
     const request = route.request();
-    console.log(`Mock API request: ${request.method()} ${request.url()}`);
     const origin = request.headers()['origin'] ?? 'http://127.0.0.1:4201';
     const corsHeaders = {
       'access-control-allow-origin': origin,
@@ -105,7 +94,6 @@ test('authenticated admin can navigate every administration page on mobile', asy
   await page.setViewportSize({ width: 390, height: 844 });
   await authenticateAs(page, 'admin');
   await page.goto('/admin');
-  console.log(`Admin initial URL: ${page.url()} body: ${(await page.locator('body').innerText()).slice(0, 1200)}`);
 
   const pages = [
     ['/admin', 'Operations overview'],
@@ -129,9 +117,7 @@ test('authenticated admin can navigate every administration page on mobile', asy
       await page.locator(`nav a[href="${route}"]`).click();
     }
     await expect(page).toHaveURL((url) => url.pathname === route);
-    await expect(
-      page.getByRole('heading', { level: 1, name: heading, exact: true }),
-    ).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: heading, exact: true })).toBeVisible();
     await expectNoHorizontalOverflow(page, route);
   }
 });
@@ -140,7 +126,6 @@ test('authenticated customer can navigate every customer page on mobile', async 
   await page.setViewportSize({ width: 390, height: 844 });
   await authenticateAs(page, 'traveller');
   await page.goto('/account');
-  console.log(`Customer initial URL: ${page.url()} body: ${(await page.locator('body').innerText()).slice(0, 1200)}`);
 
   const pages = [
     ['/account', 'Your travel account'],
@@ -157,9 +142,7 @@ test('authenticated customer can navigate every customer page on mobile', async 
       await page.locator(`nav a[href="${route}"]`).click();
     }
     await expect(page).toHaveURL((url) => url.pathname === route);
-    await expect(
-      page.getByRole('heading', { level: 1, name: heading, exact: true }),
-    ).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: heading, exact: true })).toBeVisible();
     await expectNoHorizontalOverflow(page, route);
   }
 
