@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import type { ComponentFixture } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { describe, expect, it, vi } from 'vitest';
@@ -76,7 +77,11 @@ function createPage(pageKey: string, overrides: Record<string, unknown> = {}) {
   return { fixture, api };
 }
 
-function setInput(fixture: ReturnType<typeof TestBed.createComponent<AdminPortalDataPage>>, selector: string, value: string): void {
+function setInput(
+  fixture: ComponentFixture<AdminPortalDataPage>,
+  selector: string,
+  value: string,
+): void {
   const input = fixture.nativeElement.querySelector(selector) as HTMLInputElement;
   input.value = value;
   input.dispatchEvent(new Event('input', { bubbles: true }));
@@ -88,7 +93,7 @@ describe('AdminPortalDataPage', () => {
     const { fixture, api } = createPage('dashboard');
 
     expect(api.getAdminBookings).toHaveBeenCalledOnce();
-    expect(fixture.nativeElement.textContent).toContain('booking requests');
+    expect(fixture.nativeElement.textContent).toContain('Booking requests');
     expect(fixture.nativeElement.textContent).toContain('Payments awaiting review');
     expect(fixture.nativeElement.textContent).toContain('booking-');
     expect(fixture.nativeElement.textContent).toContain('1');
