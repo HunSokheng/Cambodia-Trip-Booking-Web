@@ -208,8 +208,8 @@ export const ADMIN_GAPS: Record<string, LocalizedText> = {
         place-items: center;
         width: 31px;
         height: 31px;
-        background: var(--color-text);
-        color: var(--color-page);
+        background: var(--color-brand-red);
+        color: #ffffff;
       }
       nav {
         display: grid;
@@ -223,8 +223,8 @@ export const ADMIN_GAPS: Record<string, LocalizedText> = {
         text-decoration: none;
       }
       nav a.active {
-        border-color: var(--color-border);
-        background: var(--color-surface);
+        border-color: var(--color-brand-gold-border);
+        background: var(--color-brand-gold-soft);
         color: var(--color-text);
       }
       .back {
