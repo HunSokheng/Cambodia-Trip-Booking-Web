@@ -133,6 +133,7 @@ describe('PublicCatalogPage API states', () => {
     expect(fixture.nativeElement.querySelector('[role="alert"]')).toBeNull();
   });
 
+  // prettier-ignore
   it('syncs a changed search query when the catalog route is reused', () => {
     const fixture = TestBed.createComponent(PublicCatalogPage);
     fixture.componentRef.setInput('q', 'Koh Rong');
@@ -147,6 +148,7 @@ describe('PublicCatalogPage API states', () => {
     fixture.destroy();
   });
 
+  // prettier-ignore
   it('updates destination detail and resets image fallback when the slug changes', () => {
     destinations.set({
       status: 'loaded',
@@ -210,6 +212,7 @@ describe('PublicCatalogPage API states', () => {
     fixture.destroy();
   });
 
+  // prettier-ignore
   it('updates trip detail and resets image fallback when the slug changes', () => {
     facade.trips.set({
       status: 'loaded',
