@@ -36,7 +36,9 @@ describe('CustomerAuthPage registration feedback', () => {
     });
   });
 
-  it('explains confirmation and the sign-in/reset path after a non-enumerating signup response', async () => {
+  it(
+    'explains confirmation and the sign-in/reset path after a non-enumerating signup response',
+    async () => {
     const fixture = TestBed.createComponent(CustomerAuthPage);
     fixture.detectChanges();
 
@@ -62,9 +64,12 @@ describe('CustomerAuthPage registration feedback', () => {
       'valid-password-123',
     );
     const status = fixture.nativeElement.querySelector('[role="status"]') as HTMLElement;
-    expect(status.textContent).toContain('If this is a new email address, check your inbox');
+    expect(status.textContent).toContain(
+      'If this is a new email address, check your inbox',
+    );
     expect(status.textContent).toContain(
       'If you already have an account, sign in or request a password reset instead.',
     );
-  });
+    },
+  );
 });
