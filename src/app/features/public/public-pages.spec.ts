@@ -522,5 +522,4 @@ describe('PublicCatalogPage API states', () => {
     expect(fixture.nativeElement.textContent).not.toContain('Angkor Wat');
     fixture.destroy();
   });
-
 });
