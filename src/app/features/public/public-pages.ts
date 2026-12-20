@@ -833,8 +833,12 @@ export class DestinationDetailPage implements OnChanges, OnInit, OnDestroy {
                 {{ i18n.locale() === 'km' ? 'ចូលគណនីដើម្បីរក្សាទុក' : 'Sign in to save' }}
               </a>
             }
-            @if (saveMessage()) { <p class="save-message" role="status">{{ saveMessage() }}</p> }
-            @if (saveError()) { <p class="save-error" role="alert">{{ saveError() }}</p> }
+            @if (saveMessage()) {
+              <p class="save-message" role="status">{{ saveMessage() }}</p>
+            }
+            @if (saveError()) {
+              <p class="save-error" role="alert">{{ saveError() }}</p>
+            }
           </div>
         </div>
       } @else if (!isFixture && apiConfigured && catalog.trips().status === 'loading') {
@@ -924,11 +928,27 @@ export class DestinationDetailPage implements OnChanges, OnInit, OnDestroy {
         font-size: 11px;
         cursor: pointer;
       }
-      .save-button:disabled { opacity: .6; cursor: not-allowed; }
-      .save-link { display: inline-block; margin: 12px 0 0 8px; color: var(--color-accent-text); font-size: 11px; }
-      .save-message,.save-error { font-size: 11px; line-height: 1.6; }
-      .save-message { color: var(--color-success,#16803c); }
-      .save-error { color: var(--color-danger,#b42318); }
+      .save-button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .save-link {
+        display: inline-block;
+        margin: 12px 0 0 8px;
+        color: var(--color-accent-text);
+        font-size: 11px;
+      }
+      .save-message,
+      .save-error {
+        font-size: 11px;
+        line-height: 1.6;
+      }
+      .save-message {
+        color: var(--color-success, #16803c);
+      }
+      .save-error {
+        color: var(--color-danger, #b42318);
+      }
       .primary-link {
         display: inline-flex;
         gap: 14px;
