@@ -102,7 +102,12 @@ describe('AdminPortalDataPage', () => {
   });
 
   it('submits an approval decision for a pending payment and reloads bookings', () => {
+    const confirmation = vi.spyOn(window, 'confirm').mockReturnValue(false);
     const { fixture, api } = createPage('payments');
+    const note = fixture.nativeElement.querySelector('#payment-review-note') as HTMLTextAreaElement;
+    note.value = '  Verified in ABA Merchant App  ';
+    note.dispatchEvent(new Event('input', { bubbles: true }));
+    fixture.detectChanges();
 
     const approve = Array.from(
       fixture.nativeElement.querySelectorAll('button') as NodeListOf<HTMLButtonElement>,
@@ -111,16 +116,22 @@ describe('AdminPortalDataPage', () => {
       throw new Error('The pending payment approval action should be available.');
     }
     approve.click();
+    expect(confirmation).toHaveBeenCalledOnce();
+    expect(api.reviewPayment).not.toHaveBeenCalled();
+
+    confirmation.mockReturnValue(true);
+    approve.click();
     fixture.detectChanges();
 
     expect(api.reviewPayment).toHaveBeenCalledWith({
       p_booking_id: booking.id,
       p_approved: true,
-      p_note: '',
+      p_note: 'Verified in ABA Merchant App',
     });
     expect(api.getAdminBookings).toHaveBeenCalledTimes(2);
 
     fixture.destroy();
+    confirmation.mockRestore();
   });
 
   it('validates and submits a new destination before reloading the list', () => {
@@ -139,7 +150,7 @@ describe('AdminPortalDataPage', () => {
       name: 'Koh Rong',
       province: 'Preah Sihanouk',
       category: 'temples',
-      is_published: true,
+      is_published: false,
     });
     expect(api.getAdminDestinations).toHaveBeenCalledTimes(2);
 
@@ -167,7 +178,7 @@ describe('AdminPortalDataPage', () => {
       duration_days: 2,
       max_group_size: 8,
       currency: 'USD',
-      status: 'published',
+      status: 'draft',
     });
     expect(api.getAdminTrips).toHaveBeenCalledTimes(2);
 
