@@ -11,6 +11,7 @@ The current Angular application has the route shells for all listed pages. A sub
 
 ## Public pages
 
+<!-- prettier-ignore -->
 | Route | Current implementation | Validation |
 |---|---|---|
 | `/` | Home page and public navigation | Public browser smoke tests |
@@ -23,6 +24,7 @@ The current Angular application has the route shells for all listed pages. A sub
 
 ## Authentication pages
 
+<!-- prettier-ignore -->
 | Route | Current implementation | Validation |
 |---|---|---|
 | `/auth/sign-in` | API sign-in and session handling | Error-state E2E and Staging auth smoke test |
@@ -32,6 +34,7 @@ The current Angular application has the route shells for all listed pages. A sub
 
 ## Customer portal
 
+<!-- prettier-ignore -->
 | Route | Current implementation | Remaining work |
 |---|---|---|
 | `/account` | Profile and recent booking overview | Authenticated account-data E2E coverage |
@@ -46,6 +49,7 @@ The current Angular application has the route shells for all listed pages. A sub
 
 ## Administration portal
 
+<!-- prettier-ignore -->
 | Route | Current implementation | Remaining work |
 |---|---|---|
 | `/admin` | Booking-request and pending-payment overview | Authenticated dashboard-data tests |
