@@ -334,7 +334,7 @@ export class PublicCatalogPage implements OnChanges, OnInit, OnDestroy {
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['q']) {
-      this.searchQuery.set(this.q);
+      this.searchQuery.set(this.q ?? '');
       this.page.set(1);
     }
   }
