@@ -38,6 +38,14 @@ const trip = (slug: string, imageUrl: string): TripPreview => ({
   imageUrl,
 });
 
+const triggerImageError = (nativeElement: HTMLElement): void => {
+  const image = nativeElement.querySelector('img');
+  if (!(image instanceof HTMLImageElement)) {
+    throw new Error('Expected the catalog image to be rendered.');
+  }
+  image.dispatchEvent(new Event('error'));
+};
+
 describe('Public catalog image handling', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -63,14 +71,12 @@ describe('Public catalog image handling', () => {
     );
     fixture.detectChanges();
 
-    const image = fixture.nativeElement.querySelector('img') as HTMLImageElement;
-    image.dispatchEvent(new Event('error'));
+    triggerImageError(fixture.nativeElement);
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('img')).toBeNull();
-    expect(
-      fixture.nativeElement.querySelector('.image-fallback')?.textContent,
-    ).toContain('imageFallbackDestination');
+    const fallback = fixture.nativeElement.querySelector('.image-fallback');
+    expect(fallback?.textContent).toContain('imageFallbackDestination');
     fixture.destroy();
   });
 
@@ -81,9 +87,7 @@ describe('Public catalog image handling', () => {
       destination('angkor-wat', 'https://cdn.test/angkor.jpg'),
     );
     fixture.detectChanges();
-    (
-      fixture.nativeElement.querySelector('img') as HTMLImageElement
-    ).dispatchEvent(new Event('error'));
+    triggerImageError(fixture.nativeElement);
     fixture.detectChanges();
 
     fixture.componentRef.setInput(
@@ -92,9 +96,8 @@ describe('Public catalog image handling', () => {
     );
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelector('img')?.getAttribute('src')).toBe(
-      'https://cdn.test/koh-rong.jpg',
-    );
+    const image = fixture.nativeElement.querySelector('img');
+    expect(image?.getAttribute('src')).toBe('https://cdn.test/koh-rong.jpg');
     expect(fixture.nativeElement.querySelector('.image-fallback')).toBeNull();
     fixture.destroy();
   });
@@ -107,15 +110,12 @@ describe('Public catalog image handling', () => {
     );
     fixture.detectChanges();
 
-    (
-      fixture.nativeElement.querySelector('img') as HTMLImageElement
-    ).dispatchEvent(new Event('error'));
+    triggerImageError(fixture.nativeElement);
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('img')).toBeNull();
-    expect(
-      fixture.nativeElement.querySelector('.image-fallback')?.textContent,
-    ).toContain('imageFallbackTrip');
+    const fallback = fixture.nativeElement.querySelector('.image-fallback');
+    expect(fallback?.textContent).toContain('imageFallbackTrip');
     fixture.destroy();
   });
 
@@ -126,9 +126,7 @@ describe('Public catalog image handling', () => {
       trip('angkor-trip', 'https://cdn.test/angkor-trip.jpg'),
     );
     fixture.detectChanges();
-    (
-      fixture.nativeElement.querySelector('img') as HTMLImageElement
-    ).dispatchEvent(new Event('error'));
+    triggerImageError(fixture.nativeElement);
     fixture.detectChanges();
 
     fixture.componentRef.setInput(
@@ -137,9 +135,8 @@ describe('Public catalog image handling', () => {
     );
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelector('img')?.getAttribute('src')).toBe(
-      'https://cdn.test/island-trip.jpg',
-    );
+    const image = fixture.nativeElement.querySelector('img');
+    expect(image?.getAttribute('src')).toBe('https://cdn.test/island-trip.jpg');
     expect(fixture.nativeElement.querySelector('.image-fallback')).toBeNull();
     fixture.destroy();
   });
