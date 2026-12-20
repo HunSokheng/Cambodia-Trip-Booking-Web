@@ -12,9 +12,9 @@ async function authenticateAs(page: Page, role: 'admin' | 'traveller'): Promise<
       user_metadata: { full_name: 'Portal E2E User' },
     };
     const payload = btoa(JSON.stringify(claims))
-      .replace(/\\+/g, '-')
-      .replace(/\\//g, '_')
-      .replace(/=+$/g, '');
+      .replaceAll('+', '-')
+      .replaceAll('/', '_')
+      .replaceAll('=', '');
     sessionStorage.setItem(
       'cambodia-trip-booking.auth.access-token',
       `e30.${payload}.test-signature`,
