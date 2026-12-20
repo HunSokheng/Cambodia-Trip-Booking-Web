@@ -8,6 +8,10 @@ test('customer registration and password recovery render their real forms', asyn
   await expect(page.getByLabel('Email address')).toBeVisible();
   await expect(page.getByLabel('Password')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Create account' })).toBeDisabled();
+  await page.getByLabel('Full name').fill('   ');
+  await page.getByLabel('Email address').fill('new@example.org');
+  await page.getByLabel('Password').fill('long-password-123');
+  await expect(page.getByRole('button', { name: 'Create account' })).toBeDisabled();
   await expect(page).toHaveTitle(/Create account/);
 
   await page.goto('/auth/forgot-password');
@@ -84,3 +88,27 @@ test('guest access works on mobile without creating a session', async ({ page })
     (url) => url.pathname === '/auth/sign-in' && url.searchParams.get('returnUrl') === '/account',
   );
 });
+
+test('sign-in displays API failures and returns the form to an enabled state', async ({ page }) => {
+  await page.goto('/auth/sign-in');
+  await page.getByLabel('Email address').fill('customer@example.org');
+  await page.getByLabel('Password').fill('valid-looking-password');
+  await page.getByRole('button', { name: 'Sign in' }).click();
+
+  await expect(page.getByRole('alert')).toHaveText(
+    'Unable to sign in. Check your details and try again.',
+  );
+  await expect(page.getByRole('button', { name: 'Sign in' })).toBeEnabled();
+});
+
+test('password reset displays API failures and returns the form to an enabled state', async ({
+  page,
+}) => {
+  await page.goto('/auth/reset-password#access_token=header.payload.signature&type=recovery');
+  await page.getByLabel('New password').fill('new-password-123');
+  await page.getByRole('button', { name: 'Save password' }).click();
+
+  await expect(page.getByRole('alert')).toHaveText('Unable to update your password.');
+  await expect(page.getByRole('button', { name: 'Save password' })).toBeEnabled();
+});
+
