@@ -91,6 +91,25 @@ describe('PortalApiService', () => {
     await expect(payment).resolves.toBeUndefined();
   });
 
+  it('loads, creates and removes customer favorites through authenticated routes', async () => {
+    const favoritesResponse = firstValueFrom(api.getCustomerFavorites());
+    http.expectOne('https://api.example.test/v1/favorites').flush([]);
+    await expect(favoritesResponse).resolves.toEqual([]);
+
+    const create = firstValueFrom(api.addFavorite({ trip_id: 'angkor_temple' }));
+    const createRequest = http.expectOne('https://api.example.test/v1/favorites');
+    expect(createRequest.request.method).toBe('POST');
+    expect(createRequest.request.body).toEqual({ trip_id: 'angkor_temple' });
+    createRequest.flush([{ id: 'favorite-1', trip_id: 'angkor_temple' }]);
+    await expect(create).resolves.toEqual([{ id: 'favorite-1', trip_id: 'angkor_temple' }]);
+
+    const remove = firstValueFrom(api.removeFavorite('favorite-1'));
+    const removeRequest = http.expectOne('https://api.example.test/v1/favorites/favorite-1');
+    expect(removeRequest.request.method).toBe('DELETE');
+    removeRequest.flush([{ id: 'favorite-1' }]);
+    await expect(remove).resolves.toEqual([{ id: 'favorite-1' }]);
+  });
+
   it('loads admin booking data and submits payment review decisions', async () => {
     const bookingsResponse = firstValueFrom(api.getAdminBookings());
     http.expectOne('https://api.example.test/v1/admin/bookings').flush([]);
