@@ -54,3 +54,80 @@ test('Staging customer can sign in and admin access is denied', async ({ page })
   await expect(page).toHaveURL((url) => url.pathname === '/forbidden');
   await expect(page.locator('main')).toBeVisible();
 });
+
+
+test('Staging admin can navigate every administration page without stale route content', async ({ page }) => {
+  test.setTimeout(180_000);
+  await signIn(
+    page,
+    requireCredential(adminEmail, 'STAGING_ADMIN_EMAIL'),
+    requireCredential(adminPassword, 'STAGING_ADMIN_PASSWORD'),
+    '/admin',
+  );
+
+  const pages = [
+    ['/admin', 'Operations overview'],
+    ['/admin/destinations', 'Destination management'],
+    ['/admin/packages', 'Tour package management'],
+    ['/admin/schedules', 'Trip schedule management'],
+    ['/admin/availability', 'Availability management'],
+    ['/admin/bookings', 'Booking management'],
+    ['/admin/customers', 'Customer management'],
+    ['/admin/payments', 'Payment verification'],
+    ['/admin/refunds', 'Refund management'],
+    ['/admin/users', 'User management'],
+    ['/admin/roles', 'Roles and permissions'],
+    ['/admin/reports', 'Reports'],
+    ['/admin/audit-logs', 'Audit logs'],
+    ['/admin/settings', 'System settings'],
+  ] as const;
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [route, heading] of pages) {
+    const navigationLink = page.locator(`nav a[href="${route}"]`);
+    await navigationLink.click();
+    await expect(page).toHaveURL((url) => url.pathname === route);
+    await expect(page.getByRole('heading', { level: 1, name: heading, exact: true })).toBeVisible();
+    const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(documentWidth, `Admin route ${route} at 390px`).toBeLessThanOrEqual(390);
+  }
+});
+
+test('Staging customer can navigate every customer page without stale route content', async ({ page }) => {
+  test.setTimeout(180_000);
+  await signIn(
+    page,
+    requireCredential(customerEmail, 'STAGING_CUSTOMER_EMAIL'),
+    requireCredential(customerPassword, 'STAGING_CUSTOMER_PASSWORD'),
+    '/account',
+  );
+
+  const pages = [
+    ['/account', 'Your travel account'],
+    ['/account/profile', 'My profile'],
+    ['/account/saved', 'Saved destinations and trips'],
+    ['/account/bookings', 'Booking history'],
+    ['/account/payments', 'Payment history'],
+    ['/account/notifications', 'Notifications'],
+    ['/account/support', 'Customer support'],
+  ] as const;
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [route, heading] of pages) {
+    const navigationLink = page.locator(`nav a[href="${route}"]`);
+    await navigationLink.click();
+    await expect(page).toHaveURL((url) => url.pathname === route);
+    await expect(page.getByRole('heading', { level: 1, name: heading, exact: true })).toBeVisible();
+    const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(documentWidth, `Customer route ${route} at 390px`).toBeLessThanOrEqual(390);
+  }
+
+  await page.goto('/account/bookings/cancellation');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Cancellation request', exact: true }),
+  ).toBeVisible();
+  await page.goto('/account/bookings/staging-route-check');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Booking details', exact: true }),
+  ).toBeVisible();
+});
