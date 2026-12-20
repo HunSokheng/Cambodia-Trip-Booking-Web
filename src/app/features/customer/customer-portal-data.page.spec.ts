@@ -103,7 +103,12 @@ describe('CustomerPortalDataPage', () => {
       getCustomerFavorites: vi.fn(() => of([favorite])),
       removeFavorite: vi.fn(() => of([])),
     };
-    const route = { snapshot: { data: { pageKey: 'saved' }, paramMap: convertToParamMap({}) }, data: of({ pageKey: 'saved' }) };
+    const emptyParamMap = convertToParamMap({});
+    const route = {
+      snapshot: { data: { pageKey: 'saved' }, paramMap: emptyParamMap },
+      data: of({ pageKey: 'saved' }),
+      paramMap: of(emptyParamMap),
+    };
 
     TestBed.configureTestingModule({
       imports: [CustomerPortalDataPage],
@@ -141,6 +146,7 @@ describe('CustomerPortalDataPage', () => {
         paramMap: initialParamMap,
       },
       data: of({ pageKey: 'profile' }),
+      paramMap: of(initialParamMap),
     };
     const api = {
       getProfile: vi.fn(() => of(null)),
@@ -213,7 +219,12 @@ describe('CustomerPortalDataPage', () => {
       getCustomerBookings: vi.fn(() => of([booking])),
       cancelBooking: vi.fn(() => of(booking)),
     };
-    const route = { snapshot: { data: { pageKey: 'bookings' } }, data: of({ pageKey: 'bookings' }) };
+    const emptyParamMap = convertToParamMap({});
+    const route = {
+      snapshot: { data: { pageKey: 'bookings' }, paramMap: emptyParamMap },
+      data: of({ pageKey: 'bookings' }),
+      paramMap: of(emptyParamMap),
+    };
 
     TestBed.configureTestingModule({
       imports: [CustomerPortalDataPage],
