@@ -208,7 +208,7 @@ export class AdminPortalDataPage implements OnInit {
     price: [0, [Validators.required, Validators.min(0), Validators.max(99999999), Validators.pattern(/^\d+$/)]],
     durationDays: [1, [Validators.required, Validators.min(1), Validators.max(365)]],
     maxGroupSize: [10, [Validators.required, Validators.min(1), Validators.max(100)]],
-    status: ['draft', [Validators.required]],
+    status: ['draft' as ExistingTripDto['status'], [Validators.required]],
   });
 
   private trackRequest<T>(request: Observable<T>): Observable<T> {
