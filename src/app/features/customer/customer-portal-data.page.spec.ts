@@ -155,5 +155,4 @@ describe('CustomerPortalDataPage', () => {
     fixture.destroy();
     confirmation.mockRestore();
   });
-
 });
