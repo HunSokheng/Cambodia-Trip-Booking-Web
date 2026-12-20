@@ -26,6 +26,7 @@ import { LocalizationService } from '../../core/i18n/localization.service';
             <button type="button" (click)="i18n.toggleLocale()">{{ km ? 'English' : 'ខ្មែរ' }}</button>
           </header>
           <h1 id="welcome">{{ km ? 'សូមស្វាគមន៍មកវិញ' : 'Welcome back.' }}</h1>
+          @if (resetSuccess) { <p class="success" role="status">{{ km ? 'ពាក្យសម្ងាត់របស់បងត្រូវបានកំណត់ថ្មីដោយជោគជ័យ។ សូមចូលគណនី។' : 'Your password has been reset successfully. Sign in with your new password.' }}</p> }
           <p>{{ km ? 'ចូលគណនីរបស់អ្នក ដើម្បីគ្រប់គ្រងការកក់ និងព័ត៌មានដំណើរកម្សាន្ត។' : 'Sign in to manage your bookings and travel account.' }}</p>
           <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
             <label for="sign-in-email">{{ km ? 'អ៊ីមែល' : 'Email address' }}</label>
@@ -55,6 +56,7 @@ import { LocalizationService } from '../../core/i18n/localization.service';
     .primary:disabled { opacity:.6; cursor:not-allowed; }
     .secondary { justify-content:center; border:1px solid var(--color-border); }
     .forgot { display:block; margin-top:14px; text-align:right; color:var(--color-subtle); font-size:12px; }
+    .success { padding:10px 12px; border:1px solid var(--color-border); border-radius:8px; color:var(--color-text); background:var(--color-raised); font-size:13px; }
     .field-error,.form-error { color:var(--color-danger,#b42318); font-size:12px; }
     .form-error { margin:8px 0 0; }
   `],
@@ -73,6 +75,7 @@ export class SignInPage {
   });
   protected loading = false;
   protected errorMessage = '';
+  protected readonly resetSuccess = this.route.snapshot.queryParamMap.get('reset') === 'success';
   protected get km(): boolean { return this.i18n.locale() === 'km'; }
 
   protected submit(): void {
