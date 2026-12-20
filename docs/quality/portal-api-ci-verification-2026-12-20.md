@@ -23,12 +23,10 @@
 
 All check runs attached to the exact revision above completed successfully:
 
-| Check | Result |
-|---|---|
-| Angular CI — typecheck, lint, formatting, unit/integration tests, browser tests, portal route tests, production build, Lighthouse, publish-directory check, dependency audit | PASS |
-| Security Scans — static analysis and secret detection | PASS |
-| Staging Browser Validation — public browser validation | PASS |
-| Staging Authentication — real staging sign-in and role authorization | PASS |
+- **Angular CI:** typecheck, lint, formatting, unit/integration tests, browser tests, portal route tests, production build, Lighthouse, publish-directory check, and dependency audit — PASS.
+- **Security Scans:** static analysis and secret detection — PASS.
+- **Staging Browser Validation:** public browser validation — PASS.
+- **Staging Authentication:** real staging sign-in and role authorization — PASS.
 
 Workflow runs:
 - [Angular CI — 50604966876](https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50604966876)
