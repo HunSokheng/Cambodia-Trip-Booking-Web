@@ -978,7 +978,7 @@ export class TripDetailPage implements OnChanges, OnInit, OnDestroy {
     this.createdBookingId.set('');
     this.bookingForm.markAllAsTouched();
     if (!this.sessions.hasValidSession() || this.bookingPending() || this.bookingForm.invalid) return;
-    if (item.currency !== 'USD' || !Number.isInteger(item.pricePerPerson) || item.pricePerPerson === undefined || !item.maxGroupSize) {
+    if (item.currency !== 'USD' || item.pricePerPerson === undefined || !Number.isInteger(item.pricePerPerson) || !item.maxGroupSize) {
       this.bookingError.set(this.i18n.locale() === 'km' ? 'ព័ត៌មានតម្លៃ ឬក្រុមមិនត្រឹមត្រូវទេ។' : 'This trip does not have a valid online booking price.');
       return;
     }
