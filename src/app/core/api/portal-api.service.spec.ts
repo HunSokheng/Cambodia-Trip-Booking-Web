@@ -110,6 +110,32 @@ describe('PortalApiService', () => {
     await expect(remove).resolves.toEqual([{ id: 'favorite-1' }]);
   });
 
+  it('loads the admin customer directory through the protected API route', async () => {
+    const result = firstValueFrom(api.getAdminCustomers());
+    const request = http.expectOne('https://api.example.test/v1/admin/customers');
+    expect(request.request.method).toBe('GET');
+    request.flush([
+      {
+        id: 'customer-1',
+        display_name: 'Customer One',
+        contact_email: 'customer@example.com',
+        phone: '+855 123 4567',
+        home_country: 'Cambodia',
+        created_at: '2026-12-20T00:00:00.000Z',
+      },
+    ]);
+    await expect(result).resolves.toEqual([
+      {
+        id: 'customer-1',
+        display_name: 'Customer One',
+        contact_email: 'customer@example.com',
+        phone: '+855 123 4567',
+        home_country: 'Cambodia',
+        created_at: '2026-12-20T00:00:00.000Z',
+      },
+    ]);
+  });
+
   it('loads admin booking data and submits payment review decisions', async () => {
     const bookingsResponse = firstValueFrom(api.getAdminBookings());
     http.expectOne('https://api.example.test/v1/admin/bookings').flush([]);

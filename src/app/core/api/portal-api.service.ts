@@ -5,6 +5,7 @@ import { ApiClient } from './api-client.service';
 import type {
   ExistingBookingRequestDto,
   ExistingDestinationDto,
+  ExistingAdminCustomerDto,
   ExistingFavoriteDto,
   ExistingFavoriteInput,
   ExistingPaymentReferenceRequest,
@@ -109,6 +110,10 @@ export class PortalApiService {
     return this.api
       .post<unknown, ExistingPaymentReferenceRequest>('/v1/bookings/payment', request)
       .pipe(map(() => undefined));
+  }
+
+  getAdminCustomers(): Observable<ExistingAdminCustomerDto[]> {
+    return this.api.get<ExistingAdminCustomerDto[]>('/v1/admin/customers');
   }
 
   getAdminBookings(): Observable<ExistingBookingRequestDto[]> {
