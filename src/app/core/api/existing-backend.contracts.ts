@@ -65,7 +65,10 @@ export interface ExistingFavoriteDto {
   readonly created_at: string;
   readonly destination_id: string | null;
   readonly trip_id: string | null;
-  readonly destinations?: Pick<ExistingDestinationDto, 'id' | 'name' | 'province' | 'image_asset'> | null;
+  readonly destinations?: Pick<
+    ExistingDestinationDto,
+    'id' | 'name' | 'province' | 'image_asset'
+  > | null;
   readonly trips?: Pick<ExistingTripDto, 'id' | 'title' | 'destination_id' | 'image_asset'> | null;
 }
 
