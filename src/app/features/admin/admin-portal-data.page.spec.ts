@@ -54,7 +54,7 @@ describe('AdminPortalDataPage', () => {
 
     const approveButton = Array.from(
       fixture.nativeElement.querySelectorAll('button'),
-    ).find((button: HTMLButtonElement) => button.textContent?.trim() === 'Approve') as
+    ).find((button) => button.textContent?.trim() === 'Approve') as
       | HTMLButtonElement
       | undefined;
     expect(approveButton).toBeDefined();
