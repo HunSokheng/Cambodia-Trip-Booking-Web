@@ -86,9 +86,9 @@ describe('Public catalog image handling', () => {
     );
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelector('img')?.getAttribute('src')).toBe(
-      'https://cdn.test/koh-rong.jpg',
-    );
+    expect(
+      fixture.nativeElement.querySelector('img')?.getAttribute('src'),
+    ).toBe('https://cdn.test/koh-rong.jpg');
     expect(fixture.nativeElement.querySelector('.image-fallback')).toBeNull();
     fixture.destroy();
   });
@@ -131,9 +131,9 @@ describe('Public catalog image handling', () => {
     );
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelector('img')?.getAttribute('src')).toBe(
-      'https://cdn.test/island-trip.jpg',
-    );
+    expect(
+      fixture.nativeElement.querySelector('img')?.getAttribute('src'),
+    ).toBe('https://cdn.test/island-trip.jpg');
     expect(fixture.nativeElement.querySelector('.image-fallback')).toBeNull();
     fixture.destroy();
   });
