@@ -113,10 +113,7 @@ describe('Public catalog image handling', () => {
 
   it('retries the trip image when the catalog item changes', () => {
     const fixture = TestBed.createComponent(TripCardComponent);
-    fixture.componentRef.setInput(
-      'trip',
-      trip('angkor-trip', 'https://cdn.test/angkor-trip.jpg'),
-    );
+    fixture.componentRef.setInput('trip', trip('angkor-trip', 'https://cdn.test/angkor-trip.jpg'));
     fixture.detectChanges();
     triggerImageError(fixture.nativeElement);
     fixture.detectChanges();
