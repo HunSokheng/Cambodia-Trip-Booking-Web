@@ -51,6 +51,7 @@ const destination: ExistingDestinationDto = {
 function createPage(pageKey: string, overrides: Record<string, unknown> = {}) {
   const api = {
     getAdminBookings: vi.fn(() => of([booking])),
+    getAdminCustomers: vi.fn(() => of([])),
     reviewPayment: vi.fn(() => of(undefined)),
     getAdminDestinations: vi.fn(() => of([destination])),
     createDestination: vi.fn(() => of([destination])),
@@ -196,4 +197,28 @@ describe('AdminPortalDataPage', () => {
 
     fixture.destroy();
   });
+  it('loads a read-only customer directory from the admin API', () => {
+    const customer = {
+      id: 'customer-1',
+      display_name: 'Customer One',
+      contact_email: 'customer@example.com',
+      phone: '+855 123 4567',
+      home_country: 'Cambodia',
+      created_at: '2026-12-20T00:00:00.000Z',
+    };
+    const { fixture, api } = createPage('customers', {
+      getAdminCustomers: vi.fn(() => of([customer])),
+    });
+
+    expect(api.getAdminCustomers).toHaveBeenCalledOnce();
+    expect(fixture.nativeElement.textContent).toContain('Customer One');
+    expect(fixture.nativeElement.textContent).toContain('customer@example.com');
+    expect(fixture.nativeElement.textContent).toContain('+855 123 4567');
+    expect(fixture.nativeElement.textContent).toContain('Cambodia');
+    expect(fixture.nativeElement.querySelector('button')).toBeNull();
+
+    fixture.destroy();
+  });
+
+
 });
