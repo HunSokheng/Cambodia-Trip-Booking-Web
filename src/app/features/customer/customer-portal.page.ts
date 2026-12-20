@@ -129,8 +129,8 @@ export const CUSTOMER_PAGES: Record<string, LocalizedText> = {
         place-items: center;
         width: 32px;
         height: 32px;
-        background: var(--color-text);
-        color: var(--color-page);
+        background: var(--color-brand-red);
+        color: #ffffff;
       }
       nav {
         min-width: 0;
@@ -146,8 +146,8 @@ export const CUSTOMER_PAGES: Record<string, LocalizedText> = {
         text-decoration: none;
       }
       nav a.active {
-        border-color: var(--color-border);
-        background: var(--color-surface);
+        border-color: var(--color-brand-gold-border);
+        background: var(--color-brand-gold-soft);
         color: var(--color-text);
       }
       .back {
