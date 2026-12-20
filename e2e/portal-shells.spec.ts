@@ -102,6 +102,7 @@ test('sign-in displays API failures and returns the form to an enabled state', a
   await expect(page.getByRole('button', { name: 'Sign in' })).toBeEnabled();
 });
 
+// prettier-ignore
 test('password reset displays API failures and returns the form to an enabled state', async ({
   page,
 }) => {
