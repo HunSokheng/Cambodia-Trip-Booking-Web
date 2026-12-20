@@ -8,6 +8,7 @@ import type { Observable } from 'rxjs';
 import { PortalApiService } from '../../core/api/portal-api.service';
 import type {
   ExistingAdminCustomerDto,
+  ExistingApiCurrency,
   ExistingBookingRequestDto,
   ExistingDestinationDto,
   ExistingTripDto,
@@ -49,7 +50,49 @@ import { ADMIN_GAPS, ADMIN_PAGES } from './admin-portal.page';
             </tbody>
           </table>
         </div>
-      } @else if (pageKey === 'customers') {
+      } @else if (pageKey === 'reports') {
+        <p class="intro">{{ isKhmer ? 'របាយការណ៍អានពីសំណើកក់ និងការទូទាត់ដែលបានផ្ទៀងផ្ទាត់។ មិនមែនជាចំណូលសុទ្ធទេ។' : 'Read-only report from booking requests and verified payment snapshots. This is not net revenue.' }}</p>
+        <div class="stats">
+          <article><span>{{ isKhmer ? 'សំណើកក់សរុប' : 'Total booking requests' }}</span><strong>{{ bookings().length }}</strong></article>
+          <article><span>{{ isKhmer ? 'សំណើកំពុងដំណើរការ' : 'Active requests' }}</span><strong>{{ activeBookings }}</strong></article>
+          <article><span>{{ isKhmer ? 'សំណើបានលុបចោល' : 'Cancelled requests' }}</span><strong>{{ cancelledBookings }}</strong></article>
+          <article><span>{{ isKhmer ? 'ទូទាត់រង់ចាំ' : 'Payments pending' }}</span><strong>{{ pendingPayments }}</strong></article>
+          <article><span>{{ isKhmer ? 'ទូទាត់បានផ្ទៀងផ្ទាត់' : 'Verified payments' }}</span><strong>{{ verifiedPayments }}</strong></article>
+          @for (total of verifiedPaymentTotals; track total.currency) {
+            <article>
+              <span>{{ isKhmer ? 'ទឹកប្រាក់បានផ្ទៀងផ្ទាត់ (សរុប)' : 'Verified payment amount (gross)' }} · {{ total.currency }}</span>
+              <strong>{{ total.amount }}</strong>
+            </article>
+          }
+        </div>
+        <p class="intro">{{ isKhmer ? 'ចំនួនទឹកប្រាក់ត្រូវបានបែងចែកតាមរូបិយប័ណ្ណ។ មិនមានការបម្លែង USD/KHR ហើយមិនរាប់បញ្ចូលការសងប្រាក់វិញ។' : 'Amounts stay separated by currency. No USD/KHR conversion is applied, and refunds are not deducted.' }}</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>{{ isKhmer ? 'លេខកក់' : 'Booking' }}</th>
+              <th>{{ isKhmer ? 'ដំណើរកម្សាន្ត' : 'Trip' }}</th>
+              <th>{{ isKhmer ? 'ថ្ងៃចេញដំណើរ' : 'Departure' }}</th>
+              <th>{{ isKhmer ? 'អ្នកដំណើរ' : 'Travellers' }}</th>
+              <th>{{ isKhmer ? 'ចំនួនទឹកប្រាក់' : 'Amount' }}</th>
+              <th>{{ isKhmer ? 'ស្ថានភាព' : 'Status' }}</th>
+            </tr></thead>
+            <tbody>
+              @for (booking of bookings().slice(0, 10); track booking.id) {
+                <tr>
+                  <td>{{ booking.id.slice(0, 8) }}</td>
+                  <td>{{ booking.trip_id }}</td>
+                  <td>{{ booking.departure_date }}</td>
+                  <td>{{ booking.travellers }}</td>
+                  <td>{{ booking.total_amount_snapshot }} {{ booking.currency }}</td>
+                  <td>{{ booking.status }} / {{ booking.payment_status }}</td>
+                </tr>
+              } @empty {
+                <tr><td colspan="6">{{ isKhmer ? 'មិនមានទិន្នន័យទេ។' : 'No booking records found.' }}</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
         <p class="intro">{{ isKhmer ? 'បញ្ជីអតិថិជនសម្រាប់អ្នកគ្រប់គ្រងដែលមានសិទ្ធិ។ ទំព័រនេះអានតែប៉ុណ្ណោះ។' : 'Customer directory for authorized administrators. This page is read-only.' }}</p>
         <div class="table-wrap">
           <table>
@@ -253,6 +296,31 @@ export class AdminPortalDataPage implements OnInit {
 
   protected get locale(): 'en' | 'km' { return this.i18n.locale(); }
   protected get isKhmer(): boolean { return this.locale === 'km'; }
+  protected get activeBookings(): number {
+    return this.bookings().filter((booking) => booking.status === 'requested').length;
+  }
+  protected get cancelledBookings(): number {
+    return this.bookings().filter((booking) => booking.status === 'cancelled').length;
+  }
+  protected get verifiedPayments(): number {
+    return this.bookings().filter((booking) => booking.payment_status === 'verified').length;
+  }
+  protected get verifiedPaymentTotals(): readonly { currency: ExistingApiCurrency; amount: number }[] {
+    const totals = new Map<ExistingApiCurrency, number>([
+      ['USD', 0],
+      ['KHR', 0],
+    ]);
+    for (const booking of this.bookings()) {
+      if (booking.payment_status === 'verified') {
+        totals.set(booking.currency, (totals.get(booking.currency) ?? 0) + booking.total_amount_snapshot);
+      }
+    }
+    return (['USD', 'KHR'] as const).map((currency) => ({
+      currency,
+      amount: totals.get(currency) ?? 0,
+    }));
+  }
+
   protected get pendingPayments(): number {
     return this.bookings().filter((booking) => booking.payment_status === 'pending').length;
   }
