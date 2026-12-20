@@ -286,7 +286,7 @@ export class AdminPortalDataPage implements OnInit {
   protected readonly editingTripId = signal<string | null>(null);
   protected readonly reviewNote = signal('');
   protected readonly customerForm = this.fb.nonNullable.group({
-    fullName: ['', [Validators.required, Validators.pattern(/\\S/), Validators.maxLength(120)]],
+    fullName: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(120)]],
     email: ['', [Validators.required, Validators.email, Validators.maxLength(254)]],
     phone: ['', [Validators.maxLength(32)]],
     homeCountry: ['Cambodia', [Validators.maxLength(100)]],
