@@ -33,10 +33,6 @@ jobs:
         run: npm run typecheck
       - name: Lint
         run: npm run lint
-      - name: Formatting diagnostic
-        run: |
-          npx prettier src/app/features/admin/admin-portal-data.page.spec.ts > /tmp/admin-page.spec.formatted.ts
-          diff -u src/app/features/admin/admin-portal-data.page.spec.ts /tmp/admin-page.spec.formatted.ts || true
       - name: Formatting
         run: npm run format:check
       - name: Unit and integration tests
