@@ -307,13 +307,13 @@ h2 {
   background: linear-gradient(180deg, rgb(0 0 0 / 20%), rgb(0 0 0 / 65%));
 }
 .destination-angkor {
-  background-image: url('https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1000&q=80');
+  background-image: url('https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1000&q=80'), url('/angkor-wat.jpg');
 }
 .destination-island {
-  background-image: url('https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=1000&q=80');
+  background-image: url('https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=1000&q=80'), url('/angkor-wat.jpg');
 }
 .destination-city {
-  background-image: url('https://images.unsplash.com/photo-1555217851-6141535bd771?auto=format&fit=crop&w=1000&q=80');
+  background-image: url('https://images.unsplash.com/photo-1555217851-6141535bd771?auto=format&fit=crop&w=1000&q=80'), url('/angkor-wat.jpg');
 }
 .destination-card > div p {
   font-size: 9px;
