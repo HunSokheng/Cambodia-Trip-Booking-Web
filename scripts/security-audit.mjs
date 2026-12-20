@@ -6,7 +6,8 @@ import process from 'node:process';
 const ROOT = process.cwd();
 const SKIP_DIRS = new Set(['.git', '.angular', 'node_modules', 'dist', 'coverage', 'playwright-report', 'test-results', '.next', 'vendor']);
 const TEXT_EXTENSIONS = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.html', '.css', '.scss', '.json', '.yaml', '.yml', '.env', '.md']);
-const ROOT_CONFIGS = ['angular.json', 'package.json', 'tsconfig.json', 'tsconfig.app.json', 'tsconfig.spec.json', 'playwright.config.ts', 'playwright.portal.config.ts'];
+const ROOT_CONFIGS = ['angular.json', 'package.json', 'tsconfig.json', 'tsconfig.app.json', 'tsconfig.spec.json', 'playwright.config.ts', 'playwright.portal.config.ts', 'eslint.config.js', 'prettier.config.js'];
+const ROOT_ENV_FILES = ['.env', '.env.local', '.env.development', '.env.production', '.env.staging', '.env.example'];
 
 const RULES = [
   { id: 'SEC001', severity: 'HIGH', title: 'Possible hard-coded credential', pattern: /(?:api[_-]?key|client[_-]?secret|password|access[_-]?token|auth[_-]?token)\s*[:=]\s*(['"])(?!\s*(?:your[_ -]|replace[_ -]|example|changeme|process\.env|import\.meta\.env|<))[A-Za-z0-9_./+=:@-]{12,}\1/gi, recommendation: 'Move the value to an approved secret store or server-side environment variable; rotate it if committed.' },
@@ -77,7 +78,7 @@ async function main() {
   if (process.argv.includes('--self-test')) { selfTest(); return; }
   const files = [];
   for (const root of ['src', 'public']) await collectFiles(path.join(ROOT, root), files);
-  for (const name of ROOT_CONFIGS) {
+  for (const name of [...ROOT_CONFIGS, ...ROOT_ENV_FILES]) {
     const fullPath = path.join(ROOT, name);
     try { if ((await stat(fullPath)).isFile()) files.push(fullPath); }
     catch (error) { if (error?.code !== 'ENOENT') throw error; }
