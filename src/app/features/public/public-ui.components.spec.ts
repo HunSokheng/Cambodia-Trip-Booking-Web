@@ -69,7 +69,7 @@ describe('Public catalog image handling', () => {
     triggerImageError(fixture.nativeElement);
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelector('img')).toBeNull();
+    expect(fixture.nativeElement.querySelector('img')?.getAttribute('src')).toBe('/angkor-wat.jpg');
     const fallback = fixture.nativeElement.querySelector('.image-fallback');
     expect(fallback?.textContent).toContain('imageFallbackDestination');
     fixture.destroy();
@@ -105,7 +105,7 @@ describe('Public catalog image handling', () => {
     triggerImageError(fixture.nativeElement);
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelector('img')).toBeNull();
+    expect(fixture.nativeElement.querySelector('img')?.getAttribute('src')).toBe('/angkor-wat.jpg');
     const fallback = fixture.nativeElement.querySelector('.image-fallback');
     expect(fallback?.textContent).toContain('imageFallbackTrip');
     fixture.destroy();
