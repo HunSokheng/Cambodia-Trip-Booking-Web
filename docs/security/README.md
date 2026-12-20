@@ -4,7 +4,7 @@
 
 - The session store is an in-memory UI boundary only. It is not a production identity provider, token manager, or verified session lifecycle.
 - The route guard is navigation UX only. The backend must authorize every protected operation and enforce resource ownership.
-- No production API, authentication issuer, or payment-provider contract is configured. The production API base URL intentionally remains empty.
+- `src/environments/environment.prod.ts` configures a public Cloudflare Worker API edge URL. This identifies the frontend API entry point only; the Worker destination, dedicated Production backend, Production Supabase project, authentication issuer, and payment-provider contract have not been independently verified. Do not treat the edge URL as proof that Production is ready.
 - Do not simulate login, booking transactions, payment processing, or privileged administration behavior.
 
 ## Repository controls
