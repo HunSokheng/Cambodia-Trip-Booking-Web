@@ -51,7 +51,9 @@ npm start
 
 Open http://localhost:4200.
 
-The default server uses local fixtures. Run `npm run start:staging` to read trips and destinations from the staging API. The companion backend accepts one exact `WEB_ORIGIN` value. For local testing with a dedicated backend, use `http://localhost:4200`. For deployed staging, use the staging site origin. A 403 response with `Origin denied` indicates that the backend rejected that origin. Production has no API URL configured.
+The default server uses local fixtures. Run `npm run start:staging` to read trips and destinations from the staging API. The companion backend accepts one exact `WEB_ORIGIN` value. For local testing with a dedicated backend, use `http://localhost:4200`. For deployed staging, use the staging site origin. A 403 response with `Origin denied` indicates that the backend rejected that origin.
+
+For Production builds, the Angular frontend uses the public Cloudflare Worker API edge URL configured in `src/environments/environment.prod.ts`. This URL identifies the frontend's API entry point only. Verify that the Worker routes to the approved Production backend and that the backend uses the intended Production Supabase project before enabling live operations. Never place service-role keys or other server secrets in Angular environment files.
 
 ## Quality checks
 
