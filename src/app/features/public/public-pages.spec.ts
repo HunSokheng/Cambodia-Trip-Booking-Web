@@ -186,6 +186,7 @@ describe('PublicCatalogPage API states', () => {
       error: null,
     });
 
+    facade.loadDestinations.mockImplementationOnce(() => {});
     const fixture = TestBed.createComponent(DestinationDetailPage);
     fixture.componentRef.setInput('slug', 'angkor-wat');
     fixture.detectChanges();
@@ -258,6 +259,7 @@ describe('PublicCatalogPage API states', () => {
       error: null,
     });
 
+    facade.loadTrips.mockImplementationOnce(() => {});
     const fixture = TestBed.createComponent(TripDetailPage);
     fixture.componentRef.setInput('slug', 'angkor-cultural-discovery');
     fixture.detectChanges();
