@@ -368,4 +368,99 @@ describe('PublicCatalogPage API states', () => {
     expect(fixture.nativeElement.querySelector('a[routerLink="/account/bookings"]')).not.toBeNull();
     fixture.destroy();
   });
+  it('saves a destination from its detail page for an authenticated customer', () => {
+    destinations.set({
+      status: 'loaded',
+      data: [
+        {
+          slug: 'angkor-wat',
+          name: 'Angkor Wat',
+          nameKm: 'អង្គរវត្ត',
+          province: 'Siem Reap',
+          category: 'heritage',
+          summary: 'A verified destination.',
+          imageAsset: null,
+          bestTimeToVisit: null,
+          suggestedStay: null,
+          gettingThere: null,
+          entryInfo: null,
+          highlights: [],
+          travelTips: [],
+          featured: true,
+        },
+      ],
+      error: null,
+    });
+    facade.loadDestinations.mockImplementationOnce(() => {});
+    const addFavorite = vi.fn(() => of([]));
+    TestBed.overrideProvider(PortalApiService, { useValue: { addFavorite } });
+    TestBed.overrideProvider(AuthSessionStore, {
+      useValue: { hasValidSession: () => true },
+    });
+
+    const fixture = TestBed.createComponent(DestinationDetailPage);
+    fixture.componentRef.setInput('slug', 'angkor-wat');
+    fixture.detectChanges();
+
+    const saveButton = fixture.nativeElement.querySelector('button.save-button') as HTMLButtonElement;
+    expect(saveButton).not.toBeNull();
+    saveButton.click();
+    fixture.detectChanges();
+
+    expect(addFavorite).toHaveBeenCalledWith({ destination_id: 'angkor-wat' });
+    expect(fixture.nativeElement.textContent).toContain('Destination saved to your account.');
+    fixture.destroy();
+  });
+
+  it('saves a trip from its detail page for an authenticated customer', () => {
+    facade.trips.set({
+      status: 'loaded',
+      data: [
+        {
+          slug: 'angkor-cultural-discovery',
+          destinationSlug: 'angkor-wat',
+          title: 'Angkor cultural discovery',
+          summary: 'A verified trip.',
+          imageAsset: null,
+          pricePerPerson: 99,
+          currency: 'USD',
+          durationLabel: '1 day',
+          durationDays: 1,
+          departurePoint: 'Siem Reap',
+          departureTime: '08:00',
+          departureWeekdays: [],
+          maxGroupSize: 10,
+          hostName: null,
+          hostBio: null,
+          languages: [],
+          included: [],
+          notIncluded: [],
+          itinerary: [],
+          popular: false,
+        },
+      ],
+      error: null,
+    });
+    facade.loadTrips.mockImplementationOnce(() => {});
+    const addFavorite = vi.fn(() => of([]));
+    TestBed.overrideProvider(PortalApiService, { useValue: { addFavorite } });
+    TestBed.overrideProvider(AuthSessionStore, {
+      useValue: { hasValidSession: () => true },
+    });
+
+    const fixture = TestBed.createComponent(TripDetailPage);
+    fixture.componentRef.setInput('slug', 'angkor-cultural-discovery');
+    fixture.detectChanges();
+
+    const saveButton = fixture.nativeElement.querySelector('button.save-button') as HTMLButtonElement;
+    expect(saveButton).not.toBeNull();
+    saveButton.click();
+    fixture.detectChanges();
+
+    expect(addFavorite).toHaveBeenCalledWith({ trip_id: 'angkor-cultural-discovery' });
+    expect(fixture.nativeElement.textContent).toContain('Trip saved to your account.');
+    fixture.destroy();
+  });
+
+
 });
