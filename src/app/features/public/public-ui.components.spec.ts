@@ -32,6 +32,7 @@ const trip = (slug: string, imageUrl: string): TripPreview => ({
   imageUrl,
 });
 
+// prettier-ignore
 describe('Public catalog image handling', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
