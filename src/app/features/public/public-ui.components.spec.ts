@@ -70,7 +70,10 @@ describe('Public catalog image handling', () => {
 
   it('retries the destination image when the catalog item changes', () => {
     const fixture = TestBed.createComponent(DestinationCardComponent);
-    fixture.componentRef.setInput('destination', destination('angkor-wat', 'https://cdn.test/angkor.jpg'));
+    fixture.componentRef.setInput(
+      'destination',
+      destination('angkor-wat', 'https://cdn.test/angkor.jpg'),
+    );
     fixture.detectChanges();
     (fixture.nativeElement.querySelector('img') as HTMLImageElement).dispatchEvent(
       new Event('error'),
@@ -98,7 +101,9 @@ describe('Public catalog image handling', () => {
     );
     fixture.detectChanges();
 
-    (fixture.nativeElement.querySelector('img') as HTMLImageElement).dispatchEvent(new Event('error'));
+    (fixture.nativeElement.querySelector('img') as HTMLImageElement).dispatchEvent(
+      new Event('error'),
+    );
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('img')).toBeNull();
@@ -110,7 +115,10 @@ describe('Public catalog image handling', () => {
 
   it('retries the trip image when the catalog item changes', () => {
     const fixture = TestBed.createComponent(TripCardComponent);
-    fixture.componentRef.setInput('trip', trip('angkor-trip', 'https://cdn.test/angkor-trip.jpg'));
+    fixture.componentRef.setInput(
+      'trip',
+      trip('angkor-trip', 'https://cdn.test/angkor-trip.jpg'),
+    );
     fixture.detectChanges();
     (fixture.nativeElement.querySelector('img') as HTMLImageElement).dispatchEvent(new Event('error'));
     fixture.detectChanges();
