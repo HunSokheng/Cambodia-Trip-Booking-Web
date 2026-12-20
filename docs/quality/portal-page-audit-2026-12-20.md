@@ -41,7 +41,7 @@ The current Angular application has the route shells for all listed pages. A sub
 | `/account/profile` | Read/update profile through API | Authenticated profile CRUD validation |
 | `/account/saved` | Explicit unavailable state | Add favorites API integration; verify existing favorites table/RLS first |
 | `/account/bookings` | Booking request history | Authenticated lifecycle tests |
-| `/account/bookings/cancellation` | Filters cancellable requests | Confirmation guard and API tests |
+| `/account/bookings/cancellation` | Filters cancellable requests | Confirmation guard and component regression test |
 | `/account/bookings/:id` | Filters the signed-in user's bookings by ID | Authenticated detail tests |
 | `/account/payments` | Submit ABA KHQR reference for a booking | Authenticated payment-reference tests |
 | `/account/notifications` | Explicit unavailable state | No verified notifications table/API |
@@ -53,10 +53,10 @@ The current Angular application has the route shells for all listed pages. A sub
 | Route | Current implementation | Remaining work |
 |---|---|---|
 | `/admin` | Booking-request and pending-payment overview | Authenticated dashboard-data tests |
-| `/admin/destinations` | Destination CRUD | Draft-first publishing guard and CRUD tests |
-| `/admin/packages` | Trip CRUD | Draft-first publishing guard and CRUD tests |
+| `/admin/destinations` | Destination CRUD | Draft-first publishing control added; live API CRUD validation remains |
+| `/admin/packages` | Trip CRUD | Draft-first status control added; live API CRUD validation remains |
 | `/admin/bookings` | Read booking requests | Full reservation lifecycle is not implemented by the API |
-| `/admin/payments` | Manual ABA reference review | Confirmation and optional review note added; authenticated tests |
+| `/admin/payments` | Manual ABA reference review | Confirmation and optional review note added; component regression test |
 | `/admin/schedules` | Explicit unavailable state | No departure-instance scheduling API |
 | `/admin/availability` | Explicit unavailable state | No inventory/hold model or concurrency-safe availability API |
 | `/admin/customers` | Explicit unavailable state | No scoped customer-directory API/privacy review |
