@@ -90,6 +90,7 @@ function setInput(
   fixture.detectChanges();
 }
 
+// prettier-ignore
 describe('AdminPortalDataPage', () => {
   it('updates the active page and loads the correct data when Angular reuses the admin component', () => {
     const { fixture, api, routeData } = createPage('dashboard');
