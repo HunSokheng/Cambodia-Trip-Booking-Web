@@ -145,6 +145,7 @@ describe('PublicCatalogPage API states', () => {
     fixture.destroy();
   });
 
+  // prettier-ignore
   it('updates destination detail and resets image fallback when the slug changes', () => {
     destinations.set({
       status: 'loaded',
