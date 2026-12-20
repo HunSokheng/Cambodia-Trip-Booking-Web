@@ -60,7 +60,10 @@ describe('Public catalog image handling', () => {
 
   it('shows a readable fallback when a destination image fails', () => {
     const fixture = TestBed.createComponent(DestinationCardComponent);
-    fixture.componentRef.setInput('destination', destination('angkor-wat', 'https://cdn.test/angkor.jpg'));
+    fixture.componentRef.setInput(
+      'destination',
+      destination('angkor-wat', 'https://cdn.test/angkor.jpg'),
+    );
     fixture.detectChanges();
 
     triggerImageError(fixture.nativeElement);
@@ -74,12 +77,18 @@ describe('Public catalog image handling', () => {
 
   it('retries the destination image when the catalog item changes', () => {
     const fixture = TestBed.createComponent(DestinationCardComponent);
-    fixture.componentRef.setInput('destination', destination('angkor-wat', 'https://cdn.test/angkor.jpg'));
+    fixture.componentRef.setInput(
+      'destination',
+      destination('angkor-wat', 'https://cdn.test/angkor.jpg'),
+    );
     fixture.detectChanges();
     triggerImageError(fixture.nativeElement);
     fixture.detectChanges();
 
-    fixture.componentRef.setInput('destination', destination('koh-rong', 'https://cdn.test/koh-rong.jpg'));
+    fixture.componentRef.setInput(
+      'destination',
+      destination('koh-rong', 'https://cdn.test/koh-rong.jpg'),
+    );
     fixture.detectChanges();
 
     const image = fixture.nativeElement.querySelector('img');
@@ -90,7 +99,10 @@ describe('Public catalog image handling', () => {
 
   it('shows a readable fallback when a trip image fails', () => {
     const fixture = TestBed.createComponent(TripCardComponent);
-    fixture.componentRef.setInput('trip', trip('angkor-trip', 'https://cdn.test/angkor-trip.jpg'));
+    fixture.componentRef.setInput(
+      'trip',
+      trip('angkor-trip', 'https://cdn.test/angkor-trip.jpg'),
+    );
     fixture.detectChanges();
 
     triggerImageError(fixture.nativeElement);
@@ -104,12 +116,18 @@ describe('Public catalog image handling', () => {
 
   it('retries the trip image when the catalog item changes', () => {
     const fixture = TestBed.createComponent(TripCardComponent);
-    fixture.componentRef.setInput('trip', trip('angkor-trip', 'https://cdn.test/angkor-trip.jpg'));
+    fixture.componentRef.setInput(
+      'trip',
+      trip('angkor-trip', 'https://cdn.test/angkor-trip.jpg'),
+    );
     fixture.detectChanges();
     triggerImageError(fixture.nativeElement);
     fixture.detectChanges();
 
-    fixture.componentRef.setInput('trip', trip('island-trip', 'https://cdn.test/island-trip.jpg'));
+    fixture.componentRef.setInput(
+      'trip',
+      trip('island-trip', 'https://cdn.test/island-trip.jpg'),
+    );
     fixture.detectChanges();
 
     const image = fixture.nativeElement.querySelector('img');
