@@ -61,6 +61,7 @@ import { environment } from '../../../environments/environment';
           </div>
         </div>
         <div class="hero-visual" role="img" [attr.aria-label]="i18n.t('destinationAngkor')">
+          <img class="hero-image" src="/angkor-wat.jpg" alt="" fetchpriority="high" />
           <div class="visual-overlay"></div>
           <div class="visual-caption">
             <span>{{ i18n.digits('01') }} / {{ i18n.t('heroCaption') }}</span>

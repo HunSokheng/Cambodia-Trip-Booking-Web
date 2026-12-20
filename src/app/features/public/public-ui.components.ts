@@ -75,12 +75,12 @@ export class BreadcrumbsComponent {
     <article class="card">
       <a class="card-link" [routerLink]="['/destinations', destination.slug]">
         <div class="media">
-          @if (destination.imageUrl && !imageFailed) {
+          @if (!imageFailed) {
             <img
-              [src]="destination.imageUrl"
+              [src]="imageSrc"
               [alt]="i18n.locale() === 'km' ? destination.nameKm : destination.name"
               loading="lazy"
-              (error)="imageFailed = true"
+              (error)="handleImageError()"
             />
           } @else {
             <div class="image-fallback" aria-hidden="true">
@@ -178,9 +178,22 @@ export class DestinationCardComponent implements OnChanges {
   @Input({ required: true }) destination!: DestinationPreview;
   protected readonly i18n = inject(LocalizationService);
   protected imageFailed = false;
+  protected imageSrc = '/angkor-wat.jpg';
+  private readonly fallbackImage = '/angkor-wat.jpg';
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['destination']) this.imageFailed = false;
+    if (changes['destination']) {
+      this.imageFailed = false;
+      this.imageSrc = this.destination.imageUrl || this.fallbackImage;
+    }
+  }
+
+  protected handleImageError(): void {
+    if (this.imageSrc !== this.fallbackImage) {
+      this.imageSrc = this.fallbackImage;
+      return;
+    }
+    this.imageFailed = true;
   }
 }
 
@@ -192,12 +205,12 @@ export class DestinationCardComponent implements OnChanges {
     <article class="card">
       <a class="card-link" [routerLink]="['/trips', trip.slug]">
         <div class="media">
-          @if (trip.imageUrl && !imageFailed) {
+          @if (!imageFailed) {
             <img
-              [src]="trip.imageUrl"
+              [src]="imageSrc"
               [alt]="i18n.locale() === 'km' ? trip.titleKm : trip.title"
               loading="lazy"
-              (error)="imageFailed = true"
+              (error)="handleImageError()"
             />
           } @else {
             <div class="image-fallback" aria-hidden="true">{{ i18n.t('imageFallbackTrip') }}</div>
@@ -292,9 +305,22 @@ export class TripCardComponent implements OnChanges {
   @Input({ required: true }) trip!: TripPreview;
   protected readonly i18n = inject(LocalizationService);
   protected imageFailed = false;
+  protected imageSrc = '/angkor-wat.jpg';
+  private readonly fallbackImage = '/angkor-wat.jpg';
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['trip']) this.imageFailed = false;
+    if (changes['trip']) {
+      this.imageFailed = false;
+      this.imageSrc = this.trip.imageUrl || this.fallbackImage;
+    }
+  }
+
+  protected handleImageError(): void {
+    if (this.imageSrc !== this.fallbackImage) {
+      this.imageSrc = this.fallbackImage;
+      return;
+    }
+    this.imageFailed = true;
   }
 }
 

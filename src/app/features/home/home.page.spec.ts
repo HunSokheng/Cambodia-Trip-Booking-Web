@@ -41,6 +41,15 @@ describe('HomePage live catalog', () => {
     });
   });
 
+  it('renders the local hero image so the home page does not depend on a remote image host', () => {
+    const fixture = TestBed.createComponent(HomePage);
+    fixture.detectChanges();
+
+    const heroImage = fixture.nativeElement.querySelector('.hero-image') as HTMLImageElement | null;
+    expect(heroImage?.getAttribute('src')).toBe('/angkor-wat.jpg');
+    expect(heroImage?.getAttribute('fetchpriority')).toBe('high');
+  });
+
   it('loads the live catalog when API configuration is present', () => {
     const fixture = TestBed.createComponent(HomePage);
     fixture.detectChanges();

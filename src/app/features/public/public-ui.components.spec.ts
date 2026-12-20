@@ -68,6 +68,8 @@ describe('Public catalog image handling', () => {
 
     triggerImageError(fixture.nativeElement);
     fixture.detectChanges();
+    triggerImageError(fixture.nativeElement);
+    fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('img')).toBeNull();
     const fallback = fixture.nativeElement.querySelector('.image-fallback');
@@ -102,6 +104,8 @@ describe('Public catalog image handling', () => {
     fixture.componentRef.setInput('trip', trip('angkor-trip', 'https://cdn.test/angkor-trip.jpg'));
     fixture.detectChanges();
 
+    triggerImageError(fixture.nativeElement);
+    fixture.detectChanges();
     triggerImageError(fixture.nativeElement);
     fixture.detectChanges();
 
