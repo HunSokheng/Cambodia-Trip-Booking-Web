@@ -37,6 +37,18 @@
   inventory or transaction rows at the time of this audit.
 - Do not create fictional public trips or payment records to make tests appear
   to pass.
+- Current Frontend PR head `e70a80126a630d9ca2fe5e4544eaab4f15087ca2` passed Angular CI:
+  83 unit/integration tests across 18 files, 19 public browser tests, and 2
+  mocked authenticated portal page tests.
+- Current staging authentication validation passed both real staging tests:
+  Admin sign-in with customer-only route denied, and Customer sign-in with
+  admin route denied.
+- Current Backend API CI passed 15 API regression tests and 9 Cloudflare
+  Worker regression tests.
+- Current Supabase Local Database CI passed the migration rebuild and all
+  32 database security assertions, including profile-trigger and customer-RPC tests.
+- Current Lighthouse results: Performance 100, Accessibility 100,
+  Best Practices 96, SEO 100; FCP 0.6s, LCP 0.6s, TBT 30ms, CLS 0.
 
 ## Automated test cases
 
@@ -60,7 +72,7 @@
 - [PASS — database] AUTH-04: Profile creation trigger is installed for new Auth users.
 - [PASS — production logs] AUTH-05: Repeated signup was detected for an already
   registered email; a second account was not created.
-- [PENDING — frontend CI] AUTH-06: Registration guidance now explains how to
+- [PASS — frontend CI] AUTH-06: Registration guidance now explains how to
   proceed with a new email or an existing account.
 - [PENDING — user-controlled email] AUTH-07: Complete a real registration with
   a unique email, confirm it, and sign in. This was not attempted because it
@@ -139,9 +151,9 @@ backend APIs, authorization, and tests are implemented.
 
 Do not mark all features production-ready until:
 
-- Backend API CI and Supabase local migration/security CI pass on the new commit.
-- Frontend CI passes on the registration-guidance change.
-- A real production admin login succeeds after password recovery.
+- [PASS] Backend API CI and Supabase local migration/security CI passed on the new commit.
+- [PASS] Frontend CI passed on the registration-guidance change.
+- [PENDING] A real production admin login succeeds after password recovery.
 - A unique customer email completes registration, email confirmation, sign-in,
   and profile creation.
 - At least one reviewed real destination and trip is published before booking
