@@ -22,6 +22,10 @@ export interface TripPreview {
   summary: string;
   summaryKm: string;
   imageUrl: string;
+  pricePerPerson?: number;
+  currency?: 'USD' | 'KHR';
+  maxGroupSize?: number;
+  departureWeekdays?: readonly number[];
 }
 
 export const DESTINATIONS: readonly DestinationPreview[] = [

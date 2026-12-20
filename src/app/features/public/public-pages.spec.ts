@@ -1,8 +1,11 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { of } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { API_BASE_URL } from '../../core/api/api.tokens';
+import { PortalApiService } from '../../core/api/portal-api.service';
+import { AuthSessionStore } from '../../core/auth/auth-session.store';
 import { ExistingCatalogFacade } from '../../core/api/existing-catalog.facade';
 import type { CatalogLoadState } from '../../core/api/existing-catalog.facade';
 import type { CatalogDestination, CatalogTrip } from '../../core/api/existing-catalog.mapper';
@@ -276,6 +279,93 @@ describe('PublicCatalogPage API states', () => {
     const updatedImage = fixture.nativeElement.querySelector('img') as HTMLImageElement;
     expect(updatedImage.hidden).toBe(false);
     expect(updatedImage.getAttribute('src')).toContain('koh-rong-trip.jpg');
+    fixture.destroy();
+  });
+  it('submits a future booking request with the published USD price and departure rules', () => {
+    facade.trips.set({
+      status: 'loaded',
+      data: [
+        {
+          slug: 'angkor-cultural-discovery',
+          destinationSlug: 'angkor-wat',
+          title: 'Angkor cultural discovery',
+          summary: 'A verified trip.',
+          imageAsset: null,
+          pricePerPerson: 99,
+          currency: 'USD',
+          durationLabel: '1 day',
+          durationDays: 1,
+          departurePoint: 'Siem Reap',
+          departureTime: '08:00',
+          departureWeekdays: [1, 3, 5],
+          maxGroupSize: 10,
+          hostName: null,
+          hostBio: null,
+          languages: [],
+          included: [],
+          notIncluded: [],
+          itinerary: [],
+          popular: false,
+        },
+      ],
+      error: null,
+    });
+    facade.loadTrips.mockImplementationOnce(() => {});
+    const booking = {
+      id: 'booking-123',
+      user_id: 'user-123',
+      trip_id: 'angkor-cultural-discovery',
+      departure_date: '2026-12-21',
+      travellers: 2,
+      unit_price_snapshot: 99,
+      total_amount_snapshot: 208,
+      currency: 'USD' as const,
+      status: 'requested' as const,
+      payment_method: null,
+      payment_reference: null,
+      payment_status: 'unpaid' as const,
+      payment_submitted_at: null,
+      payment_verified_at: null,
+      payment_review_note: '',
+    };
+    const requestBooking = vi.fn(() => of(booking));
+    TestBed.overrideProvider(PortalApiService, { useValue: { requestBooking } });
+    TestBed.overrideProvider(AuthSessionStore, { useValue: { hasValidSession: () => true } });
+
+    const fixture = TestBed.createComponent(TripDetailPage);
+    fixture.componentRef.setInput('slug', 'angkor-cultural-discovery');
+    fixture.detectChanges();
+
+    const setValue = (selector: string, value: string): void => {
+      const input = fixture.nativeElement.querySelector(selector) as
+        HTMLInputElement | HTMLTextAreaElement;
+      input.value = value;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    setValue('input[formControlName="departureDate"]', '2026-12-21');
+    setValue('input[formControlName="travellers"]', '2');
+    setValue('input[formControlName="fullName"]', 'Test Customer');
+    setValue('input[formControlName="email"]', 'test@example.com');
+    setValue('input[formControlName="phone"]', '+855 123 4567');
+    setValue('textarea[formControlName="notes"]', 'Window seat if available');
+    fixture.detectChanges();
+
+    const form = fixture.nativeElement.querySelector('form.booking-form') as HTMLFormElement;
+    form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    fixture.detectChanges();
+
+    expect(requestBooking).toHaveBeenCalledWith({
+      p_trip: 'angkor-cultural-discovery',
+      p_date: '2026-12-21',
+      p_count: 2,
+      p_price: 99,
+      p_name: 'Test Customer',
+      p_email: 'test@example.com',
+      p_phone: '+855 123 4567',
+      p_notes: 'Window seat if available',
+    });
+    expect(fixture.nativeElement.textContent).toContain('Your booking request was submitted');
+    expect(fixture.nativeElement.querySelector('a[routerLink="/account/bookings"]')).not.toBeNull();
     fixture.destroy();
   });
 });
