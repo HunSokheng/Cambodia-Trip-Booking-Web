@@ -33,10 +33,6 @@ jobs:
         run: npm run typecheck
       - name: Lint
         run: npm run lint
-      - name: Prettier formatting diagnostic
-        run: |
-          npx prettier --write src/app/features/public/public-ui.components.spec.ts
-          git diff -- src/app/features/public/public-ui.components.spec.ts
       - name: Formatting
         run: npm run format:check
       - name: Unit and integration tests
