@@ -1,10 +1,13 @@
 import { ChangeDetectionStrategy, Component, Input, computed, inject, signal } from '@angular/core';
+import { finalize } from 'rxjs';
 import type { OnChanges, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LocalizationService } from '../../core/i18n/localization.service';
 import { API_BASE_URL } from '../../core/api/api.tokens';
 import { environment } from '../../../environments/environment';
 import { ExistingCatalogFacade } from '../../core/api/existing-catalog.facade';
+import { PortalApiService } from '../../core/api/portal-api.service';
+import { AuthSessionStore } from '../../core/auth/auth-session.store';
 import type { CatalogDestination, CatalogTrip } from '../../core/api/existing-catalog.mapper';
 import { DESTINATIONS, TRIPS } from './public-fixtures';
 import type { DestinationPreview, TripPreview } from './public-fixtures';
@@ -499,6 +502,17 @@ export class PublicCatalogPage implements OnChanges, OnInit, OnDestroy {
             <a class="primary-link" routerLink="/tour-packages"
               >{{ i18n.t('viewPackages') }} <span aria-hidden="true">→</span></a
             >
+            @if (sessions.hasValidSession()) {
+              <button class="save-button" type="button" [disabled]="saving()" (click)="saveDestination(item.slug)">
+                {{ saving() ? (i18n.locale() === 'km' ? 'កំពុងរក្សាទុក...' : 'Saving...') : (i18n.locale() === 'km' ? 'រក្សាទុកគោលដៅ' : 'Save destination') }}
+              </button>
+            } @else {
+              <a class="save-link" routerLink="/auth/sign-in" [queryParams]="{ returnUrl: '/destinations/' + item.slug }">
+                {{ i18n.locale() === 'km' ? 'ចូលគណនីដើម្បីរក្សាទុក' : 'Sign in to save' }}
+              </a>
+            }
+            @if (saveMessage()) { <p class="save-message" role="status">{{ saveMessage() }}</p> }
+            @if (saveError()) { <p class="save-error" role="alert">{{ saveError() }}</p> }
           </div>
         </div>
       } @else if (!isFixture && apiConfigured && catalog.destinations().status === 'loading') {
@@ -597,6 +611,25 @@ export class PublicCatalogPage implements OnChanges, OnInit, OnDestroy {
         font-size: 12px;
         line-height: 2;
       }
+      .save-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        margin: 12px 0 0 8px;
+        padding: 11px 14px;
+        border: 1px solid var(--color-border);
+        background: transparent;
+        color: var(--color-text);
+        font: inherit;
+        font-size: 11px;
+        cursor: pointer;
+      }
+      .save-button:disabled { opacity: .6; cursor: not-allowed; }
+      .save-link { display: inline-block; margin: 12px 0 0 8px; color: var(--color-accent-text); font-size: 11px; }
+      .save-message,.save-error { font-size: 11px; line-height: 1.6; }
+      .save-message { color: var(--color-success,#16803c); }
+      .save-error { color: var(--color-danger,#b42318); }
       .primary-link {
         display: inline-flex;
         gap: 14px;
@@ -626,6 +659,12 @@ export class PublicCatalogPage implements OnChanges, OnInit, OnDestroy {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DestinationDetailPage implements OnChanges, OnInit, OnDestroy {
+  protected readonly sessions = inject(AuthSessionStore);
+  private readonly portalApi = inject(PortalApiService);
+  protected readonly saving = signal(false);
+  protected readonly saveMessage = signal('');
+  protected readonly saveError = signal('');
+
   @Input() slug = '';
   private readonly slugState = signal('');
   protected readonly i18n = inject(LocalizationService);
@@ -653,6 +692,20 @@ export class DestinationDetailPage implements OnChanges, OnInit, OnDestroy {
   protected retryCatalog(): void {
     this.catalog.retryDestinations();
   }
+  protected saveDestination(slug: string): void {
+    if (!this.sessions.hasValidSession() || this.saving()) return;
+    this.saveError.set('');
+    this.saveMessage.set('');
+    this.saving.set(true);
+    this.portalApi.addFavorite({ destination_id: slug }).pipe(
+      finalize(() => this.saving.set(false)),
+    ).subscribe({
+      next: () => this.saveMessage.set(this.i18n.locale() === 'km' ? 'បានរក្សាទុកគោលដៅ។' : 'Destination saved to your account.'),
+      error: () => this.saveError.set(this.i18n.locale() === 'km' ? 'មិនអាចរក្សាទុកគោលដៅបានទេ។ វាអាចមានក្នុងបញ្ជីរួចហើយ។' : 'Could not save this destination. It may already be saved.'),
+    });
+  }
+
+
   protected readonly destination = computed<DestinationPreview | null>(() => {
     if (this.isFixture) {
       return DESTINATIONS.find((item) => item.slug === this.slugState()) ?? null;
@@ -709,6 +762,17 @@ export class DestinationDetailPage implements OnChanges, OnInit, OnDestroy {
             <a class="primary-link" routerLink="/tour-packages"
               >{{ i18n.t('backToPackages') }} <span aria-hidden="true">→</span></a
             >
+            @if (sessions.hasValidSession()) {
+              <button class="save-button" type="button" [disabled]="saving()" (click)="saveTrip(item.slug)">
+                {{ saving() ? (i18n.locale() === 'km' ? 'កំពុងរក្សាទុក...' : 'Saving...') : (i18n.locale() === 'km' ? 'រក្សាទុកដំណើរកម្សាន្ត' : 'Save trip') }}
+              </button>
+            } @else {
+              <a class="save-link" routerLink="/auth/sign-in" [queryParams]="{ returnUrl: '/trips/' + item.slug }">
+                {{ i18n.locale() === 'km' ? 'ចូលគណនីដើម្បីរក្សាទុក' : 'Sign in to save' }}
+              </a>
+            }
+            @if (saveMessage()) { <p class="save-message" role="status">{{ saveMessage() }}</p> }
+            @if (saveError()) { <p class="save-error" role="alert">{{ saveError() }}</p> }
           </div>
         </div>
       } @else if (!isFixture && apiConfigured && catalog.trips().status === 'loading') {
@@ -784,6 +848,25 @@ export class DestinationDetailPage implements OnChanges, OnInit, OnDestroy {
         color: var(--color-muted);
         font-size: 11px;
       }
+      .save-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        margin: 12px 0 0 8px;
+        padding: 11px 14px;
+        border: 1px solid var(--color-border);
+        background: transparent;
+        color: var(--color-text);
+        font: inherit;
+        font-size: 11px;
+        cursor: pointer;
+      }
+      .save-button:disabled { opacity: .6; cursor: not-allowed; }
+      .save-link { display: inline-block; margin: 12px 0 0 8px; color: var(--color-accent-text); font-size: 11px; }
+      .save-message,.save-error { font-size: 11px; line-height: 1.6; }
+      .save-message { color: var(--color-success,#16803c); }
+      .save-error { color: var(--color-danger,#b42318); }
       .primary-link {
         display: inline-flex;
         gap: 14px;
@@ -813,6 +896,12 @@ export class DestinationDetailPage implements OnChanges, OnInit, OnDestroy {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TripDetailPage implements OnChanges, OnInit, OnDestroy {
+  protected readonly sessions = inject(AuthSessionStore);
+  private readonly portalApi = inject(PortalApiService);
+  protected readonly saving = signal(false);
+  protected readonly saveMessage = signal('');
+  protected readonly saveError = signal('');
+
   @Input() slug = '';
   private readonly slugState = signal('');
   protected readonly i18n = inject(LocalizationService);
@@ -840,6 +929,20 @@ export class TripDetailPage implements OnChanges, OnInit, OnDestroy {
   protected retryCatalog(): void {
     this.catalog.retryTrips();
   }
+  protected saveTrip(slug: string): void {
+    if (!this.sessions.hasValidSession() || this.saving()) return;
+    this.saveError.set('');
+    this.saveMessage.set('');
+    this.saving.set(true);
+    this.portalApi.addFavorite({ trip_id: slug }).pipe(
+      finalize(() => this.saving.set(false)),
+    ).subscribe({
+      next: () => this.saveMessage.set(this.i18n.locale() === 'km' ? 'បានរក្សាទុកដំណើរកម្សាន្ត។' : 'Trip saved to your account.'),
+      error: () => this.saveError.set(this.i18n.locale() === 'km' ? 'មិនអាចរក្សាទុកដំណើរកម្សាន្តបានទេ។ វាអាចមានក្នុងបញ្ជីរួចហើយ។' : 'Could not save this trip. It may already be saved.'),
+    });
+  }
+
+
   protected readonly trip = computed<TripPreview | null>(() => {
     if (this.isFixture) {
       return TRIPS.find((item) => item.slug === this.slugState()) ?? null;
