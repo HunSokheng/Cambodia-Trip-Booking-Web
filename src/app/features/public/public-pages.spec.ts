@@ -318,11 +318,33 @@ describe('PublicCatalogPage API states', () => {
       error: null,
     });
     facade.loadTrips.mockImplementationOnce(() => {});
+    const todayParts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Phnom_Penh',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).formatToParts(new Date());
+    const todayValues = Object.fromEntries(todayParts.map((part) => [part.type, part.value]));
+    const tomorrow = new Date(
+      Date.UTC(
+        Number(todayValues['year']),
+        Number(todayValues['month']) - 1,
+        Number(todayValues['day']) + 1,
+      ),
+    );
+    const departureDate = Array.from(
+      { length: 7 },
+      (_, offset) => new Date(tomorrow.getTime() + offset * 24 * 60 * 60 * 1000),
+    ).find((date) => [1, 3, 5].includes(date.getUTCDay() || 7))
+      ?.toISOString()
+      .slice(0, 10);
+    if (!departureDate) throw new Error('A valid future departure date should be available.');
+
     const booking = {
       id: 'booking-123',
       user_id: 'user-123',
       trip_id: 'angkor-cultural-discovery',
-      departure_date: '2026-12-21',
+      departure_date: departureDate,
       travellers: 2,
       unit_price_snapshot: 99,
       total_amount_snapshot: 208,
@@ -349,7 +371,7 @@ describe('PublicCatalogPage API states', () => {
       input.value = value;
       input.dispatchEvent(new Event('input', { bubbles: true }));
     };
-    setValue('input[formControlName="departureDate"]', '2026-12-21');
+    setValue('input[formControlName="departureDate"]', departureDate);
     setValue('input[formControlName="travellers"]', '2');
     setValue('input[formControlName="fullName"]', 'Test Customer');
     setValue('input[formControlName="email"]', 'test@example.com');
@@ -363,7 +385,7 @@ describe('PublicCatalogPage API states', () => {
 
     expect(requestBooking).toHaveBeenCalledWith({
       p_trip: 'angkor-cultural-discovery',
-      p_date: '2026-12-21',
+      p_date: departureDate,
       p_count: 2,
       p_price: 99,
       p_name: 'Test Customer',

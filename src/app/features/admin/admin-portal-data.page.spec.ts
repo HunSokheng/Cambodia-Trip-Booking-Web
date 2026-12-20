@@ -290,6 +290,34 @@ describe('AdminPortalDataPage', () => {
     fixture.destroy();
   });
 
+  it('explains when the backend customer invitation service role key is not configured', () => {
+    const { fixture, api } = createPage('customers', {
+      createAdminCustomer: vi.fn(() =>
+        throwError(() => ({
+          status: 503,
+          error: { code: 'ADMIN_CREATE_NOT_CONFIGURED' },
+        })),
+      ),
+    });
+
+    setInput(fixture, '#customer-full-name', 'New Customer');
+    setInput(fixture, '#customer-email', 'new.customer@example.com');
+    setInput(fixture, '#customer-phone', '+85512345678');
+    setInput(fixture, '#customer-country', 'Cambodia');
+
+    const form = fixture.nativeElement.querySelector('form') as HTMLFormElement;
+    form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    fixture.detectChanges();
+
+    expect(api.createAdminCustomer).toHaveBeenCalledOnce();
+    expect(fixture.nativeElement.querySelector('[role="alert"]')?.textContent).toContain(
+      'Add SUPABASE_SERVICE_ROLE_KEY to the backend Render API environment.',
+    );
+    expect(fixture.nativeElement.textContent).not.toContain('Customer invitation sent successfully.');
+
+    fixture.destroy();
+  });
+
   it('reports verified payment snapshots separately by currency without claiming net revenue', () => {
     const rows = [
       booking,
