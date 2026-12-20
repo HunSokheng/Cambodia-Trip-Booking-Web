@@ -1,0 +1,181 @@
+import { TestBed } from '@angular/core/testing';
+import { ActivatedRoute } from '@angular/router';
+import { of, throwError } from 'rxjs';
+import { describe, expect, it, vi } from 'vitest';
+import type {
+  ExistingBookingRequestDto,
+  ExistingDestinationDto,
+} from '../../core/api/existing-backend.contracts';
+import { PortalApiService } from '../../core/api/portal-api.service';
+import { LocalizationService } from '../../core/i18n/localization.service';
+import { AdminPortalDataPage } from './admin-portal-data.page';
+
+const booking: ExistingBookingRequestDto = {
+  id: 'booking-12345678',
+  user_id: 'user-1',
+  trip_id: 'trip-1',
+  departure_date: '2027-01-15',
+  travellers: 2,
+  unit_price_snapshot: 50,
+  total_amount_snapshot: 100,
+  currency: 'USD',
+  status: 'requested',
+  payment_method: 'aba_khqr',
+  payment_reference: 'ABA-1234',
+  payment_status: 'pending',
+  payment_submitted_at: '2026-12-20T00:00:00Z',
+  payment_verified_at: null,
+  payment_review_note: '',
+};
+
+const destination: ExistingDestinationDto = {
+  id: 'angkor-wat',
+  name: 'Angkor Wat',
+  khmer_name: 'អង្គរវត្ត',
+  province: 'Siem Reap',
+  category: 'temples',
+  tagline: null,
+  description: null,
+  image_asset: null,
+  best_time_to_visit: null,
+  suggested_stay: null,
+  getting_there: null,
+  entry_info: null,
+  highlights: [],
+  travel_tips: [],
+  is_featured: true,
+  is_published: true,
+};
+
+function createPage(pageKey: string, overrides: Record<string, unknown> = {}) {
+  const api = {
+    getAdminBookings: vi.fn(() => of([booking])),
+    reviewPayment: vi.fn(() => of(undefined)),
+    getAdminDestinations: vi.fn(() => of([destination])),
+    createDestination: vi.fn(() => of([destination])),
+    updateDestination: vi.fn(() => of([destination])),
+    deleteDestination: vi.fn(() => of([destination])),
+    getAdminTrips: vi.fn(() => of([])),
+    createTrip: vi.fn(() => of([])),
+    updateTrip: vi.fn(() => of([])),
+    deleteTrip: vi.fn(() => of([])),
+    ...overrides,
+  };
+
+  TestBed.configureTestingModule({
+    imports: [AdminPortalDataPage],
+    providers: [
+      { provide: ActivatedRoute, useValue: { snapshot: { data: { pageKey } } } },
+      { provide: PortalApiService, useValue: api },
+      { provide: LocalizationService, useValue: { locale: () => 'en' } },
+    ],
+  });
+
+  const fixture = TestBed.createComponent(AdminPortalDataPage);
+  fixture.detectChanges();
+  return { fixture, api };
+}
+
+function setInput(fixture: ReturnType<typeof TestBed.createComponent<AdminPortalDataPage>>, selector: string, value: string): void {
+  const input = fixture.nativeElement.querySelector(selector) as HTMLInputElement;
+  input.value = value;
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+  fixture.detectChanges();
+}
+
+describe('AdminPortalDataPage', () => {
+  it('loads real dashboard booking data and calculates pending payments', () => {
+    const { fixture, api } = createPage('dashboard');
+
+    expect(api.getAdminBookings).toHaveBeenCalledOnce();
+    expect(fixture.nativeElement.textContent).toContain('booking requests');
+    expect(fixture.nativeElement.textContent).toContain('Payments awaiting review');
+    expect(fixture.nativeElement.textContent).toContain('booking-');
+    expect(fixture.nativeElement.textContent).toContain('1');
+
+    fixture.destroy();
+  });
+
+  it('submits an approval decision for a pending payment and reloads bookings', () => {
+    const { fixture, api } = createPage('payments');
+
+    const approve = Array.from(
+      fixture.nativeElement.querySelectorAll('button'),
+    ).find((button) => button.textContent.trim() === 'Approve') as HTMLButtonElement;
+    expect(approve).toBeTruthy();
+    approve.click();
+    fixture.detectChanges();
+
+    expect(api.reviewPayment).toHaveBeenCalledWith({
+      p_booking_id: booking.id,
+      p_approved: true,
+      p_note: '',
+    });
+    expect(api.getAdminBookings).toHaveBeenCalledTimes(2);
+
+    fixture.destroy();
+  });
+
+  it('validates and submits a new destination before reloading the list', () => {
+    const { fixture, api } = createPage('destinations');
+
+    setInput(fixture, '#destination-id', 'koh-rong');
+    setInput(fixture, '#destination-name', 'Koh Rong');
+    setInput(fixture, '#destination-province', 'Preah Sihanouk');
+
+    const form = fixture.nativeElement.querySelector('form') as HTMLFormElement;
+    form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    fixture.detectChanges();
+
+    expect(api.createDestination).toHaveBeenCalledWith({
+      id: 'koh-rong',
+      name: 'Koh Rong',
+      province: 'Preah Sihanouk',
+      category: 'temples',
+      is_published: true,
+    });
+    expect(api.getAdminDestinations).toHaveBeenCalledTimes(2);
+
+    fixture.destroy();
+  });
+
+  it('loads destination choices and submits a valid new trip', () => {
+    const { fixture, api } = createPage('packages');
+
+    setInput(fixture, '#trip-id', 'koh-rong-day-trip');
+    setInput(fixture, '#trip-title', 'Koh Rong day trip');
+    setInput(fixture, '#trip-price', '120');
+    setInput(fixture, '#trip-days', '2');
+    setInput(fixture, '#trip-group', '8');
+
+    const form = fixture.nativeElement.querySelector('form') as HTMLFormElement;
+    form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    fixture.detectChanges();
+
+    expect(api.createTrip).toHaveBeenCalledWith({
+      id: 'koh-rong-day-trip',
+      destination_id: destination.id,
+      title: 'Koh Rong day trip',
+      price_per_person: 120,
+      duration_days: 2,
+      max_group_size: 8,
+      currency: 'USD',
+      status: 'published',
+    });
+    expect(api.getAdminTrips).toHaveBeenCalledTimes(2);
+
+    fixture.destroy();
+  });
+
+  it('shows a safe error when the admin booking API rejects the request', () => {
+    const { fixture } = createPage('bookings', {
+      getAdminBookings: vi.fn(() => throwError(() => new Error('Forbidden'))),
+    });
+
+    expect(fixture.nativeElement.querySelector('[role="alert"]')?.textContent).toContain(
+      'Unable to load booking requests.',
+    );
+
+    fixture.destroy();
+  });
+});
