@@ -160,6 +160,7 @@ export class CustomerPortalDataPage implements OnInit {
   private pendingRequests = 0;
   private readonly route = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
+  private lastBookingId = this.route.snapshot.paramMap.get('id');
   private readonly api = inject(PortalApiService);
   private readonly fb = inject(FormBuilder);
   protected readonly i18n = inject(LocalizationService);
@@ -220,7 +221,10 @@ export class CustomerPortalDataPage implements OnInit {
         distinctUntilChanged((previous, current) => previous.get('id') === current.get('id')),
         takeUntilDestroyed(this.destroyRef),
       )
-      .subscribe(() => {
+      .subscribe((paramMap) => {
+        const bookingId = paramMap.get('id');
+        if (bookingId === this.lastBookingId) return;
+        this.lastBookingId = bookingId;
         if (this.pageKey === 'bookingDetail') this.loadBookings();
       });
   }
