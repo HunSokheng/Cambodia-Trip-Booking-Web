@@ -33,10 +33,6 @@ jobs:
         run: npm run typecheck
       - name: Lint
         run: npm run lint
-      - name: Diagnose staging browser test formatting
-        run: |
-          npx prettier --write e2e/staging-auth.spec.ts e2e/portal-pages.spec.ts playwright.portal.config.ts
-          git diff -- e2e/staging-auth.spec.ts e2e/portal-pages.spec.ts playwright.portal.config.ts
       - name: Formatting
         run: npm run format:check
       - name: Unit and integration tests
