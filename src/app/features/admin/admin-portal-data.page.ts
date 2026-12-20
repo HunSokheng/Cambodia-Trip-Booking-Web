@@ -15,6 +15,7 @@ import type {
   ExistingTripDto,
 } from '../../core/api/existing-backend.contracts';
 import type {
+  AdminCustomerCreateInput,
   DestinationCreateInput,
   DestinationUpdateInput,
   TripCreateInput,
@@ -95,7 +96,22 @@ import { ADMIN_GAPS, ADMIN_PAGES } from './admin-portal.page';
         </div>
 
       } @else if (pageKey === 'customers') {
-        <p class="intro">{{ isKhmer ? 'បញ្ជីអតិថិជនសម្រាប់អ្នកគ្រប់គ្រងដែលមានសិទ្ធិ។ ទំព័រនេះអានតែប៉ុណ្ណោះ។' : 'Customer directory for authorized administrators. This page is read-only.' }}</p>
+        <p class="intro">{{ isKhmer ? 'គ្រប់គ្រងបញ្ជីអតិថិជន និងផ្ញើការអញ្ជើញចូលប្រើប្រាស់ទៅអ៊ីមែលរបស់ពួកគេ។' : 'Manage customer records and send a secure account invitation to their email address.' }}</p>
+        <form class="panel" [formGroup]="customerForm" (ngSubmit)="createCustomer()">
+          <h2>{{ isKhmer ? 'បង្កើតអតិថិជនថ្មី' : 'Invite a new customer' }}</h2>
+          <label for="customer-full-name">{{ isKhmer ? 'ឈ្មោះពេញ' : 'Full name' }}</label>
+          <input id="customer-full-name" formControlName="fullName" autocomplete="name" maxlength="120" required />
+          <label for="customer-email">{{ isKhmer ? 'អ៊ីមែល' : 'Email address' }}</label>
+          <input id="customer-email" type="email" formControlName="email" autocomplete="email" maxlength="254" required />
+          <label for="customer-phone">{{ isKhmer ? 'លេខទូរស័ព្ទ' : 'Phone number' }}</label>
+          <input id="customer-phone" type="tel" formControlName="phone" autocomplete="tel" maxlength="32" />
+          <label for="customer-country">{{ isKhmer ? 'ប្រទេស' : 'Country' }}</label>
+          <input id="customer-country" formControlName="homeCountry" autocomplete="country-name" maxlength="100" />
+          <div class="actions">
+            <button type="submit" [disabled]="loading() || customerForm.invalid">{{ isKhmer ? 'ផ្ញើការអញ្ជើញ' : 'Send invitation' }}</button>
+          </div>
+          <p class="intro">{{ isKhmer ? 'ប្រព័ន្ធនឹងផ្ញើតំណអញ្ជើញទៅអ៊ីមែល។ គណនីថ្មីទទួលបានសិទ្ធិ Customer ប៉ុណ្ណោះ។' : 'The customer receives an email invitation. New accounts are created with customer access only.' }}</p>
+        </form>
         <div class="table-wrap">
           <table>
             <thead><tr>
@@ -269,6 +285,12 @@ export class AdminPortalDataPage implements OnInit {
   protected readonly editingDestinationId = signal<string | null>(null);
   protected readonly editingTripId = signal<string | null>(null);
   protected readonly reviewNote = signal('');
+  protected readonly customerForm = this.fb.nonNullable.group({
+    fullName: ['', [Validators.required, Validators.pattern(/\\S/), Validators.maxLength(120)]],
+    email: ['', [Validators.required, Validators.email, Validators.maxLength(254)]],
+    phone: ['', [Validators.maxLength(32)]],
+    homeCountry: ['Cambodia', [Validators.maxLength(100)]],
+  });
   protected readonly destinationForm = this.fb.nonNullable.group({
     id: ['', [Validators.required, Validators.pattern(/^[a-z0-9][a-z0-9_-]{0,79}$/)]],
     name: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(160)]],
@@ -372,6 +394,41 @@ export class AdminPortalDataPage implements OnInit {
       error: () => {
         this.error.set(
           this.isKhmer ? 'មិនអាចផ្ទុកបញ្ជីអតិថិជនបានទេ។' : 'Unable to load the customer directory.',
+        );
+      },
+    });
+  }
+
+  protected createCustomer(): void {
+    if (this.loading()) return;
+    if (this.customerForm.invalid) {
+      this.customerForm.markAllAsTouched();
+      return;
+    }
+    this.error.set('');
+    this.success.set('');
+    const input: AdminCustomerCreateInput = this.customerForm.getRawValue();
+    this.trackRequest(this.api.createAdminCustomer(input)).subscribe({
+      next: (customer) => {
+        this.success.set(
+          this.isKhmer
+            ? 'បានផ្ញើការអញ្ជើញទៅអ៊ីមែលអតិថិជន។'
+            : 'Customer invitation sent successfully.',
+        );
+        this.customerForm.reset({
+          fullName: '',
+          email: '',
+          phone: '',
+          homeCountry: 'Cambodia',
+        });
+        this.customers.update((rows) => [customer, ...rows.filter((row) => row.id !== customer.id)]);
+        this.loadCustomers();
+      },
+      error: () => {
+        this.error.set(
+          this.isKhmer
+            ? 'មិនអាចបង្កើតអតិថិជនបានទេ។ សូមពិនិត្យសិទ្ធិ Admin និងការកំណត់ API។'
+            : 'Unable to invite this customer. Check administrator access and API configuration.',
         );
       },
     });
