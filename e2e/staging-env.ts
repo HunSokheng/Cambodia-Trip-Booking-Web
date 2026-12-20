@@ -1,5 +1,9 @@
-import { env } from 'node:process';
+type RuntimeEnvironment = typeof globalThis & {
+  process?: {
+    env?: Record<string, string | undefined>;
+  };
+};
 
 export function readRuntimeEnvironment(name: string): string | undefined {
-  return env[name];
+  return (globalThis as RuntimeEnvironment).process?.env?.[name];
 }
