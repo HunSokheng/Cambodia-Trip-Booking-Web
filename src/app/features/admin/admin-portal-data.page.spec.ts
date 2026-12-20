@@ -53,6 +53,14 @@ function createPage(pageKey: string, overrides: Record<string, unknown> = {}) {
   const api = {
     getAdminBookings: vi.fn(() => of([booking])),
     getAdminCustomers: vi.fn(() => of([])),
+    createAdminCustomer: vi.fn(() => of({
+      id: 'customer-new',
+      display_name: 'New Customer',
+      contact_email: 'new.customer@example.com',
+      phone: '+85512345678',
+      home_country: 'Cambodia',
+      created_at: '2026-12-20T00:00:00.000Z',
+    })),
     reviewPayment: vi.fn(() => of(undefined)),
     getAdminDestinations: vi.fn(() => of([destination])),
     createDestination: vi.fn(() => of([destination])),
@@ -218,7 +226,7 @@ describe('AdminPortalDataPage', () => {
     fixture.destroy();
   });
 
-  it('loads a read-only customer directory from the admin API', () => {
+  it('loads the customer directory and exposes the secure invitation form', () => {
     const customer = {
       id: 'customer-1',
       display_name: 'Customer One',
@@ -236,7 +244,44 @@ describe('AdminPortalDataPage', () => {
     expect(fixture.nativeElement.textContent).toContain('customer@example.com');
     expect(fixture.nativeElement.textContent).toContain('+855 123 4567');
     expect(fixture.nativeElement.textContent).toContain('Cambodia');
-    expect(fixture.nativeElement.querySelector('button')).toBeNull();
+    expect(fixture.nativeElement.querySelector('#customer-email')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('button[type="submit"]')?.textContent).toContain('Send invitation');
+
+    fixture.destroy();
+  });
+
+  it('validates and submits a customer invitation then reloads the directory', () => {
+    const customer = {
+      id: 'customer-new',
+      display_name: 'New Customer',
+      contact_email: 'new.customer@example.com',
+      phone: '+85512345678',
+      home_country: 'Cambodia',
+      created_at: '2026-12-20T00:00:00.000Z',
+    };
+    const { fixture, api } = createPage('customers', {
+      createAdminCustomer: vi.fn(() => of(customer)),
+      getAdminCustomers: vi.fn(() => of([customer])),
+    });
+
+    setInput(fixture, '#customer-full-name', 'New Customer');
+    setInput(fixture, '#customer-email', 'new.customer@example.com');
+    setInput(fixture, '#customer-phone', '+85512345678');
+    setInput(fixture, '#customer-country', 'Cambodia');
+
+    const form = fixture.nativeElement.querySelector('form') as HTMLFormElement;
+    form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    fixture.detectChanges();
+
+    expect(api.createAdminCustomer).toHaveBeenCalledWith({
+      fullName: 'New Customer',
+      email: 'new.customer@example.com',
+      phone: '+85512345678',
+      homeCountry: 'Cambodia',
+    });
+    expect(api.getAdminCustomers).toHaveBeenCalledTimes(2);
+    expect(fixture.nativeElement.textContent).toContain('Customer invitation sent successfully.');
+    expect(fixture.nativeElement.textContent).toContain('New Customer');
 
     fixture.destroy();
   });
