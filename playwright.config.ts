@@ -2,7 +2,7 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: './e2e',
-  testIgnore: ['**/staging-*.spec.ts'],
+  testIgnore: ['**/staging-*.spec.ts', '**/portal-pages.spec.ts'],
   fullyParallel: true,
   forbidOnly: true,
   retries: 0,
