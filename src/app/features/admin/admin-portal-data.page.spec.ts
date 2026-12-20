@@ -45,9 +45,7 @@ describe('AdminPortalDataPage', () => {
     const fixture = TestBed.createComponent(AdminPortalDataPage);
     fixture.detectChanges();
 
-    const note = fixture.nativeElement.querySelector(
-      '#payment-review-note',
-    ) as HTMLTextAreaElement;
+    const note = fixture.nativeElement.querySelector('#payment-review-note') as HTMLTextAreaElement;
     note.value = '  Verified in ABA Merchant App  ';
     note.dispatchEvent(new Event('input'));
     fixture.detectChanges();
@@ -92,9 +90,7 @@ describe('AdminPortalDataPage', () => {
     const fixture = TestBed.createComponent(AdminPortalDataPage);
     fixture.detectChanges();
 
-    const publish = fixture.nativeElement.querySelector(
-      '.check input',
-    ) as HTMLInputElement;
+    const publish = fixture.nativeElement.querySelector('.check input') as HTMLInputElement;
     expect(publish.checked).toBe(false);
     fixture.destroy();
   });
