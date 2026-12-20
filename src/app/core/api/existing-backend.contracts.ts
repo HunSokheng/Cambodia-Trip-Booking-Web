@@ -160,6 +160,7 @@ export const EXISTING_API_CONTRACT = {
   administration: {
     bookings: 'GET /v1/admin/bookings',
     customers: 'GET /v1/admin/customers',
+    createCustomer: 'POST /v1/admin/customers',
     reviewPayment: 'POST /v1/admin/bookings/payment',
     destinations: 'GET/POST /v1/admin/destinations',
     destinationItem: 'PATCH/DELETE /v1/admin/destinations/:id',
