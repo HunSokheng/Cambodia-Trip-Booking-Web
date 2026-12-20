@@ -294,11 +294,14 @@ describe('AdminPortalDataPage', () => {
   it('explains when the backend customer invitation service role key is not configured', () => {
     const { fixture, api } = createPage('customers', {
       createAdminCustomer: vi.fn(() =>
-        throwError(() => new ApiError(
-          'Customer invitations are not configured.',
-          503,
-          'ADMIN_CREATE_NOT_CONFIGURED',
-        )),
+        throwError(
+          () =>
+            new ApiError(
+              'Customer invitations are not configured.',
+              503,
+              'ADMIN_CREATE_NOT_CONFIGURED',
+            ),
+        ),
       ),
     });
 
