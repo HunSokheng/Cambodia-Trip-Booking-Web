@@ -68,7 +68,13 @@ function createPage(pageKey: string, overrides: Record<string, unknown> = {}) {
   TestBed.configureTestingModule({
     imports: [AdminPortalDataPage],
     providers: [
-      { provide: ActivatedRoute, useValue: { snapshot: { data: { pageKey } }, data: routeData.asObservable() } },
+      {
+        provide: ActivatedRoute,
+        useValue: {
+          snapshot: { data: { pageKey } },
+          data: routeData.asObservable(),
+        },
+      },
       { provide: PortalApiService, useValue: api },
       { provide: LocalizationService, useValue: { locale: () => 'en' } },
     ],
@@ -103,7 +109,6 @@ describe('AdminPortalDataPage', () => {
     expect(fixture.nativeElement.textContent).toContain('Customer directory');
     fixture.destroy();
   });
-
 
   it('loads real dashboard booking data and calculates pending payments', () => {
     const { fixture, api } = createPage('dashboard');
@@ -212,6 +217,7 @@ describe('AdminPortalDataPage', () => {
 
     fixture.destroy();
   });
+
   it('loads a read-only customer directory from the admin API', () => {
     const customer = {
       id: 'customer-1',
@@ -234,6 +240,7 @@ describe('AdminPortalDataPage', () => {
 
     fixture.destroy();
   });
+
   it('reports verified payment snapshots separately by currency without claiming net revenue', () => {
     const rows = [
       booking,
