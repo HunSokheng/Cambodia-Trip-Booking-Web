@@ -116,7 +116,7 @@ describe('AdminPortalDataPage', () => {
     fixture.detectChanges();
 
     expect(api.getAdminCustomers).toHaveBeenCalledOnce();
-    expect(fixture.nativeElement.textContent).toContain('Customer directory');
+    expect(fixture.nativeElement.textContent).toContain('Invite a new customer');
     fixture.destroy();
   });
 
