@@ -34,7 +34,10 @@ jobs:
       - name: Lint
         run: npm run lint
       - name: Formatting
-        run: npm run format:check
+        run: |
+          npx prettier src/app/features/public/public-ui.components.spec.ts > /tmp/prettier-output.ts
+          diff -u src/app/features/public/public-ui.components.spec.ts /tmp/prettier-output.ts || true
+          npm run format:check
       - name: Unit and integration tests
         run: npm test
       - name: Install Chromium
