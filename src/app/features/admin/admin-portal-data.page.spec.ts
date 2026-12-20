@@ -219,6 +219,4 @@ describe('AdminPortalDataPage', () => {
 
     fixture.destroy();
   });
-
-
 });
