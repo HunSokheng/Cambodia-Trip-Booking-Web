@@ -60,6 +60,19 @@ export interface ExistingRegistrationPendingDto {
   readonly requires_email_confirmation: true;
 }
 
+export interface ExistingFavoriteDto {
+  readonly id: string;
+  readonly created_at: string;
+  readonly destination_id: string | null;
+  readonly trip_id: string | null;
+  readonly destinations?: Pick<ExistingDestinationDto, 'id' | 'name' | 'province' | 'image_asset'> | null;
+  readonly trips?: Pick<ExistingTripDto, 'id' | 'title' | 'destination_id' | 'image_asset'> | null;
+}
+
+export type ExistingFavoriteInput =
+  | { readonly destination_id: string; readonly trip_id?: never }
+  | { readonly trip_id: string; readonly destination_id?: never };
+
 export interface ExistingProfileDto {
   readonly display_name: string;
   readonly phone: string;
@@ -125,6 +138,9 @@ export const EXISTING_API_CONTRACT = {
   },
   customer: {
     bookings: 'GET /v1/bookings',
+    favorites: 'GET /v1/favorites',
+    addFavorite: 'POST /v1/favorites',
+    removeFavorite: 'DELETE /v1/favorites/:id',
     requestBooking: 'POST /v1/bookings',
     cancelBooking: 'POST /v1/bookings/cancel',
     submitAbaReference: 'POST /v1/bookings/payment',
