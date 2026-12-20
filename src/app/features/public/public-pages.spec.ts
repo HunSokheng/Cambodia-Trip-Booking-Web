@@ -199,8 +199,9 @@ describe('PublicCatalogPage API states', () => {
     fixture.componentRef.setInput('slug', 'koh-rong');
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain('Koh Rong');
-    expect(image.hidden).toBe(false);
-    expect(image.getAttribute('src')).toContain('koh-rong.jpg');
+    const updatedImage = fixture.nativeElement.querySelector('img') as HTMLImageElement;
+    expect(updatedImage.hidden).toBe(false);
+    expect(updatedImage.getAttribute('src')).toContain('koh-rong.jpg');
     fixture.destroy();
   });
 
@@ -270,8 +271,9 @@ describe('PublicCatalogPage API states', () => {
     fixture.componentRef.setInput('slug', 'koh-rong-escape');
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain('Koh Rong escape');
-    expect(image.hidden).toBe(false);
-    expect(image.getAttribute('src')).toContain('koh-rong-trip.jpg');
+    const updatedImage = fixture.nativeElement.querySelector('img') as HTMLImageElement;
+    expect(updatedImage.hidden).toBe(false);
+    expect(updatedImage.getAttribute('src')).toContain('koh-rong-trip.jpg');
     fixture.destroy();
   });
 });
