@@ -33,10 +33,11 @@ test.describe('Public website', () => {
     expect(response.ok()).toBeTruthy();
     expect(response.headers()['content-type']).toContain('image/jpeg');
 
-    const backgroundImage = await page
-      .locator('.hero-visual')
-      .evaluate((element) => getComputedStyle(element).backgroundImage);
-    expect(backgroundImage).toContain('/angkor-wat.jpg');
+    const heroImage = page.locator('.hero-visual img.hero-image');
+    await expect(heroImage).toHaveAttribute('src', '/angkor-wat.jpg');
+    await expect
+      .poll(() => heroImage.evaluate((image: HTMLImageElement) => image.naturalWidth))
+      .toBeGreaterThan(0);
   });
 
   test('does not introduce horizontal overflow at a mobile viewport', async ({ page }) => {
