@@ -75,6 +75,7 @@ const messages: Record<SupportedLocale, Record<string, string>> = {
     catalogEmptyBody: 'Published destinations will appear here when the catalog is ready.',
     previewLabel: 'DEVELOPMENT PREVIEW',
     natureEscape: 'NATURE ESCAPE',
+    cultureCategory: 'CULTURE & TRADITION',
     termsIntro: 'Review the approved terms before using booking services.',
     privacyIntro: 'Learn how personal information will be handled when services launch.',
     previewNotice:
@@ -203,6 +204,7 @@ const messages: Record<SupportedLocale, Record<string, string>> = {
     catalogEmptyBody: 'គោលដៅទេសចរណ៍ដែលបានផ្សព្វផ្សាយ នឹងបង្ហាញនៅទីនេះ នៅពេលកាតាឡុករួចរាល់។',
     previewLabel: 'មាតិកាសាកល្បង',
     natureEscape: 'ស្វែងយល់ពីធម្មជាតិ',
+    cultureCategory: 'វប្បធម៌ និងប្រពៃណី',
     termsIntro: 'សូមពិនិត្យលក្ខខណ្ឌដែលបានអនុម័ត មុនពេលប្រើប្រាស់សេវាកក់។',
     privacyIntro: 'ស្វែងយល់ពីរបៀបដែលព័ត៌មានផ្ទាល់ខ្លួននឹងត្រូវបានប្រើប្រាស់ នៅពេលសេវាកម្មចាប់ផ្តើម។',
     previewNotice:

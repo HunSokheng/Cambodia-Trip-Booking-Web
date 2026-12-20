@@ -74,6 +74,7 @@ type ContentPageKey = 'about' | 'contact' | 'faq' | 'terms' | 'privacy';
               <option value="island">{{ i18n.t('islandEscape') }}</option>
               <option value="city">{{ i18n.t('capitalStory') }}</option>
               <option value="nature">{{ i18n.t('natureEscape') }}</option>
+              <option value="culture">{{ i18n.t('cultureCategory') }}</option>
             </select>
           </label>
         }

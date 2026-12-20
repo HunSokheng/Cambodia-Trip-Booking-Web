@@ -465,4 +465,61 @@ describe('PublicCatalogPage API states', () => {
     expect(fixture.nativeElement.textContent).toContain('Trip saved to your account.');
     fixture.destroy();
   });
+  it('filters destinations by the culture category', () => {
+    const fixture = TestBed.createComponent(PublicCatalogPage);
+    fixture.detectChanges();
+    destinations.set({
+      status: 'loaded',
+      data: [
+        {
+          slug: 'tonle-sap',
+          name: 'Tonle Sap',
+          nameKm: 'ទន្លេសាប',
+          province: 'Siem Reap',
+          category: 'culture',
+          summary: 'A cultural destination.',
+          imageAsset: null,
+          bestTimeToVisit: null,
+          suggestedStay: null,
+          gettingThere: null,
+          entryInfo: null,
+          highlights: [],
+          travelTips: [],
+          featured: false,
+        },
+        {
+          slug: 'angkor-wat',
+          name: 'Angkor Wat',
+          nameKm: 'អង្គរវត្ត',
+          province: 'Siem Reap',
+          category: 'heritage',
+          summary: 'A heritage destination.',
+          imageAsset: null,
+          bestTimeToVisit: null,
+          suggestedStay: null,
+          gettingThere: null,
+          entryInfo: null,
+          highlights: [],
+          travelTips: [],
+          featured: true,
+        },
+      ],
+      error: null,
+    });
+    fixture.detectChanges();
+
+    const category = fixture.nativeElement.querySelector(
+      '.catalog-controls select',
+    ) as HTMLSelectElement;
+    expect(category.querySelector('option[value="culture"]')?.textContent).toContain(
+      'CULTURE & TRADITION',
+    );
+    category.value = 'culture';
+    category.dispatchEvent(new Event('change', { bubbles: true }));
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('Tonle Sap');
+    expect(fixture.nativeElement.textContent).not.toContain('Angkor Wat');
+    fixture.destroy();
+  });
 });
