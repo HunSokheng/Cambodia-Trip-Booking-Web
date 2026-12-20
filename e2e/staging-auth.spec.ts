@@ -93,10 +93,7 @@ test(
         page.getByRole('heading', { level: 1, name: heading, exact: true }),
       ).toBeVisible();
       const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
-      expect(
-        documentWidth,
-        `Admin route ${route} at 390px`,
-      ).toBeLessThanOrEqual(390);
+      expect(documentWidth, `Admin route ${route} at 390px`).toBeLessThanOrEqual(390);
     }
   },
 );
@@ -131,10 +128,7 @@ test(
         page.getByRole('heading', { level: 1, name: heading, exact: true }),
       ).toBeVisible();
       const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
-      expect(
-        documentWidth,
-        `Customer route ${route} at 390px`,
-      ).toBeLessThanOrEqual(390);
+      expect(documentWidth, `Customer route ${route} at 390px`).toBeLessThanOrEqual(390);
     }
 
     await page.goto('/account/bookings/cancellation');
