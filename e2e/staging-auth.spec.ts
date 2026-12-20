@@ -55,7 +55,6 @@ test('Staging customer can sign in and admin access is denied', async ({ page })
   await expect(page.locator('main')).toBeVisible();
 });
 
-
 // prettier-ignore
 test('Staging admin can navigate every administration page without stale route content', async ({ page }) => {
   test.setTimeout(180_000);
