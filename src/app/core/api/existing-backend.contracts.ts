@@ -76,6 +76,15 @@ export type ExistingFavoriteInput =
   | { readonly destination_id: string; readonly trip_id?: never }
   | { readonly trip_id: string; readonly destination_id?: never };
 
+export interface ExistingAdminCustomerDto {
+  readonly id: string;
+  readonly display_name: string;
+  readonly contact_email: string;
+  readonly phone: string;
+  readonly home_country: string;
+  readonly created_at: string;
+}
+
 export interface ExistingProfileDto {
   readonly display_name: string;
   readonly phone: string;
@@ -150,6 +159,7 @@ export const EXISTING_API_CONTRACT = {
   },
   administration: {
     bookings: 'GET /v1/admin/bookings',
+    customers: 'GET /v1/admin/customers',
     reviewPayment: 'POST /v1/admin/bookings/payment',
     destinations: 'GET/POST /v1/admin/destinations',
     destinationItem: 'PATCH/DELETE /v1/admin/destinations/:id',
