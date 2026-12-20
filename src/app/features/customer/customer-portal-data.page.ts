@@ -258,6 +258,10 @@ export class CustomerPortalDataPage implements OnInit {
 
   protected cancelBooking(id: string): void {
     if (this.loading()) return;
+    const confirmation = this.isKhmer
+      ? 'តើបងពិតជាចង់លុបចោលការកក់នេះមែនទេ? ការលុបចោលមិនអាចត្រឡប់វិញបានទេ។'
+      : 'Cancel this booking request? This action cannot be undone.';
+    if (!window.confirm(confirmation)) return;
     this.error.set('');
     this.trackRequest(this.api.cancelBooking(id)).subscribe({
       next: () => {
