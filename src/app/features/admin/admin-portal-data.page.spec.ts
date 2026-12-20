@@ -105,8 +105,8 @@ describe('AdminPortalDataPage', () => {
     const { fixture, api } = createPage('payments');
 
     const approve = Array.from(
-      fixture.nativeElement.querySelectorAll('button'),
-    ).find((button) => button.textContent.trim() === 'Approve') as HTMLButtonElement;
+      fixture.nativeElement.querySelectorAll('button') as NodeListOf<HTMLButtonElement>,
+    ).find((button: HTMLButtonElement) => button.textContent.trim() === 'Approve');
     expect(approve).toBeTruthy();
     approve.click();
     fixture.detectChanges();
