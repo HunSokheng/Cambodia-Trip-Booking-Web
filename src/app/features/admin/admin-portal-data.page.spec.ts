@@ -7,6 +7,7 @@ import type {
   ExistingBookingRequestDto,
   ExistingDestinationDto,
 } from '../../core/api/existing-backend.contracts';
+import { ApiError } from '../../core/api/api-error';
 import { PortalApiService } from '../../core/api/portal-api.service';
 import { LocalizationService } from '../../core/i18n/localization.service';
 import { AdminPortalDataPage } from './admin-portal-data.page';
@@ -293,10 +294,11 @@ describe('AdminPortalDataPage', () => {
   it('explains when the backend customer invitation service role key is not configured', () => {
     const { fixture, api } = createPage('customers', {
       createAdminCustomer: vi.fn(() =>
-        throwError(() => ({
-          status: 503,
-          error: { code: 'ADMIN_CREATE_NOT_CONFIGURED' },
-        })),
+        throwError(() => new ApiError(
+          'Customer invitations are not configured.',
+          503,
+          'ADMIN_CREATE_NOT_CONFIGURED',
+        )),
       ),
     });
 
