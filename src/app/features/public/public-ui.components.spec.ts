@@ -120,7 +120,9 @@ describe('Public catalog image handling', () => {
       trip('angkor-trip', 'https://cdn.test/angkor-trip.jpg'),
     );
     fixture.detectChanges();
-    (fixture.nativeElement.querySelector('img') as HTMLImageElement).dispatchEvent(new Event('error'));
+    (fixture.nativeElement.querySelector('img') as HTMLImageElement).dispatchEvent(
+      new Event('error'),
+    );
     fixture.detectChanges();
 
     fixture.componentRef.setInput(
