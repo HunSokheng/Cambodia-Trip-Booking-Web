@@ -113,4 +113,3 @@ test('password reset displays API failures and returns the form to an enabled st
   await expect(page.getByRole('alert')).toHaveText('Unable to update your password.');
   await expect(page.getByRole('button', { name: 'Save password' })).toBeEnabled();
 });
-
