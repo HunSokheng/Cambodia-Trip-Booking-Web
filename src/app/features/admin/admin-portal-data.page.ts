@@ -4,7 +4,7 @@ import type { OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
-import { finalize, forkJoin } from 'rxjs';
+import { distinctUntilChanged, finalize, forkJoin } from 'rxjs';
 import type { Observable } from 'rxjs';
 import { PortalApiService } from '../../core/api/portal-api.service';
 import type {
