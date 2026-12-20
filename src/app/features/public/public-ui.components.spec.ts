@@ -99,10 +99,7 @@ describe('Public catalog image handling', () => {
 
   it('shows a readable fallback when a trip image fails', () => {
     const fixture = TestBed.createComponent(TripCardComponent);
-    fixture.componentRef.setInput(
-      'trip',
-      trip('angkor-trip', 'https://cdn.test/angkor-trip.jpg'),
-    );
+    fixture.componentRef.setInput('trip', trip('angkor-trip', 'https://cdn.test/angkor-trip.jpg'));
     fixture.detectChanges();
 
     triggerImageError(fixture.nativeElement);
@@ -124,10 +121,7 @@ describe('Public catalog image handling', () => {
     triggerImageError(fixture.nativeElement);
     fixture.detectChanges();
 
-    fixture.componentRef.setInput(
-      'trip',
-      trip('island-trip', 'https://cdn.test/island-trip.jpg'),
-    );
+    fixture.componentRef.setInput('trip', trip('island-trip', 'https://cdn.test/island-trip.jpg'));
     fixture.detectChanges();
 
     const image = fixture.nativeElement.querySelector('img');
