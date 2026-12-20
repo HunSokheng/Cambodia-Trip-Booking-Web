@@ -204,6 +204,7 @@ describe('PublicCatalogPage API states', () => {
     fixture.destroy();
   });
 
+  // prettier-ignore
   it('updates trip detail and resets image fallback when the slug changes', () => {
     facade.trips.set({
       status: 'loaded',
