@@ -62,9 +62,9 @@ describe('Public catalog image handling', () => {
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('img')).toBeNull();
-    expect(fixture.nativeElement.querySelector('.image-fallback')?.textContent).toContain(
-      'imageFallbackDestination',
-    );
+    expect(
+      fixture.nativeElement.querySelector('.image-fallback')?.textContent,
+    ).toContain('imageFallbackDestination');
     fixture.destroy();
   });
 
@@ -107,9 +107,9 @@ describe('Public catalog image handling', () => {
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('img')).toBeNull();
-    expect(fixture.nativeElement.querySelector('.image-fallback')?.textContent).toContain(
-      'imageFallbackTrip',
-    );
+    expect(
+      fixture.nativeElement.querySelector('.image-fallback')?.textContent,
+    ).toContain('imageFallbackTrip');
     fixture.destroy();
   });
 
