@@ -269,7 +269,9 @@ describe('PublicCatalogPage API states', () => {
     const fixture = TestBed.createComponent(TripDetailPage);
     fixture.componentRef.setInput('slug', 'angkor-cultural-discovery');
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain('Angkor cultural discovery');
+    expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain(
+      'Angkor cultural discovery',
+    );
 
     const image = fixture.nativeElement.querySelector('img') as HTMLImageElement;
     image.dispatchEvent(new Event('error'));
