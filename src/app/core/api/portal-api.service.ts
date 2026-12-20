@@ -5,6 +5,8 @@ import { ApiClient } from './api-client.service';
 import type {
   ExistingBookingRequestDto,
   ExistingDestinationDto,
+  ExistingFavoriteDto,
+  ExistingFavoriteInput,
   ExistingPaymentReferenceRequest,
   ExistingPaymentReviewRequest,
   ExistingProfileDto,
@@ -71,6 +73,18 @@ export class PortalApiService {
     return this.api
       .post<unknown, TravellerProfileInput>('/v1/profile', profile)
       .pipe(map(() => undefined));
+  }
+
+  getCustomerFavorites(): Observable<ExistingFavoriteDto[]> {
+    return this.api.get<ExistingFavoriteDto[]>('/v1/favorites');
+  }
+
+  addFavorite(input: ExistingFavoriteInput): Observable<ExistingFavoriteDto[]> {
+    return this.api.post<ExistingFavoriteDto[], ExistingFavoriteInput>('/v1/favorites', input);
+  }
+
+  removeFavorite(id: string): Observable<ExistingFavoriteDto[]> {
+    return this.api.delete<ExistingFavoriteDto[]>(`/v1/favorites/${encodeURIComponent(id)}`);
   }
 
   getCustomerBookings(): Observable<ExistingBookingRequestDto[]> {
