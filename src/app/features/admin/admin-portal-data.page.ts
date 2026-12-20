@@ -60,8 +60,8 @@ import { ADMIN_GAPS, ADMIN_PAGES } from './admin-portal.page';
           <article><span>{{ isKhmer ? 'ទូទាត់បានផ្ទៀងផ្ទាត់' : 'Verified payments' }}</span><strong>{{ verifiedPayments }}</strong></article>
           @for (total of verifiedPaymentTotals; track total.currency) {
             <article>
-              <span>{{ isKhmer ? 'ទឹកប្រាក់បានផ្ទៀងផ្ទាត់ (សរុប)' : 'Verified payment amount (gross)' }} · {{ total.currency }}</span>
-              <strong>{{ total.amount }}</strong>
+              <span>{{ isKhmer ? 'ទឹកប្រាក់បានផ្ទៀងផ្ទាត់ (សរុប)' : 'Verified payment amount (gross)' }}</span>
+              <strong>{{ total.currency }} {{ total.amount }}</strong>
             </article>
           }
         </div>
