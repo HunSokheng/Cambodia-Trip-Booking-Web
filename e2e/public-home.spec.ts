@@ -26,6 +26,19 @@ test.describe('Public website', () => {
     );
   });
 
+  test('loads the homepage hero image from the bundled local asset', async ({ page }) => {
+    await page.goto('/');
+    const response = await page.request.get('/angkor-wat.jpg');
+
+    expect(response.ok()).toBeTruthy();
+    expect(response.headers()['content-type']).toContain('image/jpeg');
+
+    const backgroundImage = await page.locator('.hero-visual').evaluate((element) =>
+      getComputedStyle(element).backgroundImage,
+    );
+    expect(backgroundImage).toContain('/angkor-wat.jpg');
+  });
+
   test('does not introduce horizontal overflow at a mobile viewport', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
