@@ -1,44 +1,36 @@
 # Portal and API Verification Addendum — 2026-12-20
 
-**Repository:** `HunSokheng/Cambodia-Trip-Booking-Web`  
-**Pull request:** [#36](https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/pull/36)  
-**Verified code revision:** `a28a3bdecd1b0a331fe5e67640ecf887a35be69e`
+## Scope
 
-## What the current PR verifies
-
-- Customer portal route reuse: the same Angular data component responds to child-route and booking-ID changes, resets stale UI state, and requests the data for the active page.
-- Admin portal route reuse: the same Angular data component responds to child-route changes, updates the active page metadata, clears stale messages/forms, and loads the corresponding page data.
-- Portal browser coverage: one authenticated-admin test navigates all 14 admin routes; one authenticated-customer test navigates the 7 customer routes plus cancellation and booking-detail routes. Both run at a 390px viewport and assert page headings and no horizontal overflow.
-- The portal page suite uses a synthetic test token and mocked API responses. It verifies frontend routing, page rendering, and responsive layout; it does **not** prove live customer data, CRUD operations, or backend authorization.
-- A separate Staging Authentication workflow exercises real staging sign-in and role authorization. This is distinct from the mocked portal page suite.
+- Customer portal route reuse: child-route and booking-ID changes update the active page, clear stale state, and reload the relevant data.
+- Admin portal route reuse: child-route changes update page metadata, clear stale messages and forms, and load the corresponding page data.
+- Portal browser coverage: the authenticated-admin test navigates 14 admin routes. The authenticated-customer test navigates 7 customer routes plus booking detail and cancellation routes. Both use a 390px viewport and check headings and horizontal overflow.
+- Portal page tests use a synthetic token and mocked API responses. They verify frontend routing, rendering, and responsive layout; they do not prove live customer data, CRUD operations, or backend authorization.
+- A separate Staging Authentication workflow checks real staging sign-in and role authorization.
 
 ## Environment configuration
 
-- Angular production build replaces the default environment with `src/environments/environment.prod.ts`, whose API base URL is `https://cambodia-trip-booking-prod-api-edge.hunsokheng676.workers.dev` and whose development fixtures are disabled.
-- Angular staging build replaces the default environment with `src/environments/environment.staging.ts`, whose API base URL is `https://cambodia-trip-booking-staging-api.onrender.com` and whose development fixtures are disabled.
-- The default development environment has an empty API base URL and enables development fixtures.
-- Having a URL configured is not evidence that the remote API is healthy, correctly connected to its database, or ready for production transactions. Live production API health, CORS, database connectivity, and end-to-end business operations were not verified by this PR's CI.
+- Production API base URL: `https://cambodia-trip-booking-prod-api-edge.hunsokheng676.workers.dev`, configured in `src/environments/environment.prod.ts`.
+- Staging API base URL: `https://cambodia-trip-booking-staging-api.onrender.com`, configured in `src/environments/environment.staging.ts`.
+- Both production and staging configurations disable development fixtures. The default development configuration enables fixtures and has an empty API base URL.
+- A configured URL does not prove the remote API is healthy, connected to its database, or ready for transactions. Live production API health, CORS, database connectivity, and end-to-end business operations remain unverified.
 
-## CI evidence for the verified revision
+## CI evidence
 
-All check runs attached to the exact revision above completed successfully:
+The earlier verified revision `a28a3bdecd1b0a331fe5e67640ecf887a35be69e` passed the following workflows:
 
-- **Angular CI:** typecheck, lint, formatting, unit/integration tests, browser tests, portal route tests, production build, Lighthouse, publish-directory check, and dependency audit — PASS.
-- **Security Scans:** static analysis and secret detection — PASS.
-- **Staging Browser Validation:** public browser validation — PASS.
-- **Staging Authentication:** real staging sign-in and role authorization — PASS.
+- [Angular CI](https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50604966876)
+- [Security Scans](https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50604966866)
+- [Staging Browser Validation](https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50604966851)
 
-Workflow runs:
-- [Angular CI — 50604966876](https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50604966876)
-- [Security Scans — 50604966866](https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50604966866)
-- [Staging Browser Validation — 50604966851](https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50604966851)
+Those results apply only to that earlier revision, not automatically to later commits.
 
-## Remaining backend-dependent work
+## Remaining verification
 
-The current UI must continue to show honest unavailable/read-only states until verified server-side contracts and authorization exist for notifications, support tickets, departure schedules, inventory/availability, refunds, user administration, role assignment, reporting metrics, and immutable audit logs. Do not simulate these workflows with frontend-only controls or fixtures.
-
-Manual accessibility review (keyboard-only operation, Khmer typography, screen-reader behavior, and WCAG 2.2 AA) remains outstanding. Production API health and live transactional workflows also remain outstanding.
+- Notifications, support tickets, schedules, availability, refunds, user administration, role assignment, reporting metrics, and immutable audit logs depend on verified backend contracts and authorization. The frontend must not simulate these operations.
+- Manual accessibility review remains outstanding, including keyboard-only use, Khmer typography, screen-reader behavior, and WCAG 2.2 AA.
+- Production API health and live transactional workflows remain outstanding.
 
 ## Release status
 
-PR #36 is open and unmerged. These checks validate the PR revision only; they do not mean the changes are already in `develop` or deployed to Production. No merge, deployment, database migration, or Production setting change is included in this addendum.
+PR [#36](https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/pull/36) must pass all required checks and review before merge. A successful PR check is not proof of a production deployment. No production migration or infrastructure change is included here.
