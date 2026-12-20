@@ -23,7 +23,7 @@ async function authenticateAs(page: Page, role: 'admin' | 'traveller'): Promise<
 
   await page.route(`${API_ORIGIN}/**`, async (route) => {
     const request = route.request();
-    const origin = request.headers().origin ?? 'http://127.0.0.1:4201';
+    const origin = request.headers()['origin'] ?? 'http://127.0.0.1:4201';
     const corsHeaders = {
       'access-control-allow-origin': origin,
       'access-control-allow-headers': 'authorization,content-type',
