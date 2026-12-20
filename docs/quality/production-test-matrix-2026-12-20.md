@@ -11,68 +11,139 @@
 
 ## Evidence and limitations
 
-- Previous frontend CI revision passed TypeScript, ESLint, Prettier, 82 unit/integration tests, 19 public browser tests, 2 mocked authenticated portal page tests, production build, and Lighthouse (Performance 100, Accessibility 100, Best Practices 96, SEO 100).
-- The two portal page tests use synthetic JWTs and mocked API responses. They verify frontend route rendering and mobile layout, not live customer records, production sign-in, or write operations.
-- Separate staging authentication tests previously passed real staging sign-in and role checks. They do not prove production credentials.
-- Production logs for the user's recent attempt show Supabase `invalid_credentials` for the admin password login and `user_repeated_signup` for a repeated registration email. A password recovery request was accepted and a recovery email was logged as sent; a later verification request returned `One-time token not found`.
-- The attempted admin account has an `admin` role assignment. Its role is not the cause of the observed password-login failure.
-- The production database originally had 3 Auth users and 0 profiles. Migration `auth_profile_bootstrap_and_admin_customer_rpc` was applied. Verification after migration: 3 Auth users, 3 profiles, 1 assigned elevated role, signup profile trigger present, and admin customer RPC returned 2 customer rows under the existing admin identity.
-- No production customer credentials or passwords were used or changed by this test pass. No production customer account was created as a test fixture.
-- Production catalogue and booking tables contain no real inventory at the time of this audit. Do not create fictional public trips or payment records to make tests appear to pass.
+- Earlier frontend CI passed TypeScript, ESLint, Prettier, 82 unit/integration tests,
+  19 public browser tests, 2 mocked authenticated portal tests, and production build.
+- Earlier Lighthouse scores were Performance 100, Accessibility 100,
+  Best Practices 96, and SEO 100.
+- The two portal page tests use synthetic JWTs and mocked API responses.
+  They verify frontend routing and responsive layout, not live production data,
+  real sign-in, or database writes.
+- Separate staging authentication tests previously passed real staging sign-in
+  and role checks. They do not prove production credentials.
+- Production logs show an `invalid_credentials` result for the attempted admin
+  password login and `user_repeated_signup` for a repeated registration email.
+- A password recovery request was accepted and a recovery email was logged as sent.
+  A later verification request returned `One-time token not found`.
+- The attempted admin account has an `admin` role assignment. The observed
+  password-login failure is not caused by a missing admin role.
+- Before the profile migration, production had 3 Auth users and 0 profiles.
+  Migration `auth_profile_bootstrap_and_admin_customer_rpc` was applied.
+- After migration, verification showed 3 Auth users, 3 profiles, 1 elevated
+  role assignment, and the new Auth signup profile trigger.
+- The admin customer RPC returned 2 customer rows under the existing admin identity.
+- No production passwords were read or changed. No production test customer
+  was created as a fixture.
+- Production destination, trip, booking, and favorite tables have no real
+  inventory or transaction rows at the time of this audit.
+- Do not create fictional public trips or payment records to make tests appear
+  to pass.
 
 ## Automated test cases
 
-| ID | Area | Test | Expected result | Evidence/status |
-|---|---|---|---|---|
-| PUB-01 | Home | Open `/` on desktop and mobile | Page loads without console-breaking error or horizontal overflow | Prior public browser suite PASS |
-| PUB-02 | Destinations | Open `/destinations` and detail route | Catalogue and detail route render; empty state is honest when inventory is empty | Route/UI CI PASS; live data empty |
-| PUB-03 | Packages | Open `/tour-packages` | Published package list or honest empty state | Route/UI CI PASS; live inventory empty |
-| PUB-04 | Search | Open `/search` and submit filters | Search UI responds; no false inventory is fabricated | Route/UI CI PASS; live data empty |
-| PUB-05 | Public content | Open `/about`, `/contact`, `/faq`, `/terms`, `/privacy` | Each route renders the correct page | Public route suite PASS |
-| AUTH-01 | Sign-in | Submit invalid credentials | Safe 401 message; form returns to enabled state | Production log confirmed invalid credentials; improved API message test pending CI |
-| AUTH-02 | Admin role | Check the existing account's backend role | Admin account has admin role; protected admin routes require authenticated admin | Role row verified; staging authorization tests previously PASS |
-| AUTH-03 | Customer registration | Submit a unique, valid email and password | Auth account created; confirmation email required where configured; profile auto-created | Profile trigger applied; live unique-email registration not attempted to avoid creating an unsolicited production account |
-| AUTH-04 | Duplicate registration | Submit an email already registered | Non-enumerating confirmation guidance; user can sign in or reset password | Production log confirmed repeated signup; UI guidance regression test added, CI pending |
-| AUTH-05 | Password recovery | Request reset and open the newest email link once | New reset token accepted, password update succeeds, sign-in works | Recovery request/email send logged; observed verification token was already invalid/expired; user must request a fresh link |
-| CUST-01 | Profile | Open and save customer profile | Profile row is present and owner-scoped | Backfill and trigger verified; live profile edit still needs customer session |
-| CUST-02 | Favorites | Add/list/remove favorite | Only own favorites visible and mutable | API regression tests exist; live test requires customer session and published inventory |
-| CUST-03 | Bookings | Create/list/cancel booking | Only valid future departures can be requested/cancelled | API and DB security tests exist; blocked by empty published trip inventory |
-| CUST-04 | Payments | Submit ABA reference | Payment remains pending until an admin verifies it in ABA Merchant App | Manual-reference API/DB contract exists; no live payment provider transaction tested |
-| CUST-05 | Notifications/support | Open customer notifications/support | Real backend data and actions required | Backend endpoint not implemented; not a passing test |
-| ADM-01 | Dashboard | Open `/admin` | Dashboard shows only backed data | Frontend route tests PASS; production metrics endpoint not implemented |
-| ADM-02 | Customers | Open `/admin/customers` | Only customer profiles returned to admin | New admin-only RPC applied; SQL role-context test returned 2 rows |
-| ADM-03 | Destinations | List/create/update/delete destination | Admin-only CRUD with RLS and validation | API regression tests exist; production catalogue empty; live CRUD not run |
-| ADM-04 | Trips/packages | List/create/update/delete trip | Admin-only CRUD with published destination relationship | API regression tests exist; production catalogue empty; live CRUD not run |
-| ADM-05 | Bookings/payments | List bookings and review pending payment | Admin authorization and server-side payment review enforced | DB/API contract exists; no production booking records |
-| ADM-06 | Schedules/availability | Create and manage departures/capacity | Persistent schedule and availability APIs required | Backend endpoints not implemented |
-| ADM-07 | Refunds | Create/approve refund | Payment-provider/refund API required | Backend endpoint not implemented |
-| ADM-08 | Users/roles | Create users and assign roles | Privileged server-side admin workflow with audit trail | No admin user/role management API implemented; do not assign elevated roles through public signup |
-| ADM-09 | Reports/audit logs | View reports and immutable audit history | Real aggregation and append-only audit API required | Backend endpoints not implemented |
-| SEC-01 | Authorization | Customer opens admin routes; guest opens protected routes | Access denied or redirected | Public browser tests and staging auth checks PASS |
-| SEC-02 | RLS | Customer data isolation and admin-only operations | Cross-user access denied | Existing SQL security tests and RLS policies; live cross-account test not run |
-| MOB-01 | Responsive | 360px and 390px viewport across customer/admin pages | No horizontal overflow; navigation remains usable | Prior portal browser suite PASS |
-| PERF-01 | Lighthouse | Run production build audit | Performance/Accessibility/Best Practices/SEO recorded | Prior build: 100/100/96/100 |
+### Public website
+
+- [PASS — previous CI] PUB-01: Open the home page on desktop and mobile.
+- [PASS — previous CI] PUB-02: Open destination catalogue and detail routes.
+- [PASS — previous CI] PUB-03: Open tour package routes.
+- [PASS — previous CI] PUB-04: Open search and verify the page renders.
+- [PASS — previous CI] PUB-05: Open About, Contact, FAQ, Terms, and Privacy.
+- [PASS — previous CI] MOB-01: Check responsive layout at 360px and 390px.
+- [LIMITED] Public catalogue routes render, but production inventory is empty.
+
+### Authentication
+
+- [FAIL — production credentials] AUTH-01: The attempted admin password login
+  returned Supabase `invalid_credentials`.
+- [PASS — database] AUTH-02: The attempted account has an `admin` role.
+- [PENDING — real account action] AUTH-03: Reset the admin password using a
+  newly requested recovery email, then sign in with the new password.
+- [PASS — database] AUTH-04: Profile creation trigger is installed for new Auth users.
+- [PASS — production logs] AUTH-05: Repeated signup was detected for an already
+  registered email; a second account was not created.
+- [PENDING — frontend CI] AUTH-06: Registration guidance now explains how to
+  proceed with a new email or an existing account.
+- [PENDING — user-controlled email] AUTH-07: Complete a real registration with
+  a unique email, confirm it, and sign in. This was not attempted because it
+  would create a production account and send an email.
+- [LIMITED] Password recovery email was sent, but an observed verification
+  token was invalid or already consumed. A fresh link must be requested and
+  opened once.
+
+### Customer portal
+
+- [PASS — previous CI, mocked API] CUST-01: Customer dashboard and 7 portal routes
+  render and navigate without mobile horizontal overflow.
+- [PASS — database] CUST-02: Existing Auth users now have matching profile rows.
+- [PASS — database RPC] CUST-03: Admin customer directory excludes elevated roles.
+- [PENDING — real session] CUST-04: Sign in as a customer and edit profile.
+- [PENDING — real session and inventory] CUST-05: Add, list, and remove favorites.
+- [BLOCKED — empty inventory] CUST-06: Create, list, and cancel a real booking.
+- [LIMITED — manual payment] CUST-07: Submit an ABA reference. Payment remains
+  pending until verified by an admin in ABA Merchant App.
+- [NOT IMPLEMENTED] CUST-08: Notifications and support tickets need backend APIs.
+
+### Admin portal
+
+- [PASS — previous CI, mocked API] ADM-01: Admin shell and 14 routes render
+  and navigate without mobile horizontal overflow.
+- [PASS — database RPC] ADM-02: Customer directory is protected by an admin check.
+- [PASS — API regression tests] ADM-03: Destination CRUD request validation
+  and fixed PostgREST paths.
+- [PASS — API regression tests] ADM-04: Trip CRUD request validation and
+  fixed PostgREST paths.
+- [LIMITED — no production inventory] ADM-05: Real destination and trip CRUD
+  has not been run against production data.
+- [LIMITED — no booking records] ADM-06: Real booking and payment review
+  cannot be end-to-end tested until a real booking exists.
+- [NOT IMPLEMENTED] ADM-07: Schedule and availability APIs.
+- [NOT IMPLEMENTED] ADM-08: Refund workflow and payment-provider integration.
+- [NOT IMPLEMENTED] ADM-09: Admin user creation and role assignment workflow.
+- [NOT IMPLEMENTED] ADM-10: Reports and immutable audit-log APIs.
+
+### Security and performance
+
+- [PASS — previous CI] SEC-01: Guest access to protected routes redirects to sign-in.
+- [PASS — previous staging tests] SEC-02: Staging role authorization checks.
+- [PASS — previous CI] SEC-03: Security scans and dependency audit.
+- [PASS — previous CI] PERF-01: Lighthouse Performance 100, Accessibility 100,
+  Best Practices 96, SEO 100.
+- [PENDING] SEC-04: Live production cross-account authorization tests require
+  separate real customer sessions.
 
 ## Manual production recovery steps
 
 1. Open the production sign-in page.
-2. Choose **Forgot password?** and request a new reset email for the existing admin account.
-3. Open only the newest reset email. Use its link once; older or already-used links return an invalid/expired-token error.
-4. Set a new password of at least 8 characters and return to sign-in.
-5. Sign in with the same admin email and the new password. The account's admin role is already assigned.
-6. For a new customer, use an email address that has never been registered in this Supabase project. Check inbox and spam for the confirmation link.
-7. After confirming, sign in as that customer and verify the profile is present. The signup trigger now creates it automatically.
+2. Choose **Forgot password?** and request a new reset email for the admin account.
+3. Open only the newest reset email. Use its link once; older or already-used
+   links return an invalid or expired token error.
+4. Set a new password of at least 8 characters.
+5. Return to sign-in and use the same admin email with the new password.
+6. To create a new customer, use an email address that has never been registered
+   in this Supabase project.
+7. Check inbox and spam for the confirmation link.
+8. Confirm the email, sign in as that customer, and verify the profile is present.
 
 ## Known production feature gaps
 
-The current backend has real endpoints for authentication, profile, public destinations/trips, customer favorites, booking requests, payment-reference submission, admin customer listing, admin bookings, admin destination/trip CRUD, and admin payment review. Notifications, support tickets, schedules, availability, refunds, admin user/role management, reports, and immutable audit logs do not yet have complete backend contracts. Those features must remain clearly unavailable/read-only until implemented and tested; the UI alone is not proof of working functionality.
+The current backend has endpoints for authentication, profiles, public destinations
+and trips, customer favorites, booking requests, payment-reference submission,
+admin customer listing, admin bookings, admin destination/trip CRUD, and admin
+payment review.
+
+Notifications, support tickets, schedules, availability, refunds, admin user/role
+management, reports, and immutable audit logs do not yet have complete backend
+contracts. Keep these features clearly unavailable or read-only until their
+backend APIs, authorization, and tests are implemented.
 
 ## Release gate
 
 Do not mark all features production-ready until:
-- API CI and Supabase local migration/security CI pass on the new backend commit.
+
+- Backend API CI and Supabase local migration/security CI pass on the new commit.
 - Frontend CI passes on the registration-guidance change.
-- A real production admin login succeeds after the owner completes password recovery.
-- A unique customer email completes registration, email confirmation, sign-in, and profile creation.
-- At least one reviewed real destination/trip is published before booking and payment end-to-end tests are run.
-- Backend gaps listed above are implemented with tests.
+- A real production admin login succeeds after password recovery.
+- A unique customer email completes registration, email confirmation, sign-in,
+  and profile creation.
+- At least one reviewed real destination and trip is published before booking
+  and payment end-to-end tests are run.
+- The backend feature gaps listed above are implemented with tests.
