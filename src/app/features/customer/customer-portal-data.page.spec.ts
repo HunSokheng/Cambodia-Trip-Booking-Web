@@ -33,7 +33,7 @@ describe('CustomerPortalDataPage', () => {
     const fixture = TestBed.createComponent(CustomerPortalDataPage);
     fixture.detectChanges();
     expect(api.getCustomerFavorites).toHaveBeenCalledOnce();
-    expect(fixture.nativeElement.textContent).toContain('Saved trips');
+    expect(fixture.nativeElement.textContent).toContain('Saved destinations and trips');
 
     routeData.next({ pageKey: 'profile' });
     fixture.detectChanges();
