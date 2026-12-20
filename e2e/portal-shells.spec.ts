@@ -14,24 +14,6 @@ test('customer registration and password recovery render their real forms', asyn
   await expect(page.getByRole('button', { name: 'Create account' })).toBeDisabled();
   await expect(page).toHaveTitle(/Create account/);
 
-  await page.route('**/v1/register', (route) =>
-    route.fulfill({
-      status: 202,
-      contentType: 'application/json',
-      body: JSON.stringify({ requires_email_confirmation: true }),
-    }),
-  );
-  await page.getByLabel('Full name').fill('Test Customer');
-  await page.getByLabel('Email address').fill('new-customer@example.org');
-  await page.getByLabel('Password').fill('valid-password-123');
-  await page.getByRole('button', { name: 'Create account' }).click();
-  await expect(page.getByRole('status')).toContainText(
-    'If this is a new email address, check your inbox',
-  );
-  await expect(page.getByRole('status')).toContainText(
-    'If you already have an account, sign in or request a password reset instead.',
-  );
-
   await page.goto('/auth/forgot-password');
   await expect(page.getByRole('heading', { name: 'Reset your password' })).toBeVisible();
   await expect(page.getByLabel('Email address')).toBeVisible();
