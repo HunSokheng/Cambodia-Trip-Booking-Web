@@ -51,9 +51,9 @@ import { ADMIN_GAPS, ADMIN_PAGES } from './admin-portal.page';
           </table>
         </div>
       } @else if (pageKey === 'reports') {
-        <p class="intro">{{ isKhmer ? 'របាយការណ៍អានពីសំណើកក់ និងការទូទាត់ដែលបានផ្ទៀងផ្ទាត់។ មិនមែនជាចំណូលសុទ្ធទេ។' : 'Read-only report from booking requests and verified payment snapshots. This is not net revenue.' }}</p>
+        <p class="intro">{{ isKhmer ? 'របាយការណ៍អានពីសំណើកក់ និងការទូទាត់ដែលបានផ្ទៀងផ្ទាត់។ មិនមែនជាចំណូលសុទ្ធទេ។' : 'Read-only summary of booking requests and verified payment snapshots returned by the admin API. This is not net revenue.' }}</p>
         <div class="stats">
-          <article><span>{{ isKhmer ? 'សំណើកក់សរុប' : 'Total booking requests' }}</span><strong>{{ bookings().length }}</strong></article>
+          <article><span>{{ isKhmer ? 'សំណើកក់សរុប' : 'Loaded booking requests' }}</span><strong>{{ bookings().length }}</strong></article>
           <article><span>{{ isKhmer ? 'សំណើកំពុងដំណើរការ' : 'Active requests' }}</span><strong>{{ activeBookings }}</strong></article>
           <article><span>{{ isKhmer ? 'សំណើបានលុបចោល' : 'Cancelled requests' }}</span><strong>{{ cancelledBookings }}</strong></article>
           <article><span>{{ isKhmer ? 'ទូទាត់រង់ចាំ' : 'Payments pending' }}</span><strong>{{ pendingPayments }}</strong></article>
