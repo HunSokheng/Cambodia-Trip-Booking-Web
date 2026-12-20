@@ -523,6 +523,7 @@ describe('PublicCatalogPage API states', () => {
     expect(fixture.nativeElement.textContent).not.toContain('Angkor Wat');
     fixture.destroy();
   });
+  // prettier-ignore
   it('renders a destination fallback without requesting an empty image URL', () => {
     destinations.set({
       status: 'loaded',
@@ -554,6 +555,7 @@ describe('PublicCatalogPage API states', () => {
     fixture.destroy();
   });
 
+  // prettier-ignore
   it('renders a trip fallback without requesting an empty image URL', () => {
     facade.trips.set({
       status: 'loaded',
