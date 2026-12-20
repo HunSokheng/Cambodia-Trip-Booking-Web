@@ -128,6 +128,29 @@ test(
         page.getByRole('heading', { level: 1, name: heading, exact: true }),
       ).toBeVisible();
       const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+      if (documentWidth > 390) {
+        const overflowElements = await page.evaluate(() => {
+          const viewportWidth = window.innerWidth;
+          return Array.from(document.body.querySelectorAll('*'))
+            .map((element) => {
+              const htmlElement = element as HTMLElement;
+              const rect = htmlElement.getBoundingClientRect();
+              return {
+                tag: htmlElement.tagName,
+                className: String(htmlElement.className),
+                id: htmlElement.id,
+                text: (htmlElement.innerText ?? '').slice(0, 80),
+                left: Math.round(rect.left),
+                right: Math.round(rect.right),
+                width: Math.round(rect.width),
+                viewportWidth,
+              };
+            })
+            .filter((element) => element.right > viewportWidth + 1 || element.left < -1)
+            .slice(0, 30);
+        });
+        console.log(`Customer overflow ${route} at 390px: ${JSON.stringify(overflowElements)}`);
+      }
       expect(documentWidth, `Customer route ${route} at 390px`).toBeLessThanOrEqual(390);
     }
 
