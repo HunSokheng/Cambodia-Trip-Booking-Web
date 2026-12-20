@@ -4,9 +4,15 @@ import { provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { LocalizationService } from '../../core/i18n/localization.service';
 import type { DestinationPreview, TripPreview } from './public-fixtures';
-import { DestinationCardComponent, TripCardComponent } from './public-ui.components';
+import {
+  DestinationCardComponent,
+  TripCardComponent,
+} from './public-ui.components';
 
-const destination = (slug: string, imageUrl: string): DestinationPreview => ({
+const destination = (
+  slug: string,
+  imageUrl: string,
+): DestinationPreview => ({
   slug,
   name: slug === 'angkor-wat' ? 'Angkor Wat' : 'Koh Rong',
   nameKm: slug === 'angkor-wat' ? 'អង្គរវត្ត' : 'កោះរ៉ុង',
