@@ -94,6 +94,63 @@ describe('PublicCatalogPage API states', () => {
     );
   });
 
+  it('sorts published destinations by name without mutating the API data', () => {
+    const fixture = TestBed.createComponent(PublicCatalogPage);
+    fixture.detectChanges();
+    const records: CatalogDestination[] = [
+      {
+        slug: 'koh-rong',
+        name: 'Koh Rong',
+        nameKm: 'កោះរ៉ុង',
+        province: 'Preah Sihanouk',
+        category: 'island',
+        summary: 'Island destination.',
+        imageAsset: null,
+        bestTimeToVisit: null,
+        suggestedStay: null,
+        gettingThere: null,
+        entryInfo: null,
+        highlights: [],
+        travelTips: [],
+        featured: false,
+      },
+      {
+        slug: 'angkor-wat',
+        name: 'Angkor Wat',
+        nameKm: 'អង្គរវត្ត',
+        province: 'Siem Reap',
+        category: 'heritage',
+        summary: 'Heritage destination.',
+        imageAsset: null,
+        bestTimeToVisit: null,
+        suggestedStay: null,
+        gettingThere: null,
+        entryInfo: null,
+        highlights: [],
+        travelTips: [],
+        featured: true,
+      },
+    ];
+    destinations.set({ status: 'loaded', data: records, error: null });
+    fixture.detectChanges();
+
+    const sort = fixture.nativeElement.querySelector(
+      'select[aria-label="Sort by"]',
+    ) as HTMLSelectElement | null;
+    expect(sort).not.toBeNull();
+    sort!.value = 'name-asc';
+    sort!.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+
+    const names = Array.from(
+      fixture.nativeElement.querySelectorAll('.card-grid h2'),
+      (heading: Element) => heading.textContent?.trim(),
+    );
+    expect(names).toEqual(['Angkor Wat', 'Koh Rong']);
+    expect(records.map((record) => record.name)).toEqual(['Koh Rong', 'Angkor Wat']);
+    fixture.destroy();
+  });
+
   it('keeps destination detail in a loading state while the API request is pending', () => {
     const fixture = TestBed.createComponent(DestinationDetailPage);
     fixture.componentRef.setInput('slug', 'not-yet-loaded');
