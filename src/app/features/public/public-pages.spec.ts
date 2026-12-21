@@ -9,7 +9,7 @@ import { AuthSessionStore } from '../../core/auth/auth-session.store';
 import { ExistingCatalogFacade } from '../../core/api/existing-catalog.facade';
 import type { CatalogLoadState } from '../../core/api/existing-catalog.facade';
 import type { CatalogDestination, CatalogTrip } from '../../core/api/existing-catalog.mapper';
-import { DestinationDetailPage, PublicCatalogPage, TripDetailPage } from './public-pages';
+import { DestinationDetailPage, PublicCatalogPage, PublicContentPage, TripDetailPage } from './public-pages';
 
 // prettier-ignore
 describe('PublicCatalogPage API states', () => {
@@ -698,6 +698,54 @@ describe('PublicCatalogPage API states', () => {
     expect(
       fixture.nativeElement.querySelector('.image-fallback'),
     ).not.toBeNull();
+    fixture.destroy();
+  });
+});
+
+
+describe('PublicContentPage contact and about experiences', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      imports: [PublicContentPage],
+      providers: [
+        provideRouter([]),
+        { provide: API_BASE_URL, useValue: 'https://api.example.test' },
+        {
+          provide: ExistingCatalogFacade,
+          useValue: {
+            trips: signal({ status: 'loading', data: [], error: null }),
+            loadTrips: vi.fn(),
+            cancelTrips: vi.fn(),
+          },
+        },
+        { provide: PortalApiService, useValue: { addFavorite: vi.fn(() => of([])) } },
+        { provide: AuthSessionStore, useValue: { hasValidSession: () => false } },
+      ],
+    });
+  });
+
+  it('renders the accessible contact fields and keeps delivery disabled until an endpoint exists', () => {
+    const fixture = TestBed.createComponent(PublicContentPage);
+    fixture.componentRef.setInput('pageKey', 'contact');
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('input[formControlName="name"]')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('input[type="email"]')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('select[formControlName="subject"]')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('textarea[formControlName="message"]')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.contact-submit')?.disabled).toBe(true);
+    expect(fixture.nativeElement.textContent).toContain('Contact details and message delivery are not configured yet.');
+    fixture.destroy();
+  });
+
+  it('shows About content and the verified-trip loading state', () => {
+    const fixture = TestBed.createComponent(PublicContentPage);
+    fixture.componentRef.setInput('pageKey', 'about');
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('Discover Cambodia beyond the usual route.');
+    expect(fixture.nativeElement.querySelector('.stay-feature img')).not.toBeNull();
+    expect(fixture.nativeElement.textContent).toContain('Journeys worth discovering');
     fixture.destroy();
   });
 });
