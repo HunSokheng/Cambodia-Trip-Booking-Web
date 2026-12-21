@@ -31,6 +31,10 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Validate deployed security header policy
         run: npm run security:headers
+      - name: Temporary Prettier format diagnostic
+        run: |
+          npx prettier --write docs/audit/*.md scripts/check-security-headers.mjs src/app/core/auth/auth-api.service.spec.ts
+          git diff --no-color -- docs/audit scripts/check-security-headers.mjs src/app/core/auth/auth-api.service.spec.ts
       - name: Type check
         run: npm run typecheck
       - name: Lint
