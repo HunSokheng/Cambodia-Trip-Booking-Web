@@ -92,21 +92,10 @@ ADMIN_API_ORIGIN=https://cambodia-trip-booking-production-api.onrender.com
 - Notifications/support APIs are not implemented as full customer workflows.
 - Booking capacity/availability inventory is not verified; current request flow should not be presented as a guaranteed seat reservation.
 
+## Continuation update — 2026-12-22
 
-## Continuation API additions — 2026-12-22
+Customer endpoints now include GET /v1/notifications, PATCH /v1/notifications/:id, GET /v1/support/tickets and POST /v1/support/tickets. Staff endpoints include GET /v1/admin/support/tickets and PATCH /v1/admin/support/tickets/:id. The API derives ticket ownership from the bearer subject; the client cannot choose a different user_id.
 
-### Customer endpoints
-- `GET /v1/notifications` — list the authenticated customer's notifications.
-- `PATCH /v1/notifications/:id` — mark an owned notification as read.
-- `GET /v1/support/tickets` — list the authenticated customer's support tickets.
-- `POST /v1/support/tickets` — create a ticket; server derives `user_id` from the bearer subject.
-- `GET /v1/admin/support/tickets` — staff-only queue under Supabase RLS.
-- `PATCH /v1/admin/support/tickets/:id` — staff-only status/reply update under Supabase RLS.
+The support_tickets table uses customer-owner and support-staff RLS policies. The notifications table is owner-readable and only read_at is client-updatable. Notification inserts are trigger-only. Booking creation/status changes, payment status changes and support replies create notifications.
 
-The `support_tickets` table uses customer-owner and support-staff policies. The `notifications` table is owner-readable and only `read_at` is client-updatable. Database triggers create notifications for booking creation/status changes, payment status changes and support replies.
-
-### Staging Worker
-A separate staging Worker is deployed at `https://cambodia-trip-booking-staging-api-edge.hunsokheng676.workers.dev`, configured for the staging Supabase project and staging Render API host. It has 10/min auth-sensitive and 120/min general API Rate Limiting bindings per Cloudflare location. Production Worker remains unchanged.
-
-### Verification boundary
-Staging database RLS/workflow transaction passed for booking creation/cancellation, support ticket owner/staff access, notifications and cross-user isolation. Live HTTP Worker smoke is committed in backend PR #21 but has not run successfully. New frontend and backend CI evidence is pending.
+A separate staging Worker is deployed at https://cambodia-trip-booking-staging-api-edge.hunsokheng676.workers.dev with staging Supabase and Render API origins. Cloudflare Rate Limiting bindings apply 10 authentication-sensitive and 120 general API requests per minute per location. Production Worker remains unchanged. Staging database authorization/workflow tests passed in a rollback-only transaction; live HTTP smoke and new CI remain pending.
