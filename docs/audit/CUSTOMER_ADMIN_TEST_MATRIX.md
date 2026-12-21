@@ -69,3 +69,7 @@ The QA destination and trip are clearly labeled staging fixtures. Full Operator 
 ## Latest frontend verification — 2026-12-22
 
 Frontend support/notification, admin support queue and session refresh tests now pass in Angular CI. The run passed 113 unit/integration tests, 19 browser/accessibility tests and 2 portal-shell tests. Staging browser tests passed 3 public and 2 authenticated role tests; 2 Operator/Super Admin cases remain skipped. Full role browser testing remains blocked by missing dedicated test accounts.
+
+## Latest backend verification — 2026-12-22
+
+Customer support, notifications, session refresh and admin support UI are verified by frontend CI. Backend API/Worker CI passed 22 Node and 16 Worker tests, staging Worker HTTP smoke passed, and local Supabase CI passed 47 pgTAP assertions. Full Operator and Super Admin browser testing remains blocked by unavailable dedicated login accounts. Refund, schedule/availability, user/role, audit-log and settings workflows remain incomplete and are not represented as passed.
