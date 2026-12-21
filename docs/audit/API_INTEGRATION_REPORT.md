@@ -103,3 +103,7 @@ A separate staging Worker is deployed at https://cambodia-trip-booking-staging-a
 ## Latest frontend verification — 2026-12-22
 
 Frontend CI for the new support/notification endpoints and pages passed. The backend API/Worker branch contains corresponding routes and database policies. Staging database authorization tests passed, but the latest backend Worker smoke remains blocked on the public trips endpoint returning 503. The staging-only diagnostics route is being used to isolate the Supabase upstream response; no production changes were made.
+
+## Latest backend verification — 2026-12-22
+
+The final staging Worker deployment is active at 100% on workers.dev. Backend API CI passed 22 Node API tests and 16 Worker tests. Staging HTTP smoke passed liveness, public trips JSON/CORS, unauthorized customer/admin/support/notification endpoints and hostile-origin denial. Supabase Local Database CI passed 47 pgTAP assertions. The staging database transaction also passed booking/cancellation and support/notification RLS checks. Production Worker/API/database settings remain unchanged.
