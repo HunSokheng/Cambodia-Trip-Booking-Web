@@ -62,3 +62,16 @@ The application has made measurable progress, but the required production releas
 The connected Supabase project is documented as staging. Production Render environment values are masked, so the production database identity cannot be independently proven. Staging browser tests target the existing deployed staging site, not a deployment of the PR branch. The PR branch itself is tested in CI.
 
 **Release recommendation:** keep PR #51 draft/open. Do not declare the system bug-free or production-ready until the GO conditions above have evidence.
+
+
+## Continuation work — 2026-12-22
+
+- A staging-only QA destination and trip were added. A rollback-only database transaction successfully exercised booking creation, cancellation, customer support ticket creation, staff reply, notification generation/read and cross-customer isolation. Persistent booking/support/notification counts remain zero.
+- Added customer support and notification API/UI workflows in the frontend and backend branches. The admin support queue is role-guarded; operator support uses a separate operator-only route.
+- Added session refresh handling and a CSP policy to the frontend PR. New frontend CI has not yet run, so these changes are not counted as passed.
+- Created backend draft PR #21 from a branch based on `main`, containing only backend API/Worker/database integration files. It excludes unrelated Flutter commits.
+- Deployed a separate staging Worker with staging-only API origin, Supabase project, and rate-limit bindings. Cloudflare deployment/binding metadata is verified; the live HTTP smoke script is committed but has not passed a CI run.
+
+## Remaining release blockers
+
+Production is still NO-GO. The production Render service-role secret and production Supabase target remain unverified; production Worker changes are not deployed; production CSP/WAF settings are not verified; dedicated Operator/Super Admin login accounts are not provisioned; the staging Worker HTTP smoke is pending; CodeQL/ZAP/Trivy/Sonar are not run; refund execution, trip departure scheduling/availability, role administration, audit-log UI and platform settings remain incomplete. No production data or deployment was changed.
