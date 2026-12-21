@@ -1,3 +1,4 @@
+import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -5,12 +6,20 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { LocalizationService } from '../../core/i18n/localization.service';
 import { PublicLayoutComponent } from './public-layout.component';
 
+@Component({
+  standalone: true,
+  template: '',
+})
+class NavigationTestRouteComponent {}
+
 // prettier-ignore
 describe('PublicLayoutComponent navigation', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [PublicLayoutComponent],
-      providers: [provideRouter([])],
+      providers: [
+        provideRouter([{ path: '**', component: NavigationTestRouteComponent }]),
+      ],
     });
   });
 
@@ -42,7 +51,7 @@ describe('PublicLayoutComponent navigation', () => {
     expect(createAccount?.textContent).toContain('បង្កើតគណនី');
   });
 
-  it('provides search in the mobile navigation and closes the menu after selection', () => {
+  it('provides search in the mobile navigation and closes the menu after selection', async () => {
     const fixture = TestBed.createComponent(PublicLayoutComponent);
     fixture.detectChanges();
     fixture.nativeElement.querySelector('.mobile-toggle').click();
@@ -53,6 +62,8 @@ describe('PublicLayoutComponent navigation', () => {
     ) as HTMLAnchorElement | null;
     expect(searchLink).not.toBeNull();
     searchLink?.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('#mobile-navigation')).toBeNull();
