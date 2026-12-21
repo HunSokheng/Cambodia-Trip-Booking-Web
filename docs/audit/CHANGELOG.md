@@ -1,0 +1,49 @@
+# Audit and Repair Changelog
+
+Date: 2026-12-22
+
+## Frontend PR #51
+
+- `74beec3` — test: provide a real router target and await public navigation test stability; addresses NG0205 teardown race.
+- `4964414` — fix: remove the incorrect accessible name from the public brand/home link.
+- `6234e19` — fix: use the correct gold foreground token for About-page numbered values.
+- `e5d5c10` — test: add staging API-read checks for admin customers, customer favorites, and customer bookings.
+- `34b98b4` — test: simplify staging API response assertions; latest Angular CI passed.
+
+## Backend branch
+
+Repository: HunSokheng/Cambodia-Trip-Booking-App  
+Branch: `feature/supabase-backend`  
+Latest snapshot: `6aa016f6e7acdad61118f4926cd1b80a4857f63e`
+
+- Added a repository migration matching the applied payment-review column restrictions.
+- Added a private SECURITY DEFINER payment-review helper and SECURITY INVOKER public wrapper.
+- Added SQL regression assertions for the public/private privilege boundary.
+- Added the remote foreign-key-index migration to the repository.
+- Added Worker favorites list/create/delete routes with RLS-scoped user ownership.
+- Added fixed-host proxy routes for administrator customer directory/invitations.
+- Added Worker regression tests for favorites and admin proxy behavior.
+- Updated hosting documentation with required ADMIN_API_ORIGIN and Render secret/CORS requirements.
+
+## Connected staging Supabase changes
+
+Applied:
+- `20261221170921_restrict_payment_review_columns`
+- `20261221171019_isolate_admin_payment_review_privilege`
+
+Verified:
+- Customer UPDATE grants to booking status/payment-verification metadata are revoked.
+- Public payment-review RPC is SECURITY INVOKER.
+- Private helper is SECURITY DEFINER, authenticated-only, and role-checked.
+- Supabase security advisor no longer reports the exposed public payment-review SECURITY DEFINER function.
+- Re-ran the existing idempotent profile-bootstrap logic: 4 Auth users now have 4 profiles.
+
+No booking rows, payment rows, customer passwords, role assignments, or production database records were changed.
+
+## Deployment status
+
+- No merge to develop.
+- No production Render deployment.
+- No production Cloudflare Worker deployment.
+- No production database changes.
+- PR #51 remains open and draft.
