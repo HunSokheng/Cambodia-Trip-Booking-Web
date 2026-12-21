@@ -10,7 +10,9 @@ import { PortalApiService } from '../../core/api/portal-api.service';
 import type {
   ExistingBookingRequestDto,
   ExistingFavoriteDto,
+  ExistingNotificationDto,
   ExistingProfileDto,
+  ExistingSupportTicketDto,
 } from '../../core/api/existing-backend.contracts';
 import { AuthSessionStore } from '../../core/auth/auth-session.store';
 import { LocalizationService } from '../../core/i18n/localization.service';
@@ -80,10 +82,57 @@ import { CUSTOMER_PAGES } from './customer-portal.page';
             <div class="empty">{{ isKhmer ? 'មិនទាន់មានធាតុដែលបានរក្សាទុកទេ។' : 'You have no saved trips or destinations yet.' }}</div>
           }
         </div>
-      } @else if (pageKey === 'notifications' || pageKey === 'support') {
-        <div class="unavailable">
-          <strong>{{ isKhmer ? 'មិនទាន់មាន API សម្រាប់មុខងារនេះទេ' : 'This service is not available yet' }}</strong>
-          <p>{{ isKhmer ? 'Backend មិនទាន់ផ្តល់ API និងសិទ្ធិចូលប្រើសម្រាប់មុខងារនេះទេ។' : 'The existing backend does not yet expose a verified API and permission model for this feature.' }}</p>
+      } @else if (pageKey === 'notifications') {
+        <div class="booking-list">
+          @for (notification of notifications(); track notification.id) {
+            <article class="booking notification" [class.unread]="!notification.read_at">
+              <div class="booking-head">
+                <strong>{{ notification.title }}</strong>
+                <span class="status">{{ notification.created_at | date:'medium' }}</span>
+              </div>
+              <p>{{ notification.message }}</p>
+              <div class="actions">
+                <span class="status">{{ notification.read_at ? (isKhmer ? 'បានអាន' : 'Read') : (isKhmer ? 'មិនទាន់អាន' : 'Unread') }}</span>
+                @if (!notification.read_at) {
+                  <button type="button" class="secondary" [disabled]="loading()" (click)="markNotificationRead(notification.id)">
+                    {{ isKhmer ? 'សម្គាល់ថាបានអាន' : 'Mark as read' }}
+                  </button>
+                }
+              </div>
+            </article>
+          } @empty {
+            <div class="empty">{{ isKhmer ? 'មិនទាន់មានការជូនដំណឹងទេ។' : 'You have no notifications yet.' }}</div>
+          }
+        </div>
+      } @else if (pageKey === 'support') {
+        <form class="panel" [formGroup]="supportForm" (ngSubmit)="submitSupportTicket()">
+          <h2>{{ isKhmer ? 'បង្កើតសំណើជំនួយ' : 'Create a support request' }}</h2>
+          <label for="support-subject">{{ isKhmer ? 'ប្រធានបទ' : 'Subject' }}</label>
+          <input id="support-subject" formControlName="subject" maxlength="160" />
+          <label for="support-message">{{ isKhmer ? 'សារ' : 'Message' }}</label>
+          <textarea id="support-message" formControlName="message" rows="5" maxlength="5000"></textarea>
+          <button type="submit" [disabled]="loading() || supportForm.invalid">
+            {{ isKhmer ? 'ផ្ញើសំណើជំនួយ' : 'Submit support request' }}
+          </button>
+        </form>
+        <div class="booking-list">
+          @for (ticket of supportTickets(); track ticket.id) {
+            <article class="booking">
+              <div class="booking-head">
+                <strong>{{ ticket.subject }}</strong>
+                <span class="status">{{ ticket.status.replace('_', ' ') }} · {{ ticket.created_at | date:'mediumDate' }}</span>
+              </div>
+              <p>{{ ticket.message }}</p>
+              @if (ticket.admin_reply) {
+                <div class="reply">
+                  <strong>{{ isKhmer ? 'ការឆ្លើយតបពីក្រុមជំនួយ' : 'Support response' }}</strong>
+                  <p>{{ ticket.admin_reply }}</p>
+                </div>
+              }
+            </article>
+          } @empty {
+            <div class="empty">{{ isKhmer ? 'មិនទាន់មានសំណើជំនួយទេ។' : 'You have not submitted a support request yet.' }}</div>
+          }
         </div>
       } @else {
         @if (pageKey === 'payments' && selectedPaymentBookingId()) {
@@ -152,6 +201,10 @@ import { CUSTOMER_PAGES } from './customer-portal.page';
     .error { color:var(--color-danger,#b42318); font-size:12px; }
     .unavailable,.empty { margin-top:22px; padding:22px; border:1px dashed var(--color-border); color:var(--color-muted); font-size:12px; line-height:1.7; }
     .unavailable strong { color:var(--color-text); }
+    textarea { min-height:120px; padding:10px 12px; border:1px solid var(--color-border); background:var(--color-page); color:var(--color-text); font:inherit; resize:vertical; }
+    .notification.unread { border-inline-start:3px solid var(--color-accent); }
+    .reply { margin-top:14px; padding:12px; border:1px solid var(--color-border); background:var(--color-surface); font-size:12px; }
+    .reply strong { font-size:11px; }
     @media(max-width:520px) { .stats { grid-template-columns:1fr; } }
 
     .stats article, .panel, .booking, .unavailable { border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
@@ -184,6 +237,8 @@ export class CustomerPortalDataPage implements OnInit {
   protected readonly profile = signal<ExistingProfileDto | null>(null);
   protected readonly bookings = signal<readonly ExistingBookingRequestDto[]>([]);
   protected readonly favorites = signal<readonly ExistingFavoriteDto[]>([]);
+  protected readonly notifications = signal<readonly ExistingNotificationDto[]>([]);
+  protected readonly supportTickets = signal<readonly ExistingSupportTicketDto[]>([]);
   protected readonly loading = signal(false);
   protected readonly error = signal('');
   protected readonly success = signal('');
@@ -193,6 +248,10 @@ export class CustomerPortalDataPage implements OnInit {
     contactEmail: ['', [Validators.required, Validators.email, Validators.maxLength(254)]],
     phone: ['', [Validators.maxLength(32)]],
     homeCountry: ['Cambodia', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(100)]],
+  });
+  protected readonly supportForm = this.fb.nonNullable.group({
+    subject: ['', [Validators.required, Validators.pattern(/\\S/), Validators.minLength(5), Validators.maxLength(160)]],
+    message: ['', [Validators.required, Validators.pattern(/\\S/), Validators.minLength(10), Validators.maxLength(5000)]],
   });
   protected readonly paymentForm = this.fb.nonNullable.group({
     reference: ['', [Validators.required, Validators.pattern(/\S/), Validators.minLength(4), Validators.maxLength(120)]],
@@ -248,6 +307,10 @@ export class CustomerPortalDataPage implements OnInit {
       this.loadProfile();
     } else if (this.pageKey === 'saved') {
       this.loadFavorites();
+    } else if (this.pageKey === 'notifications') {
+      this.loadNotifications();
+    } else if (this.pageKey === 'support') {
+      this.loadSupportTickets();
     } else if (this.pageKey === 'dashboard') {
       this.loadProfile();
       this.loadBookings();
@@ -298,6 +361,52 @@ export class CustomerPortalDataPage implements OnInit {
       error: () => {
         this.error.set(this.isKhmer ? 'មិនអាចផ្ទុកធាតុដែលបានរក្សាទុកបានទេ។' : 'Unable to load your saved trips.');
       },
+    });
+  }
+
+  protected loadNotifications(): void {
+    this.error.set('');
+    this.trackRequest(this.api.getCustomerNotifications()).subscribe({
+      next: (rows) => this.notifications.set(rows),
+      error: () => this.error.set(this.isKhmer ? 'មិនអាចផ្ទុកការជូនដំណឹងបានទេ។' : 'Unable to load your notifications.'),
+    });
+  }
+
+  protected markNotificationRead(id: string): void {
+    if (this.loading()) return;
+    this.trackRequest(this.api.markNotificationRead(id)).subscribe({
+      next: () => this.loadNotifications(),
+      error: () => this.error.set(this.isKhmer ? 'មិនអាចសម្គាល់ការជូនដំណឹងនេះបានទេ។' : 'Unable to mark this notification as read.'),
+    });
+  }
+
+  protected loadSupportTickets(): void {
+    this.error.set('');
+    this.trackRequest(this.api.getCustomerSupportTickets()).subscribe({
+      next: (rows) => this.supportTickets.set(rows),
+      error: () => this.error.set(this.isKhmer ? 'មិនអាចផ្ទុកសំណើជំនួយបានទេ។' : 'Unable to load your support requests.'),
+    });
+  }
+
+  protected submitSupportTicket(): void {
+    if (this.loading()) return;
+    if (this.supportForm.invalid) {
+      this.supportForm.markAllAsTouched();
+      return;
+    }
+    const value = this.supportForm.getRawValue();
+    this.error.set('');
+    this.success.set('');
+    this.trackRequest(this.api.createSupportTicket({
+      subject: value.subject.trim(),
+      message: value.message.trim(),
+    })).subscribe({
+      next: () => {
+        this.success.set(this.isKhmer ? 'បានផ្ញើសំណើជំនួយរបស់អ្នក។' : 'Your support request has been submitted.');
+        this.supportForm.reset({subject: '', message: ''});
+        this.loadSupportTickets();
+      },
+      error: () => this.error.set(this.isKhmer ? 'មិនអាចផ្ញើសំណើជំនួយបានទេ។' : 'Unable to submit your support request.'),
     });
   }
 
