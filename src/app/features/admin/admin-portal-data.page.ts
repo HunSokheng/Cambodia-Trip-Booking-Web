@@ -262,6 +262,17 @@ import { ADMIN_GAPS, ADMIN_PAGES } from './admin-portal.page';
     .success { padding:11px; border:1px solid var(--color-border); font-size:12px; }
     .empty,.unavailable { padding:20px; color:var(--color-muted); font-size:12px; line-height:1.7; }
     @media(max-width:540px) { .stats { grid-template-columns:1fr; } .list article { align-items:flex-start; flex-direction:column; } }
+
+    .stats article, .panel, .list article, .unavailable { border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+    .table-wrap { border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+    th { background: var(--color-surface); }
+    tr:last-child td { border-bottom: 0; }
+    .panel input, .panel select, .panel textarea { border-radius: var(--radius-control); }
+    .panel button, .actions button { min-height: 40px; border-radius: var(--radius-control); }
+    .stats { gap: 14px; }
+    @media (max-width: 540px) { .page { padding-block: 28px; } .stats article, .panel, .list article { padding: 14px; } }
+
+
   `],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

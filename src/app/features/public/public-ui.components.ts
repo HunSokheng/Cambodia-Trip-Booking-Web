@@ -107,8 +107,19 @@ export class BreadcrumbsComponent {
     `
       .card {
         min-width: 0;
+        overflow: hidden;
         border: 1px solid var(--color-border);
+        border-radius: var(--radius-card);
         background: var(--color-raised);
+        box-shadow: var(--shadow-card);
+        transition:
+          border-color var(--motion-fast),
+          transform var(--motion-standard),
+          box-shadow var(--motion-standard);
+      }
+      .card:hover {
+        transform: translateY(-2px);
+        border-color: var(--color-chrome-border);
       }
       .card-link {
         display: block;
@@ -234,8 +245,19 @@ export class DestinationCardComponent implements OnChanges {
     `
       .card {
         min-width: 0;
+        overflow: hidden;
         border: 1px solid var(--color-border);
+        border-radius: var(--radius-card);
         background: var(--color-raised);
+        box-shadow: var(--shadow-card);
+        transition:
+          border-color var(--motion-fast),
+          transform var(--motion-standard),
+          box-shadow var(--motion-standard);
+      }
+      .card:hover {
+        transform: translateY(-2px);
+        border-color: var(--color-chrome-border);
       }
       .card-link {
         display: block;

@@ -78,6 +78,18 @@ type ContentPageKey = 'about' | 'contact' | 'faq' | 'terms' | 'privacy';
             </select>
           </label>
         }
+        <label>
+          <span>{{ i18n.t('sortLabel') }}</span>
+          <select
+            [attr.aria-label]="i18n.t('sortLabel')"
+            [value]="sortOrder()"
+            (change)="onSortChange($event)"
+          >
+            <option value="recommended">{{ i18n.t('sortRecommended') }}</option>
+            <option value="name-asc">{{ i18n.t('sortNameAsc') }}</option>
+            <option value="name-desc">{{ i18n.t('sortNameDesc') }}</option>
+          </select>
+        </label>
         <button class="text-button" type="button" (click)="clearFilters()">
           {{ i18n.t('clearFilters') }}
         </button>
@@ -310,6 +322,47 @@ type ContentPageKey = 'about' | 'contact' | 'faq' | 'terms' | 'privacy';
           width: 100%;
         }
       }
+
+      .page-heading {
+        padding: 18px 0 34px;
+      }
+      .page-heading h1 {
+        max-width: 820px;
+        font-weight: 650;
+      }
+      .catalog-controls {
+        align-items: end;
+        gap: 16px;
+        padding: 20px;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-panel);
+        background: var(--color-surface);
+      }
+      .catalog-controls label {
+        gap: 8px;
+      }
+      .catalog-controls input,
+      .catalog-controls select {
+        min-height: 46px;
+        border-radius: var(--radius-control);
+        background: var(--color-raised);
+      }
+      .catalog-controls .text-button {
+        min-height: 46px;
+        border-radius: var(--radius-control);
+      }
+      .card-grid {
+        gap: 20px;
+      }
+      .section-heading {
+        margin-top: 38px;
+      }
+      @media (max-width: 620px) {
+        .catalog-controls {
+          padding: 14px;
+          border-radius: var(--radius-card);
+        }
+      }
     `,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -324,6 +377,7 @@ export class PublicCatalogPage implements OnChanges, OnInit, OnDestroy {
   protected readonly isFixture = environment.developmentFixtures && !this.apiConfigured;
   protected readonly searchQuery = signal('');
   protected readonly category = signal('all');
+  protected readonly sortOrder = signal<'recommended' | 'name-asc' | 'name-desc'>('recommended');
   protected readonly page = signal(1);
   private readonly pageSize = 6;
 
@@ -411,13 +465,14 @@ export class PublicCatalogPage implements OnChanges, OnInit, OnDestroy {
       ? DESTINATIONS
       : this.catalog.destinations().data.map((item) => this.destinationPreview(item));
     const query = this.searchQuery().trim().toLocaleLowerCase();
-    return source.filter((item) => {
+    const filtered = source.filter((item) => {
       const categoryMatches = this.category() === 'all' || item.category === this.category();
       const text = [item.name, item.nameKm, item.province, item.provinceKm, item.summary]
         .join(' ')
         .toLocaleLowerCase();
       return categoryMatches && (!query || text.includes(query));
     });
+    return this.sortItems(filtered, (item) => item.name);
   });
 
   protected readonly filteredTrips = computed<readonly TripPreview[]>(() => {
@@ -425,12 +480,13 @@ export class PublicCatalogPage implements OnChanges, OnInit, OnDestroy {
       ? TRIPS
       : this.catalog.trips().data.map((item) => this.tripPreview(item));
     const query = this.searchQuery().trim().toLocaleLowerCase();
-    return source.filter((item) => {
+    const filtered = source.filter((item) => {
       const text = [item.title, item.titleKm, item.summary, item.summaryKm]
         .join(' ')
         .toLocaleLowerCase();
       return !query || text.includes(query);
     });
+    return this.sortItems(filtered, (item) => item.title);
   });
 
   protected readonly pageCount = computed(() => {
@@ -459,9 +515,27 @@ export class PublicCatalogPage implements OnChanges, OnInit, OnDestroy {
     this.page.set(1);
   }
 
+  protected onSortChange(event: Event): void {
+    const value = (event.target as HTMLSelectElement).value;
+    if (value === 'recommended' || value === 'name-asc' || value === 'name-desc') {
+      this.sortOrder.set(value);
+      this.page.set(1);
+    }
+  }
+
+  private sortItems<T>(items: readonly T[], getName: (item: T) => string): readonly T[] {
+    const order = this.sortOrder();
+    if (order === 'recommended') return items;
+    return [...items].sort((a, b) => {
+      const comparison = getName(a).localeCompare(getName(b));
+      return order === 'name-desc' ? -comparison : comparison;
+    });
+  }
+
   protected clearFilters(): void {
     this.searchQuery.set('');
     this.category.set('all');
+    this.sortOrder.set('recommended');
     this.page.set(1);
   }
 
@@ -1474,6 +1548,54 @@ export class TripDetailPage implements OnChanges, OnInit, OnDestroy {
       @media (max-width: 620px) {
         .public-page {
           padding-top: 24px;
+        }
+      }
+      .public-page {
+        max-width: min(100%, var(--content-width-reading));
+        padding-bottom: var(--space-section);
+      }
+      .public-page h1 {
+        line-height: 1.12;
+      }
+      .content-block {
+        padding: clamp(18px, 3vw, 28px);
+        border-radius: var(--radius-panel);
+        background: var(--color-raised);
+        box-shadow: var(--shadow-card);
+      }
+      .faq-list {
+        display: grid;
+        gap: 10px;
+        border: 0;
+      }
+      .faq-list details {
+        padding: 18px 20px;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-card);
+        background: var(--color-raised);
+        transition:
+          border-color var(--motion-fast),
+          box-shadow var(--motion-fast);
+      }
+      .faq-list details[open] {
+        border-color: var(--color-brand-gold-border);
+        box-shadow: var(--shadow-card);
+      }
+      .faq-list summary {
+        display: flex;
+        min-height: 28px;
+        align-items: center;
+        line-height: 1.6;
+      }
+      .faq-list details p {
+        margin: 14px 0 0;
+      }
+      @media (max-width: 620px) {
+        .content-block {
+          border-radius: var(--radius-card);
+        }
+        .faq-list details {
+          padding: 15px;
         }
       }
     `,

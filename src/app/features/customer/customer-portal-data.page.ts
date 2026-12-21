@@ -153,6 +153,20 @@ import { CUSTOMER_PAGES } from './customer-portal.page';
     .unavailable,.empty { margin-top:22px; padding:22px; border:1px dashed var(--color-border); color:var(--color-muted); font-size:12px; line-height:1.7; }
     .unavailable strong { color:var(--color-text); }
     @media(max-width:520px) { .stats { grid-template-columns:1fr; } }
+
+    .stats article, .panel, .booking, .unavailable { border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+    .panel input, .panel select { min-height: 46px; border-radius: var(--radius-control); }
+    .panel button, .booking button { min-height: 42px; border-radius: var(--radius-control); }
+    .booking-list { gap: 14px; }
+    .booking { padding: 20px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-raised); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 13px 15px; border-bottom: 1px solid var(--color-border); text-align: left; }
+    th { background: var(--color-surface); color: var(--color-muted); font-size: 11px; }
+    td { font-size: 12px; }
+    @media (max-width: 520px) { .page { padding-block: 28px; } .stats article, .panel, .booking { padding: 15px; } }
+
+
   `],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

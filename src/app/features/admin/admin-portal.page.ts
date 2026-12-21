@@ -306,7 +306,29 @@ export const ADMIN_GAPS: Record<string, LocalizedText> = {
           flex-wrap: wrap;
         }
       }
+    `,    `
+
+      .sidebar { box-shadow: 1px 0 0 rgb(0 0 0 / 2%); }
+      nav a {
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+        border-radius: var(--radius-control);
+        transition: color var(--motion-fast), background var(--motion-fast), border-color var(--motion-fast);
+      }
+      nav a:hover { border-color: var(--color-border); background: var(--color-surface); color: var(--color-text); }
+      nav a.active { border-left: 3px solid var(--color-brand-red); font-weight: 650; }
+      .topbar { position: sticky; top: 0; z-index: 5; background: var(--color-page); }
+      .tools button { min-height: 38px; border-radius: var(--radius-control); }
+      .tools button:hover { border-color: var(--color-brand-gold-border); background: var(--color-brand-gold-soft); }
+      @media (max-width: 720px) {
+        nav a { min-height: 40px; border-radius: 999px; }
+        nav a.active { border-left: 1px solid var(--color-brand-gold-border); border-color: var(--color-brand-gold-border); }
+        .topbar { position: static; }
+      }
+
     `,
+
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

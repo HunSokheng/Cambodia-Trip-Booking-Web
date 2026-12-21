@@ -41,23 +41,20 @@ import { environment } from '../../../environments/environment';
             </button>
           </form>
 
+          <div class="quick-searches" role="group" [attr.aria-label]="i18n.t('quickSearches')">
+            <span class="quick-search-label">{{ i18n.t('quickSearches') }}</span>
+            @for (suggestion of searchSuggestions; track suggestion.value) {
+              <button type="button" class="quick-search-chip" (click)="searchFor(suggestion.value)">
+                {{ suggestion[i18n.locale()] }}
+              </button>
+            }
+          </div>
+
           <div class="hero-actions">
             <a class="secondary-action" routerLink="/destinations"
               >{{ i18n.t('exploreDestinations') }} <span aria-hidden="true">↗</span></a
             >
             <a class="text-action" routerLink="/tour-packages">{{ i18n.t('viewPackages') }}</a>
-          </div>
-
-          <div class="hero-stats" [attr.aria-label]="i18n.t('featuredEyebrow')">
-            <div>
-              <strong>{{ i18n.digits('25+') }}</strong><span>{{ i18n.t('statProvinces') }}</span>
-            </div>
-            <div>
-              <strong>{{ i18n.digits('01') }}</strong><span>{{ i18n.t('statCountry') }}</span>
-            </div>
-            <div>
-              <strong>∞</strong><span>{{ i18n.t('statStories') }}</span>
-            </div>
           </div>
         </div>
         <div class="hero-visual" role="img" [attr.aria-label]="i18n.t('destinationAngkor')">
@@ -152,6 +149,46 @@ import { environment } from '../../../environments/environment';
           }
         }
       }
+
+      <section class="planning-section" aria-labelledby="planning-title">
+        <div class="planning-heading">
+          <div>
+            <p class="eyebrow">{{ i18n.t('planningEyebrow') }}</p>
+            <h2 id="planning-title">{{ i18n.t('planningTitle') }}</h2>
+          </div>
+          <p class="planning-intro">{{ i18n.t('planningDescription') }}</p>
+        </div>
+        <div class="planning-grid">
+          <a class="planning-card" routerLink="/destinations">
+            <span class="planning-number">{{ i18n.digits('01') }}</span>
+            <span class="planning-icon" aria-hidden="true">⌖</span>
+            <span class="planning-card-title">{{ i18n.t('planningExploreTitle') }}</span>
+            <span class="planning-card-copy">{{ i18n.t('planningExploreBody') }}</span>
+            <span class="planning-link">
+              {{ i18n.t('planningExploreAction') }} <span aria-hidden="true">↗</span>
+            </span>
+          </a>
+          <a class="planning-card" routerLink="/tour-packages">
+            <span class="planning-number">{{ i18n.digits('02') }}</span>
+            <span class="planning-icon" aria-hidden="true">◇</span>
+            <span class="planning-card-title">{{ i18n.t('planningPackagesTitle') }}</span>
+            <span class="planning-card-copy">{{ i18n.t('planningPackagesBody') }}</span>
+            <span class="planning-link">
+              {{ i18n.t('planningPackagesAction') }} <span aria-hidden="true">↗</span>
+            </span>
+          </a>
+          <a class="planning-card" routerLink="/faq">
+            <span class="planning-number">{{ i18n.digits('03') }}</span>
+            <span class="planning-icon" aria-hidden="true">?</span>
+            <span class="planning-card-title">{{ i18n.t('planningHelpTitle') }}</span>
+            <span class="planning-card-copy">{{ i18n.t('planningHelpBody') }}</span>
+            <span class="planning-link">
+              {{ i18n.t('planningHelpAction') }} <span aria-hidden="true">↗</span>
+            </span>
+          </a>
+        </div>
+        <p class="planning-note">{{ i18n.t('planningNote') }}</p>
+      </section>
     </div>
   `,
   styleUrl: './home.page.scss',
@@ -161,6 +198,11 @@ export class HomePage implements OnInit, OnDestroy {
   protected readonly i18n = inject(LocalizationService);
   protected readonly catalog = inject(ExistingCatalogFacade);
   protected readonly searchQuery = signal('');
+  protected readonly searchSuggestions = [
+    { value: 'Angkor Wat', en: 'Angkor Wat', km: 'អង្គរវត្ត' },
+    { value: 'Koh Rong', en: 'Koh Rong', km: 'កោះរ៉ុង' },
+    { value: 'Phnom Penh', en: 'Phnom Penh', km: 'ភ្នំពេញ' },
+  ];
   protected readonly apiConfigured = inject(API_BASE_URL).trim().length > 0;
   protected readonly showFixtures = environment.developmentFixtures && !this.apiConfigured;
   protected readonly featuredDestinations = computed<DestinationPreview[]>(() => {
@@ -195,7 +237,12 @@ export class HomePage implements OnInit, OnDestroy {
 
   protected onSearch(event: SubmitEvent): void {
     event.preventDefault();
-    const query = this.searchQuery().trim();
+    this.searchFor(this.searchQuery());
+  }
+
+  protected searchFor(value: string): void {
+    const query = value.trim();
+    this.searchQuery.set(query);
     void this.router.navigate(['/search'], { queryParams: query ? { q: query } : {} });
   }
 

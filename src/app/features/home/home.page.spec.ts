@@ -1,6 +1,6 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { API_BASE_URL } from '../../core/api/api.tokens';
@@ -48,6 +48,39 @@ describe('HomePage live catalog', () => {
     const heroImage = fixture.nativeElement.querySelector('.hero-image') as HTMLImageElement | null;
     expect(heroImage?.getAttribute('src')).toBe('/angkor-wat.jpg');
     expect(heroImage?.getAttribute('fetchpriority')).toBe('high');
+  });
+
+  it('routes a quick destination search to the existing search page', () => {
+    const fixture = TestBed.createComponent(HomePage);
+    const router = TestBed.inject(Router);
+    const navigate = vi.spyOn(router, 'navigate').mockResolvedValue(true);
+    fixture.detectChanges();
+
+    const quickSearch = fixture.nativeElement.querySelector(
+      '.quick-search-chip',
+    ) as HTMLButtonElement | null;
+    expect(quickSearch?.textContent).toContain('Angkor Wat');
+    quickSearch?.click();
+
+    expect(navigate).toHaveBeenCalledWith(['/search'], {
+      queryParams: { q: 'Angkor Wat' },
+    });
+  });
+
+  it('shows practical planning paths that point to existing public pages', () => {
+    const fixture = TestBed.createComponent(HomePage);
+    fixture.detectChanges();
+
+    const links = Array.from(
+      fixture.nativeElement.querySelectorAll('.planning-card'),
+    ) as HTMLAnchorElement[];
+    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      '/destinations',
+      '/tour-packages',
+      '/faq',
+    ]);
+    expect(fixture.nativeElement.textContent).toContain('Discover places');
+    expect(fixture.nativeElement.textContent).toContain('Review trip ideas');
   });
 
   it('loads the live catalog when API configuration is present', () => {
