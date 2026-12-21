@@ -80,14 +80,14 @@ Staging browser tests run against the currently deployed staging service, not a 
 ## Database snapshot — connected staging project
 
 | Data                      | Count |
-| ------------------------- | ----: |
-| Auth users                | 4     |
-| Profiles after backfill   | 4     |
-| Published destinations    | 4     |
-| Published trips           | 0     |
-| Booking requests          | 0     |
-| Favorites                 | 0     |
-| Elevated role assignments | 1     |
+| ------------------------- | -----: |
+| Auth users                |     4 |
+| Profiles after backfill   |     4 |
+| Published destinations    |     4 |
+| Published trips           |     0 |
+| Booking requests          |     0 |
+| Favorites                 |     0 |
+| Elevated role assignments |     1 |
 
 No trip data exists in this connected staging database, so a real booking workflow cannot be completed there. No booking or payment rows were created or changed during this audit.
 
