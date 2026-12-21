@@ -58,16 +58,10 @@
 - No booking creation against staging because the trip catalogue is empty.
 - No destructive tests against production data.
 
+## Continuation update — 2026-12-22
 
-## Continuation validation — 2026-12-22
+Customer notifications now support listing and marking an owned notification as read. Customer support now supports submitting and listing owned tickets. The admin support queue supports staff status and reply updates. A separate Operator-only support route has been added. These UI and API changes have regression tests, but their latest CI run remains pending.
 
-| Workflow | New implementation / evidence | Status |
-|---|---|---|
-| Customer notifications | List own notifications; mark own notification read; RLS limits rows and writable column | Staging SQL transaction passed; browser CI pending |
-| Customer support | Submit and list own tickets; backend derives owner from JWT subject | Staging SQL transaction passed; browser CI pending |
-| Admin support queue | List all support tickets and update status/reply under staff RLS | Staging SQL transaction passed with existing staff account; UI CI pending |
-| Operator support route | Separate `/operator/support` route guarded for `operator` role | Code added; dedicated Operator login account not provisioned |
-| Booking and cancellation | QA-only published staging trip; `request_trip` then `cancel_trip_request` inside rollback transaction | Database workflow passed; no booking row persisted |
-| Notifications from booking/support | Triggers generate booking, cancellation and support-reply notifications | Database transaction passed; all rows rolled back |
+A rollback-only staging database test passed booking request creation, cancellation, ticket ownership, denial of customer ticket updates, support-staff reply, notification creation/read and cross-customer isolation. The test used existing staging identities only for authorization and rolled back all created records. No Auth users were created and no credentials were changed.
 
-The transaction used existing staging customer/staff identities only for authorization testing. No credentials were reset, no new Auth users were created, and no booking/support/notification rows persisted. Dedicated Operator and Super Admin browser accounts are still required for full role testing.
+The QA destination and trip are clearly labeled staging fixtures. Full Operator and Super Admin browser testing still requires dedicated login accounts provisioned through an authorized Auth invitation mechanism.
