@@ -1,5 +1,3 @@
-<!-- prettier-ignore-start -->
-
 # Modern Travel Tech — Full Website Upgrade Plan
 
 **Product:** Cambodia Trip Booking Web  
@@ -146,4 +144,3 @@ The current repository contains public routes, customer and admin shells, typed 
 ## 8. Execution rule
 
 Work in small, reviewable commits on this implementation branch. Complete and validate one phase before starting the next. Stop and report blockers when a business rule, external API contract, role mapping, secret, or production-only action requires owner approval.
-<!-- prettier-ignore-end -->
