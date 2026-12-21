@@ -59,7 +59,9 @@ test('Staging customer can sign in and admin access is denied', async ({ page })
   await expect(page.locator('main')).toBeVisible();
 });
 
-test('Staging operator can sign in but cannot access customer or admin routes', async ({ page }) => {
+test('Staging operator can sign in but cannot access customer or admin routes', async ({
+  page,
+}) => {
   test.skip(
     !operatorEmail || !operatorPassword,
     'Configure STAGING_OPERATOR_EMAIL and STAGING_OPERATOR_PASSWORD to run this live-role test.',
