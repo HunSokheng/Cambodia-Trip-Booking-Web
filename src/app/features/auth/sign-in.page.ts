@@ -89,10 +89,10 @@ export class SignInPage {
     const { email, password } = this.form.getRawValue();
     this.auth.signIn(email, password).subscribe({
       next: () => {
-        const returnUrl =
-          this.route.snapshot.queryParamMap.get('returnUrl') ??
-          defaultPostLoginRoute(this.sessions.user()?.roles ?? []);
-        const safeUrl = returnUrl.startsWith('/') && !returnUrl.startsWith('//') ? returnUrl : '/account';
+        const defaultUrl = defaultPostLoginRoute(this.sessions.user()?.roles ?? []);
+        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') ?? defaultUrl;
+        const safeUrl =
+          returnUrl.startsWith('/') && !returnUrl.startsWith('//') ? returnUrl : defaultUrl;
         void this.router.navigateByUrl(safeUrl);
       },
       error: (error: unknown) => {
