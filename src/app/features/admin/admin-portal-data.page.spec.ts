@@ -54,6 +54,8 @@ function createPage(pageKey: string, overrides: Record<string, unknown> = {}) {
   const api = {
     getAdminBookings: vi.fn(() => of([booking])),
     getAdminCustomers: vi.fn(() => of([])),
+    getAdminSupportTickets: vi.fn(() => of([])),
+    updateAdminSupportTicket: vi.fn(() => of([])),
     createAdminCustomer: vi.fn(() =>
       of({
         id: 'customer-new',
