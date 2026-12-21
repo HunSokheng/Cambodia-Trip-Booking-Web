@@ -21,6 +21,8 @@ Staging Angular calls its Render Node API directly:
 
 Staging browser tests successfully read administrator customers, customer favorites, and customer bookings.
 
+The backend Worker fix is committed on `feature/supabase-backend`, but that branch is 62 commits ahead and 6 behind `main` and has no focused PR. The fix is not part of frontend PR #51 and has not been deployed.
+
 ## Route surface
 
 Approximately 33 method/path shapes are represented across fixed route maps and dynamic handlers, including:

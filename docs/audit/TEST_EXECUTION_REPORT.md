@@ -1,12 +1,12 @@
 # Test Execution Report
 
-**Snapshot date:** 2026-12-22. The frontend CI on `34b98b4`, backend CI on `6aa016f`, and staging browser validation on `34b98b4` completed successfully.
+**Snapshot date:** 2026-12-22. The frontend CI on `b875a28`, backend CI on `295715e`, and staging browser validation on `b875a28` completed successfully.
 
 ## Frontend — PR #51
 
 Workflow: Angular CI  
-Verified commit: `34b98b4951839a825c01c704d8d9848aae1bf5c3`  
-Run: https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50856471099
+Verified branch head: `b875a281d3201c58248ff8c5bca905b60913359b` (audit docs; application code validated at `34b98b4`)  
+Run: https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50857879498
 
 | Check                               |                     Result |
 | ----------------------------------- | -------------------------: |
@@ -33,8 +33,8 @@ These are CI lab measurements for the built public page, not authenticated-page 
 
 ## Staging browser validation
 
-Staging browser validation on commit `34b98b4` completed successfully:  
-https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50855625445
+Staging browser validation on commit `b875a28` completed successfully:  
+https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50857879396
 
 - Public staging smoke tests: 3 passed.
 - Authenticated role tests: 2 passed.
@@ -49,7 +49,7 @@ The staging site itself is deployed from the existing develop baseline, not from
 
 ## Backend
 
-Backend API CI run on commit `6aa016f6e7acdad61118f4926cd1b80a4857f63e`:
+Backend API CI run on commit `295715e185d6feb757b34dedbd54333819064d45`:
 
 - Node API tests: 20 passed, 0 failed.
 - Cloudflare Worker tests: 13 passed, 0 failed.
@@ -58,7 +58,7 @@ Backend API CI run on commit `6aa016f6e7acdad61118f4926cd1b80a4857f63e`:
 Supabase Local Database CI:
 
 - 33 SQL/pgTAP assertions passed on the preceding complete run (commit `190fa330f59630f69d14835be5d9546d3537e7bd`).
-- The latest migration sequence on commit `6aa016f` passed all 33 SQL assertions.
+- The latest migration sequence on commit `295715e` passed all 33 SQL assertions.
 
 Backend security workflow on the latest backend commit passed.
 

@@ -4,34 +4,36 @@
 
 - Repository: HunSokheng/Cambodia-Trip-Booking-Web
 - Branch: `feat/responsive-navigation-discovery`
-- Head: `34b98b4951839a825c01c704d8d9848aae1bf5c3`
+- Head: `b875a281d3201c58248ff8c5bca905b60913359b` (audit docs; app code `34b98b4`)
 - Base: `develop` at `a350768de12b60c2924b1285123a500e1e680ad2`
 - PR #51 remains open and draft.
 
 Latest Angular CI:  
-https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50856471099
+https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50857879498
 
 Latest frontend Security Scans:  
-https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50856471095
+https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50857879518
 
 Latest staging browser workflow:  
-https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50856471073
+https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50857879396
 
 Angular CI completed successfully: typecheck, lint, format, unit/integration, browser/accessibility, portal page tests, production build, Lighthouse, Render publish-directory validation, and dependency audit.
 
 Security Scans completed successfully: Gitleaks, Semgrep, and npm audit.
 
-Staging Browser Validation on commit `34b98b4` completed successfully: 3 public smoke tests and 2 authenticated role tests passed; 2 additional Operator/Super Admin tests were skipped because dedicated credentials are not configured.
+Staging Browser Validation on commit `b875a28` completed successfully: 3 public smoke tests and 2 authenticated role tests passed; 2 additional Operator/Super Admin tests were skipped because dedicated credentials are not configured.
 
 ## Backend
 
 Repository: HunSokheng/Cambodia-Trip-Booking-App  
 Branch: `feature/supabase-backend`  
-Head: `6aa016f6e7acdad61118f4926cd1b80a4857f63e`
+Head: `295715e185d6feb757b34dedbd54333819064d45`
 
 - Booking API CI: passed, 20 Node API tests and 13 Worker tests.
 - Backend Security Scans: passed.
-- Supabase Local Database CI: latest migration sequence on commit `6aa016f` passed all 33 SQL assertions.
+- Supabase Local Database CI: latest migration sequence on commit `295715e` passed all 33 SQL assertions.
+
+The backend branch is 62 commits ahead and 6 behind `main`; it contains broad pre-existing changes and is not a focused PR. The backend fixes are committed but are not integrated into PR #51. Do not merge the branch wholesale.
 
 ## Render deployment configuration
 

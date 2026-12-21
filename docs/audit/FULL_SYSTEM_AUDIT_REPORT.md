@@ -11,13 +11,15 @@
 | Frontend repository             | HunSokheng/Cambodia-Trip-Booking-Web                    |
 | Frontend branch                 | `feat/responsive-navigation-discovery`                  |
 | Existing PR                     | #51 — open, draft, targeting `develop`                  |
-| Frontend PR head                | `34b98b4951839a825c01c704d8d9848aae1bf5c3`              |
+| Frontend PR head                | `b875a281d3201c58248ff8c5bca905b60913359b`              |
 | Frontend base                   | `develop` at `a350768de12b60c2924b1285123a500e1e680ad2` |
 | Backend repository              | HunSokheng/Cambodia-Trip-Booking-App                    |
 | Backend branch                  | `feature/supabase-backend`                              |
-| Backend head                    | `6aa016f6e7acdad61118f4926cd1b80a4857f63e`              |
+| Backend head                    | `295715e185d6feb757b34dedbd54333819064d45`              |
 | Production frontend/API commits | `a350768` / `ca8378`                                    |
 | Production change made          | None; no merge or deployment performed                  |
+
+The backend branch is 62 commits ahead and 6 behind `main`. It contains a broad pre-existing feature diff, so no PR was opened and the branch was not merged wholesale. The audit fixes remain committed there and require a focused integration plan.
 
 ## Architecture reviewed
 
@@ -49,7 +51,7 @@ This is a source-and-automation audit, not a claim that every screen was manuall
 
 ## Verified quality evidence
 
-### Frontend — commit `34b98b4`
+### Frontend — validated branch head `b875a28` (application code `34b98b4`)
 
 - TypeScript, ESLint, Prettier: passed.
 - Unit/integration: 21 files, 106 tests passed.
@@ -62,7 +64,7 @@ This is a source-and-automation audit, not a claim that every screen was manuall
 - Gitleaks: no leaks.
 - Semgrep: 0 findings.
 
-### Backend — commit `6aa016f`
+### Backend — commit `295715e`
 
 - Node API regression tests: 20 passed.
 - Cloudflare Worker regression tests: 13 passed.
@@ -71,7 +73,7 @@ This is a source-and-automation audit, not a claim that every screen was manuall
 
 ### Staging browser validation
 
-Staging Browser Validation on commit `34b98b4` completed successfully: 3 public smoke tests and 2 authenticated role tests passed. The authenticated tests also verified successful GET requests for administrator customers, customer favorites, and customer bookings. Two additional Operator/Super Admin role tests were skipped because dedicated credentials are not configured.
+Staging Browser Validation on commit `b875a28` completed successfully: 3 public smoke tests and 2 authenticated role tests passed. The authenticated tests also verified successful GET requests for administrator customers, customer favorites, and customer bookings. Two additional Operator/Super Admin role tests were skipped because dedicated credentials are not configured.
 
 Staging browser tests run against the currently deployed staging service, not a deployment of the PR branch. The PR branch itself is tested through its local CI build.
 

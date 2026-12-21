@@ -14,7 +14,7 @@ Date: 2026-12-22
 
 Repository: HunSokheng/Cambodia-Trip-Booking-App  
 Branch: `feature/supabase-backend`  
-Latest snapshot: `6aa016f6e7acdad61118f4926cd1b80a4857f63e`
+Latest snapshot: `295715e185d6feb757b34dedbd54333819064d45`
 
 - Added a repository migration matching the applied payment-review column restrictions.
 - Added a private SECURITY DEFINER payment-review helper and SECURITY INVOKER public wrapper.
@@ -24,6 +24,7 @@ Latest snapshot: `6aa016f6e7acdad61118f4926cd1b80a4857f63e`
 - Added fixed-host proxy routes for administrator customer directory/invitations.
 - Added Worker regression tests for favorites and admin proxy behavior.
 - Updated hosting documentation with required ADMIN_API_ORIGIN and Render secret/CORS requirements.
+- Increased the Worker administrator proxy timeout to 12 seconds to allow for Render cold starts.
 
 ## Connected staging Supabase changes
 

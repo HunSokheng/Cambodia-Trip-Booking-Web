@@ -17,10 +17,10 @@ The application has made measurable progress, but the required production releas
 | Open P1 findings                          | 3 plus the undeployed Worker repair          |
 | Open P2 findings                          | 11                                           |
 | P3 advisor findings retained              | 2                                            |
-| Latest completed frontend CI              | Passed on 34b98b4                            |
+| Latest completed frontend CI              | Passed on b875a28                            |
 | Backend Node API tests                    | 20 passed                                    |
 | Worker tests                              | 13 passed                                    |
-| SQL assertions                            | 33 passed on latest backend commit `6aa016f` |
+| SQL assertions                            | 33 passed on latest backend commit `295715e` |
 | Staging role tests                        | 2 passed; 2 skipped                          |
 | Lighthouse                                | 91 / 100 / 96 / 100                          |
 | Test coverage percentage                  | Not measured                                 |
@@ -43,6 +43,7 @@ The application has made measurable progress, but the required production releas
 - [ ] Decide and validate frontend Content-Security-Policy.
 - [ ] Decide whether production Render should use readiness or liveness for deployment health checks.
 - [ ] Reconcile remote/local Supabase migration history.
+- [ ] Create a focused backend integration PR or otherwise reconcile the 62-ahead/6-behind branch before merging backend changes.
 - [ ] Execute OWASP ZAP on authorized staging; add CodeQL/Trivy/Sonar if required by release policy.
 - [ ] Complete authenticated customer/admin workflow tests without real payment.
 - [ ] Obtain final production approval.
