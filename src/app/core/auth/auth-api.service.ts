@@ -125,7 +125,9 @@ export class AuthApiService {
     const accessToken = this.sessions.accessToken();
     const refreshToken = this.sessions.refreshToken();
     if (!accessToken) {
-      return refreshToken ? this.refreshSession() : of(undefined);
+      return refreshToken
+        ? this.refreshSession().pipe(catchError(() => of(undefined)))
+        : of(undefined);
     }
 
     const claims = readClaims(accessToken);
@@ -139,7 +141,9 @@ export class AuthApiService {
     // Refresh before expiry so a protected page does not start a request with
     // a token that is about to become invalid. Supabase rotates refresh tokens.
     if (expiresAt <= Date.now() + 60_000) {
-      return refreshToken ? this.refreshSession() : this.expireSession();
+      return refreshToken
+        ? this.refreshSession().pipe(catchError(() => of(undefined)))
+        : this.expireSession();
     }
 
     const fallbackEmail = typeof claims.email === 'string' ? claims.email : '';
