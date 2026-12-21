@@ -41,6 +41,13 @@ test('Staging admin can sign in and customer-only access is denied', async ({ pa
     '/admin',
   );
 
+  const customerDirectoryResponse = page.waitForResponse((response) =>
+    response.url().includes('/v1/admin/customers') &&
+    response.request().method() === 'GET',
+  );
+  await page.goto('/admin/customers');
+  expect((await customerDirectoryResponse).status()).toBe(200);
+
   await page.goto('/account');
   await expect(page).toHaveURL((url) => url.pathname === '/forbidden');
   await expect(page.locator('main')).toBeVisible();
@@ -53,6 +60,20 @@ test('Staging customer can sign in and admin access is denied', async ({ page })
     requireCredential(customerPassword, 'STAGING_CUSTOMER_PASSWORD'),
     '/account',
   );
+
+  const favoritesResponse = page.waitForResponse((response) =>
+    response.url().includes('/v1/favorites') &&
+    response.request().method() === 'GET',
+  );
+  await page.goto('/account/saved');
+  expect((await favoritesResponse).status()).toBe(200);
+
+  const bookingsResponse = page.waitForResponse((response) =>
+    response.url().includes('/v1/bookings') &&
+    response.request().method() === 'GET',
+  );
+  await page.goto('/account/bookings');
+  expect((await bookingsResponse).status()).toBe(200);
 
   await page.goto('/admin');
   await expect(page).toHaveURL((url) => url.pathname === '/forbidden');
