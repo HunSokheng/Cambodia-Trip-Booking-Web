@@ -28,12 +28,27 @@
   --color-warning: #805b10;
   --color-warning-bg: #fffbeb;
   --color-warning-border: #e9d6a5;
+
+  /* Modern Travel Tech foundations — keep the existing red/gold/chrome brand. */
   --font-sans: Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-khmer: 'Noto Sans Khmer', 'Khmer OS System', 'Leelawadee UI', sans-serif;
+  --content-width-wide: 1680px;
+  --content-width-reading: 760px;
+  --space-section: clamp(48px, 7vw, 104px);
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+  --shadow-card: 0 8px 28px rgb(23 23 23 / 6%);
+  --shadow-popover: 0 16px 48px rgb(23 23 23 / 12%);
+  --motion-fast: 140ms ease;
+  --motion-standard: 200ms ease;
+
   font-family: var(--font-sans);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
+
 :root[data-theme='dark'] {
   color-scheme: dark;
   --color-page: #0a0a0a;
@@ -64,40 +79,64 @@
   --color-warning: #e8c77b;
   --color-warning-bg: #2b2110;
   --color-warning-border: #5b4721;
+  --shadow-card: 0 8px 28px rgb(0 0 0 / 22%);
+  --shadow-popover: 0 16px 48px rgb(0 0 0 / 38%);
 }
+
 * {
   box-sizing: border-box;
 }
+
 html {
   scroll-behavior: smooth;
 }
+
+html[lang='km'],
+html[data-locale='km'] {
+  font-family: var(--font-khmer), var(--font-sans);
+}
+
+html[lang='km'] body,
+html[data-locale='km'] body {
+  font-family: var(--font-khmer), var(--font-sans);
+  line-height: 1.7;
+  letter-spacing: normal;
+}
+
 body {
   margin: 0;
   min-width: 320px;
   background: var(--color-page);
   color: var(--color-text);
+  font-family: var(--font-sans);
 }
+
 a {
   color: inherit;
 }
+
 button,
 input,
 select,
 textarea {
   font: inherit;
 }
+
 :focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 3px;
 }
+
 ::selection {
   background: var(--color-brand-gold-soft);
   color: var(--color-text);
 }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+
   *,
   *::before,
   *::after {
