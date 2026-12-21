@@ -6,26 +6,26 @@ The application has made measurable progress, but the required production releas
 
 ## Executive metrics
 
-| Metric                                    | Current result                                                       |
-| ----------------------------------------- | -------------------------------------------------------------------- |
-| Configured route entries                  | 43 (40 page routes + 3 layout/shell entries)                         |
-| Frontend areas statically reviewed        | 9                                                                    |
-| API method/path shapes reviewed           | Approximately 33                                                     |
-| Bug-register entries                      | 22                                                                   |
-| Fully repaired findings                   | 5                                                                    |
-| Additional code repair pending deployment | 1                                                                    |
-| Open P1 findings                          | 3 plus the undeployed Worker repair                                  |
-| Open P2 findings                          | 11                                                                   |
-| P3 advisor findings retained              | 2                                                                    |
-| Latest completed frontend CI              | Passed on 34b98b4                                                    |
-| Backend Node API tests                    | 20 passed                                                            |
-| Worker tests                              | 13 passed                                                            |
+| Metric                                    | Current result                               |
+| ----------------------------------------- | -------------------------------------------- |
+| Configured route entries                  | 43 (40 page routes + 3 layout/shell entries) |
+| Frontend areas statically reviewed        | 9                                            |
+| API method/path shapes reviewed           | Approximately 33                             |
+| Bug-register entries                      | 22                                           |
+| Fully repaired findings                   | 5                                            |
+| Additional code repair pending deployment | 1                                            |
+| Open P1 findings                          | 3 plus the undeployed Worker repair          |
+| Open P2 findings                          | 11                                           |
+| P3 advisor findings retained              | 2                                            |
+| Latest completed frontend CI              | Passed on 34b98b4                            |
+| Backend Node API tests                    | 20 passed                                    |
+| Worker tests                              | 13 passed                                    |
 | SQL assertions                            | 33 passed on latest backend commit `6aa016f` |
-| Staging role tests                        | 2 passed; 2 skipped                                                  |
-| Lighthouse                                | 91 / 100 / 96 / 100                                                  |
-| Test coverage percentage                  | Not measured                                                         |
-| Production deployment of PR changes       | None                                                                 |
-| PR #51                                    | Open, draft                                                          |
+| Staging role tests                        | 2 passed; 2 skipped                          |
+| Lighthouse                                | 91 / 100 / 96 / 100                          |
+| Test coverage percentage                  | Not measured                                 |
+| Production deployment of PR changes       | None                                         |
+| PR #51                                    | Open, draft                                  |
 
 ## GO conditions
 
