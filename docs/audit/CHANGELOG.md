@@ -58,3 +58,7 @@ Frontend PR #51 now contains customer support ticket and notification API contra
 Backend draft PR #21 isolates API/Worker/database integration from the unrelated Flutter branch. It adds per-IP Worker rate limiting, staging HTTP smoke tests, support-ticket and notification tables with RLS and triggers, customer and staff endpoints, and migration filename reconciliation. A corrective grant migration removes inherited table-level permissions.
 
 Staging now contains one QA-only destination and one QA-only trip. The support/notification migration and grant correction were applied. A rollback-only database transaction passed booking/cancellation, support ownership, staff reply, notification generation/read and cross-customer isolation. The separate staging Worker is deployed with staging-only bindings. Live HTTP smoke and new CI results remain pending.
+
+## Latest frontend verification — 2026-12-22
+
+Frontend branch CI now passes the support/notification UI, session refresh and CSP validator. Angular CI passed 113 unit/integration tests, 19 browser/accessibility tests and 2 portal-shell tests; Lighthouse 100/100/96/100. Frontend Security Scans and staging browser validation passed, with 2 Operator/Super Admin tests skipped. Backend integration remains in draft PR #21; the staging Worker still returns 503 for the public trips endpoint and needs upstream connectivity resolution.
