@@ -124,6 +124,23 @@ describe('AuthApiService', () => {
     expect(sessions.isAuthenticated).toBe(true);
   });
 
+  it('clears an expired session when refresh is rejected without failing app restoration', async () => {
+    const userId = '99999999-9999-4999-8999-999999999999';
+    sessions.setAccessToken(jwt({sub:userId,exp:Math.floor(Date.now()/1000)-10}));
+    sessions.setRefreshToken('rejected-refresh-token');
+
+    const response = firstValueFrom(api.restoreSession());
+    const refresh = http.expectOne('https://api.example.test/v1/refresh');
+    refresh.flush({message:'Invalid refresh token'},{status:400,statusText:'Bad Request'});
+
+    await expect(response).resolves.toBeUndefined();
+    expect(sessions.accessToken()).toBeNull();
+    expect(sessions.refreshToken()).toBeNull();
+    expect(sessions.isAuthenticated).toBe(false);
+    http.expectNone('https://api.example.test/v1/me/role');
+    http.expectNone('https://api.example.test/v1/profile');
+  });
+
   it('maps the backend traveller role to the owner-approved customer role', async () => {
     const response = firstValueFrom(api.signIn('test@example.org', 'correct-password'));
     http.expectOne('https://api.example.test/v1/login').flush({
