@@ -108,7 +108,6 @@ Frontend CI for the new support/notification endpoints and pages passed. The bac
 
 The final staging Worker deployment is active at 100% on workers.dev. Backend API CI passed 22 Node API tests and 16 Worker tests. Staging HTTP smoke passed liveness, public trips JSON/CORS, unauthorized customer/admin/support/notification endpoints and hostile-origin denial. Supabase Local Database CI passed 47 pgTAP assertions. The staging database transaction also passed booking/cancellation and support/notification RLS checks. Production Worker/API/database settings remain unchanged.
 
-
 ## Current backend integration evidence — 2026-12-22
 
 The focused backend integration is in draft PR #21, branch `integration/backend-api-worker-security`, based on `main`. GitHub compare confirms 29 commits ahead and 0 behind, with 27 changed files limited to backend hosting, Supabase migrations/tests, CI, and integration documentation. No Flutter client files are included. Latest backend code head `45074d731889b8f2ed142a0f9ea50019289094f9` passed API CI (22 Node API and 16 Worker tests), backend security scans, local Supabase CI (47 pgTAP assertions), and staging Worker HTTP smoke.

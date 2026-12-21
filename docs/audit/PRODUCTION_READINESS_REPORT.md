@@ -81,7 +81,6 @@ Frontend CI is now green on branch head ff1c21b. The latest run passed 113 unit/
 
 Backend API CI, backend security scans and local Supabase migration CI now pass on code head db9fa735. The backend suite passed 22 Node API tests, 16 Worker tests and 47 pgTAP assertions. Staging Worker HTTP smoke passed liveness, public trip JSON/CORS, unauthorized customer/admin/support/notification routes and hostile-origin denial. The focused backend PR #21 is based on main and contains only backend/API/Worker/Supabase/CI/docs files. Production remains NO-GO because production Render service-role secret and database target are unverified, production Worker/CSP/WAF are unchanged, and dedicated Operator/Super Admin accounts are unavailable. Several admin modules remain unfinished.
 
-
 ## Current release-gate verification — 2026-12-22
 
 The current code branches have stronger staging/CI evidence, but the release decision remains **NO-GO**.

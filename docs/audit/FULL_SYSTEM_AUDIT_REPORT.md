@@ -126,7 +126,6 @@ Frontend verification is now green on branch head ff1c21b. Angular CI passed 113
 
 Backend integration is now CI-verified on code head db9fa735. API CI passed 22 Node API tests and 16 Worker tests; the staging Worker HTTP smoke passed; Backend Security Scans passed; and local Supabase CI passed 47 pgTAP assertions. The focused backend PR #21 is based on main, 27 commits ahead and 0 behind, with no Flutter client changes. Frontend CI and security scans are green, with staging browser tests 3 public and 2 authenticated passed and 2 roles skipped. Production remains NO-GO due unverified production secrets/database, no production Worker/CSP/WAF release, missing Operator/Super Admin accounts, and incomplete admin schedules/availability, refunds, users/roles, audit logs and settings.
 
-
 ## Superseding continuation verification — 2026-12-22
 
 This section supersedes earlier baseline and verification snapshots in this report where their branch heads, test counts, migration counts, or staging inventory differ.
