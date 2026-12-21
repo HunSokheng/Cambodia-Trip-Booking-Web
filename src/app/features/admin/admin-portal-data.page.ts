@@ -416,6 +416,8 @@ export class AdminPortalDataPage implements OnInit {
   private loadPage(): void {
     if (this.pageKey === 'customers') {
       this.loadCustomers();
+    } else if (this.pageKey === 'support') {
+      this.loadSupportTickets();
     } else if (['dashboard', 'bookings', 'payments', 'reports'].includes(this.pageKey)) {
       this.loadBookings();
     } else if (this.pageKey === 'destinations') {
