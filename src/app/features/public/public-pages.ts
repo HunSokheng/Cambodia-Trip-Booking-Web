@@ -1463,6 +1463,7 @@ export class TripDetailPage implements OnChanges, OnInit, OnDestroy {
   });
 }
 
+// prettier-ignore
 @Component({
   selector: 'ctb-public-content-page',
   standalone: true,
