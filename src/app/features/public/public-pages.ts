@@ -80,7 +80,7 @@ type ContentPageKey = 'about' | 'contact' | 'faq' | 'terms' | 'privacy';
         }
         <label>
           <span>{{ i18n.t('sortLabel') }}</span>
-          <select [value]="sortOrder()" (change)="onSortChange($event)">
+          <select [attr.aria-label]="i18n.t('sortLabel')" [value]="sortOrder()" (change)="onSortChange($event)">
             <option value="recommended">{{ i18n.t('sortRecommended') }}</option>
             <option value="name-asc">{{ i18n.t('sortNameAsc') }}</option>
             <option value="name-desc">{{ i18n.t('sortNameDesc') }}</option>
