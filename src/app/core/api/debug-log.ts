@@ -53,10 +53,7 @@ function isSensitiveKey(key: string): boolean {
  * Development-only diagnostics. Values are allow-listed; request bodies,
  * response values, credentials, tokens and personal data are never logged.
  */
-export function debugLog(
-  event: string,
-  metadata: Readonly<Record<string, unknown>> = {},
-): void {
+export function debugLog(event: string, metadata: Readonly<Record<string, unknown>> = {}): void {
   if (environment.production || typeof console === 'undefined') {
     return;
   }
