@@ -1539,6 +1539,13 @@ export class TripDetailPage implements OnChanges, OnInit, OnDestroy {
                   <h3><a [routerLink]="['/trips', trip.slug]">{{ trip.title }}</a></h3>
                   <p>{{ trip.summary }}</p>
                   <a class="trip-link" [routerLink]="['/trips', trip.slug]">{{ i18n.t('seeDetails') }} <span aria-hidden="true">↗</span></a>
+                  @if (sessions.hasValidSession()) {
+                    <button class="save-trip-button" type="button" [disabled]="savingTrip() === trip.slug || savedTripIds().includes(trip.slug)" (click)="saveTrip(trip.slug)">
+                      {{ savedTripIds().includes(trip.slug) ? i18n.t('tripSaved') : savingTrip() === trip.slug ? i18n.t('tripSaving') : i18n.t('saveTrip') }}
+                    </button>
+                  } @else {
+                    <a class="save-trip-button" [routerLink]="['/auth/sign-in']" [queryParams]="{ returnUrl: '/trips/' + trip.slug }">{{ i18n.t('signInToSave') }}</a>
+                  }
                 </div>
               </article>
             }
@@ -1657,6 +1664,8 @@ export class TripDetailPage implements OnChanges, OnInit, OnDestroy {
     .trip-showcase-copy h3 a { color: var(--color-text); text-decoration: none; }
     .trip-showcase-copy p { min-height: 58px; color: var(--color-muted); font-size: 11px; line-height: 1.75; }
     .trip-link { color: var(--color-accent-text); font-size: 11px; font-weight: 650; text-decoration: none; }
+    .save-trip-button { display: inline-flex; min-height: 38px; align-items: center; margin: 12px 0 0 10px; padding: 0 11px; border: 1px solid var(--color-border); border-radius: var(--radius-control); background: transparent; color: var(--color-text); font: inherit; font-size: 10px; text-decoration: none; cursor: pointer; }
+    .save-trip-button:disabled { opacity: .65; cursor: default; }
     .sample-note { margin-top: 14px; line-height: 1.7; }
     .contact-layout { display: grid; grid-template-columns: minmax(220px, .72fr) minmax(0, 1.28fr); gap: 24px; align-items: start; margin-top: 28px; }
     .contact-intro-panel, .contact-form-panel { padding: clamp(20px, 3vw, 32px); border: 1px solid var(--color-border); border-radius: var(--radius-panel); background: var(--color-raised); }
@@ -1691,6 +1700,10 @@ export class PublicContentPage {
   @Input() pageKey: ContentPageKey = 'about';
   protected readonly i18n = inject(LocalizationService);
   protected readonly featuredTrips = TRIPS;
+  protected readonly sessions = inject(AuthSessionStore);
+  private readonly portalApi = inject(PortalApiService);
+  protected readonly savedTripIds = signal<string[]>([]);
+  protected readonly savingTrip = signal('');
   protected readonly contactForm = new FormGroup({
     name: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.maxLength(100)] }),
     email: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email, Validators.maxLength(254)] }),
@@ -1712,5 +1725,14 @@ export class PublicContentPage {
 
   protected submitContact(): void {
     this.contactForm.markAllAsTouched();
+  }
+
+  protected saveTrip(slug: string): void {
+    if (!this.sessions.hasValidSession() || this.savingTrip() || this.savedTripIds().includes(slug)) return;
+    this.savingTrip.set(slug);
+    this.portalApi.addFavorite({ trip_id: slug }).pipe(finalize(() => this.savingTrip.set(''))).subscribe({
+      next: () => this.savedTripIds.update((items) => [...items, slug]),
+      error: () => this.savedTripIds.update((items) => items.filter((item) => item !== slug)),
+    });
   }
 }
