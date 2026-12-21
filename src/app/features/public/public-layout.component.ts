@@ -47,6 +47,9 @@ import { ThemeService } from '../../core/theme/theme.service';
           >
             {{ theme.isDark() ? i18n.t('themeLight') : i18n.t('themeDark') }}
           </button>
+          <a class="create-account-link" routerLink="/auth/register">{{
+            i18n.locale() === 'km' ? 'បង្កើតគណនី' : 'Create account'
+          }}</a>
           <a class="sign-in-link" routerLink="/auth/sign-in">{{ i18n.t('navSignIn') }}</a>
           <button
             class="mobile-toggle"
@@ -70,6 +73,9 @@ import { ThemeService } from '../../core/theme/theme.service';
           <a routerLink="/contact" (click)="closeMenu()">{{ i18n.t('navContact') }}</a>
           <a routerLink="/faq" (click)="closeMenu()">{{ i18n.t('navFaq') }}</a>
           <a routerLink="/auth/sign-in" (click)="closeMenu()">{{ i18n.t('navSignIn') }}</a>
+          <a routerLink="/auth/register" (click)="closeMenu()">{{
+            i18n.locale() === 'km' ? 'បង្កើតគណនី' : 'Create account'
+          }}</a>
         </nav>
       }
 
