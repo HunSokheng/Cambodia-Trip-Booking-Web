@@ -332,10 +332,12 @@ describe('AdminPortalDataPage', () => {
       created_at:'2026-12-22T00:00:00.000Z',updated_at:'2026-12-22T00:00:00.000Z',
       profiles:{display_name:'Customer One',contact_email:'customer@example.org'},
     };
-    const {fixture,api}=createPage('support',{
+    const {fixture,api,routeData}=createPage('dashboard',{
       getAdminSupportTickets:vi.fn(()=>of([ticket])),
       updateAdminSupportTicket:vi.fn(()=>of([{...ticket,status:'resolved'}])),
     });
+    routeData.next({pageKey:'support'});
+    fixture.detectChanges();
     expect(api.getAdminSupportTickets).toHaveBeenCalledOnce();
     expect(fixture.nativeElement.textContent).toContain('Customer support queue');
     expect(fixture.nativeElement.textContent).toContain('Customer One');
