@@ -312,3 +312,10 @@
     position: sticky;
   }
 }
+
+@media (max-width: 900px) {
+  .create-account-link,
+  .sign-in-link {
+    display: none;
+  }
+}
