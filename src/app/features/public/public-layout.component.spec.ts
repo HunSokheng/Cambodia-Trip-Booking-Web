@@ -17,12 +17,8 @@ describe('PublicLayoutComponent account navigation', () => {
     const fixture = TestBed.createComponent(PublicLayoutComponent);
     fixture.detectChanges();
 
-    const createAccount = fixture.nativeElement.querySelector(
-      '.create-account-link',
-    ) as HTMLAnchorElement | null;
-    const signIn = fixture.nativeElement.querySelector(
-      '.sign-in-link',
-    ) as HTMLAnchorElement | null;
+    const createAccount = fixture.nativeElement.querySelector('a.create-account-link');
+    const signIn = fixture.nativeElement.querySelector('a.sign-in-link');
 
     expect(createAccount?.getAttribute('href')).toBe('/auth/register');
     expect(createAccount?.textContent).toContain('Create account');
@@ -35,15 +31,12 @@ describe('PublicLayoutComponent account navigation', () => {
     localization.setLocale('km');
     fixture.detectChanges();
 
-    const menuToggle = fixture.nativeElement.querySelector(
-      '.mobile-toggle',
-    ) as HTMLButtonElement;
-    menuToggle.click();
+    fixture.nativeElement.querySelector('.mobile-toggle').click();
     fixture.detectChanges();
 
     const createAccount = fixture.nativeElement.querySelector(
       '#mobile-navigation a[href="/auth/register"]',
-    ) as HTMLAnchorElement | null;
+    );
 
     expect(createAccount?.textContent).toContain('បង្កើតគណនី');
   });
