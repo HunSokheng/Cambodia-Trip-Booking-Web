@@ -111,12 +111,14 @@ describe('AuthApiService', () => {
     });
     refresh.flush({ access_token: accessToken, refresh_token: 'rotated-refresh-token' });
     http.expectOne('https://api.example.test/v1/me/role').flush('customer');
-    http.expectOne('https://api.example.test/v1/profile').flush([{
-      display_name: 'Refreshed Customer',
-      phone: '',
-      contact_email: 'refresh@example.test',
-      home_country: 'Cambodia',
-    }]);
+    http.expectOne('https://api.example.test/v1/profile').flush([
+      {
+        display_name: 'Refreshed Customer',
+        phone: '',
+        contact_email: 'refresh@example.test',
+        home_country: 'Cambodia',
+      },
+    ]);
 
     await expect(response).resolves.toBeUndefined();
     expect(sessions.accessToken()).toBe(accessToken);
