@@ -6,6 +6,7 @@ export type SupportedCurrency = 'USD' | 'KHR';
 
 const STORAGE_KEY = 'ctb-locale';
 
+// prettier-ignore
 const messages: Record<SupportedLocale, Record<string, string>> = {
   en: {
     skipToContent: 'Skip to content',
