@@ -45,10 +45,10 @@ describe('ApiClient integration', () => {
     const consoleLog = vi.spyOn(console, 'log').mockImplementation(() => undefined);
     try {
       const response = firstValueFrom(
-        client.post<{ readonly requires_email_confirmation: true }, { readonly email: string }>(
-          '/register',
-          { email: 'new@example.org' },
-        ),
+        client.post<
+          { readonly requires_email_confirmation: true },
+          { readonly email: string }
+        >('/register', { email: 'new@example.org' }),
       );
       const request = http.expectOne('https://api.example.test/v1/register');
       expect(request.request.method).toBe('POST');
