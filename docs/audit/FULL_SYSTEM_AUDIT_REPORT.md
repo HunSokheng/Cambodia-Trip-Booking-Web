@@ -117,3 +117,7 @@ The frontend PR now includes refresh-token rotation and proactive renewal, a res
 The backend fixes are isolated in draft PR #21 based on main. The staging Worker is deployed with staging-only Supabase and Render origins and per-IP rate-limit bindings. A staging-only QA destination and trip are present. A rollback-only database transaction passed booking creation/cancellation, support-ticket ownership and staff response, notification generation/read and cross-customer isolation. No booking, ticket or notification rows persisted.
 
 The production decision remains NO-GO. Production secrets and database identity are not verified, production Worker/CSP/WAF changes are not deployed, dedicated Operator/Super Admin login accounts remain unavailable, and several admin workflows such as refunds, departure scheduling, role administration, audit logs and platform settings remain incomplete. New HTTP smoke and CI evidence are still pending.
+
+## Latest frontend verification — 2026-12-22
+
+Frontend verification is now green on branch head ff1c21b. Angular CI passed 113 unit/integration tests, 19 browser/accessibility tests, 2 portal-shell tests, production build, CSP validation and dependency audit. Frontend security scans passed. Staging browser validation passed 3 public and 2 authenticated tests; Operator/Super Admin cases remain skipped because dedicated credentials are missing. Lighthouse scores were Performance 100, Accessibility 100, Best Practices 96 and SEO 100. The backend Worker HTTP smoke and latest backend CI remain pending.
