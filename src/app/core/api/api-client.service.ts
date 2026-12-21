@@ -1,9 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import type { HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { defer } from 'rxjs';
+import { defer, tap } from 'rxjs';
 import type { Observable } from 'rxjs';
 import { API_BASE_URL } from './api.tokens';
+import { debugLog, describeDataShape } from './debug-log';
 
 @Injectable({ providedIn: 'root' })
 export class ApiClient {
@@ -11,23 +12,86 @@ export class ApiClient {
   private readonly baseUrl = inject(API_BASE_URL);
 
   get<T>(path: string, params?: HttpParams): Observable<T> {
-    return defer(() => this.http.get<T>(this.url(path), { params }));
+    return this.trace(
+      'GET',
+      path,
+      defer(() => this.http.get<T>(this.url(path), { params })),
+    );
   }
 
   post<TResponse, TBody extends object>(path: string, body: TBody): Observable<TResponse> {
-    return defer(() => this.http.post<TResponse>(this.url(path), body));
+    return this.trace(
+      'POST',
+      path,
+      defer(() => this.http.post<TResponse>(this.url(path), body)),
+    );
   }
 
   patch<TResponse, TBody extends object>(path: string, body: TBody): Observable<TResponse> {
-    return defer(() => this.http.patch<TResponse>(this.url(path), body));
+    return this.trace(
+      'PATCH',
+      path,
+      defer(() => this.http.patch<TResponse>(this.url(path), body)),
+    );
   }
 
   put<TResponse, TBody extends object>(path: string, body: TBody): Observable<TResponse> {
-    return defer(() => this.http.put<TResponse>(this.url(path), body));
+    return this.trace(
+      'PUT',
+      path,
+      defer(() => this.http.put<TResponse>(this.url(path), body)),
+    );
   }
 
   delete<TResponse>(path: string): Observable<TResponse> {
-    return defer(() => this.http.delete<TResponse>(this.url(path)));
+    return this.trace(
+      'DELETE',
+      path,
+      defer(() => this.http.delete<TResponse>(this.url(path))),
+    );
+  }
+
+  private trace<T>(method: string, path: string, request: Observable<T>): Observable<T> {
+    const startedAt = Date.now();
+    debugLog('api.request', { method, path });
+
+    return request.pipe(
+      tap({
+        next: (response) => {
+          debugLog('api.response', {
+            method,
+            path,
+            status: 200,
+            durationMs: Date.now() - startedAt,
+            dataShape: describeDataShape(response),
+          });
+        },
+        error: (error: unknown) => {
+          const status =
+            typeof error === 'object' &&
+            error !== null &&
+            'status' in error &&
+            typeof error.status === 'number'
+              ? error.status
+              : 0;
+          const errorCode =
+            typeof error === 'object' &&
+            error !== null &&
+            'code' in error &&
+            typeof error.code === 'string'
+              ? error.code
+              : undefined;
+
+          debugLog('api.error', {
+            method,
+            path,
+            status,
+            durationMs: Date.now() - startedAt,
+            errorCode,
+          });
+        },
+      }),
+    );
   }
 
   private url(path: string): string {

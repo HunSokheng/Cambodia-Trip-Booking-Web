@@ -3,6 +3,8 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ApiError } from '../../core/api/api-error';
 import { AuthApiService } from '../../core/auth/auth-api.service';
+import type { AppRole } from '../../core/auth/auth.models';
+import { AuthSessionStore } from '../../core/auth/auth-session.store';
 import { LocalizationService } from '../../core/i18n/localization.service';
 
 // prettier-ignore
@@ -66,6 +68,7 @@ export class SignInPage {
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly fb = inject(FormBuilder);
   private readonly auth = inject(AuthApiService);
+  private readonly sessions = inject(AuthSessionStore);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   protected readonly i18n = inject(LocalizationService);
@@ -86,8 +89,10 @@ export class SignInPage {
     const { email, password } = this.form.getRawValue();
     this.auth.signIn(email, password).subscribe({
       next: () => {
-        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') ?? '/account';
-        const safeUrl = returnUrl.startsWith('/') && !returnUrl.startsWith('//') ? returnUrl : '/account';
+        const defaultUrl = defaultPostLoginRoute(this.sessions.user()?.roles ?? []);
+        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') ?? defaultUrl;
+        const safeUrl =
+          returnUrl.startsWith('/') && !returnUrl.startsWith('//') ? returnUrl : defaultUrl;
         void this.router.navigateByUrl(safeUrl);
       },
       error: (error: unknown) => {
@@ -99,4 +104,19 @@ export class SignInPage {
       complete: () => { this.loading = false; this.cdr.markForCheck(); },
     });
   }
+}
+
+export function defaultPostLoginRoute(roles: readonly AppRole[]): string {
+  if (roles.includes('admin') || roles.includes('super_admin')) {
+    return '/admin';
+  }
+
+  if (roles.includes('customer')) {
+    return '/account';
+  }
+
+  // Operators can authenticate, but their assigned-workspace API/UI is not
+  // implemented yet. Keep them on the public site instead of sending them to
+  // the customer portal, where the route guard would deny access.
+  return '/';
 }

@@ -8,6 +8,7 @@ import type { Observable } from 'rxjs';
 import { ApiClient } from '../api/api-client.service';
 // prettier-ignore
 import { ApiError } from '../api/api-error';
+import { debugLog } from '../api/debug-log';
 // prettier-ignore
 import type {
   ExistingAuthTokensDto,
@@ -268,6 +269,7 @@ export class AuthApiService {
         };
 
         this.sessions.establishSession(session, accessToken);
+        debugLog('auth.session.established', { roles: appRoles });
       }),
       catchError((error: unknown) => {
         this.sessions.clearSession();
