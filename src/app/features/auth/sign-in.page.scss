@@ -143,3 +143,65 @@ button:hover {
   color: var(--color-subtle);
   font-size: 12px;
 }
+
+
+/* Refined account access surface — aligned with the public travel experience. */
+main {
+  background:
+    radial-gradient(ellipse at 12% 8%, var(--color-brand-red-soft), transparent 34%),
+    var(--color-page);
+}
+section {
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-popover);
+}
+figure {
+  min-height: 560px;
+}
+img {
+  inset: 0;
+}
+figcaption {
+  line-height: 1.8;
+}
+.panel {
+  align-self: center;
+}
+.brand {
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 750;
+}
+b {
+  border-radius: 8px;
+}
+h1 {
+  line-height: 1.12;
+}
+form input {
+  border-radius: var(--radius-control);
+  transition: border-color var(--motion-fast), box-shadow var(--motion-fast);
+}
+form input:focus {
+  border-color: var(--color-accent-text);
+  box-shadow: 0 0 0 3px var(--color-brand-red-soft);
+  outline: none;
+}
+.primary,
+.secondary {
+  border-radius: var(--radius-control);
+  transition: background var(--motion-fast), border-color var(--motion-fast), transform var(--motion-fast);
+}
+.primary:hover:not(:disabled) {
+  background: var(--color-brand-red-hover);
+  text-decoration: none;
+}
+.secondary:hover {
+  border-color: var(--color-brand-gold-border);
+  background: var(--color-brand-gold-soft);
+  text-decoration: none;
+}
+@media (max-width: 760px) {
+  figure { min-height: 180px; }
+  section { border-radius: var(--radius-card); }
+}
