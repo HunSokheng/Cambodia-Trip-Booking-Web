@@ -70,3 +70,7 @@ Frontend PR #51 now includes customer support and notification workflows, an adm
 Backend draft PR #21 is based on main and contains the focused Node API, Cloudflare Worker and Supabase changes only. It includes support/notification RLS and triggers, rate-limited Worker routes, canonical migration filenames and a staging HTTP smoke script. The first backend CI attempt found a malformed Node route helper and inherited table-level grants. The route helper and grants were corrected; another CI run is required to verify the fixes.
 
 The staging migration for support/notifications and a corrective grant migration were applied. A rollback-only database workflow/RLS transaction passed. The staging Worker is deployed with staging-only origins and rate-limit bindings, but the live HTTP smoke has not yet passed. No production deployment occurred.
+
+## Latest frontend verification — 2026-12-22
+
+Frontend PR #51 latest CI is green on branch head ff1c21b. Angular CI passed 113 unit/integration tests, 19 browser/accessibility tests, 2 portal-shell tests, production build, CSP static validation, formatting and dependency audit. Lighthouse scores were 100/100/96/100. Frontend Security Scans passed. Staging Browser Validation passed 3 public and 2 authenticated role tests; 2 Operator/Super Admin tests remain skipped. This does not yet validate the production deployment or the new backend PR.
