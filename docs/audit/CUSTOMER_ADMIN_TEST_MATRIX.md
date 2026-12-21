@@ -65,3 +65,7 @@ Customer notifications now support listing and marking an owned notification as 
 A rollback-only staging database test passed booking request creation, cancellation, ticket ownership, denial of customer ticket updates, support-staff reply, notification creation/read and cross-customer isolation. The test used existing staging identities only for authorization and rolled back all created records. No Auth users were created and no credentials were changed.
 
 The QA destination and trip are clearly labeled staging fixtures. Full Operator and Super Admin browser testing still requires dedicated login accounts provisioned through an authorized Auth invitation mechanism.
+
+## Latest frontend verification — 2026-12-22
+
+Frontend support/notification, admin support queue and session refresh tests now pass in Angular CI. The run passed 113 unit/integration tests, 19 browser/accessibility tests and 2 portal-shell tests. Staging browser tests passed 3 public and 2 authenticated role tests; 2 Operator/Super Admin cases remain skipped. Full role browser testing remains blocked by missing dedicated test accounts.
