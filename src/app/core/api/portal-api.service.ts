@@ -8,6 +8,10 @@ import type {
   ExistingAdminCustomerDto,
   ExistingFavoriteDto,
   ExistingFavoriteInput,
+  ExistingNotificationDto,
+  ExistingSupportTicketCreateInput,
+  ExistingSupportTicketDto,
+  ExistingSupportTicketUpdateInput,
   ExistingPaymentReferenceRequest,
   ExistingPaymentReviewRequest,
   ExistingProfileDto,
@@ -93,6 +97,37 @@ export class PortalApiService {
 
   removeFavorite(id: string): Observable<ExistingFavoriteDto[]> {
     return this.api.delete<ExistingFavoriteDto[]>(`/v1/favorites/${encodeURIComponent(id)}`);
+  }
+
+  getCustomerNotifications(): Observable<ExistingNotificationDto[]> {
+    return this.api.get<ExistingNotificationDto[]>('/v1/notifications');
+  }
+
+  markNotificationRead(id: string): Observable<void> {
+    return this.api.patch<unknown, { readonly read: true }>(
+      `/v1/notifications/${encodeURIComponent(id)}`,
+      { read: true },
+    ).pipe(map(() => undefined));
+  }
+
+  getCustomerSupportTickets(): Observable<ExistingSupportTicketDto[]> {
+    return this.api.get<ExistingSupportTicketDto[]>('/v1/support/tickets');
+  }
+
+  createSupportTicket(input: ExistingSupportTicketCreateInput): Observable<ExistingSupportTicketDto> {
+    return this.api.post<ExistingSupportTicketDto, ExistingSupportTicketCreateInput>(
+      '/v1/support/tickets', input,
+    );
+  }
+
+  getAdminSupportTickets(): Observable<ExistingSupportTicketDto[]> {
+    return this.api.get<ExistingSupportTicketDto[]>('/v1/admin/support/tickets');
+  }
+
+  updateAdminSupportTicket(id: string, input: ExistingSupportTicketUpdateInput): Observable<ExistingSupportTicketDto[]> {
+    return this.api.patch<ExistingSupportTicketDto[], ExistingSupportTicketUpdateInput>(
+      `/v1/admin/support/tickets/${encodeURIComponent(id)}`, input,
+    );
   }
 
   getCustomerBookings(): Observable<ExistingBookingRequestDto[]> {
