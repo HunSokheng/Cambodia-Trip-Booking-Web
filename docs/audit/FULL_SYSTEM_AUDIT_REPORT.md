@@ -6,18 +6,18 @@
 
 ## Repository baseline
 
-| Item                            | Verified value                                          |
-| ------------------------------- | ------------------------------------------------------- |
-| Frontend repository             | HunSokheng/Cambodia-Trip-Booking-Web                    |
-| Frontend branch                 | `feat/responsive-navigation-discovery`                  |
-| Existing PR                     | #51 — open, draft, targeting `develop`                  |
-| Frontend application code validated | `ff1c21b01fc35519056c971d67a91cc36cc3cb1c` (later commits are audit documentation only)              |
-| Frontend base                   | `develop` at `a350768de12b60c2924b1285123a500e1e680ad2` |
-| Backend repository              | HunSokheng/Cambodia-Trip-Booking-App                    |
-| Backend branch                  | `feature/supabase-backend`                              |
-| Backend head                    | `295715e185d6feb757b34dedbd54333819064d45`              |
-| Production frontend/API commits | `a350768` / `ca8378`                                    |
-| Production change made          | None; no merge or deployment performed                  |
+| Item                                | Verified value                                                                          |
+| ----------------------------------- | --------------------------------------------------------------------------------------- |
+| Frontend repository                 | HunSokheng/Cambodia-Trip-Booking-Web                                                    |
+| Frontend branch                     | `feat/responsive-navigation-discovery`                                                  |
+| Existing PR                         | #51 — open, draft, targeting `develop`                                                  |
+| Frontend application code validated | `ff1c21b01fc35519056c971d67a91cc36cc3cb1c` (later commits are audit documentation only) |
+| Frontend base                       | `develop` at `a350768de12b60c2924b1285123a500e1e680ad2`                                 |
+| Backend repository                  | HunSokheng/Cambodia-Trip-Booking-App                                                    |
+| Backend branch                      | `feature/supabase-backend`                                                              |
+| Backend head                        | `295715e185d6feb757b34dedbd54333819064d45`                                              |
+| Production frontend/API commits     | `a350768` / `ca8378`                                                                    |
+| Production change made              | None; no merge or deployment performed                                                  |
 
 The backend branch is 62 commits ahead and 6 behind `main`. It contains a broad pre-existing feature diff, so no PR was opened and the branch was not merged wholesale. The audit fixes remain committed there and require a focused integration plan.
 
@@ -81,13 +81,13 @@ Staging browser tests run against the currently deployed staging service, not a 
 
 | Data                      | Count |
 | ------------------------- | ----: |
-| Auth users                |     4 |
-| Profiles after backfill   |     4 |
-| Published destinations    |     4 |
-| Published trips           |     0 |
-| Booking requests          |     0 |
-| Favorites                 |     0 |
-| Elevated role assignments |     1 |
+| Auth users                | 4     |
+| Profiles after backfill   | 4     |
+| Published destinations    | 4     |
+| Published trips           | 0     |
+| Booking requests          | 0     |
+| Favorites                 | 0     |
+| Elevated role assignments | 1     |
 
 No trip data exists in this connected staging database, so a real booking workflow cannot be completed there. No booking or payment rows were created or changed during this audit.
 
