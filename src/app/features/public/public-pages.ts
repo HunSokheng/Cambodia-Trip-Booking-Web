@@ -1528,8 +1528,9 @@ export class TripDetailPage implements OnChanges, OnInit, OnDestroy {
             </div>
             <a routerLink="/tour-packages">{{ i18n.t('aboutAllTrips') }}</a>
           </div>
-          <div class="trip-showcase">
-            @for (trip of featuredTrips; track trip.slug) {
+          @if (featuredTrips().length > 0) {
+            <div class="trip-showcase">
+              @for (trip of featuredTrips(); track trip.slug) {
               <article class="trip-showcase-card">
                 <a class="trip-showcase-image" [routerLink]="['/trips', trip.slug]">
                   <img [src]="trip.imageUrl" [alt]="trip.title" loading="lazy" />
@@ -1548,9 +1549,16 @@ export class TripDetailPage implements OnChanges, OnInit, OnDestroy {
                   }
                 </div>
               </article>
+              }
+            </div>
+            @if (isFixture) {
+              <p class="sample-note">{{ i18n.t('aboutSampleNote') }}</p>
             }
-          </div>
-          <p class="sample-note">{{ i18n.t('aboutSampleNote') }}</p>
+          } @else if (apiConfigured && catalog.trips().status === 'loading') {
+            <p class="sample-note" role="status">{{ i18n.t('loadingContent') }}</p>
+          } @else {
+            <p class="sample-note">{{ i18n.t('catalogUnavailable') }}</p>
+          }
         </section>
       } @else if (pageKey === 'contact') {
         <div class="contact-layout">
@@ -1696,10 +1704,26 @@ export class TripDetailPage implements OnChanges, OnInit, OnDestroy {
   `],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PublicContentPage {
+export class PublicContentPage implements OnInit, OnDestroy {
   @Input() pageKey: ContentPageKey = 'about';
   protected readonly i18n = inject(LocalizationService);
-  protected readonly featuredTrips = TRIPS;
+  protected readonly catalog = inject(ExistingCatalogFacade);
+  protected readonly apiConfigured = inject(API_BASE_URL).trim().length > 0;
+  protected readonly isFixture = environment.developmentFixtures && !this.apiConfigured;
+  protected readonly featuredTrips = computed<readonly TripPreview[]>(() => {
+    if (this.isFixture) return TRIPS;
+    return this.catalog.trips().data.slice(0, 3).map((item) => ({
+      slug: item.slug,
+      title: item.title,
+      titleKm: item.titleKm ?? item.title,
+      destinationSlug: item.destinationSlug,
+      duration: item.durationLabel ?? `${item.durationDays} days`,
+      durationKm: item.durationLabel ?? `${item.durationDays} days`,
+      summary: item.summary,
+      summaryKm: item.summaryKm ?? item.summary,
+      imageUrl: item.imageAsset?.startsWith('https://') ? item.imageAsset : '',
+    }));
+  });
   protected readonly sessions = inject(AuthSessionStore);
   private readonly portalApi = inject(PortalApiService);
   protected readonly savedTripIds = signal<string[]>([]);
@@ -1722,6 +1746,14 @@ export class PublicContentPage {
   ]);
   protected readonly title = computed(() => this.i18n.t(`${this.pageKey}Title`));
   protected readonly intro = computed(() => this.i18n.t(`${this.pageKey}Intro`));
+
+  ngOnInit(): void {
+    if (this.pageKey === 'about' && this.apiConfigured) this.catalog.loadTrips();
+  }
+
+  ngOnDestroy(): void {
+    if (this.pageKey === 'about' && this.apiConfigured) this.catalog.cancelTrips();
+  }
 
   protected submitContact(): void {
     this.contactForm.markAllAsTouched();
