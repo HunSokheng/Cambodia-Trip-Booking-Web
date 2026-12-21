@@ -987,10 +987,11 @@ export class DestinationDetailPage implements OnChanges, OnInit, OnDestroy {
           <button type="button" (click)="retryCatalog()">{{ i18n.t('catalogRetry') }}</button>
         </div>
       } @else {
-        <section class="trip-unavailable" role="status">
-          <h1>{{ i18n.t('pageUnavailable') }}</h1>
-          <p>{{ apiConfigured ? i18n.t('pageUnavailableBody') : i18n.t('catalogUnavailable') }}</p>
-        </section>
+        <ctb-empty-state
+          [headingLevel]="1"
+          [title]="i18n.t('pageUnavailable')"
+          [body]="apiConfigured ? i18n.t('pageUnavailableBody') : i18n.t('catalogUnavailable')"
+        />
       }
     </section>
   `,
@@ -998,21 +999,6 @@ export class DestinationDetailPage implements OnChanges, OnInit, OnDestroy {
     `
       .public-page {
         padding: 36px 0 12px;
-      }
-      .trip-unavailable {
-        padding: 44px 22px;
-        border: 1px dashed var(--color-border);
-        text-align: center;
-      }
-      .trip-unavailable h1 {
-        margin: 10px 0;
-        font-size: clamp(28px, 4vw, 42px);
-      }
-      .trip-unavailable p {
-        margin: 0;
-        color: var(--color-muted);
-        font-size: 12px;
-        line-height: 1.7;
       }
       .detail-layout {
         display: grid;

@@ -330,7 +330,11 @@ export class TripCardComponent implements OnChanges {
   template: `
     <section class="empty-state" role="status">
       <span class="empty-mark" aria-hidden="true">—</span>
-      <h2>{{ title }}</h2>
+      @if (headingLevel === 1) {
+        <h1>{{ title }}</h1>
+      } @else {
+        <h2>{{ title }}</h2>
+      }
       <p>{{ body }}</p>
     </section>
   `,
@@ -345,8 +349,14 @@ export class TripCardComponent implements OnChanges {
         color: var(--color-accent-text);
         font-size: 24px;
       }
+      h1,
       h2 {
         margin: 10px 0;
+      }
+      h1 {
+        font-size: clamp(28px, 4vw, 42px);
+      }
+      h2 {
         font-size: 18px;
       }
       p {
@@ -362,6 +372,7 @@ export class TripCardComponent implements OnChanges {
 export class EmptyStateComponent {
   @Input() title = '';
   @Input() body = '';
+  @Input() headingLevel: 1 | 2 = 2;
 }
 
 @Component({
