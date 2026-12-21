@@ -45,3 +45,7 @@ A staging-only QA destination and trip were added. A rollback-only staging trans
 The frontend branch now includes refresh-token rotation and proactive session renewal, plus a restrictive CSP and static CSP validator. These new frontend changes are not yet counted as passed because the CI run was still pending after formatting corrections.
 
 Backend integration is isolated in draft PR #21 from main. A separate staging Worker is deployed with staging-only Supabase and Render origins and Cloudflare rate-limit bindings. The live HTTP smoke test and new backend CI remain pending. Production remains NO-GO; unresolved high-priority configuration and integration findings remain.
+
+## Latest frontend verification — 2026-12-22
+
+The latest frontend verification is now complete on branch head ff1c21b. Angular CI passed with 21 test files and 113 unit/integration tests, 19 browser/accessibility tests, 2 portal-shell tests, production build, CSP validation, formatting, and dependency audit with zero reported vulnerabilities. Lighthouse scores were Performance 100, Accessibility 100, Best Practices 96 and SEO 100. Frontend Security Scans passed. Staging Browser Validation passed 3 public smoke tests and 2 authenticated role tests; 2 Operator/Super Admin cases remain skipped because their credentials are not configured. This verifies the frontend PR branch, not production deployment.
