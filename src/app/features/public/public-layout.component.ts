@@ -3,6 +3,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { LocalizationService } from '../../core/i18n/localization.service';
 import { ThemeService } from '../../core/theme/theme.service';
 
+// prettier-ignore
 @Component({
   selector: 'ctb-public-layout',
   standalone: true,
