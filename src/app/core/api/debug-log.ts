@@ -16,7 +16,7 @@ function safePath(path: string): string {
   return path
     .split('?')[0]
     .replace(/[0-9a-f]{8}-[0-9a-f-]{27,}/gi, ':id')
-    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}/gi, ':email');
+    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, ':email');
 }
 
 export function describeDataShape(value: unknown): string {
