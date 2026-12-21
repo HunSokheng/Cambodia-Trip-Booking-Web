@@ -1466,7 +1466,7 @@ export class TripDetailPage implements OnChanges, OnInit, OnDestroy {
 @Component({
   selector: 'ctb-public-content-page',
   standalone: true,
-  imports: [BreadcrumbsComponent, EmptyStateComponent],
+  imports: [BreadcrumbsComponent, EmptyStateComponent, RouterLink, ReactiveFormsModule],
   template: `
     <section class="public-page content-page">
       <ctb-breadcrumbs [items]="breadcrumbs()" />
@@ -1475,11 +1475,141 @@ export class TripDetailPage implements OnChanges, OnInit, OnDestroy {
       <p class="intro">{{ intro() }}</p>
 
       @if (pageKey === 'about') {
-        <div class="content-block">
-          <p>{{ i18n.t('aboutBody') }}</p>
-        </div>
+        <section class="story-panel">
+          <div class="story-copy">
+            <p class="section-kicker">{{ i18n.t('aboutEyebrow') }}</p>
+            <h2>{{ i18n.t('aboutStoryTitle') }}</h2>
+            <p>{{ i18n.t('aboutBody') }}</p>
+          </div>
+          <img
+            class="story-image"
+            src="https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&fit=crop&w=1400&q=85"
+            alt="Cambodia temple heritage and tropical landscape"
+            loading="lazy"
+          />
+        </section>
+        <section class="about-values" aria-label="Travel values">
+          <article>
+            <span class="value-number">01</span>
+            <h3>{{ i18n.t('aboutValueCulture') }}</h3>
+            <p>{{ i18n.t('aboutValueCultureBody') }}</p>
+          </article>
+          <article>
+            <span class="value-number">02</span>
+            <h3>{{ i18n.t('aboutValueStay') }}</h3>
+            <p>{{ i18n.t('aboutValueStayBody') }}</p>
+          </article>
+          <article>
+            <span class="value-number">03</span>
+            <h3>{{ i18n.t('aboutValueLocal') }}</h3>
+            <p>{{ i18n.t('aboutValueLocalBody') }}</p>
+          </article>
+        </section>
+        <section class="stay-feature">
+          <div class="stay-image-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85"
+              alt="Peaceful tropical-inspired home interior for a relaxing stay"
+              loading="lazy"
+            />
+          </div>
+          <div class="stay-copy">
+            <p class="section-kicker">{{ i18n.t('aboutStayEyebrow') }}</p>
+            <h2>{{ i18n.t('aboutStayTitle') }}</h2>
+            <p>{{ i18n.t('aboutStayBody') }}</p>
+            <a class="content-cta" routerLink="/destinations">{{ i18n.t('aboutExplore') }}</a>
+          </div>
+        </section>
+        <section class="about-trips">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">{{ i18n.t('aboutTripEyebrow') }}</p>
+              <h2>{{ i18n.t('aboutTripTitle') }}</h2>
+            </div>
+            <a routerLink="/tour-packages">{{ i18n.t('aboutAllTrips') }}</a>
+          </div>
+          <div class="trip-showcase">
+            @for (trip of featuredTrips; track trip.slug) {
+              <article class="trip-showcase-card">
+                <a class="trip-showcase-image" [routerLink]="['/trips', trip.slug]">
+                  <img [src]="trip.imageUrl" [alt]="trip.title" loading="lazy" />
+                </a>
+                <div class="trip-showcase-copy">
+                  <span>{{ trip.duration }}</span>
+                  <h3><a [routerLink]="['/trips', trip.slug]">{{ trip.title }}</a></h3>
+                  <p>{{ trip.summary }}</p>
+                  <a class="trip-link" [routerLink]="['/trips', trip.slug]">{{ i18n.t('seeDetails') }} <span aria-hidden="true">↗</span></a>
+                </div>
+              </article>
+            }
+          </div>
+          <p class="sample-note">{{ i18n.t('aboutSampleNote') }}</p>
+        </section>
       } @else if (pageKey === 'contact') {
-        <ctb-empty-state [title]="i18n.t('contactTitle')" [body]="i18n.t('contactPending')" />
+        <div class="contact-layout">
+          <aside class="contact-intro-panel">
+            <p class="section-kicker">{{ i18n.t('contactEyebrow') }}</p>
+            <h2>{{ i18n.t('contactHelpTitle') }}</h2>
+            <p>{{ i18n.t('contactHelpBody') }}</p>
+            <div class="contact-note">
+              <span aria-hidden="true">✦</span>
+              <p>{{ i18n.t('contactResponseNote') }}</p>
+            </div>
+          </aside>
+          <div class="contact-form-panel">
+            <h2>{{ i18n.t('contactFormTitle') }}</h2>
+            <p class="form-intro">{{ i18n.t('contactFormIntro') }}</p>
+            <form [formGroup]="contactForm" (ngSubmit)="submitContact()" novalidate>
+              <div class="form-grid">
+                <label>
+                  <span>{{ i18n.t('contactName') }} <b>*</b></span>
+                  <input formControlName="name" autocomplete="name" [placeholder]="i18n.t('contactNamePlaceholder')" />
+                  @if (contactForm.controls.name.touched && contactForm.controls.name.invalid) {
+                    <small role="alert">{{ i18n.t('contactNameError') }}</small>
+                  }
+                </label>
+                <label>
+                  <span>{{ i18n.t('contactEmail') }} <b>*</b></span>
+                  <input type="email" formControlName="email" autocomplete="email" [placeholder]="i18n.t('contactEmailPlaceholder')" />
+                  @if (contactForm.controls.email.touched && contactForm.controls.email.invalid) {
+                    <small role="alert">{{ i18n.t('contactEmailError') }}</small>
+                  }
+                </label>
+                <label>
+                  <span>{{ i18n.t('contactPhone') }}</span>
+                  <input type="tel" formControlName="phone" autocomplete="tel" [placeholder]="i18n.t('contactPhonePlaceholder')" />
+                  @if (contactForm.controls.phone.touched && contactForm.controls.phone.invalid) {
+                    <small role="alert">{{ i18n.t('contactPhoneError') }}</small>
+                  }
+                </label>
+                <label>
+                  <span>{{ i18n.t('contactSubject') }} <b>*</b></span>
+                  <select formControlName="subject">
+                    <option value="">{{ i18n.t('contactSubjectPlaceholder') }}</option>
+                    <option value="trip">{{ i18n.t('contactSubjectTrip') }}</option>
+                    <option value="stay">{{ i18n.t('contactSubjectStay') }}</option>
+                    <option value="booking">{{ i18n.t('contactSubjectBooking') }}</option>
+                    <option value="other">{{ i18n.t('contactSubjectOther') }}</option>
+                  </select>
+                  @if (contactForm.controls.subject.touched && contactForm.controls.subject.invalid) {
+                    <small role="alert">{{ i18n.t('contactSubjectError') }}</small>
+                  }
+                </label>
+                <label class="message-field">
+                  <span>{{ i18n.t('contactMessage') }} <b>*</b></span>
+                  <textarea formControlName="message" rows="5" maxlength="1200" [placeholder]="i18n.t('contactMessagePlaceholder')"></textarea>
+                  <small class="field-hint">{{ contactForm.controls.message.value.length }}/1200</small>
+                  @if (contactForm.controls.message.touched && contactForm.controls.message.invalid) {
+                    <small role="alert">{{ i18n.t('contactMessageError') }}</small>
+                  }
+                </label>
+              </div>
+              <p class="delivery-notice" role="status">{{ i18n.t('contactPending') }}</p>
+              <button class="contact-submit" type="submit" [disabled]="true">{{ i18n.t('contactSend') }} <span aria-hidden="true">↗</span></button>
+              <p class="privacy-hint">{{ i18n.t('contactPrivacyHint') }}</p>
+            </form>
+          </div>
+        </div>
       } @else if (pageKey === 'faq') {
         <div class="faq-list">
           @for (item of faqItems; track item.question) {
@@ -1494,117 +1624,80 @@ export class TripDetailPage implements OnChanges, OnInit, OnDestroy {
       }
     </section>
   `,
-  styles: [
-    `
-      .public-page {
-        max-width: 900px;
-        padding: 36px 0 12px;
-      }
-      .eyebrow {
-        color: var(--color-accent-text);
-        font-size: 9px;
-        font-weight: 700;
-        letter-spacing: 0.16em;
-      }
-      h1 {
-        margin: 16px 0;
-        font-size: clamp(38px, 6vw, 68px);
-        line-height: 1.02;
-        letter-spacing: -0.065em;
-      }
-      .intro {
-        max-width: 680px;
-        color: var(--color-muted);
-        font-size: 14px;
-        line-height: 1.9;
-      }
-      .content-block {
-        margin-top: 30px;
-        padding: 24px;
-        border: 1px solid var(--color-border);
-        color: var(--color-muted);
-        font-size: 13px;
-        line-height: 2;
-      }
-      .faq-list {
-        margin-top: 30px;
-        border-top: 1px solid var(--color-border);
-      }
-      details {
-        padding: 18px 0;
-        border-bottom: 1px solid var(--color-border);
-      }
-      summary {
-        color: var(--color-text);
-        font-size: 13px;
-        font-weight: 650;
-        cursor: pointer;
-      }
-      details p {
-        color: var(--color-muted);
-        font-size: 12px;
-        line-height: 1.8;
-      }
-      @media (max-width: 620px) {
-        .public-page {
-          padding-top: 24px;
-        }
-      }
-      .public-page {
-        max-width: min(100%, var(--content-width-reading));
-        padding-bottom: var(--space-section);
-      }
-      .public-page h1 {
-        line-height: 1.12;
-      }
-      .content-block {
-        padding: clamp(18px, 3vw, 28px);
-        border-radius: var(--radius-panel);
-        background: var(--color-raised);
-        box-shadow: var(--shadow-card);
-      }
-      .faq-list {
-        display: grid;
-        gap: 10px;
-        border: 0;
-      }
-      .faq-list details {
-        padding: 18px 20px;
-        border: 1px solid var(--color-border);
-        border-radius: var(--radius-card);
-        background: var(--color-raised);
-        transition:
-          border-color var(--motion-fast),
-          box-shadow var(--motion-fast);
-      }
-      .faq-list details[open] {
-        border-color: var(--color-brand-gold-border);
-        box-shadow: var(--shadow-card);
-      }
-      .faq-list summary {
-        display: flex;
-        min-height: 28px;
-        align-items: center;
-        line-height: 1.6;
-      }
-      .faq-list details p {
-        margin: 14px 0 0;
-      }
-      @media (max-width: 620px) {
-        .content-block {
-          border-radius: var(--radius-card);
-        }
-        .faq-list details {
-          padding: 15px;
-        }
-      }
-    `,
-  ],
+  styles: [`
+    .public-page { max-width: min(100%, var(--content-width-reading)); padding: 36px 0 var(--space-section); }
+    .eyebrow, .section-kicker { color: var(--color-accent-text); font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    h1 { margin: 16px 0; font-size: clamp(38px, 6vw, 68px); line-height: 1.12; letter-spacing: -.065em; }
+    .intro { max-width: 680px; color: var(--color-muted); font-size: 14px; line-height: 1.9; }
+    .story-panel, .stay-feature { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 64px); align-items: center; margin-top: 38px; }
+    .story-copy h2, .stay-copy h2, .contact-intro-panel h2 { margin: 12px 0; font-size: clamp(26px, 3.5vw, 42px); line-height: 1.12; letter-spacing: -.045em; }
+    .story-copy > p:last-child, .stay-copy > p:not(.section-kicker), .contact-intro-panel > p:not(.section-kicker) { color: var(--color-muted); font-size: 13px; line-height: 1.95; }
+    .story-image, .stay-image-wrap img { display: block; width: 100%; height: 360px; object-fit: cover; }
+    .story-image { border-radius: var(--radius-panel); }
+    .about-values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 54px 0; }
+    .about-values article { padding: 22px; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-raised); }
+    .value-number { color: var(--color-brand-gold-border); font-size: 11px; font-weight: 750; }
+    .about-values h3 { margin: 20px 0 8px; font-size: 16px; }
+    .about-values p { margin: 0; color: var(--color-muted); font-size: 12px; line-height: 1.8; }
+    .stay-feature { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); padding: 24px; border: 1px solid var(--color-border); border-radius: var(--radius-panel); background: var(--color-raised); }
+    .stay-image-wrap img { height: 340px; border-radius: var(--radius-card); }
+    .content-cta, .section-heading > a { display: inline-flex; min-height: 44px; align-items: center; margin-top: 16px; padding: 0 16px; border: 1px solid var(--color-brand-red); background: var(--color-brand-red); color: #fff; font-size: 11px; font-weight: 650; text-decoration: none; }
+    .about-trips { margin-top: 64px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 18px; }
+    .section-heading h2 { margin: 8px 0 0; font-size: clamp(24px, 3vw, 34px); letter-spacing: -.04em; }
+    .section-heading > a { margin: 0; border-color: var(--color-border); background: transparent; color: var(--color-text); }
+    .trip-showcase { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .trip-showcase-card { overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-raised); }
+    .trip-showcase-image { display: block; overflow: hidden; }
+    .trip-showcase-image img { display: block; width: 100%; height: 190px; object-fit: cover; transition: transform var(--motion-fast); }
+    .trip-showcase-image:hover img { transform: scale(1.035); }
+    .trip-showcase-copy { padding: 16px; }
+    .trip-showcase-copy > span, .sample-note { color: var(--color-subtle); font-size: 10px; }
+    .trip-showcase-copy h3 { margin: 9px 0; font-size: 16px; }
+    .trip-showcase-copy h3 a { color: var(--color-text); text-decoration: none; }
+    .trip-showcase-copy p { min-height: 58px; color: var(--color-muted); font-size: 11px; line-height: 1.75; }
+    .trip-link { color: var(--color-accent-text); font-size: 11px; font-weight: 650; text-decoration: none; }
+    .sample-note { margin-top: 14px; line-height: 1.7; }
+    .contact-layout { display: grid; grid-template-columns: minmax(220px, .72fr) minmax(0, 1.28fr); gap: 24px; align-items: start; margin-top: 28px; }
+    .contact-intro-panel, .contact-form-panel { padding: clamp(20px, 3vw, 32px); border: 1px solid var(--color-border); border-radius: var(--radius-panel); background: var(--color-raised); }
+    .contact-note { display: flex; gap: 12px; margin-top: 34px; padding: 15px; border-left: 3px solid var(--color-brand-gold-border); background: var(--color-surface); }
+    .contact-note span { color: var(--color-brand-gold-border); }
+    .contact-note p { margin: 0; color: var(--color-muted); font-size: 11px; line-height: 1.7; }
+    .contact-form-panel h2 { margin: 0; font-size: 24px; letter-spacing: -.035em; }
+    .form-intro { margin: 8px 0 24px; color: var(--color-muted); font-size: 12px; line-height: 1.7; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
+    .form-grid label { display: grid; min-width: 0; gap: 8px; color: var(--color-text); font-size: 11px; font-weight: 600; }
+    .form-grid label b { color: var(--color-brand-red); }
+    .form-grid input, .form-grid select, .form-grid textarea { width: 100%; min-height: 46px; padding: 12px 13px; border: 1px solid var(--color-border); border-radius: var(--radius-control); background: var(--color-page); color: var(--color-text); font: inherit; font-size: 12px; }
+    .form-grid textarea { min-height: 130px; resize: vertical; }
+    .form-grid input:focus-visible, .form-grid select:focus-visible, .form-grid textarea:focus-visible { outline: 2px solid var(--color-accent-text); outline-offset: 2px; }
+    .form-grid small { color: var(--color-danger, #b42318); font-size: 10px; font-weight: 450; }
+    .form-grid .field-hint { color: var(--color-subtle); text-align: right; }
+    .message-field { grid-column: 1 / -1; }
+    .delivery-notice { margin: 18px 0 12px; padding: 12px; border: 1px solid var(--color-border); color: var(--color-muted); font-size: 10px; line-height: 1.7; }
+    .contact-submit { display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: space-between; padding: 0 16px; border: 1px solid var(--color-brand-red); background: var(--color-brand-red); color: #fff; font: inherit; font-size: 12px; font-weight: 700; }
+    .contact-submit:disabled { opacity: .55; cursor: not-allowed; }
+    .privacy-hint { color: var(--color-subtle); font-size: 10px; line-height: 1.6; }
+    .faq-list { display: grid; gap: 10px; margin-top: 30px; }
+    .faq-list details { padding: 18px 20px; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-raised); }
+    .faq-list summary { display: flex; min-height: 28px; align-items: center; color: var(--color-text); font-size: 13px; font-weight: 650; line-height: 1.6; cursor: pointer; }
+    .faq-list details p { margin: 14px 0 0; color: var(--color-muted); font-size: 12px; line-height: 1.8; }
+    @media (max-width: 800px) { .story-panel, .stay-feature, .contact-layout { grid-template-columns: 1fr; } .story-image { height: 280px; } .stay-image-wrap img { height: 260px; } .trip-showcase { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 620px) { .public-page { padding-top: 24px; } .about-values, .trip-showcase, .form-grid { grid-template-columns: 1fr; } .about-values { margin: 34px 0; } .stay-feature { padding: 15px; } .about-trips { margin-top: 42px; } .section-heading { align-items: start; flex-direction: column; } .section-heading > a { margin-top: 0; } .message-field { grid-column: auto; } }
+  `],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PublicContentPage {
   @Input() pageKey: ContentPageKey = 'about';
   protected readonly i18n = inject(LocalizationService);
+  protected readonly featuredTrips = TRIPS;
+  protected readonly contactForm = new FormGroup({
+    name: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.maxLength(100)] }),
+    email: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email, Validators.maxLength(254)] }),
+    phone: new FormControl('', { nonNullable: true, validators: [Validators.pattern(/^[+0-9 ()-]{7,32}$/)] }),
+    subject: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+    message: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(10), Validators.maxLength(1200)] }),
+  });
   protected readonly faqItems = [
     { question: 'faqQ1', answer: 'faqA1' },
     { question: 'faqQ2', answer: 'faqA2' },
@@ -1616,4 +1709,8 @@ export class PublicContentPage {
   ]);
   protected readonly title = computed(() => this.i18n.t(`${this.pageKey}Title`));
   protected readonly intro = computed(() => this.i18n.t(`${this.pageKey}Intro`));
+
+  protected submitContact(): void {
+    this.contactForm.markAllAsTouched();
+  }
 }
