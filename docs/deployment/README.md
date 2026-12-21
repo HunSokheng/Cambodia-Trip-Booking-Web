@@ -4,16 +4,16 @@
 
 The connected Cloudflare Pages project `cambodia-trip-booking` is configured to build the `develop` branch. Treat this Pages deployment as **Staging** until the Production API, database, authentication, payment and release controls are independently approved.
 
-| Setting | Required value |
-| --- | --- |
-| Project | `cambodia-trip-booking` |
-| Git repository | `HunSokheng/Cambodia-Trip-Booking-Web` |
-| Production branch in Pages | `develop` |
-| Root directory | `/` |
-| Node.js | `26.15.0` from the root `.nvmrc` |
-| Build command | `npm run build:staging` |
-| Build output directory | `dist/cambodia-trip-booking-web/browser` |
-| SPA fallback | `public/_redirects` copied into the output directory |
+| Setting                    | Required value                                         |
+| -------------------------- | ------------------------------------------------------ |
+| Project                    | `cambodia-trip-booking`                              |
+| Git repository             | `HunSokheng/Cambodia-Trip-Booking-Web`               |
+| Production branch in Pages | `develop`                                             |
+| Root directory             | `/`                                                   |
+| Node.js                    | `26.15.0` from the root `.nvmrc`                    |
+| Build command              | `npm run build:staging`                               |
+| Build output directory     | `dist/cambodia-trip-booking-web/browser`              |
+| SPA fallback               | `public/_redirects` copied into the output directory |
 
 Cloudflare Pages Build Image v3 supports the root `.nvmrc` file for selecting Node.js. Keep it aligned with the version used by GitHub Actions and the Render Blueprint. The package manager is pinned separately by the `packageManager` field in `package.json`.
 
