@@ -1656,7 +1656,7 @@ export class TripDetailPage implements OnChanges, OnInit, OnDestroy {
     .story-image { border-radius: var(--radius-panel); }
     .about-values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 54px 0; }
     .about-values article { padding: 22px; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-raised); }
-    .value-number { color: var(--color-brand-gold-border); font-size: 11px; font-weight: 750; }
+    .value-number { color: var(--color-brand-gold); font-size: 11px; font-weight: 750; }
     .about-values h3 { margin: 20px 0 8px; font-size: 16px; }
     .about-values p { margin: 0; color: var(--color-muted); font-size: 12px; line-height: 1.8; }
     .stay-feature { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); padding: 24px; border: 1px solid var(--color-border); border-radius: var(--radius-panel); background: var(--color-raised); }
