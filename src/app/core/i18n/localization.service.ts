@@ -175,6 +175,10 @@ const messages: Record<SupportedLocale, Record<string, string>> = {
     contactMessageError: 'Please enter at least 10 characters.',
     contactSend: 'Send message',
     contactPrivacyHint: 'Your details should only be used to respond to your enquiry. Message delivery is not connected yet.',
+    saveTrip: 'Save trip',
+    signInToSave: 'Sign in to save',
+    tripSaved: 'Saved',
+    tripSaving: 'Saving…',
     contactPending:
       'Contact details and message delivery are not configured yet. No contact request is sent from this preview.',
     faqTitle: 'Frequently asked questions',
@@ -364,6 +368,10 @@ const messages: Record<SupportedLocale, Record<string, string>> = {
     contactMessageError: 'សូមបញ្ចូលសារយ៉ាងតិច ១០ តួអក្សរ។',
     contactSend: 'ផ្ញើសារ',
     contactPrivacyHint: 'ព័ត៌មានរបស់អ្នកគួរត្រូវបានប្រើតែសម្រាប់ឆ្លើយតបសំណើប៉ុណ្ណោះ។ ប្រព័ន្ធផ្ញើសារមិនទាន់បានភ្ជាប់ទេ។',
+    saveTrip: 'រក្សាទុកដំណើរកម្សាន្ត',
+    signInToSave: 'ចូលគណនីដើម្បីរក្សាទុក',
+    tripSaved: 'បានរក្សាទុក',
+    tripSaving: 'កំពុងរក្សាទុក…',
     contactPending:
       'ព័ត៌មានទំនាក់ទំនង និងការផ្ញើសារមិនទាន់បានកំណត់រចនាសម្ព័ន្ធទេ។ សំណើទំនាក់ទំនងមិនត្រូវបានផ្ញើចេញពីទំព័រសាកល្បងនេះឡើយ។',
     faqTitle: 'សំណួរដែលសួរញឹកញាប់',
