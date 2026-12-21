@@ -74,3 +74,7 @@ The Render static-site configuration now includes a restrictive Content Security
 The staging Worker has Cloudflare Rate Limiting bindings configured for 10 authentication-sensitive requests and 120 general API requests per minute per Cloudflare location. It fails closed when a binding or client IP is missing. Production Worker and WAF configuration remain unchanged and unverified.
 
 Staging support-ticket and notification tables are RLS-protected. A rollback-only transaction verified customer ownership, staff updates, notification generation/read, and cross-customer isolation. No test rows persisted. The live HTTP Worker smoke and new CI runs are pending.
+
+## Latest frontend verification — 2026-12-22
+
+Frontend Angular CI now passes on branch head ff1c21b, including the refresh/session tests, customer support and notification page tests, admin support queue test, and CSP validator. Gitleaks, Semgrep and npm audit passed in the frontend security workflow. Lighthouse reported Performance 100, Accessibility 100, Best Practices 96 and SEO 100. The backend staging Worker smoke is still pending and production CSP has not been deployed.
