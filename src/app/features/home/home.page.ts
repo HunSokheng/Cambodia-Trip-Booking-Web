@@ -43,9 +43,9 @@ import { environment } from '../../../environments/environment';
 
           <div class="quick-searches" role="group" [attr.aria-label]="i18n.t('quickSearches')">
             <span class="quick-search-label">{{ i18n.t('quickSearches') }}</span>
-            @for (suggestion of searchSuggestions; track suggestion) {
-              <button type="button" class="quick-search-chip" (click)="searchFor(suggestion)">
-                {{ suggestion }}
+            @for (suggestion of searchSuggestions; track suggestion.value) {
+              <button type="button" class="quick-search-chip" (click)="searchFor(suggestion.value)">
+                {{ suggestion[i18n.locale()] }}
               </button>
             }
           </div>
@@ -158,7 +158,11 @@ export class HomePage implements OnInit, OnDestroy {
   protected readonly i18n = inject(LocalizationService);
   protected readonly catalog = inject(ExistingCatalogFacade);
   protected readonly searchQuery = signal('');
-  protected readonly searchSuggestions = ['Angkor Wat', 'Koh Rong', 'Phnom Penh'];
+  protected readonly searchSuggestions = [
+    { value: 'Angkor Wat', en: 'Angkor Wat', km: 'អង្គរវត្ត' },
+    { value: 'Koh Rong', en: 'Koh Rong', km: 'កោះរ៉ុង' },
+    { value: 'Phnom Penh', en: 'Phnom Penh', km: 'ភ្នំពេញ' },
+  ];
   protected readonly apiConfigured = inject(API_BASE_URL).trim().length > 0;
   protected readonly showFixtures = environment.developmentFixtures && !this.apiConfigured;
   protected readonly featuredDestinations = computed<DestinationPreview[]>(() => {
