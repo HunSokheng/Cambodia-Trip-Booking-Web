@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { LocalizationService } from '../../core/i18n/localization.service';
 import { PublicLayoutComponent } from './public-layout.component';
 
+// prettier-ignore
 describe('PublicLayoutComponent navigation', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
