@@ -91,3 +91,22 @@ ADMIN_API_ORIGIN=https://cambodia-trip-booking-production-api.onrender.com
 - Payment workflow is manual ABA/KHQR reference submission; no automated payment provider, webhook, or refund workflow was verified.
 - Notifications/support APIs are not implemented as full customer workflows.
 - Booking capacity/availability inventory is not verified; current request flow should not be presented as a guaranteed seat reservation.
+
+
+## Continuation API additions — 2026-12-22
+
+### Customer endpoints
+- `GET /v1/notifications` — list the authenticated customer's notifications.
+- `PATCH /v1/notifications/:id` — mark an owned notification as read.
+- `GET /v1/support/tickets` — list the authenticated customer's support tickets.
+- `POST /v1/support/tickets` — create a ticket; server derives `user_id` from the bearer subject.
+- `GET /v1/admin/support/tickets` — staff-only queue under Supabase RLS.
+- `PATCH /v1/admin/support/tickets/:id` — staff-only status/reply update under Supabase RLS.
+
+The `support_tickets` table uses customer-owner and support-staff policies. The `notifications` table is owner-readable and only `read_at` is client-updatable. Database triggers create notifications for booking creation/status changes, payment status changes and support replies.
+
+### Staging Worker
+A separate staging Worker is deployed at `https://cambodia-trip-booking-staging-api-edge.hunsokheng676.workers.dev`, configured for the staging Supabase project and staging Render API host. It has 10/min auth-sensitive and 120/min general API Rate Limiting bindings per Cloudflare location. Production Worker remains unchanged.
+
+### Verification boundary
+Staging database RLS/workflow transaction passed for booking creation/cancellation, support ticket owner/staff access, notifications and cross-user isolation. Live HTTP Worker smoke is committed in backend PR #21 but has not run successfully. New frontend and backend CI evidence is pending.
