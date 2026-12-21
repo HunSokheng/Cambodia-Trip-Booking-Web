@@ -131,7 +131,8 @@ Backend verification passed on code head db9fa735: 22 Node API tests, 16 Worker 
 
 ## Current CI evidence — 2026-12-22
 
-Frontend Angular CI run 50874467527 passed on PR #51 head `6e0b666491f677ce565e109715fa0e00dcf539ad`:
+Frontend Angular CI run 50874467527 passed on application-code verification commit `6e0b666491f677ce565e109715fa0e00dcf539ad`:
+
 - 21 test files and 113 unit/integration tests passed.
 - 19 browser/accessibility tests passed.
 - 2 authenticated portal-page tests passed.

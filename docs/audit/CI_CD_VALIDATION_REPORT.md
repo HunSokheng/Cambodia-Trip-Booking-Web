@@ -81,7 +81,8 @@ Backend PR #21 latest CI is green on code head db9fa735. API CI passed 22 Node A
 
 ## Current workflow verification — 2026-12-22
 
-Frontend PR #51 head `6e0b666491f677ce565e109715fa0e00dcf539ad`:
+Frontend PR #51 application-code verification commit `6e0b666491f677ce565e109715fa0e00dcf539ad`:
+
 - Angular CI run 50874467527: passed.
 - Security Scans run 50874467564: passed.
 - Staging Browser Validation run 50874467504: public smoke job passed 3 tests; authenticated role job completed with 2 passed (Administrator and Customer) and 2 skipped (Operator and Super Admin credentials are not configured).
