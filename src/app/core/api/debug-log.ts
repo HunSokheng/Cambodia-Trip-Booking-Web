@@ -44,6 +44,10 @@ export function describeDataShape(value: unknown): string {
 }
 
 function isSensitiveKey(key: string): boolean {
+  if (key === 'requires_email_confirmation') {
+    return false;
+  }
+
   return /password|token|secret|authorization|cookie|email|phone|address|name|card|payment|amount|account|birth|document|passport|identity/i.test(
     key,
   );
