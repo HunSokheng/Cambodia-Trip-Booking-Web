@@ -11,6 +11,7 @@ import { API_BASE_URL } from './api.tokens';
 type RegistrationResponse = { readonly requires_email_confirmation: true };
 type RegistrationRequest = { readonly email: string };
 
+// prettier-ignore
 describe('ApiClient integration', () => {
   let client: ApiClient;
   let http: HttpTestingController;
@@ -44,7 +45,6 @@ describe('ApiClient integration', () => {
     await expect(response).resolves.toEqual({ items: ['Angkor Wat'] });
   });
 
-  // prettier-ignore
   it('logs the actual HTTP status for successful non-200 responses', async () => {
     const consoleLog = vi.spyOn(console, 'log').mockImplementation(() => undefined);
     try {
