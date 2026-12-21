@@ -78,3 +78,7 @@ The live HTTP smoke script is committed in backend draft PR #21 but has not pass
 ## Latest frontend verification — 2026-12-22
 
 Frontend CI and frontend security scans passed on branch head ff1c21b. Production remains unchanged. The staging Worker has been redeployed with support/notification routes and rate-limit bindings; the latest HTTP smoke still fails at GET /v1/trips with 503, so do not promote the Worker. The staging-only diagnostics endpoint is enabled only when DEPLOYMENT_ENVIRONMENT=staging and must be removed before finalizing the integration.
+
+## Latest backend verification — 2026-12-22
+
+The final staging Worker deployment is version fa053a2b-049a-40df-8580-6c336523ad46, deployment c4f9cb84-7557-4925-bdf6-d1872b3963d6, 100% on workers.dev. API CI passed 22 Node and 16 Worker tests and staging HTTP smoke. Backend security scans passed. Local Supabase CI passed 47 pgTAP assertions. The temporary staging diagnostics endpoint was removed before this final deployment. Production deployment and database changes remain prohibited until explicit approval.
