@@ -26,13 +26,17 @@ export function describeDataShape(value: unknown): string {
         typeof item === 'object' && item !== null && !Array.isArray(item),
     );
     const fields = firstRecord
-      ? Object.keys(firstRecord).filter((key) => !isSensitiveKey(key)).slice(0, 20)
+      ? Object.keys(firstRecord)
+          .filter((key) => !isSensitiveKey(key))
+          .slice(0, 20)
       : [];
     return JSON.stringify({ type: 'array', count: value.length, fields });
   }
 
   if (typeof value === 'object' && value !== null) {
-    const fields = Object.keys(value).filter((key) => !isSensitiveKey(key)).slice(0, 30);
+    const fields = Object.keys(value)
+      .filter((key) => !isSensitiveKey(key))
+      .slice(0, 30);
     return JSON.stringify({ type: 'object', fields });
   }
 
