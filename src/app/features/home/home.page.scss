@@ -485,3 +485,125 @@ footer {
     flex-direction: column;
   }
 }
+
+
+/* Modern Travel Tech homepage refinements */
+.hero {
+  grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+  gap: clamp(32px, 5vw, 76px);
+}
+
+.hero-visual {
+  min-height: 540px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+}
+
+.hero-search {
+  min-height: 56px;
+  overflow: hidden;
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-card);
+}
+
+.hero-search input {
+  min-height: 54px;
+  padding-inline: 18px;
+  font-size: 14px;
+}
+
+.hero-search .primary-action {
+  min-height: 54px;
+  padding-inline: 22px;
+}
+
+.quick-searches {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.quick-search-label {
+  margin-right: 4px;
+  color: var(--color-muted);
+  font-size: 11px;
+}
+
+.quick-search-chip {
+  min-height: 36px;
+  padding: 7px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-subtle);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition:
+    border-color var(--motion-fast),
+    color var(--motion-fast),
+    background var(--motion-fast);
+}
+
+.quick-search-chip:hover {
+  border-color: var(--color-brand-gold);
+  background: var(--color-brand-gold-soft);
+  color: var(--color-text);
+}
+
+.hero-actions {
+  margin-top: 26px;
+}
+
+.primary-action,
+.secondary-action,
+.text-action {
+  min-height: 44px;
+  border-radius: var(--radius-control);
+}
+
+.destination-card {
+  border-radius: var(--radius-card);
+  transition:
+    transform var(--motion-standard),
+    box-shadow var(--motion-standard);
+}
+
+.destination-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card);
+}
+
+.catalog-card-grid {
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  }
+  .hero-visual {
+    min-height: 440px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero-visual {
+    min-height: 360px;
+  }
+  .quick-searches {
+    gap: 7px;
+  }
+  .quick-search-label {
+    flex-basis: 100%;
+  }
+  .quick-search-chip {
+    min-height: 40px;
+  }
+}
