@@ -1,9 +1,7 @@
 import { readFile } from 'node:fs/promises';
 
 const blueprint = await readFile(new URL('../render.yaml', import.meta.url), 'utf8');
-const match = blueprint.match(
-  /^\s*name: Content-Security-Policy\s*\n\s*value: "([^"]+)"\s*$/m,
-);
+const match = blueprint.match(/^\s*name: Content-Security-Policy\s*\n\s*value: "([^"]+)"\s*$/m);
 if (!match) throw new Error('Render blueprint is missing the Content-Security-Policy header.');
 
 const directives = new Map(
