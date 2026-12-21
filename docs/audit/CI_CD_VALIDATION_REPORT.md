@@ -4,24 +4,24 @@
 
 - Repository: HunSokheng/Cambodia-Trip-Booking-Web
 - Branch: `feat/responsive-navigation-discovery`
-- Head: `b875a281d3201c58248ff8c5bca905b60913359b` (audit docs; app code `34b98b4`)
+- Head validated by latest CI: `9fb9c8f2e3bfe3cabda29751cfeacc6d409cb9ae` (audit documentation only; app code `34b98b4`)
 - Base: `develop` at `a350768de12b60c2924b1285123a500e1e680ad2`
 - PR #51 remains open and draft.
 
 Latest Angular CI:  
-https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50857879498
+https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50858848442
 
 Latest frontend Security Scans:  
-https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50857879518
+https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50858848485
 
 Latest staging browser workflow:  
-https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50857879396
+https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50858848429
 
 Angular CI completed successfully: typecheck, lint, format, unit/integration, browser/accessibility, portal page tests, production build, Lighthouse, Render publish-directory validation, and dependency audit.
 
 Security Scans completed successfully: Gitleaks, Semgrep, and npm audit.
 
-Staging Browser Validation on commit `b875a28` completed successfully: 3 public smoke tests and 2 authenticated role tests passed; 2 additional Operator/Super Admin tests were skipped because dedicated credentials are not configured.
+Staging Browser Validation on commit `9fb9c8f` completed successfully: 3 public smoke tests and 2 authenticated role tests passed; 2 additional Operator/Super Admin tests were skipped because dedicated credentials are not configured.
 
 ## Backend
 
