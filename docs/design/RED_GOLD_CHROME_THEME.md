@@ -11,13 +11,13 @@ The shared Angular theme uses one brand palette across public pages, authenticat
 
 ## Shared tokens
 
-| Token | Light | Dark | Role |
-| --- | --- | --- | --- |
-| `--color-brand-red` | `#b42318` | `#f97066` | Brand accent |
-| `--color-brand-gold` | `#9a6700` | `#e8b84a` | Premium accent |
-| `--color-brand-gold-soft` | `#fff7e6` | `#2b2110` | Subtle gold surface |
-| `--color-chrome` | `#71717a` | `#a1a1aa` | Neutral chrome |
-| `--color-chrome-border` | `#d4d4d8` | `#383838` | Borders and dividers |
+| Token                     | Light     | Dark      | Role                 |
+| ------------------------- | --------- | --------- | -------------------- |
+| `--color-brand-red`       | `#b42318` | `#f97066` | Brand accent         |
+| `--color-brand-gold`      | `#9a6700` | `#e8b84a` | Premium accent       |
+| `--color-brand-gold-soft` | `#fff7e6` | `#2b2110` | Subtle gold surface  |
+| `--color-chrome`          | `#71717a` | `#a1a1aa` | Neutral chrome       |
+| `--color-chrome-border`   | `#d4d4d8` | `#383838` | Borders and dividers |
 
 The existing `--color-accent` remains the primary red action token so existing components continue to inherit the brand color without changing their behavior.
 
