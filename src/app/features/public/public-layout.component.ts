@@ -19,7 +19,7 @@ import { ThemeService } from '../../core/theme/theme.service';
     <a class="skip-link" href="#main-content">{{ i18n.t('skipToContent') }}</a>
     <div class="site-shell">
       <header class="site-header">
-        <a class="brand" routerLink="/" (click)="closeMenu()" aria-label="Cambodia Trip home">
+        <a class="brand" routerLink="/" (click)="closeMenu()">
           <span class="brand-mark" aria-hidden="true">C</span>
           <span>Cambodia<span class="brand-light">Trip</span></span>
         </a>
