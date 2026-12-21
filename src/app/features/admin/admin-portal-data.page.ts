@@ -13,6 +13,8 @@ import type {
   ExistingBookingRequestDto,
   ExistingDestinationDto,
   ExistingTripDto,
+  ExistingSupportTicketDto,
+  ExistingSupportTicketStatus,
 } from '../../core/api/existing-backend.contracts';
 import type {
   AdminCustomerCreateInput,
@@ -136,6 +138,35 @@ import { ADMIN_GAPS, ADMIN_PAGES } from './admin-portal.page';
             </tbody>
           </table>
         </div>
+      } @else if (pageKey === 'support') {
+        <p class="intro">{{ isKhmer ? 'ពិនិត្យ និងឆ្លើយតបសំណើជំនួយរបស់អតិថិជន។' : 'Review customer requests and send a response. Replies create an in-app customer notification.' }}</p>
+        <div class="list">
+          @for (ticket of supportTickets(); track ticket.id) {
+            <article class="booking">
+              <div class="booking-head">
+                <strong>{{ ticket.subject }}</strong>
+                <span class="status">{{ ticket.status.replace('_', ' ') }} · {{ ticket.created_at | date:'mediumDate' }}</span>
+              </div>
+              <p>{{ ticket.profiles?.display_name || ticket.user_id.slice(0, 8) }} · {{ ticket.profiles?.contact_email || ticket.user_id }}</p>
+              <p>{{ ticket.message }}</p>
+              <label [for]="'support-status-' + ticket.id">{{ isKhmer ? 'ស្ថានភាព' : 'Status' }}</label>
+              <select #ticketStatus [id]="'support-status-' + ticket.id" [value]="ticket.status">
+                <option value="open">{{ isKhmer ? 'បើក' : 'Open' }}</option>
+                <option value="in_progress">{{ isKhmer ? 'កំពុងដំណើរការ' : 'In progress' }}</option>
+                <option value="resolved">{{ isKhmer ? 'បានដោះស្រាយ' : 'Resolved' }}</option>
+              </select>
+              <label [for]="'support-reply-' + ticket.id">{{ isKhmer ? 'ការឆ្លើយតប' : 'Reply' }}</label>
+              <textarea #ticketReply [id]="'support-reply-' + ticket.id" [value]="ticket.admin_reply" maxlength="4000" rows="3"></textarea>
+              <div class="actions">
+                <button type="button" [disabled]="loading()" (click)="updateSupportTicket(ticket.id, ticketStatus.value, ticketReply.value)">
+                  {{ isKhmer ? 'រក្សាទុកការឆ្លើយតប' : 'Save response' }}
+                </button>
+              </div>
+            </article>
+          } @empty {
+            <p class="empty">{{ isKhmer ? 'មិនមានសំណើជំនួយទេ។' : 'No support requests found.' }}</p>
+          }
+        </div>
       } @else if (pageKey === 'bookings' || pageKey === 'payments') {
         @if (pageKey === 'payments') {
           <div class="review-note">
@@ -256,6 +287,7 @@ import { ADMIN_GAPS, ADMIN_PAGES } from './admin-portal.page';
     button.danger { background:var(--color-danger,#b42318); color:white; }
     .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
     .list { display:grid; gap:9px; }
+    .list textarea { width:100%; min-height:90px; padding:10px; border:1px solid var(--color-border); background:var(--color-page); color:var(--color-text); font:inherit; resize:vertical; }
     .list article { display:flex; justify-content:space-between; align-items:center; gap:12px; }
     .list small { display:block; margin-top:5px; color:var(--color-muted); font-size:10px; }
     .error { color:var(--color-danger,#b42318); font-size:12px; }
@@ -290,6 +322,7 @@ export class AdminPortalDataPage implements OnInit {
   protected readonly customers = signal<readonly ExistingAdminCustomerDto[]>([]);
   protected readonly destinations = signal<readonly ExistingDestinationDto[]>([]);
   protected readonly trips = signal<readonly ExistingTripDto[]>([]);
+  protected readonly supportTickets = signal<readonly ExistingSupportTicketDto[]>([]);
   protected readonly loading = signal(false);
   protected readonly error = signal('');
   protected readonly success = signal('');
@@ -396,6 +429,30 @@ export class AdminPortalDataPage implements OnInit {
     return this.pageKey === 'payments'
       ? this.bookings().filter((booking) => booking.payment_status === 'pending')
       : this.bookings();
+  }
+
+  protected loadSupportTickets(): void {
+    this.error.set('');
+    this.trackRequest(this.api.getAdminSupportTickets()).subscribe({
+      next: (rows) => this.supportTickets.set(rows),
+      error: () => this.error.set(this.isKhmer ? 'មិនអាចផ្ទុកសំណើជំនួយបានទេ។' : 'Unable to load customer support requests.'),
+    });
+  }
+
+  protected updateSupportTicket(id: string, status: string, reply: string): void {
+    if (this.loading() || !['open', 'in_progress', 'resolved'].includes(status)) return;
+    this.error.set('');
+    this.success.set('');
+    this.trackRequest(this.api.updateAdminSupportTicket(id, {
+      status: status as ExistingSupportTicketStatus,
+      admin_reply: reply.trim(),
+    })).subscribe({
+      next: () => {
+        this.success.set(this.isKhmer ? 'បានរក្សាទុកការឆ្លើយតប និងស្ថានភាពសំណើ។' : 'Support request updated and customer notified.');
+        this.loadSupportTickets();
+      },
+      error: () => this.error.set(this.isKhmer ? 'មិនអាចកែប្រែសំណើនេះបានទេ។' : 'Unable to update this support request.'),
+    });
   }
 
   protected loadCustomers(): void {
