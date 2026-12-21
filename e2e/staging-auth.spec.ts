@@ -34,9 +34,7 @@ async function signIn(
 }
 
 function waitForApiGet(page: Page, path: string) {
-  return page.waitForResponse(
-    (response) => response.url().includes(path) && response.request().method() === 'GET',
-  );
+  return page.waitForResponse((response) => response.url().includes(path));
 }
 
 test('Staging admin can sign in and customer-only access is denied', async ({ page }) => {
@@ -49,7 +47,9 @@ test('Staging admin can sign in and customer-only access is denied', async ({ pa
 
   const customerDirectoryResponse = waitForApiGet(page, '/v1/admin/customers');
   await page.goto('/admin/customers');
-  expect((await customerDirectoryResponse).status()).toBe(200);
+  const customerDirectory = await customerDirectoryResponse;
+  expect(customerDirectory.request().method()).toBe('GET');
+  expect(customerDirectory.status()).toBe(200);
 
   await page.goto('/account');
   await expect(page).toHaveURL((url) => url.pathname === '/forbidden');
@@ -66,11 +66,15 @@ test('Staging customer can sign in and admin access is denied', async ({ page })
 
   const favoritesResponse = waitForApiGet(page, '/v1/favorites');
   await page.goto('/account/saved');
-  expect((await favoritesResponse).status()).toBe(200);
+  const favorites = await favoritesResponse;
+  expect(favorites.request().method()).toBe('GET');
+  expect(favorites.status()).toBe(200);
 
   const bookingsResponse = waitForApiGet(page, '/v1/bookings');
   await page.goto('/account/bookings');
-  expect((await bookingsResponse).status()).toBe(200);
+  const bookings = await bookingsResponse;
+  expect(bookings.request().method()).toBe('GET');
+  expect(bookings.status()).toBe(200);
 
   await page.goto('/admin');
   await expect(page).toHaveURL((url) => url.pathname === '/forbidden');
