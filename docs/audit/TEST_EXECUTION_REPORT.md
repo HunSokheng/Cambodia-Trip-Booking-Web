@@ -124,3 +124,7 @@ New frontend refresh/session tests, support/notification UI tests, backend API/W
 ## Latest frontend verification — 2026-12-22
 
 Frontend Angular CI passed on branch head ff1c21b. Results: 21 test files and 113 unit/integration tests passed; 19 browser/accessibility tests passed; 2 portal-shell tests passed; production build and CSP validator passed; dependency audit reported zero vulnerabilities. Lighthouse scores were Performance 100, Accessibility 100, Best Practices 96 and SEO 100. Staging browser validation passed 3 public and 2 authenticated tests; Operator and Super Admin tests remain skipped due missing credentials. These tests ran across separate CI workflows.
+
+## Latest backend verification — 2026-12-22
+
+Backend verification passed on code head db9fa735: 22 Node API tests, 16 Worker tests and 47 pgTAP assertions. Staging Worker smoke passed liveness, trip catalogue JSON/CORS, customer/admin/support/notification auth denial and hostile-origin denial. Frontend and backend tests are separate workflows and commits; the combined verified total across current suites is 224 passed with 2 skipped. Two staging role tests remain skipped due missing Operator/Super Admin credentials. No real payment was attempted.
