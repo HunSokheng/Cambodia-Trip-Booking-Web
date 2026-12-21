@@ -99,3 +99,7 @@ Customer endpoints now include GET /v1/notifications, PATCH /v1/notifications/:i
 The support_tickets table uses customer-owner and support-staff RLS policies. The notifications table is owner-readable and only read_at is client-updatable. Notification inserts are trigger-only. Booking creation/status changes, payment status changes and support replies create notifications.
 
 A separate staging Worker is deployed at https://cambodia-trip-booking-staging-api-edge.hunsokheng676.workers.dev with staging Supabase and Render API origins. Cloudflare Rate Limiting bindings apply 10 authentication-sensitive and 120 general API requests per minute per location. Production Worker remains unchanged. Staging database authorization/workflow tests passed in a rollback-only transaction; live HTTP smoke and new CI remain pending.
+
+## Latest frontend verification — 2026-12-22
+
+Frontend CI for the new support/notification endpoints and pages passed. The backend API/Worker branch contains corresponding routes and database policies. Staging database authorization tests passed, but the latest backend Worker smoke remains blocked on the public trips endpoint returning 503. The staging-only diagnostics route is being used to isolate the Supabase upstream response; no production changes were made.
