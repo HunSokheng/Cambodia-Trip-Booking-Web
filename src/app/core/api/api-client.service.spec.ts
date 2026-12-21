@@ -8,6 +8,9 @@ import { apiErrorInterceptor } from './api-error.interceptor';
 import { ApiError } from './api-error';
 import { API_BASE_URL } from './api.tokens';
 
+type RegistrationResponse = { readonly requires_email_confirmation: true };
+type RegistrationRequest = { readonly email: string };
+
 describe('ApiClient integration', () => {
   let client: ApiClient;
   let http: HttpTestingController;
@@ -45,10 +48,9 @@ describe('ApiClient integration', () => {
     const consoleLog = vi.spyOn(console, 'log').mockImplementation(() => undefined);
     try {
       const response = firstValueFrom(
-        client.post<
-          { readonly requires_email_confirmation: true },
-          { readonly email: string }
-        >('/register', { email: 'new@example.org' }),
+        client.post<RegistrationResponse, RegistrationRequest>('/register', {
+          email: 'new@example.org',
+        }),
       );
       const request = http.expectOne('https://api.example.test/v1/register');
       expect(request.request.method).toBe('POST');
