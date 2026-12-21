@@ -112,3 +112,22 @@ npm audit --audit-level=high
 - No full CRUD matrix was executed against production.
 - No Safari/Firefox manual test or assistive-technology screen-reader session was performed.
 - No ZAP, CodeQL, Trivy, or Sonar run is available.
+
+
+## Continuation tests — 2026-12-22
+
+**Staging Supabase transaction:** passed. A single rollback-only transaction exercised:
+- `request_trip` against the QA-only staging trip.
+- `cancel_trip_request` for the future booking.
+- Customer support ticket creation.
+- Denial of customer status modification.
+- Support-staff status/reply update.
+- Booking, cancellation and support-reply notification triggers.
+- Customer notification read-state update.
+- Cross-customer denial for both ticket and notification reads.
+
+The transaction was rolled back. Verified persistent counts after rollback: 0 bookings, 0 support tickets, 0 notifications. The QA destination/trip remain as isolated staging fixtures.
+
+**New code tests:** frontend refresh/session tests, support/notification page tests, backend API/Worker regression tests, pgTAP assertions and the staging Worker HTTP smoke script were added. No new CI run was returned for the latest PR commits, so none of these new automated suites is marked passed yet.
+
+**Staging Worker:** deployment and bindings verified through Cloudflare metadata. The web client could not access the workers.dev URL in this session; live HTTP smoke remains pending.
