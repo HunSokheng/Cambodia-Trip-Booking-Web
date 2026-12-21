@@ -33,4 +33,6 @@ requireDirective('connect-src', [
 if (directives.get('script-src')?.some((value) => value.includes('unsafe-'))) {
   throw new Error('CSP must not permit unsafe script execution.');
 }
-console.log('Render CSP policy contains the required restrictive directives and application origins.');
+console.log(
+  'Render CSP policy contains the required restrictive directives and application origins.',
+);
