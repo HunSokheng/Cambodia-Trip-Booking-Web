@@ -25,6 +25,13 @@ describe('privacy-safe debug logging', () => {
     expect(serialized).not.toContain('never-log-this-token');
   });
 
+  it('keeps the non-sensitive email-confirmation status visible in response shapes', () => {
+    const shape = describeDataShape({ requires_email_confirmation: true });
+
+    expect(shape).toContain('requires_email_confirmation');
+    expect(shape).not.toContain('true');
+  });
+
   it('describes response structure without exposing sensitive field names or values', () => {
     const shape = describeDataShape([
       {
