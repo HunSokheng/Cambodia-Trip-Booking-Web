@@ -16,27 +16,15 @@ export class ApiClient {
   }
 
   post<TResponse, TBody extends object>(path: string, body: TBody): Observable<TResponse> {
-    return this.trace(
-      'POST',
-      path,
-      defer(() => this.http.post<TResponse>(this.url(path), body)),
-    );
+    return this.trace('POST', path, defer(() => this.http.post<TResponse>(this.url(path), body)));
   }
 
   patch<TResponse, TBody extends object>(path: string, body: TBody): Observable<TResponse> {
-    return this.trace(
-      'PATCH',
-      path,
-      defer(() => this.http.patch<TResponse>(this.url(path), body)),
-    );
+    return this.trace('PATCH', path, defer(() => this.http.patch<TResponse>(this.url(path), body)));
   }
 
   put<TResponse, TBody extends object>(path: string, body: TBody): Observable<TResponse> {
-    return this.trace(
-      'PUT',
-      path,
-      defer(() => this.http.put<TResponse>(this.url(path), body)),
-    );
+    return this.trace('PUT', path, defer(() => this.http.put<TResponse>(this.url(path), body)));
   }
 
   delete<TResponse>(path: string): Observable<TResponse> {
@@ -46,50 +34,22 @@ export class ApiClient {
   private trace<T>(method: string, path: string, request: Observable<T>): Observable<T> {
     const startedAt = Date.now();
     debugLog('api.request', { method, path });
-
-    return request.pipe(
-      tap({
-        next: (response) => {
-          debugLog('api.response', {
-            method,
-            path,
-            status: 200,
-            durationMs: Date.now() - startedAt,
-            dataShape: describeDataShape(response),
-          });
-        },
-        error: (error: unknown) => {
-          const status =
-            typeof error === 'object' && error !== null && 'status' in error &&
-            typeof error.status === 'number'
-              ? error.status
-              : 0;
-          const errorCode =
-            typeof error === 'object' && error !== null && 'code' in error &&
-            typeof error.code === 'string'
-              ? error.code
-              : undefined;
-
-          debugLog('api.error', {
-            method,
-            path,
-            status,
-            durationMs: Date.now() - startedAt,
-            errorCode,
-          });
-        },
-      }),
-    );
+    return request.pipe(tap({
+      next: (response) => debugLog('api.response', { method, path, status: 200, durationMs: Date.now() - startedAt, dataShape: describeDataShape(response) }),
+      error: (error: unknown) => {
+        const status = typeof error === 'object' && error !== null && 'status' in error && typeof error.status === 'number' ? error.status : 0;
+        const errorCode = typeof error === 'object' && error !== null && 'code' in error && typeof error.code === 'string' ? error.code : undefined;
+        debugLog('api.error', { method, path, status, durationMs: Date.now() - startedAt, errorCode });
+      },
+    }));
   }
 
   private url(path: string): string {
-    const normalizedPath = path.replace(/^\\/+/, '');
-    const normalizedBase = this.baseUrl.replace(/\\/+$/, '');
-
+    const normalizedPath = path.replace(/^\/+/, '');
+    const normalizedBase = this.baseUrl.replace(/\/+$/, '');
     if (!normalizedBase) {
       throw new Error('API_BASE_URL has not been configured for this environment.');
     }
-
     return `${normalizedBase}/${normalizedPath}`;
   }
 }
