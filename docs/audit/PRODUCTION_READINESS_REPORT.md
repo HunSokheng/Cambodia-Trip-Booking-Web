@@ -86,7 +86,7 @@ Backend API CI, backend security scans and local Supabase migration CI now pass 
 
 The current code branches have stronger staging/CI evidence, but the release decision remains **NO-GO**.
 
-Frontend PR #51: Angular CI run 50874467527 passed 113 unit/integration tests, 19 browser/accessibility tests, 2 authenticated portal-page tests, production build, Lighthouse (91 Performance, 100 Accessibility, 96 Best Practices, 100 SEO), Render publish-directory validation, CSP static validation, formatting, and dependency audit (0 vulnerabilities). Frontend Security Scans run 50874467564 passed. Staging Browser Validation run 50874467504 passed 3 public tests; its authenticated role job was still running at this snapshot.
+Frontend PR #51: Angular CI run 50874467527 passed 113 unit/integration tests, 19 browser/accessibility tests, 2 authenticated portal-page tests, production build, Lighthouse (91 Performance, 100 Accessibility, 96 Best Practices, 100 SEO), Render publish-directory validation, CSP static validation, formatting, and dependency audit (0 vulnerabilities). Frontend Security Scans run 50874467564 passed. Staging Browser Validation run 50874467504 passed 3 public tests; its authenticated role job completed with 2 passed (Administrator and Customer) and 2 skipped (Operator and Super Admin credentials are not configured).
 
 Backend PR #21: focused branch is 29 commits ahead and 0 behind `main`, with 27 backend-only changed files and no Flutter client changes. Code head `45074d731889b8f2ed142a0f9ea50019289094f9` passed 22 Node API tests, 16 Worker tests, backend security scans, staging Worker HTTP smoke, and 47 pgTAP assertions. Staging Worker is active at 100% with staging-only configuration.
 

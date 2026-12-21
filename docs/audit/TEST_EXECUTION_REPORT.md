@@ -140,7 +140,7 @@ Frontend Angular CI run 50874467527 passed on PR #51 head `6e0b666491f677ce565e1
 - Dependency audit reported 0 vulnerabilities.
 - Lighthouse: Performance 91, Accessibility 100, Best Practices 96, SEO 100.
 
-Frontend Security Scans run 50874467564 passed. Staging Browser Validation run 50874467504 passed 3 public browser tests; its authenticated role job was still running at this snapshot. Dedicated Operator and Super Admin credentials are not configured.
+Frontend Security Scans run 50874467564 passed. Staging Browser Validation run 50874467504 passed 3 public browser tests; its authenticated role job completed with 2 passed (Administrator and Customer) and 2 skipped (Operator and Super Admin credentials are not configured). Dedicated Operator and Super Admin credentials are not configured.
 
 Backend PR #21 code head `45074d731889b8f2ed142a0f9ea50019289094f9` passed API CI run 50872662336 (22 Node API and 16 Worker tests), Backend Security Scans run 50872662387, and Supabase Local Database CI run 50872662431 (47 pgTAP assertions). The staging Worker HTTP smoke passed liveness, public trip JSON/CORS, unauthorized customer/admin/support/notification access denial, and hostile-origin denial.
 
