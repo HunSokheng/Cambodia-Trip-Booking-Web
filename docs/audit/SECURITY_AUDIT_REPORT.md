@@ -5,15 +5,15 @@
 
 ## Automated scans
 
-| Tool | Result | Scope / limitation |
-|---|---|---|
-| Gitleaks | Passed; no leaks reported | Frontend and backend repositories |
-| Semgrep | Passed; 0 findings | Frontend and backend security rules |
-| npm audit | Passed; 0 vulnerabilities reported | Frontend dependency tree |
-| CodeQL | Not run | No configured CodeQL workflow found |
-| OWASP ZAP | Not run | No authenticated ZAP staging workflow configured |
-| Trivy | Not run | No Trivy workflow configured |
-| SonarQube/SonarCloud | Not configured | No verified project/token integration |
+| Tool                 | Result                             | Scope / limitation                               |
+| -------------------- | ---------------------------------- | ------------------------------------------------ |
+| Gitleaks             | Passed; no leaks reported          | Frontend and backend repositories                |
+| Semgrep              | Passed; 0 findings                 | Frontend and backend security rules              |
+| npm audit            | Passed; 0 vulnerabilities reported | Frontend dependency tree                         |
+| CodeQL               | Not run                            | No configured CodeQL workflow found              |
+| OWASP ZAP            | Not run                            | No authenticated ZAP staging workflow configured |
+| Trivy                | Not run                            | No Trivy workflow configured                     |
+| SonarQube/SonarCloud | Not configured                     | No verified project/token integration            |
 
 No scan is described as passed unless the workflow completed successfully.
 
@@ -30,6 +30,7 @@ Connected staging project: `qhgbofzxbemoojbkpllb`.
 - Transaction-scoped role checks confirmed a non-admin request is rejected and the admin path passes authorization without modifying any booking row.
 
 Supabase advisor after the changes:
+
 - Security: one warning remains — leaked-password protection is disabled.
 - Performance: five multiple-permissive-policy warnings and eight unused-index warnings.
 - Health: no advisor health issues returned.

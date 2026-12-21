@@ -4,44 +4,44 @@
 
 ## Customer portal
 
-| Workflow | Implementation observed | Verification | Status / gap |
-|---|---|---|---|
-| Registration | Supabase Auth via API | API tests; email confirmation response test | Automated path covered; live email delivery not independently tested |
-| Login/logout | Supabase Auth bearer session | Staging customer/admin sign-in and role separation | Passed |
-| Email verification | Supabase Auth confirmation | API contract test | Live mail delivery unverified |
-| Password reset/update | Recovery and update endpoints | API tests for auth requirement and safe response | Passed at API contract level |
-| Profile | Read/update profile API and RLS | Static review; profile backfill verified | Profile rows repaired in staging |
-| Destination browsing | Public catalogue | Public route matrix | Passed |
-| Trip browsing/details | Public catalogue and detail routes | Public route matrix | Passed; no trips in connected staging database |
-| Search/filter | Public catalogue controls | UI route tests | Public UI coverage; no production data volume test |
-| Favorites | Customer saved page and favorites API | Staging GET /v1/favorites returned 200; Worker has 13 regression tests | Staging read passed; Worker fix not deployed |
-| Booking history | GET /v1/bookings | Staging GET returned 200 | Passed; empty dataset |
-| Booking creation | Booking request RPC | API/SQL contract tests | No live staging creation: zero trips |
-| Availability | Trip schedule fields | Static review | No inventory/capacity reservation model verified |
-| Cancellation | Customer cancellation RPC | SQL/API tests | No live booking to cancel |
-| Payment | ABA/KHQR reference submission | Contract/SQL tests only | No real payment attempted; manual review, no payment gateway verified |
-| Notifications | Portal route shell | Static review | No verified notification API |
-| Support | Portal route shell | Static review | No verified support/ticket API |
-| Session expiry/refresh | Access token in sessionStorage | Static review | Refresh token is ignored; re-login required after expiry |
+| Workflow               | Implementation observed               | Verification                                                           | Status / gap                                                          |
+| ---------------------- | ------------------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Registration           | Supabase Auth via API                 | API tests; email confirmation response test                            | Automated path covered; live email delivery not independently tested  |
+| Login/logout           | Supabase Auth bearer session          | Staging customer/admin sign-in and role separation                     | Passed                                                                |
+| Email verification     | Supabase Auth confirmation            | API contract test                                                      | Live mail delivery unverified                                         |
+| Password reset/update  | Recovery and update endpoints         | API tests for auth requirement and safe response                       | Passed at API contract level                                          |
+| Profile                | Read/update profile API and RLS       | Static review; profile backfill verified                               | Profile rows repaired in staging                                      |
+| Destination browsing   | Public catalogue                      | Public route matrix                                                    | Passed                                                                |
+| Trip browsing/details  | Public catalogue and detail routes    | Public route matrix                                                    | Passed; no trips in connected staging database                        |
+| Search/filter          | Public catalogue controls             | UI route tests                                                         | Public UI coverage; no production data volume test                    |
+| Favorites              | Customer saved page and favorites API | Staging GET /v1/favorites returned 200; Worker has 13 regression tests | Staging read passed; Worker fix not deployed                          |
+| Booking history        | GET /v1/bookings                      | Staging GET returned 200                                               | Passed; empty dataset                                                 |
+| Booking creation       | Booking request RPC                   | API/SQL contract tests                                                 | No live staging creation: zero trips                                  |
+| Availability           | Trip schedule fields                  | Static review                                                          | No inventory/capacity reservation model verified                      |
+| Cancellation           | Customer cancellation RPC             | SQL/API tests                                                          | No live booking to cancel                                             |
+| Payment                | ABA/KHQR reference submission         | Contract/SQL tests only                                                | No real payment attempted; manual review, no payment gateway verified |
+| Notifications          | Portal route shell                    | Static review                                                          | No verified notification API                                          |
+| Support                | Portal route shell                    | Static review                                                          | No verified support/ticket API                                        |
+| Session expiry/refresh | Access token in sessionStorage        | Static review                                                          | Refresh token is ignored; re-login required after expiry              |
 
 ## Administrator portal
 
-| Workflow | Implementation observed | Verification | Status / gap |
-|---|---|---|---|
-| Dashboard | Summary from API data | Portal shell test; API contract tests | Partial |
-| Customer directory | GET /v1/admin/customers | Staging GET returned 200 | Passed |
-| Customer invitation | POST /v1/admin/customers | API regression tests | Production blocked by missing service-role secret and Worker routing configuration |
-| User management | Route shell | Static review | Not implemented as full workflow |
-| Roles/permissions | Backend role checks exist | Admin/customer negative access tests | Basic separation passed; role-management UI absent |
-| Destinations CRUD | Worker/Node API catalogue CRUD | Worker and API regression tests | API contract covered; no full live CRUD matrix |
-| Trips/packages CRUD | Worker/Node API catalogue CRUD | Worker and API regression tests | API contract covered; staging has no trip data |
-| Booking management | Admin booking list | API tests | No live booking rows |
-| Payment review | Admin payment review RPC | SQL permission tests and migration verification | Staging DB permission boundary repaired; no live payment row to review |
-| Refunds | Route shell | Static review | No refund API/provider workflow |
-| Reports | Summary page | Static review | No full report/export workflow verified |
-| Audit logs | Route shell | Static review | No audit-log workflow verified |
-| Settings | Route shell | Static review | No settings API verified |
-| Schedules/availability | Route shells | Static review | No full workflow verified |
+| Workflow               | Implementation observed        | Verification                                    | Status / gap                                                                       |
+| ---------------------- | ------------------------------ | ----------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Dashboard              | Summary from API data          | Portal shell test; API contract tests           | Partial                                                                            |
+| Customer directory     | GET /v1/admin/customers        | Staging GET returned 200                        | Passed                                                                             |
+| Customer invitation    | POST /v1/admin/customers       | API regression tests                            | Production blocked by missing service-role secret and Worker routing configuration |
+| User management        | Route shell                    | Static review                                   | Not implemented as full workflow                                                   |
+| Roles/permissions      | Backend role checks exist      | Admin/customer negative access tests            | Basic separation passed; role-management UI absent                                 |
+| Destinations CRUD      | Worker/Node API catalogue CRUD | Worker and API regression tests                 | API contract covered; no full live CRUD matrix                                     |
+| Trips/packages CRUD    | Worker/Node API catalogue CRUD | Worker and API regression tests                 | API contract covered; staging has no trip data                                     |
+| Booking management     | Admin booking list             | API tests                                       | No live booking rows                                                               |
+| Payment review         | Admin payment review RPC       | SQL permission tests and migration verification | Staging DB permission boundary repaired; no live payment row to review             |
+| Refunds                | Route shell                    | Static review                                   | No refund API/provider workflow                                                    |
+| Reports                | Summary page                   | Static review                                   | No full report/export workflow verified                                            |
+| Audit logs             | Route shell                    | Static review                                   | No audit-log workflow verified                                                     |
+| Settings               | Route shell                    | Static review                                   | No settings API verified                                                           |
+| Schedules/availability | Route shells                   | Static review                                   | No full workflow verified                                                          |
 
 ## Authorization results
 

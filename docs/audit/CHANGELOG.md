@@ -28,10 +28,12 @@ Latest snapshot: `6aa016f6e7acdad61118f4926cd1b80a4857f63e`
 ## Connected staging Supabase changes
 
 Applied:
+
 - `20261221170921_restrict_payment_review_columns`
 - `20261221171019_isolate_admin_payment_review_privilege`
 
 Verified:
+
 - Customer UPDATE grants to booking status/payment-verification metadata are revoked.
 - Public payment-review RPC is SECURITY INVOKER.
 - Private helper is SECURITY DEFINER, authenticated-only, and role-checked.

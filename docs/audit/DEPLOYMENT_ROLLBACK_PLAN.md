@@ -4,12 +4,12 @@
 
 ## Current Render deployments
 
-| Environment | Service | Current deployment | Previous deployment |
-|---|---|---|---|
-| Production | Frontend | `dep-dckkb0qfngtc739662sg` | `dep-dcjti7tbedkc738rbsc0` |
-| Production | Node API | `dep-dckhr5bl550s739nnhn0` | `dep-dcjsfqlbedkc738o19l0` |
-| Staging | Frontend | `dep-dckkaltbedkc73b0e2d0` | `dep-dckeoregekts7393iht0` |
-| Staging | Node API | `dep-dckhgonlot8c73dd66v0` | `dep-dckfdoc0916s73dog5ag` |
+| Environment | Service  | Current deployment         | Previous deployment        |
+| ----------- | -------- | -------------------------- | -------------------------- |
+| Production  | Frontend | `dep-dckkb0qfngtc739662sg` | `dep-dcjti7tbedkc738rbsc0` |
+| Production  | Node API | `dep-dckhr5bl550s739nnhn0` | `dep-dcjsfqlbedkc738o19l0` |
+| Staging     | Frontend | `dep-dckkaltbedkc73b0e2d0` | `dep-dckeoregekts7393iht0` |
+| Staging     | Node API | `dep-dckhgonlot8c73dd66v0` | `dep-dckfdoc0916s73dog5ag` |
 
 Current production frontend commit: `a350768`.  
 Current production API commit: `ca8378`.
@@ -17,6 +17,7 @@ Current production API commit: `ca8378`.
 ## Cloudflare Worker
 
 Current active deployment:
+
 - Deployment ID: `2a9a0da7-3312-48c9-8f77-0145dbfb04c1`
 - Version ID: `2cd2b1a7-a963-46e7-827f-6c18e96c4cf3`
 - Traffic allocation: 100%.
@@ -39,6 +40,7 @@ The Worker repair in the backend branch has not been deployed. Before a future d
 ## Render rollback
 
 If a deployment is approved and later fails:
+
 1. Stop further deploys; keep auto-deploy disabled.
 2. In Render, open the affected service's Deploys list.
 3. Select the previously verified deployment ID from the table above and trigger rollback/redeploy.

@@ -24,6 +24,7 @@ Staging browser tests successfully read administrator customers, customer favori
 ## Route surface
 
 Approximately 33 method/path shapes are represented across fixed route maps and dynamic handlers, including:
+
 - Public destinations and trips.
 - Authentication: register, login, refresh, logout, password recovery/update.
 - Profile and role.
@@ -37,10 +38,12 @@ Automated regression suites: 20 Node API tests and 13 Worker tests. These are ro
 ## Worker repair
 
 The production Angular API base URL is the Worker, but the prior Worker route implementation lacked:
+
 - GET/POST/DELETE customer favorites.
 - GET/POST administrator customer directory/invitation.
 
 The backend branch now:
+
 - Adds favorites list/create/delete.
 - Derives favorite user_id from the bearer JWT subject and relies on Supabase RLS for ownership.
 - Validates favorite IDs and payloads.
@@ -51,9 +54,10 @@ The backend branch now:
 Worker regression tests: 13 passed.
 
 Required configuration before deployment:
-~~~text
+
+```text
 ADMIN_API_ORIGIN=https://cambodia-trip-booking-production-api.onrender.com
-~~~
+```
 
 ## Secrets and CORS
 

@@ -6,18 +6,18 @@
 
 ## Repository baseline
 
-| Item | Verified value |
-|---|---|
-| Frontend repository | HunSokheng/Cambodia-Trip-Booking-Web |
-| Frontend branch | `feat/responsive-navigation-discovery` |
-| Existing PR | #51 — open, draft, targeting `develop` |
-| Frontend PR head | `34b98b4951839a825c01c704d8d9848aae1bf5c3` |
-| Frontend base | `develop` at `a350768de12b60c2924b1285123a500e1e680ad2` |
-| Backend repository | HunSokheng/Cambodia-Trip-Booking-App |
-| Backend branch | `feature/supabase-backend` |
-| Backend head | `6aa016f6e7acdad61118f4926cd1b80a4857f63e` |
-| Production frontend/API commits | `a350768` / `ca8378` |
-| Production change made | None; no merge or deployment performed |
+| Item                            | Verified value                                          |
+| ------------------------------- | ------------------------------------------------------- |
+| Frontend repository             | HunSokheng/Cambodia-Trip-Booking-Web                    |
+| Frontend branch                 | `feat/responsive-navigation-discovery`                  |
+| Existing PR                     | #51 — open, draft, targeting `develop`                  |
+| Frontend PR head                | `34b98b4951839a825c01c704d8d9848aae1bf5c3`              |
+| Frontend base                   | `develop` at `a350768de12b60c2924b1285123a500e1e680ad2` |
+| Backend repository              | HunSokheng/Cambodia-Trip-Booking-App                    |
+| Backend branch                  | `feature/supabase-backend`                              |
+| Backend head                    | `6aa016f6e7acdad61118f4926cd1b80a4857f63e`              |
+| Production frontend/API commits | `a350768` / `ca8378`                                    |
+| Production change made          | None; no merge or deployment performed                  |
 
 ## Architecture reviewed
 
@@ -77,15 +77,15 @@ Staging browser tests run against the currently deployed staging service, not a 
 
 ## Database snapshot — connected staging project
 
-| Data | Count |
-|---|---:|
-| Auth users | 4 |
-| Profiles after backfill | 4 |
-| Published destinations | 4 |
-| Published trips | 0 |
-| Booking requests | 0 |
-| Favorites | 0 |
-| Elevated role assignments | 1 |
+| Data                      | Count |
+| ------------------------- | ----: |
+| Auth users                |     4 |
+| Profiles after backfill   |     4 |
+| Published destinations    |     4 |
+| Published trips           |     0 |
+| Booking requests          |     0 |
+| Favorites                 |     0 |
+| Elevated role assignments |     1 |
 
 No trip data exists in this connected staging database, so a real booking workflow cannot be completed there. No booking or payment rows were created or changed during this audit.
 

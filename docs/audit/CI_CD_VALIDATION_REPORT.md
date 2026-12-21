@@ -37,12 +37,12 @@ Head: `6aa016f6e7acdad61118f4926cd1b80a4857f63e`
 
 Auto-deploy is disabled for the inspected frontend and API services. No PR branch was deployed.
 
-| Environment | Service | Current deployed commit | Health check |
-|---|---|---|---|
-| Production | Frontend static site | `a350768` | Static |
-| Production | Node API | `ca8378` | `/health/live` |
-| Staging | Frontend static site | `a350768` | Static |
-| Staging | Node API | `ca8378` | `/health/ready` |
+| Environment | Service              | Current deployed commit | Health check    |
+| ----------- | -------------------- | ----------------------- | --------------- |
+| Production  | Frontend static site | `a350768`               | Static          |
+| Production  | Node API             | `ca8378`                | `/health/live`  |
+| Staging     | Frontend static site | `a350768`               | Static          |
+| Staging     | Node API             | `ca8378`                | `/health/ready` |
 
 Production and staging frontend/API services remain on their existing deployments. The PR build is validated in CI, not deployed to staging.
 
@@ -51,6 +51,7 @@ Production and staging frontend/API services remain on their existing deployment
 The production API Worker is active on its workers.dev hostname. The checked-in Worker branch has been updated to support favorites and proxy administrator customer operations to the Render Node API. No Worker deployment was performed.
 
 Before deployment:
+
 1. Set `ADMIN_API_ORIGIN` to the exact production Render API hostname.
 2. Verify Render API `WEB_ORIGIN` / `WEB_ORIGINS` includes the production frontend origin.
 3. Configure `SUPABASE_SERVICE_ROLE_KEY` only in the Render production API secret environment.

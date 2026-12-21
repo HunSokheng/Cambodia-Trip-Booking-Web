@@ -8,20 +8,21 @@ Workflow: Angular CI
 Verified commit: `34b98b4951839a825c01c704d8d9848aae1bf5c3`  
 Run: https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50856471099
 
-| Check | Result |
-|---|---:|
-| TypeScript | Passed |
-| ESLint | Passed |
-| Prettier | Passed |
-| Unit/integration | 21 files; 106 tests passed |
-| Browser/accessibility | 19 passed |
-| Authenticated portal page tests | 2 passed |
-| Production build | Passed |
-| Lighthouse | Passed |
-| Render publish-directory validation | Passed |
-| Dependency audit | 0 vulnerabilities |
+| Check                               |                     Result |
+| ----------------------------------- | -------------------------: |
+| TypeScript                          |                     Passed |
+| ESLint                              |                     Passed |
+| Prettier                            |                     Passed |
+| Unit/integration                    | 21 files; 106 tests passed |
+| Browser/accessibility               |                  19 passed |
+| Authenticated portal page tests     |                   2 passed |
+| Production build                    |                     Passed |
+| Lighthouse                          |                     Passed |
+| Render publish-directory validation |                     Passed |
+| Dependency audit                    |          0 vulnerabilities |
 
 Lighthouse:
+
 - Performance 91
 - Accessibility 100
 - Best Practices 96
@@ -49,11 +50,13 @@ The staging site itself is deployed from the existing develop baseline, not from
 ## Backend
 
 Backend API CI run on commit `6aa016f6e7acdad61118f4926cd1b80a4857f63e`:
+
 - Node API tests: 20 passed, 0 failed.
 - Cloudflare Worker tests: 13 passed, 0 failed.
 - API syntax and Worker syntax checks: passed.
 
 Supabase Local Database CI:
+
 - 33 SQL/pgTAP assertions passed on the preceding complete run (commit `190fa330f59630f69d14835be5d9546d3537e7bd`).
 - Revalidation including the latest foreign-key-index migration was still running at report snapshot.
 
@@ -66,7 +69,8 @@ Across the latest completed suites: 106 unit/integration + 21 local browser + 5 
 ## Commands executed by CI
 
 Frontend:
-~~~sh
+
+```sh
 npm ci --no-audit --no-fund
 npm run typecheck
 npm run lint
@@ -76,10 +80,11 @@ npm run test:e2e
 npx playwright test --config=playwright.portal.config.ts
 npm run build:production
 npm audit --omit=dev --audit-level=high
-~~~
+```
 
 Backend:
-~~~sh
+
+```sh
 node --check hosting/server.mjs
 node --check hosting/worker.mjs
 node --test hosting/server.test.mjs
@@ -88,14 +93,15 @@ supabase start
 supabase db reset
 supabase migration list --local
 supabase test db
-~~~
+```
 
 Security:
-~~~sh
+
+```sh
 gitleaks detect --source . --redact --no-banner --exit-code 1
 semgrep scan --config p/security-audit --config p/secrets --error --metrics=off
 npm audit --audit-level=high
-~~~
+```
 
 ## Coverage gaps
 
