@@ -164,21 +164,27 @@ import { environment } from '../../../environments/environment';
             <span class="planning-icon" aria-hidden="true">⌖</span>
             <span class="planning-card-title">{{ i18n.t('planningExploreTitle') }}</span>
             <span class="planning-card-copy">{{ i18n.t('planningExploreBody') }}</span>
-            <span class="planning-link">{{ i18n.t('planningExploreAction') }} <span aria-hidden="true">↗</span></span>
+            <span class="planning-link">
+              {{ i18n.t('planningExploreAction') }} <span aria-hidden="true">↗</span>
+            </span>
           </a>
           <a class="planning-card" routerLink="/tour-packages">
             <span class="planning-number">{{ i18n.digits('02') }}</span>
             <span class="planning-icon" aria-hidden="true">◇</span>
             <span class="planning-card-title">{{ i18n.t('planningPackagesTitle') }}</span>
             <span class="planning-card-copy">{{ i18n.t('planningPackagesBody') }}</span>
-            <span class="planning-link">{{ i18n.t('planningPackagesAction') }} <span aria-hidden="true">↗</span></span>
+            <span class="planning-link">
+              {{ i18n.t('planningPackagesAction') }} <span aria-hidden="true">↗</span>
+            </span>
           </a>
           <a class="planning-card" routerLink="/faq">
             <span class="planning-number">{{ i18n.digits('03') }}</span>
             <span class="planning-icon" aria-hidden="true">?</span>
             <span class="planning-card-title">{{ i18n.t('planningHelpTitle') }}</span>
             <span class="planning-card-copy">{{ i18n.t('planningHelpBody') }}</span>
-            <span class="planning-link">{{ i18n.t('planningHelpAction') }} <span aria-hidden="true">↗</span></span>
+            <span class="planning-link">
+              {{ i18n.t('planningHelpAction') }} <span aria-hidden="true">↗</span>
+            </span>
           </a>
         </div>
         <p class="planning-note">{{ i18n.t('planningNote') }}</p>
