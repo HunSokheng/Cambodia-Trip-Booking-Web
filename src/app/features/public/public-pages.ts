@@ -1537,9 +1537,9 @@ export class TripDetailPage implements OnChanges, OnInit, OnDestroy {
                   <img [src]="trip.imageUrl" [alt]="trip.title" loading="lazy" />
                 </a>
                 <div class="trip-showcase-copy">
-                  <span>{{ trip.duration }}</span>
-                  <h3><a [routerLink]="['/trips', trip.slug]">{{ trip.title }}</a></h3>
-                  <p>{{ trip.summary }}</p>
+                  <span>{{ i18n.locale() === 'km' ? trip.durationKm : trip.duration }}</span>
+                  <h3><a [routerLink]="['/trips', trip.slug]">{{ i18n.locale() === 'km' ? trip.titleKm : trip.title }}</a></h3>
+                  <p>{{ i18n.locale() === 'km' ? trip.summaryKm : trip.summary }}</p>
                   <a class="trip-link" [routerLink]="['/trips', trip.slug]">{{ i18n.t('seeDetails') }} <span aria-hidden="true">↗</span></a>
                   @if (sessions.hasValidSession()) {
                     <button class="save-trip-button" type="button" [disabled]="savingTrip() === trip.slug || savedTripIds().includes(trip.slug)" (click)="saveTrip(trip.slug)">
