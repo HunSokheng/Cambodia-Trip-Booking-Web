@@ -68,3 +68,17 @@ The profile backfill is idempotent and only fills missing profile rows; it did n
 ## Approval boundary
 
 No merge, production deploy, Worker rollout, or production database migration is authorized by this audit report. Obtain explicit release approval after all NO-GO conditions are closed.
+
+
+## Staging-only Worker deployment record — 2026-12-22
+
+A separate staging Worker was created and deployed; production Worker was not modified.
+
+- Worker: `cambodia-trip-booking-staging-api-edge`
+- workers.dev URL: `https://cambodia-trip-booking-staging-api-edge.hunsokheng676.workers.dev`
+- Deployment id: `836a35e7-12ee-4e2e-82af-eef14e58166a`
+- Version id: `dc667cbf-f114-4966-8bd3-6c98ff8975f6`
+- Rate limits: 10 auth-sensitive/minute and 120 general/minute per Cloudflare location.
+- Bindings target staging Supabase and staging Render API only.
+
+The live HTTP smoke script is `hosting/staging-smoke.sh` in backend draft PR #21. If staging smoke fails, disable the staging Worker workers.dev subdomain or redeploy a corrected staging-only version. Do not point it to production as a workaround. No production rollback is needed because no production deployment occurred.
