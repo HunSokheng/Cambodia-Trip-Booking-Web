@@ -11,7 +11,7 @@
 | Frontend repository             | HunSokheng/Cambodia-Trip-Booking-Web                    |
 | Frontend branch                 | `feat/responsive-navigation-discovery`                  |
 | Existing PR                     | #51 — open, draft, targeting `develop`                  |
-| Frontend audit branch head      | `9fb9c8f2e3bfe3cabda29751cfeacc6d409cb9ae`              |
+| Frontend application code validated | `ff1c21b01fc35519056c971d67a91cc36cc3cb1c` (later commits are audit documentation only)              |
 | Frontend base                   | `develop` at `a350768de12b60c2924b1285123a500e1e680ad2` |
 | Backend repository              | HunSokheng/Cambodia-Trip-Booking-App                    |
 | Backend branch                  | `feature/supabase-backend`                              |
