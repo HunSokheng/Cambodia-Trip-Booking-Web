@@ -53,7 +53,9 @@ export class ApiClient {
     return this.trace(
       'DELETE',
       path,
-      defer(() => this.http.delete<TResponse>(this.url(path), { observe: 'response' })),
+      defer(() =>
+        this.http.delete<TResponse>(this.url(path), { observe: 'response' }),
+      ),
     );
   }
 
