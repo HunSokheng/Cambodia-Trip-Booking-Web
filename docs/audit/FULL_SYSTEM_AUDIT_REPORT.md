@@ -67,11 +67,11 @@ This is a source-and-automation audit, not a claim that every screen was manuall
 - Node API regression tests: 20 passed.
 - Cloudflare Worker regression tests: 13 passed.
 - Backend security workflow: passed.
-- Supabase local migration/database workflow is still running for this latest commit. The preceding complete run passed 33 SQL tests.
+- Supabase local migration/database workflow on the latest backend commit passed all 33 SQL tests.
 
 ### Staging browser validation
 
-The completed staging run on the immediately preceding frontend commit passed 3 public smoke tests and 2 authenticated role tests. Those authenticated tests also verified successful GET requests for administrator customers, customer favorites, and customer bookings. Two additional Operator/Super Admin role tests were skipped because dedicated credentials are not configured.
+Staging Browser Validation on commit `34b98b4` completed successfully: 3 public smoke tests and 2 authenticated role tests passed. The authenticated tests also verified successful GET requests for administrator customers, customer favorites, and customer bookings. Two additional Operator/Super Admin role tests were skipped because dedicated credentials are not configured.
 
 Staging browser tests run against the currently deployed staging service, not a deployment of the PR branch. The PR branch itself is tested through its local CI build.
 

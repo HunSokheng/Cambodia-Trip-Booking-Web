@@ -20,7 +20,7 @@ The application has made measurable progress, but the required production releas
 | Latest completed frontend CI              | Passed on 34b98b4                                                    |
 | Backend Node API tests                    | 20 passed                                                            |
 | Worker tests                              | 13 passed                                                            |
-| SQL assertions                            | 33 passed on preceding complete DB run; latest migration run pending |
+| SQL assertions                            | 33 passed on latest backend commit `6aa016f` |
 | Staging role tests                        | 2 passed; 2 skipped                                                  |
 | Lighthouse                                | 91 / 100 / 96 / 100                                                  |
 | Test coverage percentage                  | Not measured                                                         |

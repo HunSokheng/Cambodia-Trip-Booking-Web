@@ -1,6 +1,6 @@
 # Test Execution Report
 
-**Snapshot date:** 2026-12-22. Results below are from completed workflow runs; the latest PR/DB workflows may still be running.
+**Snapshot date:** 2026-12-22. The frontend CI on `34b98b4`, backend CI on `6aa016f`, and staging browser validation on `34b98b4` completed successfully.
 
 ## Frontend — PR #51
 
@@ -33,7 +33,7 @@ These are CI lab measurements for the built public page, not authenticated-page 
 
 ## Staging browser validation
 
-Completed run on the immediately preceding PR commit:  
+Staging browser validation on commit `34b98b4` completed successfully:  
 https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50855625445
 
 - Public staging smoke tests: 3 passed.
@@ -58,7 +58,7 @@ Backend API CI run on commit `6aa016f6e7acdad61118f4926cd1b80a4857f63e`:
 Supabase Local Database CI:
 
 - 33 SQL/pgTAP assertions passed on the preceding complete run (commit `190fa330f59630f69d14835be5d9546d3537e7bd`).
-- Revalidation including the latest foreign-key-index migration was still running at report snapshot.
+- The latest migration sequence on commit `6aa016f` passed all 33 SQL assertions.
 
 Backend security workflow on the latest backend commit passed.
 

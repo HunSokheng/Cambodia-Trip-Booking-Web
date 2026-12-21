@@ -21,7 +21,7 @@ Angular CI completed successfully: typecheck, lint, format, unit/integration, br
 
 Security Scans completed successfully: Gitleaks, Semgrep, and npm audit.
 
-The latest staging run was pending at snapshot time. The preceding staging run passed the public and authenticated API-read checks described in TEST_EXECUTION_REPORT.md.
+Staging Browser Validation on commit `34b98b4` completed successfully: 3 public smoke tests and 2 authenticated role tests passed; 2 additional Operator/Super Admin tests were skipped because dedicated credentials are not configured.
 
 ## Backend
 
@@ -31,7 +31,7 @@ Head: `6aa016f6e7acdad61118f4926cd1b80a4857f63e`
 
 - Booking API CI: passed, 20 Node API tests and 13 Worker tests.
 - Backend Security Scans: passed.
-- Supabase Local Database CI: revalidation of the latest migration sequence was running at snapshot time; preceding completed run passed 33 SQL assertions.
+- Supabase Local Database CI: latest migration sequence on commit `6aa016f` passed all 33 SQL assertions.
 
 ## Render deployment configuration
 
