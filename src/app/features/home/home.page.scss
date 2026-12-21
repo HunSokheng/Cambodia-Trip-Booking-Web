@@ -650,7 +650,10 @@ footer {
   color: var(--color-text);
   text-decoration: none;
   box-shadow: var(--shadow-card);
-  transition: border-color var(--motion-standard), transform var(--motion-standard), box-shadow var(--motion-standard);
+  transition:
+    border-color var(--motion-standard),
+    transform var(--motion-standard),
+    box-shadow var(--motion-standard);
 }
 .planning-card:hover {
   transform: translateY(-3px);
@@ -664,7 +667,7 @@ footer {
 .planning-number {
   color: var(--color-muted);
   font-size: 10px;
-  letter-spacing: .14em;
+  letter-spacing: 0.14em;
 }
 .planning-icon {
   display: grid;
@@ -681,7 +684,7 @@ footer {
 .planning-card-title {
   font-size: 17px;
   font-weight: 700;
-  letter-spacing: -.025em;
+  letter-spacing: -0.025em;
 }
 .planning-card-copy {
   max-width: 340px;
@@ -707,11 +710,23 @@ footer {
   line-height: 1.7;
 }
 @media (max-width: 760px) {
-  .planning-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
-  .planning-grid { grid-template-columns: 1fr; }
-  .planning-card { min-height: 215px; }
+  .planning-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .planning-grid {
+    grid-template-columns: 1fr;
+  }
+  .planning-card {
+    min-height: 215px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .planning-card { transition: none; }
-  .planning-card:hover { transform: none; }
+  .planning-card {
+    transition: none;
+  }
+  .planning-card:hover {
+    transform: none;
+  }
 }
