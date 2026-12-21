@@ -323,6 +323,39 @@ describe('AdminPortalDataPage', () => {
     fixture.destroy();
   });
 
+  it('loads and updates the authorized support queue and reports the customer reply', () => {
+    const ticket = {
+      id:'ticket-1',user_id:'user-1',subject:'Booking question',
+      message:'Please help with my booking.',status:'open',admin_reply:'',
+      created_at:'2026-12-22T00:00:00.000Z',updated_at:'2026-12-22T00:00:00.000Z',
+      profiles:{display_name:'Customer One',contact_email:'customer@example.org'},
+    };
+    const {fixture,api}=createPage('support',{
+      getAdminSupportTickets:vi.fn(()=>of([ticket])),
+      updateAdminSupportTicket:vi.fn(()=>of([{...ticket,status:'resolved'}])),
+    });
+    expect(api.getAdminSupportTickets).toHaveBeenCalledOnce();
+    expect(fixture.nativeElement.textContent).toContain('Customer support queue');
+    expect(fixture.nativeElement.textContent).toContain('Customer One');
+    const status=fixture.nativeElement.querySelector('select') as HTMLSelectElement;
+    status.value='resolved';
+    status.dispatchEvent(new Event('change',{bubbles:true}));
+    const reply=fixture.nativeElement.querySelector('textarea') as HTMLTextAreaElement;
+    reply.value='Resolved after review.';
+    reply.dispatchEvent(new Event('input',{bubbles:true}));
+    const button=Array.from(fixture.nativeElement.querySelectorAll('button') as NodeListOf<HTMLButtonElement>)
+      .find(item=>item.textContent?.includes('Save response'));
+    if(!button) throw new Error('Support response action should be available.');
+    button.click();
+    fixture.detectChanges();
+    expect(api.updateAdminSupportTicket).toHaveBeenCalledWith('ticket-1',{
+      status:'resolved',admin_reply:'Resolved after review.',
+    });
+    expect(api.getAdminSupportTickets).toHaveBeenCalledTimes(2);
+    expect(fixture.nativeElement.textContent).toContain('Support request updated and customer notified.');
+    fixture.destroy();
+  });
+
   it('reports verified payment snapshots separately by currency without claiming net revenue', () => {
     const rows = [
       booking,
