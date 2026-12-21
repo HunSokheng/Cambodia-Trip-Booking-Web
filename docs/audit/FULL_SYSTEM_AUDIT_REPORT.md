@@ -80,7 +80,7 @@ Staging browser tests run against the currently deployed staging service, not a 
 ## Database snapshot — connected staging project
 
 | Data                      | Count |
-| ------------------------- | -----: |
+| ------------------------- | ----: |
 | Auth users                |     4 |
 | Profiles after backfill   |     4 |
 | Published destinations    |     4 |
