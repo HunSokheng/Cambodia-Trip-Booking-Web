@@ -7,9 +7,19 @@
   --color-muted: #737373;
   --color-subtle: #525252;
   --color-disabled: #a3a3a3;
-  --color-border: #ebebeb;
-  --color-accent: #b42318;
-  --color-accent-text: #b42318;
+  --color-border: #d4d4d8;
+  --color-brand-red: #b42318;
+  --color-brand-red-hover: #912018;
+  --color-brand-red-soft: #fff1f0;
+  --color-brand-gold: #9a6700;
+  --color-brand-gold-contrast: #171717;
+  --color-brand-gold-soft: #fff7e6;
+  --color-brand-gold-border: #e8d39a;
+  --color-chrome: #71717a;
+  --color-chrome-soft: #f4f4f5;
+  --color-chrome-border: #d4d4d8;
+  --color-accent: var(--color-brand-red);
+  --color-accent-text: var(--color-brand-red);
   --color-accent-contrast: #ffffff;
   --color-focus: #b42318;
   --color-danger: #7f1d1d;
@@ -18,7 +28,7 @@
   --color-warning: #805b10;
   --color-warning-bg: #fffbeb;
   --color-warning-border: #e9d6a5;
-  --font-sans: Inter, Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-family: var(--font-sans);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -33,9 +43,19 @@
   --color-muted: #a1a1aa;
   --color-subtle: #a1a1aa;
   --color-disabled: #737373;
-  --color-border: #2e2e2e;
+  --color-border: #383838;
+  --color-brand-red: #b42318;
+  --color-brand-red-hover: #912018;
+  --color-brand-red-soft: #351917;
+  --color-brand-gold: #e8b84a;
+  --color-brand-gold-contrast: #171717;
+  --color-brand-gold-soft: #2b2110;
+  --color-brand-gold-border: #6b552b;
+  --color-chrome: #a1a1aa;
+  --color-chrome-soft: #1a1a1a;
+  --color-chrome-border: #383838;
   --color-accent: #c62828;
-  --color-accent-text: #f87171;
+  --color-accent-text: #f97066;
   --color-accent-contrast: #ffffff;
   --color-focus: #f2a19a;
   --color-danger: #f2a19a;
@@ -71,8 +91,8 @@ textarea {
   outline-offset: 3px;
 }
 ::selection {
-  background: #f6d8d5;
-  color: #171717;
+  background: var(--color-brand-gold-soft);
+  color: var(--color-text);
 }
 @media (prefers-reduced-motion: reduce) {
   html {
