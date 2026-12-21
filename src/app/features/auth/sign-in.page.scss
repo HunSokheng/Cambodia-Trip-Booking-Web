@@ -144,7 +144,6 @@ button:hover {
   font-size: 12px;
 }
 
-
 /* Refined account access surface — aligned with the public travel experience. */
 main {
   background:
@@ -180,7 +179,9 @@ h1 {
 }
 form input {
   border-radius: var(--radius-control);
-  transition: border-color var(--motion-fast), box-shadow var(--motion-fast);
+  transition:
+    border-color var(--motion-fast),
+    box-shadow var(--motion-fast);
 }
 form input:focus {
   border-color: var(--color-accent-text);
@@ -190,7 +191,10 @@ form input:focus {
 .primary,
 .secondary {
   border-radius: var(--radius-control);
-  transition: background var(--motion-fast), border-color var(--motion-fast), transform var(--motion-fast);
+  transition:
+    background var(--motion-fast),
+    border-color var(--motion-fast),
+    transform var(--motion-fast);
 }
 .primary:hover:not(:disabled) {
   background: var(--color-brand-red-hover);

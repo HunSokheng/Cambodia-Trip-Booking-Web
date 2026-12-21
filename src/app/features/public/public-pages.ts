@@ -1573,7 +1573,9 @@ export class TripDetailPage implements OnChanges, OnInit, OnDestroy {
         border: 1px solid var(--color-border);
         border-radius: var(--radius-card);
         background: var(--color-raised);
-        transition: border-color var(--motion-fast), box-shadow var(--motion-fast);
+        transition:
+          border-color var(--motion-fast),
+          box-shadow var(--motion-fast);
       }
       .faq-list details[open] {
         border-color: var(--color-brand-gold-border);
