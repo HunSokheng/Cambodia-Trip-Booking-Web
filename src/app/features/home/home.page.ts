@@ -41,11 +41,7 @@ import { environment } from '../../../environments/environment';
             </button>
           </form>
 
-          <div
-            class="quick-searches"
-            role="group"
-            [attr.aria-label]="i18n.t('quickSearches')"
-          >
+          <div class="quick-searches" role="group" [attr.aria-label]="i18n.t('quickSearches')">
             <span class="quick-search-label">{{ i18n.t('quickSearches') }}</span>
             @for (suggestion of searchSuggestions; track suggestion) {
               <button type="button" class="quick-search-chip" (click)="searchFor(suggestion)">
