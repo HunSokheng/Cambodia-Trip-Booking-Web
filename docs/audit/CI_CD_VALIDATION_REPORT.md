@@ -63,19 +63,10 @@ Before deployment:
 
 Do not merge PR #51 or deploy the Worker/Render changes to production until all external blockers and remaining checks in PRODUCTION_READINESS_REPORT.md are resolved and explicit production approval is obtained.
 
-
 ## Continuation update — 2026-12-22
 
-### Frontend PR #51
-- New code includes refresh-token rotation/session renewal, customer support and notification workflows, admin support queue, and Render CSP validation.
-- Latest frontend branch head: `59ec7ad788e7714dfcdadbba0793d6e3fd3c0e77`.
-- The previously reported Angular CI/security/staging runs predate these changes. No new workflow run was returned for this commit; current CI status is therefore **pending**, not passed.
+Frontend PR #51 now includes customer support and notification workflows, an admin support queue, a separate operator support route, refresh-token rotation and proactive renewal, and Render CSP validation. The first CI attempt found a TypeScript test-fixture typing issue and then formatting issues. These were corrected, but the latest frontend CI result is still pending. Earlier green workflow IDs predate the new code.
 
-### Backend focused integration
-- Draft PR #21: https://github.com/HunSokheng/Cambodia-Trip-Booking-App/pull/21
-- Branch `integration/backend-api-worker-security` is based on `main` and excludes unrelated Flutter changes.
-- Adds canonical migration version filenames, support/notification schema and tests, rate-limited Worker routes, and a staging HTTP smoke script.
-- Staging migration `20261221175850_customer_support_notifications` applied successfully. Rollback-only DB workflow/RLS test passed.
-- Staging Worker deployment/bindings are verified. The new PR's CI and HTTP smoke workflow have not yet produced a run.
+Backend draft PR #21 is based on main and contains the focused Node API, Cloudflare Worker and Supabase changes only. It includes support/notification RLS and triggers, rate-limited Worker routes, canonical migration filenames and a staging HTTP smoke script. The first backend CI attempt found a malformed Node route helper and inherited table-level grants. The route helper and grants were corrected; another CI run is required to verify the fixes.
 
-Do not use the older green run IDs as evidence that the new commits passed.
+The staging migration for support/notifications and a corrective grant migration were applied. A rollback-only database workflow/RLS transaction passed. The staging Worker is deployed with staging-only origins and rate-limit bindings, but the live HTTP smoke has not yet passed. No production deployment occurred.
