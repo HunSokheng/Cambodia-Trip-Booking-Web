@@ -41,7 +41,11 @@ import { environment } from '../../../environments/environment';
             </button>
           </form>
 
-          <div class="quick-searches" [attr.aria-label]="i18n.t('quickSearches')">
+          <div
+            class="quick-searches"
+            role="group"
+            [attr.aria-label]="i18n.t('quickSearches')"
+          >
             <span class="quick-search-label">{{ i18n.t('quickSearches') }}</span>
             @for (suggestion of searchSuggestions; track suggestion) {
               <button type="button" class="quick-search-chip" (click)="searchFor(suggestion)">
@@ -56,7 +60,6 @@ import { environment } from '../../../environments/environment';
             >
             <a class="text-action" routerLink="/tour-packages">{{ i18n.t('viewPackages') }}</a>
           </div>
-
         </div>
         <div class="hero-visual" role="img" [attr.aria-label]="i18n.t('destinationAngkor')">
           <img class="hero-image" src="/angkor-wat.jpg" alt="" fetchpriority="high" />
