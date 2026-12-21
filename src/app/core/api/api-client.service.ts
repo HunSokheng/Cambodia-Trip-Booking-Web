@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
-import type { HttpParams } from '@angular/common/http';
+import type { HttpParams, HttpResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { defer, tap } from 'rxjs';
+import { defer, map, tap } from 'rxjs';
 import type { Observable } from 'rxjs';
 import { API_BASE_URL } from './api.tokens';
 import { debugLog, describeDataShape } from './debug-log';
@@ -15,7 +15,7 @@ export class ApiClient {
     return this.trace(
       'GET',
       path,
-      defer(() => this.http.get<T>(this.url(path), { params })),
+      defer(() => this.http.get<T>(this.url(path), { params, observe: 'response' })),
     );
   }
 
@@ -23,7 +23,9 @@ export class ApiClient {
     return this.trace(
       'POST',
       path,
-      defer(() => this.http.post<TResponse>(this.url(path), body)),
+      defer(() =>
+        this.http.post<TResponse>(this.url(path), body, { observe: 'response' }),
+      ),
     );
   }
 
@@ -31,7 +33,9 @@ export class ApiClient {
     return this.trace(
       'PATCH',
       path,
-      defer(() => this.http.patch<TResponse>(this.url(path), body)),
+      defer(() =>
+        this.http.patch<TResponse>(this.url(path), body, { observe: 'response' }),
+      ),
     );
   }
 
@@ -39,7 +43,9 @@ export class ApiClient {
     return this.trace(
       'PUT',
       path,
-      defer(() => this.http.put<TResponse>(this.url(path), body)),
+      defer(() =>
+        this.http.put<TResponse>(this.url(path), body, { observe: 'response' }),
+      ),
     );
   }
 
@@ -47,11 +53,15 @@ export class ApiClient {
     return this.trace(
       'DELETE',
       path,
-      defer(() => this.http.delete<TResponse>(this.url(path))),
+      defer(() => this.http.delete<TResponse>(this.url(path), { observe: 'response' })),
     );
   }
 
-  private trace<T>(method: string, path: string, request: Observable<T>): Observable<T> {
+  private trace<T>(
+    method: string,
+    path: string,
+    request: Observable<HttpResponse<T>>,
+  ): Observable<T> {
     const startedAt = Date.now();
     debugLog('api.request', { method, path });
 
@@ -61,9 +71,9 @@ export class ApiClient {
           debugLog('api.response', {
             method,
             path,
-            status: 200,
+            status: response.status,
             durationMs: Date.now() - startedAt,
-            dataShape: describeDataShape(response),
+            dataShape: describeDataShape(response.body),
           });
         },
         error: (error: unknown) => {
@@ -91,6 +101,7 @@ export class ApiClient {
           });
         },
       }),
+      map((response) => response.body as T),
     );
   }
 
