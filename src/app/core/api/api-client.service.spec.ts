@@ -44,6 +44,7 @@ describe('ApiClient integration', () => {
     await expect(response).resolves.toEqual({ items: ['Angkor Wat'] });
   });
 
+  // prettier-ignore
   it('logs the actual HTTP status for successful non-200 responses', async () => {
     const consoleLog = vi.spyOn(console, 'log').mockImplementation(() => undefined);
     try {
