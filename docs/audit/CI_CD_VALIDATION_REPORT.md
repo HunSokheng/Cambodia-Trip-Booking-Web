@@ -74,3 +74,7 @@ The staging migration for support/notifications and a corrective grant migration
 ## Latest frontend verification — 2026-12-22
 
 Frontend PR #51 latest CI is green on branch head ff1c21b. Angular CI passed 113 unit/integration tests, 19 browser/accessibility tests, 2 portal-shell tests, production build, CSP static validation, formatting and dependency audit. Lighthouse scores were 100/100/96/100. Frontend Security Scans passed. Staging Browser Validation passed 3 public and 2 authenticated role tests; 2 Operator/Super Admin tests remain skipped. This does not yet validate the production deployment or the new backend PR.
+
+## Latest backend verification — 2026-12-22
+
+Backend PR #21 latest CI is green on code head db9fa735. API CI passed 22 Node API tests and 16 Worker tests; staging Worker HTTP smoke passed. Backend Security Scans passed. Supabase Local Database CI passed 47 pgTAP assertions across two test files. The final staging Worker is active at 100% on workers.dev. Frontend CI and frontend Security Scans are green; staging browser validation passed 3 public and 2 authenticated tests, with 2 Operator/Super Admin cases skipped. Production is still NO-GO.
