@@ -76,3 +76,7 @@ Production remains NO-GO. The production Render service-role secret and Supabase
 ## Latest frontend verification — 2026-12-22
 
 Frontend CI is now green on branch head ff1c21b. The latest run passed 113 unit/integration tests, 19 browser/accessibility tests and 2 portal-shell tests. Frontend security scans passed. Staging browser validation passed 3 public and 2 authenticated role tests; 2 Operator/Super Admin cases remain skipped. Lighthouse reported 100/100/96/100 for Performance/Accessibility/Best Practices/SEO. Backend Worker HTTP smoke and latest backend CI remain pending, so production remains NO-GO.
+
+## Latest backend verification — 2026-12-22
+
+Backend API CI, backend security scans and local Supabase migration CI now pass on code head db9fa735. The backend suite passed 22 Node API tests, 16 Worker tests and 47 pgTAP assertions. Staging Worker HTTP smoke passed liveness, public trip JSON/CORS, unauthorized customer/admin/support/notification routes and hostile-origin denial. The focused backend PR #21 is based on main and contains only backend/API/Worker/Supabase/CI/docs files. Production remains NO-GO because production Render service-role secret and database target are unverified, production Worker/CSP/WAF are unchanged, and dedicated Operator/Super Admin accounts are unavailable. Several admin modules remain unfinished.
