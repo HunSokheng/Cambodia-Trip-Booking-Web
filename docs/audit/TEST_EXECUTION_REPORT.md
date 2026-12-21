@@ -120,3 +120,7 @@ A rollback-only staging Supabase transaction passed booking creation through req
 One QA-only destination and one QA-only trip remain in staging for further end-to-end testing. The staging Worker deployment and bindings are verified through Cloudflare metadata. The live HTTP smoke script is committed, but the available web/container test clients could not reach the workers.dev endpoint.
 
 New frontend refresh/session tests, support/notification UI tests, backend API/Worker tests, and SQL assertions have been added. They are not marked passed until CI returns successful runs for the latest commits. The earlier 198 passing tests and two skipped staging role tests belong to earlier commits and do not validate these new changes.
+
+## Latest frontend verification — 2026-12-22
+
+Frontend Angular CI passed on branch head ff1c21b. Results: 21 test files and 113 unit/integration tests passed; 19 browser/accessibility tests passed; 2 portal-shell tests passed; production build and CSP validator passed; dependency audit reported zero vulnerabilities. Lighthouse scores were Performance 100, Accessibility 100, Best Practices 96 and SEO 100. Staging browser validation passed 3 public and 2 authenticated tests; Operator and Super Admin tests remain skipped due missing credentials. These tests ran across separate CI workflows.
