@@ -2,7 +2,7 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApiClient } from './api-client.service';
 import { apiErrorInterceptor } from './api-error.interceptor';
 import { ApiError } from './api-error';
@@ -39,6 +39,32 @@ describe('ApiClient integration', () => {
     request.flush({ items: ['Angkor Wat'] });
 
     await expect(response).resolves.toEqual({ items: ['Angkor Wat'] });
+  });
+
+  it('logs the actual HTTP status for successful non-200 responses', async () => {
+    const consoleLog = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    try {
+      const response = firstValueFrom(
+        client.post<{ readonly requires_email_confirmation: true }, { readonly email: string }>(
+          '/register',
+          { email: 'new@example.org' },
+        ),
+      );
+      const request = http.expectOne('https://api.example.test/v1/register');
+      expect(request.request.method).toBe('POST');
+      request.flush(
+        { requires_email_confirmation: true },
+        { status: 202, statusText: 'Accepted' },
+      );
+
+      await expect(response).resolves.toEqual({ requires_email_confirmation: true });
+      const responseLog = consoleLog.mock.calls.find(
+        ([prefix, event]) => prefix === '[CambodiaTrip debug]' && event === 'api.response',
+      );
+      expect(responseLog?.[2]).toMatchObject({ status: 202 });
+    } finally {
+      consoleLog.mockRestore();
+    }
   });
 
   it('normalizes server errors into the shared ApiError type', async () => {
@@ -84,5 +110,3 @@ describe('ApiClient integration', () => {
     });
   });
 });
-
-// prettier-ignore
