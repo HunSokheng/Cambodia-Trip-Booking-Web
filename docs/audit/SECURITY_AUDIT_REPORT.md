@@ -64,3 +64,18 @@ Supabase advisor after the changes:
 ## Decision
 
 No confirmed Critical/High exploitable finding was reported by the executed Gitleaks, Semgrep, or dependency scans. That does not establish absence of vulnerabilities. Production remains NO-GO because of the missing server-side secret, unverified production database target, undeployed Worker routing repair, and outstanding security configuration/tooling gaps.
+
+
+## Continuation update — 2026-12-22
+
+### Session lifecycle
+The frontend PR now stores the refresh token in sessionStorage (same tab/session scope as the existing access token), refreshes before the access token expires, rotates the returned refresh token, attempts refresh during session restoration when the access token is near expiry, and clears the session on refresh failure. Unit tests were added for rotation and clearing. The updated tests have not yet run in CI; refresh tokens remain exposed to same-origin script execution, so the CSP and XSS controls remain important.
+
+### Content Security Policy
+The Render static-site configuration now defines `default-src 'self'`, `script-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `frame-ancestors 'none'`, and explicit connect/image/font origins for the application. Inline styles are allowed for Angular's runtime component-style insertion; inline scripts and eval are not allowed. A static policy validator is included in Angular CI. The policy is not yet deployed or browser-verified.
+
+### Worker rate limiting
+The staging Worker now has Cloudflare Rate Limiting bindings and fails closed if the bindings or client IP are missing. It applies 10 authentication-sensitive requests/minute and 120 general API requests/minute per Cloudflare location. This is a staging deployment only. Production Worker and WAF configuration remain unchanged and unverified.
+
+### Support and notifications
+The staging database now has RLS-protected support tickets and notifications. A rollback-only transaction verified booking request/cancellation, support ticket ownership, staff reply, notification creation/read, and cross-customer isolation. The transaction left no persistent bookings, support tickets or notifications. API/Worker CI and browser HTTP smoke are still pending.
