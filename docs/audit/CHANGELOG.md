@@ -62,3 +62,7 @@ Staging now contains one QA-only destination and one QA-only trip. The support/n
 ## Latest frontend verification — 2026-12-22
 
 Frontend branch CI now passes the support/notification UI, session refresh and CSP validator. Angular CI passed 113 unit/integration tests, 19 browser/accessibility tests and 2 portal-shell tests; Lighthouse 100/100/96/100. Frontend Security Scans and staging browser validation passed, with 2 Operator/Super Admin tests skipped. Backend integration remains in draft PR #21; the staging Worker still returns 503 for the public trips endpoint and needs upstream connectivity resolution.
+
+## Latest backend verification — 2026-12-22
+
+Backend draft PR #21 is now CI-green: 22 Node API tests, 16 Worker tests, 47 pgTAP assertions, backend security scans and staging Worker HTTP smoke all passed. The final staging Worker is active at 100% on workers.dev and temporary diagnostics have been removed. Frontend PR #51 is also CI-green with 113 unit/integration, 19 browser/accessibility and 2 portal-shell tests, plus 3 public and 2 authenticated staging tests; 2 Operator/Super Admin cases remain skipped. Production remains NO-GO and several admin workflows remain unfinished.
