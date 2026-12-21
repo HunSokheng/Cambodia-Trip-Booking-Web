@@ -41,6 +41,15 @@ import { environment } from '../../../environments/environment';
             </button>
           </form>
 
+          <div class="quick-searches" aria-label="Quick destination searches">
+            <span class="quick-search-label">{{ i18n.t('quickSearches') }}</span>
+            @for (suggestion of searchSuggestions; track suggestion) {
+              <button type="button" class="quick-search-chip" (click)="searchFor(suggestion)">
+                {{ suggestion }}
+              </button>
+            }
+          </div>
+
           <div class="hero-actions">
             <a class="secondary-action" routerLink="/destinations"
               >{{ i18n.t('exploreDestinations') }} <span aria-hidden="true">↗</span></a
@@ -48,17 +57,7 @@ import { environment } from '../../../environments/environment';
             <a class="text-action" routerLink="/tour-packages">{{ i18n.t('viewPackages') }}</a>
           </div>
 
-          <div class="hero-stats" [attr.aria-label]="i18n.t('featuredEyebrow')">
-            <div>
-              <strong>{{ i18n.digits('25+') }}</strong><span>{{ i18n.t('statProvinces') }}</span>
-            </div>
-            <div>
-              <strong>{{ i18n.digits('01') }}</strong><span>{{ i18n.t('statCountry') }}</span>
-            </div>
-            <div>
-              <strong>∞</strong><span>{{ i18n.t('statStories') }}</span>
-            </div>
-          </div>
+
         </div>
         <div class="hero-visual" role="img" [attr.aria-label]="i18n.t('destinationAngkor')">
           <img class="hero-image" src="/angkor-wat.jpg" alt="" fetchpriority="high" />
@@ -161,6 +160,7 @@ export class HomePage implements OnInit, OnDestroy {
   protected readonly i18n = inject(LocalizationService);
   protected readonly catalog = inject(ExistingCatalogFacade);
   protected readonly searchQuery = signal('');
+  protected readonly searchSuggestions = ['Angkor Wat', 'Koh Rong', 'Phnom Penh'];
   protected readonly apiConfigured = inject(API_BASE_URL).trim().length > 0;
   protected readonly showFixtures = environment.developmentFixtures && !this.apiConfigured;
   protected readonly featuredDestinations = computed<DestinationPreview[]>(() => {
@@ -195,7 +195,12 @@ export class HomePage implements OnInit, OnDestroy {
 
   protected onSearch(event: SubmitEvent): void {
     event.preventDefault();
-    const query = this.searchQuery().trim();
+    this.searchFor(this.searchQuery());
+  }
+
+  protected searchFor(value: string): void {
+    const query = value.trim();
+    this.searchQuery.set(query);
     void this.router.navigate(['/search'], { queryParams: query ? { q: query } : {} });
   }
 
