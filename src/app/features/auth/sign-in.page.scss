@@ -202,6 +202,10 @@ form input:focus {
   text-decoration: none;
 }
 @media (max-width: 760px) {
-  figure { min-height: 180px; }
-  section { border-radius: var(--radius-card); }
+  figure {
+    min-height: 180px;
+  }
+  section {
+    border-radius: var(--radius-card);
+  }
 }
