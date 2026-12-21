@@ -1550,15 +1550,24 @@ export class TripDetailPage implements OnChanges, OnInit, OnDestroy {
           padding-top: 24px;
         }
       }
-      .public-page { max-width: min(100%, var(--content-width-reading)); padding-bottom: var(--space-section); }
-      .public-page h1 { line-height: 1.12; }
+      .public-page {
+        max-width: min(100%, var(--content-width-reading));
+        padding-bottom: var(--space-section);
+      }
+      .public-page h1 {
+        line-height: 1.12;
+      }
       .content-block {
         padding: clamp(18px, 3vw, 28px);
         border-radius: var(--radius-panel);
         background: var(--color-raised);
         box-shadow: var(--shadow-card);
       }
-      .faq-list { display: grid; gap: 10px; border: 0; }
+      .faq-list {
+        display: grid;
+        gap: 10px;
+        border: 0;
+      }
       .faq-list details {
         padding: 18px 20px;
         border: 1px solid var(--color-border);
@@ -1570,11 +1579,22 @@ export class TripDetailPage implements OnChanges, OnInit, OnDestroy {
         border-color: var(--color-brand-gold-border);
         box-shadow: var(--shadow-card);
       }
-      .faq-list summary { min-height: 28px; display: flex; align-items: center; line-height: 1.6; }
-      .faq-list details p { margin: 14px 0 0; }
+      .faq-list summary {
+        display: flex;
+        min-height: 28px;
+        align-items: center;
+        line-height: 1.6;
+      }
+      .faq-list details p {
+        margin: 14px 0 0;
+      }
       @media (max-width: 620px) {
-        .content-block { border-radius: var(--radius-card); }
-        .faq-list details { padding: 15px; }
+        .content-block {
+          border-radius: var(--radius-card);
+        }
+        .faq-list details {
+          padding: 15px;
+        }
       }
     `,
   ],
