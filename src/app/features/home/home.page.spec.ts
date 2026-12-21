@@ -67,6 +67,22 @@ describe('HomePage live catalog', () => {
     });
   });
 
+  it('shows practical planning paths that point to existing public pages', () => {
+    const fixture = TestBed.createComponent(HomePage);
+    fixture.detectChanges();
+
+    const links = Array.from(
+      fixture.nativeElement.querySelectorAll('.planning-card'),
+    ) as HTMLAnchorElement[];
+    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      '/destinations',
+      '/tour-packages',
+      '/faq',
+    ]);
+    expect(fixture.nativeElement.textContent).toContain('Discover places');
+    expect(fixture.nativeElement.textContent).toContain('Review trip ideas');
+  });
+
   it('loads the live catalog when API configuration is present', () => {
     const fixture = TestBed.createComponent(HomePage);
     fixture.detectChanges();
