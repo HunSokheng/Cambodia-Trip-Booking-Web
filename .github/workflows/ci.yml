@@ -29,13 +29,6 @@ jobs:
           test "$(npm --version)" = "11.21.3"
       - name: Clean dependency installation
         run: npm ci --no-audit --no-fund
-      - name: Temporary Prettier source output
-        run: |
-          for file in e2e/staging-auth.spec.ts src/app/core/api/api-client.service.ts src/app/core/api/debug-log.ts src/app/features/auth/sign-in.page.ts src/app/features/auth/sign-in.page.spec.ts; do
-            echo "<<<FILE:$file>>>"
-            npx prettier "$file"
-            echo "<<<END:$file>>>"
-          done
       - name: Type check
         run: npm run typecheck
       - name: Lint
