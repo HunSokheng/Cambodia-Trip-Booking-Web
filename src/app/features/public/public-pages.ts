@@ -1715,12 +1715,12 @@ export class PublicContentPage implements OnInit, OnDestroy {
     return this.catalog.trips().data.slice(0, 3).map((item) => ({
       slug: item.slug,
       title: item.title,
-      titleKm: item.titleKm ?? item.title,
+      titleKm: item.title,
       destinationSlug: item.destinationSlug,
       duration: item.durationLabel ?? `${item.durationDays} days`,
       durationKm: item.durationLabel ?? `${item.durationDays} days`,
       summary: item.summary,
-      summaryKm: item.summaryKm ?? item.summary,
+      summaryKm: item.summary,
       imageUrl: item.imageAsset?.startsWith('https://') ? item.imageAsset : '',
     }));
   });
