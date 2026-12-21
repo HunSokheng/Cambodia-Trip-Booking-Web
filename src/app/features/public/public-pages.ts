@@ -1534,7 +1534,11 @@ export class TripDetailPage implements OnChanges, OnInit, OnDestroy {
               @for (trip of featuredTrips(); track trip.slug) {
               <article class="trip-showcase-card">
                 <a class="trip-showcase-image" [routerLink]="['/trips', trip.slug]">
-                  <img [src]="trip.imageUrl" [alt]="trip.title" loading="lazy" />
+                  @if (trip.imageUrl) {
+                    <img [src]="trip.imageUrl" [alt]="i18n.locale() === 'km' ? trip.titleKm : trip.title" loading="lazy" />
+                  } @else {
+                    <span class="trip-image-fallback">{{ i18n.t('imageFallbackTrip') }}</span>
+                  }
                 </a>
                 <div class="trip-showcase-copy">
                   <span>{{ i18n.locale() === 'km' ? trip.durationKm : trip.duration }}</span>
@@ -1666,6 +1670,7 @@ export class TripDetailPage implements OnChanges, OnInit, OnDestroy {
     .trip-showcase-card { overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-raised); }
     .trip-showcase-image { display: block; overflow: hidden; }
     .trip-showcase-image img { display: block; width: 100%; height: 190px; object-fit: cover; transition: transform var(--motion-fast); }
+    .trip-image-fallback { display: grid; min-height: 190px; place-items: center; background: var(--color-surface); color: var(--color-subtle); font-size: 10px; letter-spacing: .12em; }
     .trip-showcase-image:hover img { transform: scale(1.035); }
     .trip-showcase-copy { padding: 16px; }
     .trip-showcase-copy > span, .sample-note { color: var(--color-subtle); font-size: 10px; }
