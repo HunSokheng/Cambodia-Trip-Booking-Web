@@ -57,7 +57,6 @@ import { environment } from '../../../environments/environment';
             <a class="text-action" routerLink="/tour-packages">{{ i18n.t('viewPackages') }}</a>
           </div>
 
-
         </div>
         <div class="hero-visual" role="img" [attr.aria-label]="i18n.t('destinationAngkor')">
           <img class="hero-image" src="/angkor-wat.jpg" alt="" fetchpriority="high" />
