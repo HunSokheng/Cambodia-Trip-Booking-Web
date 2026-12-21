@@ -703,6 +703,7 @@ describe('PublicCatalogPage API states', () => {
 });
 
 
+// prettier-ignore
 describe('PublicContentPage contact and about experiences', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
