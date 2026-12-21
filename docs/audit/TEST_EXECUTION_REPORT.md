@@ -129,7 +129,7 @@ Frontend Angular CI passed on branch head ff1c21b. Results: 21 test files and 11
 
 Backend verification passed on code head db9fa735: 22 Node API tests, 16 Worker tests and 47 pgTAP assertions. Staging Worker smoke passed liveness, trip catalogue JSON/CORS, customer/admin/support/notification auth denial and hostile-origin denial. Frontend and backend tests are separate workflows and commits; the combined verified total across current suites is 224 passed with 2 skipped. Two staging role tests remain skipped due missing Operator/Super Admin credentials. No real payment was attempted.
 
- 
+
 ## Current CI evidence — 2026-12-22
 
 Frontend Angular CI run 50874467527 passed on PR #51 head `6e0b666491f677ce565e109715fa0e00dcf539ad`:

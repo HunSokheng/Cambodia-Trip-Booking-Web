@@ -54,7 +54,7 @@ The latest frontend verification is now complete on branch head ff1c21b. Angular
 
 Latest backend verification is now green on backend code head db9fa735. API CI passed 22 Node API tests and 16 Worker tests, the staging Worker smoke passed public trips JSON/CORS and authorization/CORS-denial checks, Backend Security Scans passed, and Supabase Local Database CI passed 47 pgTAP assertions across two files. Customer support/notification workflows and session refresh are now CI-verified in the frontend branch. Remaining findings include production secret/database verification, dedicated Operator/Super Admin accounts, leaked-password protection, and unfinished admin schedules/availability, refunds, user/role management, audit logs and settings. No claim of zero unresolved High findings is made.
 
- 
+
 ## Latest verification snapshot — 2026-12-22
 
 The current frontend PR #51 head is `6e0b666491f677ce565e109715fa0e00dcf539ad`; application code is unchanged from `23e7ded6f29e07558c9974685121ee7ccf9ad63b`. Angular CI run [50874467527](https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50874467527) passed: 21 test files, 113 unit/integration tests, 19 browser/accessibility tests, 2 authenticated portal tests, production build, Lighthouse, publish-directory validation, CSP static validation, formatting, and dependency audit (0 vulnerabilities). Lighthouse scores: Performance 91, Accessibility 100, Best Practices 96, SEO 100. Frontend Security Scans run [50874467564](https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50874467564) passed.

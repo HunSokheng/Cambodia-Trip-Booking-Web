@@ -83,7 +83,7 @@ Frontend Angular CI now passes on branch head ff1c21b, including the refresh/ses
 
 Backend Security Scans passed on code head db9fa735, including Gitleaks, Semgrep and dependency checks. The Gitleaks exception is limited to one verified local preference storage identifier in a Flutter file; it is not a credential and no broad detector rule was disabled. Backend API CI passed 22 Node and 16 Worker tests, and Supabase Local Database CI passed 47 pgTAP assertions. Staging Worker HTTP smoke passed. Supabase advisor still reports leaked-password protection disabled; production configuration remains unverified.
 
- 
+
 ## Current security verification — 2026-12-22
 
 Frontend Security Scans run 50874467564 passed on PR #51 head `6e0b666491f677ce565e109715fa0e00dcf539ad`. Angular CI run 50874467527 also passed the restrictive Render CSP static validator and dependency audit (0 vulnerabilities). Backend Security Scans run 50872662387 passed on backend code head `45074d731889b8f2ed142a0f9ea50019289094f9`. The backend API/Worker suites and staging Worker smoke passed; local Supabase CI passed 47 pgTAP assertions.
