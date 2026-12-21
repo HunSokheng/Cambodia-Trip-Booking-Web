@@ -1,12 +1,12 @@
 # Test Execution Report
 
-**Snapshot date:** 2026-12-22. The frontend CI on `b875a28`, backend CI on `295715e`, and staging browser validation on `b875a28` completed successfully.
+**Snapshot date:** 2026-12-22. The latest frontend CI on `9fb9c8f`, backend CI on `295715e`, and staging browser validation on `9fb9c8f` completed successfully.
 
 ## Frontend — PR #51
 
 Workflow: Angular CI  
-Verified branch head: `b875a281d3201c58248ff8c5bca905b60913359b` (audit docs; application code validated at `34b98b4`)  
-Run: https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50857879498
+Verified branch head: `9fb9c8f2e3bfe3cabda29751cfeacc6d409cb9ae` (audit documentation only; application code validated at `34b98b4`)  
+Run: https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50858848442
 
 | Check                               |                     Result |
 | ----------------------------------- | -------------------------: |
@@ -33,8 +33,8 @@ These are CI lab measurements for the built public page, not authenticated-page 
 
 ## Staging browser validation
 
-Staging browser validation on commit `b875a28` completed successfully:  
-https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50857879396
+Staging browser validation on commit `9fb9c8f` completed successfully:  
+https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50858848429
 
 - Public staging smoke tests: 3 passed.
 - Authenticated role tests: 2 passed.
