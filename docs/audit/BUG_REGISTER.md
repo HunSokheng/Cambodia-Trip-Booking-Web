@@ -49,3 +49,7 @@ Backend integration is isolated in draft PR #21 from main. A separate staging Wo
 ## Latest frontend verification — 2026-12-22
 
 The latest frontend verification is now complete on branch head ff1c21b. Angular CI passed with 21 test files and 113 unit/integration tests, 19 browser/accessibility tests, 2 portal-shell tests, production build, CSP validation, formatting, and dependency audit with zero reported vulnerabilities. Lighthouse scores were Performance 100, Accessibility 100, Best Practices 96 and SEO 100. Frontend Security Scans passed. Staging Browser Validation passed 3 public smoke tests and 2 authenticated role tests; 2 Operator/Super Admin cases remain skipped because their credentials are not configured. This verifies the frontend PR branch, not production deployment.
+
+## Latest backend verification — 2026-12-22
+
+Latest backend verification is now green on backend code head db9fa735. API CI passed 22 Node API tests and 16 Worker tests, the staging Worker smoke passed public trips JSON/CORS and authorization/CORS-denial checks, Backend Security Scans passed, and Supabase Local Database CI passed 47 pgTAP assertions across two files. Customer support/notification workflows and session refresh are now CI-verified in the frontend branch. Remaining findings include production secret/database verification, dedicated Operator/Super Admin accounts, leaked-password protection, and unfinished admin schedules/availability, refunds, user/role management, audit logs and settings. No claim of zero unresolved High findings is made.
