@@ -785,7 +785,6 @@ export class DestinationDetailPage implements OnChanges, OnInit, OnDestroy {
     RouterLink,
     ReactiveFormsModule,
     BreadcrumbsComponent,
-    EmptyStateComponent,
     LoadingSkeletonComponent,
   ],
   template: `
