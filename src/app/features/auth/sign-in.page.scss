@@ -143,13 +143,3 @@ button:hover {
   color: var(--color-subtle);
   font-size: 12px;
 }
-
-/* Modern Travel Tech sign-in refinements */
-section { border-radius: var(--radius-panel); box-shadow: var(--shadow-popover); }
-.panel { background: var(--color-raised); }
-.panel header button, .panel form input, .panel .primary, .panel .secondary { border-radius: var(--radius-control); }
-.panel form input { min-height: 48px; transition: border-color var(--motion-fast); }
-.panel form input:focus { border-color: var(--color-focus); }
-.panel .primary { min-height: 50px; background: var(--color-brand-red); }
-.panel .primary:hover:not(:disabled) { background: var(--color-brand-red-hover); }
-@media (max-width: 760px) { main { padding: 16px; } section { border-radius: var(--radius-card); } }
