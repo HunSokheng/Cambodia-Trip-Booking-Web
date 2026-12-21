@@ -29,6 +29,8 @@ jobs:
           test "$(npm --version)" = "11.21.3"
       - name: Clean dependency installation
         run: npm ci --no-audit --no-fund
+      - name: Validate deployed security header policy
+        run: npm run security:headers
       - name: Type check
         run: npm run typecheck
       - name: Lint
