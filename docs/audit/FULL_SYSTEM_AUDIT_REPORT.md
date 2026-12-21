@@ -83,8 +83,8 @@ Staging browser tests run against the currently deployed staging service, not a 
 | ------------------------- | ----: |
 | Auth users                |     4 |
 | Profiles after backfill   |     4 |
-| Published destinations    |     5 (one QA-only fixture) |
-| Published trips           |     1 (QA-only fixture) |
+| Published destinations    |     4 |
+| Published trips           |     0 |
 | Booking requests          |     0 |
 | Favorites                 |     0 |
 | Elevated role assignments |     1 |
@@ -108,23 +108,12 @@ No trip data exists in this connected staging database, so a real booking workfl
 
 **NO-GO.** Keep PR #51 open and draft. Do not merge or deploy until the production Worker routing, Render secret, production database target, trip data, remaining security configuration, and required staging workflows have been validated and approved.
 
-
 ## Continuation update — 2026-12-22
 
-### New implementation work
-- Customer notifications and support pages now use real API workflows. Customers can submit/view their tickets and mark notifications read. Admin/super-admin have a support queue; operators have a separate role-guarded support route.
-- Database support and notification tables use RLS. Booking/cancellation/payment status changes and support replies create notifications.
-- Frontend session refresh is now implemented with session-scoped refresh-token rotation and proactive expiry handling.
-- Frontend Render CSP and a static CI validator have been added.
-- Backend API/Worker integration is isolated in draft PR #21, based on `main`; it excludes unrelated Flutter work.
-- Staging Worker is deployed separately with staging-only Supabase/Render origins and Cloudflare rate-limit bindings.
+The customer support and notification pages now have API-backed workflows. Customers can create and view tickets and mark notifications read. Administrators and super administrators can manage the support queue, while Operators have a separate role-guarded support route. Booking, cancellation, payment-status and support-reply database events create notifications.
 
-### Staging verification
-- Added one clearly labeled QA destination and one published QA trip.
-- A rollback-only staging transaction passed booking creation, cancellation, support ticket ownership, support-staff reply, notification creation/read, and cross-customer isolation.
-- After rollback: 0 booking rows, 0 support-ticket rows and 0 notification rows remain.
-- New HTTP smoke script exists but has not yet passed; the workers.dev URL could not be accessed by the available web/container test clients.
-- New frontend/backend CI workflows have not yet produced runs for the latest commits. The previously green workflow runs predate these changes.
+The frontend PR now includes refresh-token rotation and proactive renewal, a restrictive Render CSP, and a static policy validator. New frontend tests were added. The latest CI run exposed test typing and formatting issues; fixes were committed, and final green CI evidence is still pending.
 
-### Remaining gaps
-Production remains NO-GO. Production Render secret and Supabase target remain unverified; no production Worker/CSP/rate-limit change has been deployed; dedicated Operator/Super Admin login accounts are still missing; the staging Worker HTTP smoke and new CI runs are pending; refund execution, departure scheduling/availability, role administration, audit-log UI and platform settings remain incomplete.
+The backend fixes are isolated in draft PR #21 based on main. The staging Worker is deployed with staging-only Supabase and Render origins and per-IP rate-limit bindings. A staging-only QA destination and trip are present. A rollback-only database transaction passed booking creation/cancellation, support-ticket ownership and staff response, notification generation/read and cross-customer isolation. No booking, ticket or notification rows persisted.
+
+The production decision remains NO-GO. Production secrets and database identity are not verified, production Worker/CSP/WAF changes are not deployed, dedicated Operator/Super Admin login accounts remain unavailable, and several admin workflows such as refunds, departure scheduling, role administration, audit logs and platform settings remain incomplete. New HTTP smoke and CI evidence are still pending.
