@@ -23,9 +23,7 @@ export class ApiClient {
     return this.trace(
       'POST',
       path,
-      defer(() =>
-        this.http.post<TResponse>(this.url(path), body, { observe: 'response' }),
-      ),
+      defer(() => this.http.post<TResponse>(this.url(path), body, { observe: 'response' })),
     );
   }
 
@@ -33,9 +31,7 @@ export class ApiClient {
     return this.trace(
       'PATCH',
       path,
-      defer(() =>
-        this.http.patch<TResponse>(this.url(path), body, { observe: 'response' }),
-      ),
+      defer(() => this.http.patch<TResponse>(this.url(path), body, { observe: 'response' })),
     );
   }
 
@@ -43,9 +39,7 @@ export class ApiClient {
     return this.trace(
       'PUT',
       path,
-      defer(() =>
-        this.http.put<TResponse>(this.url(path), body, { observe: 'response' }),
-      ),
+      defer(() => this.http.put<TResponse>(this.url(path), body, { observe: 'response' })),
     );
   }
 
@@ -53,9 +47,7 @@ export class ApiClient {
     return this.trace(
       'DELETE',
       path,
-      defer(() =>
-        this.http.delete<TResponse>(this.url(path), { observe: 'response' }),
-      ),
+      defer(() => this.http.delete<TResponse>(this.url(path), { observe: 'response' })),
     );
   }
 
