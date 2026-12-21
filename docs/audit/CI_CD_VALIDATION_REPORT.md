@@ -62,3 +62,20 @@ Before deployment:
 ## Release gate
 
 Do not merge PR #51 or deploy the Worker/Render changes to production until all external blockers and remaining checks in PRODUCTION_READINESS_REPORT.md are resolved and explicit production approval is obtained.
+
+
+## Continuation update — 2026-12-22
+
+### Frontend PR #51
+- New code includes refresh-token rotation/session renewal, customer support and notification workflows, admin support queue, and Render CSP validation.
+- Latest frontend branch head: `59ec7ad788e7714dfcdadbba0793d6e3fd3c0e77`.
+- The previously reported Angular CI/security/staging runs predate these changes. No new workflow run was returned for this commit; current CI status is therefore **pending**, not passed.
+
+### Backend focused integration
+- Draft PR #21: https://github.com/HunSokheng/Cambodia-Trip-Booking-App/pull/21
+- Branch `integration/backend-api-worker-security` is based on `main` and excludes unrelated Flutter changes.
+- Adds canonical migration version filenames, support/notification schema and tests, rate-limited Worker routes, and a staging HTTP smoke script.
+- Staging migration `20261221175850_customer_support_notifications` applied successfully. Rollback-only DB workflow/RLS test passed.
+- Staging Worker deployment/bindings are verified. The new PR's CI and HTTP smoke workflow have not yet produced a run.
+
+Do not use the older green run IDs as evidence that the new commits passed.
