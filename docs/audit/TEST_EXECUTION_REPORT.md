@@ -113,21 +113,10 @@ npm audit --audit-level=high
 - No Safari/Firefox manual test or assistive-technology screen-reader session was performed.
 - No ZAP, CodeQL, Trivy, or Sonar run is available.
 
+## Continuation update — 2026-12-22
 
-## Continuation tests — 2026-12-22
+A rollback-only staging Supabase transaction passed booking creation through request_trip, cancellation through cancel_trip_request, customer support ticket creation, denial of customer status changes, support-staff status/reply updates, booking/cancellation/support-reply notification triggers, notification read-state updates, and cross-customer isolation. The transaction was rolled back. Persistent booking, support-ticket and notification counts remain zero.
 
-**Staging Supabase transaction:** passed. A single rollback-only transaction exercised:
-- `request_trip` against the QA-only staging trip.
-- `cancel_trip_request` for the future booking.
-- Customer support ticket creation.
-- Denial of customer status modification.
-- Support-staff status/reply update.
-- Booking, cancellation and support-reply notification triggers.
-- Customer notification read-state update.
-- Cross-customer denial for both ticket and notification reads.
+One QA-only destination and one QA-only trip remain in staging for further end-to-end testing. The staging Worker deployment and bindings are verified through Cloudflare metadata. The live HTTP smoke script is committed, but the available web/container test clients could not reach the workers.dev endpoint.
 
-The transaction was rolled back. Verified persistent counts after rollback: 0 bookings, 0 support tickets, 0 notifications. The QA destination/trip remain as isolated staging fixtures.
-
-**New code tests:** frontend refresh/session tests, support/notification page tests, backend API/Worker regression tests, pgTAP assertions and the staging Worker HTTP smoke script were added. No new CI run was returned for the latest PR commits, so none of these new automated suites is marked passed yet.
-
-**Staging Worker:** deployment and bindings verified through Cloudflare metadata. The web client could not access the workers.dev URL in this session; live HTTP smoke remains pending.
+New frontend refresh/session tests, support/notification UI tests, backend API/Worker tests, and SQL assertions have been added. They are not marked passed until CI returns successful runs for the latest commits. The earlier 198 passing tests and two skipped staging role tests belong to earlier commits and do not validate these new changes.
