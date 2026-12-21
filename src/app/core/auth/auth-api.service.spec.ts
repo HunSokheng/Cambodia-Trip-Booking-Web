@@ -96,6 +96,34 @@ describe('AuthApiService', () => {
     http.expectNone('https://api.example.test/v1/profile');
   });
 
+  it('refreshes an expired persisted access token and stores the rotated refresh token', async () => {
+    const userId = '88888888-8888-4888-8888-888888888888';
+    sessions.setAccessToken(jwt({ sub: userId, exp: Math.floor(Date.now() / 1000) - 10 }));
+    sessions.setRefreshToken('old-refresh-token');
+
+    const response = firstValueFrom(api.restoreSession());
+    const refresh = http.expectOne('https://api.example.test/v1/refresh');
+    expect(refresh.request.body).toEqual({ refresh_token: 'old-refresh-token' });
+    const accessToken = jwt({
+      sub: userId,
+      exp: Math.floor(Date.now() / 1000) + 3600,
+      email: 'refresh@example.test',
+    });
+    refresh.flush({ access_token: accessToken, refresh_token: 'rotated-refresh-token' });
+    http.expectOne('https://api.example.test/v1/me/role').flush('customer');
+    http.expectOne('https://api.example.test/v1/profile').flush([{
+      display_name: 'Refreshed Customer',
+      phone: '',
+      contact_email: 'refresh@example.test',
+      home_country: 'Cambodia',
+    }]);
+
+    await expect(response).resolves.toBeUndefined();
+    expect(sessions.accessToken()).toBe(accessToken);
+    expect(sessions.refreshToken()).toBe('rotated-refresh-token');
+    expect(sessions.isAuthenticated).toBe(true);
+  });
+
   it('maps the backend traveller role to the owner-approved customer role', async () => {
     const response = firstValueFrom(api.signIn('test@example.org', 'correct-password'));
     http.expectOne('https://api.example.test/v1/login').flush({
