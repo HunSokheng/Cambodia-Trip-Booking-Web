@@ -31,6 +31,7 @@ describe('PublicCatalogPage API states', () => {
 
   beforeEach(() => {
     destinations.set({ status: 'idle', data: [], error: null });
+    facade.trips.set({ status: 'idle', data: [], error: null });
     facade.loadDestinations.mockClear();
     facade.loadDestinations.mockImplementation(() => {
       destinations.set({ status: 'loading', data: [], error: null });
@@ -111,6 +112,21 @@ describe('PublicCatalogPage API states', () => {
     expect(facade.loadTrips).toHaveBeenCalledOnce();
     expect(fixture.nativeElement.querySelector('[role="status"]')).not.toBeNull();
     expect(fixture.nativeElement.textContent).not.toContain('This page is not available yet.');
+  });
+
+  it('renders a page-level heading when the requested trip is not published', () => {
+    const fixture = TestBed.createComponent(TripDetailPage);
+    fixture.componentRef.setInput('slug', 'unpublished-trip');
+    fixture.detectChanges();
+
+    facade.trips.set({ status: 'empty', data: [], error: null });
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain(
+      'This page is not available yet.',
+    );
+    expect(fixture.nativeElement.querySelector('[role="status"]')).not.toBeNull();
+    fixture.destroy();
   });
 
   it('shows an accessible API error and retries the destination request', () => {
