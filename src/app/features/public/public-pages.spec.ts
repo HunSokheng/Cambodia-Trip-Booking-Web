@@ -9,7 +9,12 @@ import { AuthSessionStore } from '../../core/auth/auth-session.store';
 import { ExistingCatalogFacade } from '../../core/api/existing-catalog.facade';
 import type { CatalogLoadState } from '../../core/api/existing-catalog.facade';
 import type { CatalogDestination, CatalogTrip } from '../../core/api/existing-catalog.mapper';
-import { DestinationDetailPage, PublicCatalogPage, PublicContentPage, TripDetailPage } from './public-pages';
+import {
+  DestinationDetailPage,
+  PublicCatalogPage,
+  PublicContentPage,
+  TripDetailPage,
+} from './public-pages';
 
 // prettier-ignore
 describe('PublicCatalogPage API states', () => {
