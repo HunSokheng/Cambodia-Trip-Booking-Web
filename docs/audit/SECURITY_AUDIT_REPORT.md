@@ -78,3 +78,7 @@ Staging support-ticket and notification tables are RLS-protected. A rollback-onl
 ## Latest frontend verification — 2026-12-22
 
 Frontend Angular CI now passes on branch head ff1c21b, including the refresh/session tests, customer support and notification page tests, admin support queue test, and CSP validator. Gitleaks, Semgrep and npm audit passed in the frontend security workflow. Lighthouse reported Performance 100, Accessibility 100, Best Practices 96 and SEO 100. The backend staging Worker smoke is still pending and production CSP has not been deployed.
+
+## Latest backend verification — 2026-12-22
+
+Backend Security Scans passed on code head db9fa735, including Gitleaks, Semgrep and dependency checks. The Gitleaks exception is limited to one verified local preference storage identifier in a Flutter file; it is not a credential and no broad detector rule was disabled. Backend API CI passed 22 Node and 16 Worker tests, and Supabase Local Database CI passed 47 pgTAP assertions. Staging Worker HTTP smoke passed. Supabase advisor still reports leaked-password protection disabled; production configuration remains unverified.
