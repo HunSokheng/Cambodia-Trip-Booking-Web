@@ -78,3 +78,21 @@ Frontend PR #51 latest CI is green on branch head ff1c21b. Angular CI passed 113
 ## Latest backend verification — 2026-12-22
 
 Backend PR #21 latest CI is green on code head db9fa735. API CI passed 22 Node API tests and 16 Worker tests; staging Worker HTTP smoke passed. Backend Security Scans passed. Supabase Local Database CI passed 47 pgTAP assertions across two test files. The final staging Worker is active at 100% on workers.dev. Frontend CI and frontend Security Scans are green; staging browser validation passed 3 public and 2 authenticated tests, with 2 Operator/Super Admin cases skipped. Production is still NO-GO.
+
+ 
+## Current workflow verification — 2026-12-22
+
+Frontend PR #51 head `6e0b666491f677ce565e109715fa0e00dcf539ad`:
+- Angular CI run 50874467527: passed.
+- Security Scans run 50874467564: passed.
+- Staging Browser Validation run 50874467504: public smoke job passed 3 tests; authenticated role job was still in progress at this snapshot.
+
+Backend PR #21 code head `45074d731889b8f2ed142a0f9ea50019289094f9`:
+- API CI run 50872662336: passed (22 Node API and 16 Worker tests, including staging Worker HTTP smoke).
+- Backend Security Scans run 50872662387: passed.
+- Supabase Local Database CI run 50872662431: passed (47 pgTAP assertions).
+- Flutter CI run 50872662333: passed; the backend integration diff contains no Flutter client changes.
+
+The frontend CI failure at earlier commit `23e7ded6` was caused by Prettier formatting in two audit documents. The Markdown tables were corrected; the latest Angular CI run above passed the formatting step and all remaining gates. No checks were disabled or skipped to obtain the pass.
+
+Production auto-deploy safeguards were not changed. No production deployment was triggered. Keep both PRs open/draft until release blockers and explicit approval are addressed.

@@ -128,3 +128,22 @@ Frontend Angular CI passed on branch head ff1c21b. Results: 21 test files and 11
 ## Latest backend verification — 2026-12-22
 
 Backend verification passed on code head db9fa735: 22 Node API tests, 16 Worker tests and 47 pgTAP assertions. Staging Worker smoke passed liveness, trip catalogue JSON/CORS, customer/admin/support/notification auth denial and hostile-origin denial. Frontend and backend tests are separate workflows and commits; the combined verified total across current suites is 224 passed with 2 skipped. Two staging role tests remain skipped due missing Operator/Super Admin credentials. No real payment was attempted.
+
+ 
+## Current CI evidence — 2026-12-22
+
+Frontend Angular CI run 50874467527 passed on PR #51 head `6e0b666491f677ce565e109715fa0e00dcf539ad`:
+- 21 test files and 113 unit/integration tests passed.
+- 19 browser/accessibility tests passed.
+- 2 authenticated portal-page tests passed.
+- TypeScript, ESLint, Prettier, CSP validator, production build, Lighthouse, Render publish-directory check, and dependency audit passed.
+- Dependency audit reported 0 vulnerabilities.
+- Lighthouse: Performance 91, Accessibility 100, Best Practices 96, SEO 100.
+
+Frontend Security Scans run 50874467564 passed. Staging Browser Validation run 50874467504 passed 3 public browser tests; its authenticated role job was still running at this snapshot. Dedicated Operator and Super Admin credentials are not configured.
+
+Backend PR #21 code head `45074d731889b8f2ed142a0f9ea50019289094f9` passed API CI run 50872662336 (22 Node API and 16 Worker tests), Backend Security Scans run 50872662387, and Supabase Local Database CI run 50872662431 (47 pgTAP assertions). The staging Worker HTTP smoke passed liveness, public trip JSON/CORS, unauthorized customer/admin/support/notification access denial, and hostile-origin denial.
+
+Read-only staging database counts: 5 destinations, 1 trip, 0 bookings, 0 support tickets, 0 notifications, and 4 profiles. A rollback-only transaction passed booking creation/cancellation, support ticket ownership, staff response, notification generation/read, and cross-customer isolation. No transaction test rows persisted.
+
+No live payment, production booking, production database migration, or production deployment was attempted.

@@ -80,3 +80,18 @@ Frontend CI is now green on branch head ff1c21b. The latest run passed 113 unit/
 ## Latest backend verification — 2026-12-22
 
 Backend API CI, backend security scans and local Supabase migration CI now pass on code head db9fa735. The backend suite passed 22 Node API tests, 16 Worker tests and 47 pgTAP assertions. Staging Worker HTTP smoke passed liveness, public trip JSON/CORS, unauthorized customer/admin/support/notification routes and hostile-origin denial. The focused backend PR #21 is based on main and contains only backend/API/Worker/Supabase/CI/docs files. Production remains NO-GO because production Render service-role secret and database target are unverified, production Worker/CSP/WAF are unchanged, and dedicated Operator/Super Admin accounts are unavailable. Several admin modules remain unfinished.
+
+ 
+## Current release-gate verification — 2026-12-22
+
+The current code branches have stronger staging/CI evidence, but the release decision remains **NO-GO**.
+
+Frontend PR #51: Angular CI run 50874467527 passed 113 unit/integration tests, 19 browser/accessibility tests, 2 authenticated portal-page tests, production build, Lighthouse (91 Performance, 100 Accessibility, 96 Best Practices, 100 SEO), Render publish-directory validation, CSP static validation, formatting, and dependency audit (0 vulnerabilities). Frontend Security Scans run 50874467564 passed. Staging Browser Validation run 50874467504 passed 3 public tests; its authenticated role job was still running at this snapshot.
+
+Backend PR #21: focused branch is 29 commits ahead and 0 behind `main`, with 27 backend-only changed files and no Flutter client changes. Code head `45074d731889b8f2ed142a0f9ea50019289094f9` passed 22 Node API tests, 16 Worker tests, backend security scans, staging Worker HTTP smoke, and 47 pgTAP assertions. Staging Worker is active at 100% with staging-only configuration.
+
+Staging database read-only counts are 5 destinations, 1 trip, 0 bookings, 0 support tickets, and 0 notifications. Four profiles exist. Rollback-only authorization/workflow tests passed. Twelve migration versions are present in remote metadata; historical SQL-body equivalence remains unverified, and no remote migration repair/push was performed.
+
+Release blockers remain: production `SUPABASE_SERVICE_ROLE_KEY` is absent; production Render `SUPABASE_URL` is masked and the database target is unverified; production Worker `ADMIN_API_ORIGIN` and origin allowlists are not verified/deployed; production CSP and WAF rate limiting are not verified; Supabase leaked-password protection is disabled; dedicated Operator/Super Admin accounts are not provisioned; and administrator schedules, availability, refunds, scoped user/role management, audit logs, settings, and contact delivery remain incomplete. Payment verification remains manual ABA/KHQR, without automated payment webhooks or refunds.
+
+Do not merge or deploy either draft PR as a release action. Keep production protected until all P1 blockers and required role/workflow tests are closed and explicit release approval is received.

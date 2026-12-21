@@ -53,3 +53,16 @@ The latest frontend verification is now complete on branch head ff1c21b. Angular
 ## Latest backend verification — 2026-12-22
 
 Latest backend verification is now green on backend code head db9fa735. API CI passed 22 Node API tests and 16 Worker tests, the staging Worker smoke passed public trips JSON/CORS and authorization/CORS-denial checks, Backend Security Scans passed, and Supabase Local Database CI passed 47 pgTAP assertions across two files. Customer support/notification workflows and session refresh are now CI-verified in the frontend branch. Remaining findings include production secret/database verification, dedicated Operator/Super Admin accounts, leaked-password protection, and unfinished admin schedules/availability, refunds, user/role management, audit logs and settings. No claim of zero unresolved High findings is made.
+
+ 
+## Latest verification snapshot — 2026-12-22
+
+The current frontend PR #51 head is `6e0b666491f677ce565e109715fa0e00dcf539ad`; application code is unchanged from `23e7ded6f29e07558c9974685121ee7ccf9ad63b`. Angular CI run [50874467527](https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50874467527) passed: 21 test files, 113 unit/integration tests, 19 browser/accessibility tests, 2 authenticated portal tests, production build, Lighthouse, publish-directory validation, CSP static validation, formatting, and dependency audit (0 vulnerabilities). Lighthouse scores: Performance 91, Accessibility 100, Best Practices 96, SEO 100. Frontend Security Scans run [50874467564](https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50874467564) passed.
+
+Staging Browser Validation run [50874467504](https://github.com/HunSokheng/Cambodia-Trip-Booking-Web/actions/runs/50874467504) has passed its 3 public browser tests. Its separate authenticated role job was still running at this report snapshot. Dedicated Operator and Super Admin credentials remain absent.
+
+Backend PR #21 is based on `main`; branch `integration/backend-api-worker-security` is 29 commits ahead and 0 behind `main`. The latest code head `45074d731889b8f2ed142a0f9ea50019289094f9` passed API CI run 50872662336 (22 Node API and 16 Worker tests), Backend Security Scans run 50872662387, and Supabase Local Database CI run 50872662431 (47 pgTAP assertions). The staging Worker HTTP smoke passed.
+
+Read-only staging verification on project `qhgbofzxbemoojbkpllb` returned 5 destinations, 1 trip, 0 booking requests, 0 support tickets, and 0 notifications; 4 profiles exist. Booking/cancellation and support/notification authorization were also tested in a rollback-only transaction. The remote migration metadata lists 12 versions. Historical SQL-body equivalence is not independently proven; no remote migration repair or push was executed.
+
+The production decision remains NO-GO. Four P1 findings remain open: production Worker/admin proxy configuration, missing production `SUPABASE_SERVICE_ROLE_KEY`, unverified production database identity, and completion of a real authenticated booking path. P2 gaps include schedules, availability, refunds, scoped user/role administration, audit logs, settings, contact delivery, leaked-password protection, production CSP/WAF verification, and additional security tooling. Do not mark the Critical/High objective achieved while these P1 release blockers remain.

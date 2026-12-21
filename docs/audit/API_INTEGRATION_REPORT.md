@@ -107,3 +107,14 @@ Frontend CI for the new support/notification endpoints and pages passed. The bac
 ## Latest backend verification — 2026-12-22
 
 The final staging Worker deployment is active at 100% on workers.dev. Backend API CI passed 22 Node API tests and 16 Worker tests. Staging HTTP smoke passed liveness, public trips JSON/CORS, unauthorized customer/admin/support/notification endpoints and hostile-origin denial. Supabase Local Database CI passed 47 pgTAP assertions. The staging database transaction also passed booking/cancellation and support/notification RLS checks. Production Worker/API/database settings remain unchanged.
+
+ 
+## Current backend integration evidence — 2026-12-22
+
+The focused backend integration is in draft PR #21, branch `integration/backend-api-worker-security`, based on `main`. GitHub compare confirms 29 commits ahead and 0 behind, with 27 changed files limited to backend hosting, Supabase migrations/tests, CI, and integration documentation. No Flutter client files are included. Latest backend code head `45074d731889b8f2ed142a0f9ea50019289094f9` passed API CI (22 Node API and 16 Worker tests), backend security scans, local Supabase CI (47 pgTAP assertions), and staging Worker HTTP smoke.
+
+The staging Worker is active at 100% at `https://cambodia-trip-booking-staging-api-edge.hunsokheng676.workers.dev`. It uses staging-only Supabase/Render configuration and fail-closed Cloudflare rate-limit bindings (10 auth-sensitive and 120 general requests per minute per Cloudflare location). Worker admin proxy uses a fixed Render-host allowlist and manual redirect handling. Production Worker was not modified.
+
+Staging Supabase project `qhgbofzxbemoojbkpllb` is active and healthy. Remote migration metadata lists 12 versions. The integration branch stores canonical filenames for those versions; metadata does not expose the historical SQL bodies, so schema/function equivalence is not claimed. No remote migration repair or push occurred. Read-only staging counts: 5 destinations, 1 trip, 0 bookings, 0 support tickets, 0 notifications, and 4 profiles. Rollback-only booking/cancellation and support/notification RLS tests passed.
+
+Production remains unverified: the Render production API lacks `SUPABASE_SERVICE_ROLE_KEY`; its `SUPABASE_URL` is masked; production Worker admin proxy origin and CORS allowlists are not verified; and production deployment is intentionally withheld. Dedicated Operator/Super Admin accounts remain unavailable. Contact delivery, automated payment verification/refunds, schedules, availability, scoped roles, audit logs, and system settings are not complete.

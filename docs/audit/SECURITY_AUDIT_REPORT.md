@@ -82,3 +82,16 @@ Frontend Angular CI now passes on branch head ff1c21b, including the refresh/ses
 ## Latest backend verification — 2026-12-22
 
 Backend Security Scans passed on code head db9fa735, including Gitleaks, Semgrep and dependency checks. The Gitleaks exception is limited to one verified local preference storage identifier in a Flutter file; it is not a credential and no broad detector rule was disabled. Backend API CI passed 22 Node and 16 Worker tests, and Supabase Local Database CI passed 47 pgTAP assertions. Staging Worker HTTP smoke passed. Supabase advisor still reports leaked-password protection disabled; production configuration remains unverified.
+
+ 
+## Current security verification — 2026-12-22
+
+Frontend Security Scans run 50874467564 passed on PR #51 head `6e0b666491f677ce565e109715fa0e00dcf539ad`. Angular CI run 50874467527 also passed the restrictive Render CSP static validator and dependency audit (0 vulnerabilities). Backend Security Scans run 50872662387 passed on backend code head `45074d731889b8f2ed142a0f9ea50019289094f9`. The backend API/Worker suites and staging Worker smoke passed; local Supabase CI passed 47 pgTAP assertions.
+
+The staging Worker has two Cloudflare rate-limit bindings: 10 auth-sensitive and 120 general API requests per minute per Cloudflare location. The Worker fails closed if a required binding or client IP is missing or if the limiter errors. These settings are staging-only; production Worker/WAF behavior remains unverified and unchanged.
+
+The Render static-site CSP is present in `render.yaml` and passes the CI validator. It disallows unsafe script execution, objects, framing, non-self base/form actions, and restricts connect/image/font origins. Inline styles remain permitted for the current Angular presentation. The policy has not been deployed or browser-verified on production.
+
+Supabase security issues still include leaked-password protection disabled (one warning). Performance advisories include multiple permissive policies and unused-index warnings; policy changes were not made without equivalence tests. CodeQL, OWASP ZAP, Trivy, and Sonar are not verified as executed/configured.
+
+Operator and Super Admin test accounts remain unavailable. The connected Supabase tools do not expose an authorized Auth-user invitation/creation action; no direct `auth.users` SQL insertion or credential fabrication was attempted. Production service-role secret and production database identity remain unverified. No production secrets or data were changed.
