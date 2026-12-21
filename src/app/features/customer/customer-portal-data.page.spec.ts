@@ -197,6 +197,89 @@ describe('CustomerPortalDataPage', () => {
     fixture.destroy();
   });
 
+  it('loads notifications and marks an unread notification as read', () => {
+    const notification = {
+      id: 'notification-1',
+      notification_type: 'booking',
+      title: 'Booking status updated',
+      message: 'Your booking request is now confirmed.',
+      read_at: null,
+      created_at: '2026-12-22T00:00:00.000Z',
+    };
+    const emptyParamMap = convertToParamMap({});
+    const route = {
+      snapshot: {data:{pageKey:'notifications'},paramMap:emptyParamMap},
+      data: of({pageKey:'notifications'}),
+      paramMap: of(emptyParamMap),
+    };
+    const api = {
+      getCustomerNotifications: vi.fn(() => of([notification])),
+      markNotificationRead: vi.fn(() => of(undefined)),
+    };
+    TestBed.configureTestingModule({
+      imports:[CustomerPortalDataPage],
+      providers:[
+        {provide:ActivatedRoute,useValue:route},
+        {provide:PortalApiService,useValue:api},
+        {provide:LocalizationService,useValue:{locale:()=> 'en'}},
+      ],
+    });
+    const fixture=TestBed.createComponent(CustomerPortalDataPage);
+    fixture.detectChanges();
+    expect(api.getCustomerNotifications).toHaveBeenCalledOnce();
+    expect(fixture.nativeElement.textContent).toContain('Booking status updated');
+    const button=fixture.nativeElement.querySelector('button.secondary') as HTMLButtonElement;
+    button.click();
+    fixture.detectChanges();
+    expect(api.markNotificationRead).toHaveBeenCalledWith('notification-1');
+    expect(api.getCustomerNotifications).toHaveBeenCalledTimes(2);
+    fixture.destroy();
+  });
+
+  it('submits a validated support request and reloads the customer ticket list', () => {
+    const ticket = {
+      id:'ticket-1',user_id:'user-1',subject:'Booking question',
+      message:'Please help with my booking.',status:'open',admin_reply:'',
+      created_at:'2026-12-22T00:00:00.000Z',updated_at:'2026-12-22T00:00:00.000Z',
+    };
+    const emptyParamMap=convertToParamMap({});
+    const route={
+      snapshot:{data:{pageKey:'support'},paramMap:emptyParamMap},
+      data:of({pageKey:'support'}),
+      paramMap:of(emptyParamMap),
+    };
+    const api={
+      getCustomerSupportTickets:vi.fn(()=>of([ticket])),
+      createSupportTicket:vi.fn(()=>of(ticket)),
+    };
+    TestBed.configureTestingModule({
+      imports:[CustomerPortalDataPage],
+      providers:[
+        {provide:ActivatedRoute,useValue:route},
+        {provide:PortalApiService,useValue:api},
+        {provide:LocalizationService,useValue:{locale:()=> 'en'}},
+      ],
+    });
+    const fixture=TestBed.createComponent(CustomerPortalDataPage);
+    fixture.detectChanges();
+    const subject=fixture.nativeElement.querySelector('#support-subject') as HTMLInputElement;
+    const message=fixture.nativeElement.querySelector('#support-message') as HTMLTextAreaElement;
+    subject.value='  Booking question  ';
+    subject.dispatchEvent(new Event('input',{bubbles:true}));
+    message.value='  Please help with my booking.  ';
+    message.dispatchEvent(new Event('input',{bubbles:true}));
+    fixture.detectChanges();
+    const form=fixture.nativeElement.querySelector('form') as HTMLFormElement;
+    form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+    fixture.detectChanges();
+    expect(api.createSupportTicket).toHaveBeenCalledWith({
+      subject:'Booking question',message:'Please help with my booking.',
+    });
+    expect(api.getCustomerSupportTickets).toHaveBeenCalledTimes(2);
+    expect(fixture.nativeElement.textContent).toContain('Your support request has been submitted.');
+    fixture.destroy();
+  });
+
   it('requires explicit confirmation before cancelling a booking', () => {
     const booking = {
       id: 'booking-future',
