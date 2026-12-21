@@ -57,3 +57,17 @@
 - No customer invitation against production.
 - No booking creation against staging because the trip catalogue is empty.
 - No destructive tests against production data.
+
+
+## Continuation validation — 2026-12-22
+
+| Workflow | New implementation / evidence | Status |
+|---|---|---|
+| Customer notifications | List own notifications; mark own notification read; RLS limits rows and writable column | Staging SQL transaction passed; browser CI pending |
+| Customer support | Submit and list own tickets; backend derives owner from JWT subject | Staging SQL transaction passed; browser CI pending |
+| Admin support queue | List all support tickets and update status/reply under staff RLS | Staging SQL transaction passed with existing staff account; UI CI pending |
+| Operator support route | Separate `/operator/support` route guarded for `operator` role | Code added; dedicated Operator login account not provisioned |
+| Booking and cancellation | QA-only published staging trip; `request_trip` then `cancel_trip_request` inside rollback transaction | Database workflow passed; no booking row persisted |
+| Notifications from booking/support | Triggers generate booking, cancellation and support-reply notifications | Database transaction passed; all rows rolled back |
+
+The transaction used existing staging customer/staff identities only for authorization testing. No credentials were reset, no new Auth users were created, and no booking/support/notification rows persisted. Dedicated Operator and Super Admin browser accounts are still required for full role testing.
