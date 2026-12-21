@@ -49,6 +49,7 @@ jobs:
                       finding.get("File", "unknown-file"),
                       f"line {finding.get('StartLine', '?')}",
                       f"commit {str(finding.get('Commit', ''))[:12]}",
+                      f"fingerprint {finding.get('Fingerprint', 'unknown')}",
                   )
           PY
           exit "$scan_status"
