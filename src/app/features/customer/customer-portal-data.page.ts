@@ -250,8 +250,8 @@ export class CustomerPortalDataPage implements OnInit {
     homeCountry: ['Cambodia', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(100)]],
   });
   protected readonly supportForm = this.fb.nonNullable.group({
-    subject: ['', [Validators.required, Validators.pattern(/\\S/), Validators.minLength(5), Validators.maxLength(160)]],
-    message: ['', [Validators.required, Validators.pattern(/\\S/), Validators.minLength(10), Validators.maxLength(5000)]],
+    subject: ['', [Validators.required, Validators.pattern(/\S/), Validators.minLength(5), Validators.maxLength(160)]],
+    message: ['', [Validators.required, Validators.pattern(/\S/), Validators.minLength(10), Validators.maxLength(5000)]],
   });
   protected readonly paymentForm = this.fb.nonNullable.group({
     reference: ['', [Validators.required, Validators.pattern(/\S/), Validators.minLength(4), Validators.maxLength(120)]],
