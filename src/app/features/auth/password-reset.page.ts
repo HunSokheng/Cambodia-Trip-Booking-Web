@@ -49,6 +49,38 @@ import { LocalizationService } from '../../core/i18n/localization.service';
     form button:disabled { opacity:.6; cursor:not-allowed; }
     .error { color:var(--color-danger,#b42318); font-size:12px; }
     @media(max-width:520px) { section { padding:24px 18px; } }
+    .reset { max-width: 1080px; padding: 28px clamp(16px, 4vw, 36px); }
+    section {
+      margin: clamp(56px, 10vh, 112px) auto;
+      padding: clamp(24px, 4vw, 42px);
+      border-radius: var(--radius-panel);
+      box-shadow: var(--shadow-popover);
+    }
+    header { min-height: 48px; }
+    header button {
+      min-width: 76px;
+      border-radius: var(--radius-control);
+      transition: border-color var(--motion-fast), background var(--motion-fast);
+    }
+    header button:hover { border-color: var(--color-brand-gold-border); background: var(--color-brand-gold-soft); }
+    h1 { line-height: 1.18; }
+    input {
+      border-radius: var(--radius-control);
+      transition: border-color var(--motion-fast), box-shadow var(--motion-fast);
+    }
+    input:focus {
+      border-color: var(--color-accent-text);
+      box-shadow: 0 0 0 3px var(--color-brand-red-soft);
+      outline: none;
+    }
+    form button {
+      border-radius: var(--radius-control);
+      font-weight: 650;
+      transition: background var(--motion-fast);
+    }
+    form button:hover:not(:disabled) { background: var(--color-brand-red-hover); }
+    .error { padding: 12px; border: 1px solid var(--color-danger-border); border-radius: var(--radius-control); background: var(--color-danger-bg); }
+    @media(max-width:520px) { section { margin: 56px auto 24px; border-radius: var(--radius-card); } }
   `],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
