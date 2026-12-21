@@ -72,3 +72,7 @@ Customer support and notifications now have API-backed frontend and backend work
 A separate staging Worker is deployed with staging-only API and database origins and Cloudflare rate-limit bindings. Its deployment metadata is verified, but live HTTP smoke evidence is still pending. New frontend and backend CI runs have not yet passed for the latest code.
 
 Production remains NO-GO. The production Render service-role secret and Supabase target remain unverified. Production Worker, CSP and WAF settings are not verified. Dedicated Operator and Super Admin browser accounts are still missing. Refund execution, departure scheduling/availability, role administration, audit-log UI and platform settings remain incomplete. No production data or deployment was changed.
+
+## Latest frontend verification — 2026-12-22
+
+Frontend CI is now green on branch head ff1c21b. The latest run passed 113 unit/integration tests, 19 browser/accessibility tests and 2 portal-shell tests. Frontend security scans passed. Staging browser validation passed 3 public and 2 authenticated role tests; 2 Operator/Super Admin cases remain skipped. Lighthouse reported 100/100/96/100 for Performance/Accessibility/Best Practices/SEO. Backend Worker HTTP smoke and latest backend CI remain pending, so production remains NO-GO.
