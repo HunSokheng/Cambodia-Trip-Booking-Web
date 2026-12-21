@@ -121,3 +121,7 @@ The production decision remains NO-GO. Production secrets and database identity 
 ## Latest frontend verification — 2026-12-22
 
 Frontend verification is now green on branch head ff1c21b. Angular CI passed 113 unit/integration tests, 19 browser/accessibility tests, 2 portal-shell tests, production build, CSP validation and dependency audit. Frontend security scans passed. Staging browser validation passed 3 public and 2 authenticated tests; Operator/Super Admin cases remain skipped because dedicated credentials are missing. Lighthouse scores were Performance 100, Accessibility 100, Best Practices 96 and SEO 100. The backend Worker HTTP smoke and latest backend CI remain pending.
+
+## Latest backend verification — 2026-12-22
+
+Backend integration is now CI-verified on code head db9fa735. API CI passed 22 Node API tests and 16 Worker tests; the staging Worker HTTP smoke passed; Backend Security Scans passed; and local Supabase CI passed 47 pgTAP assertions. The focused backend PR #21 is based on main, 27 commits ahead and 0 behind, with no Flutter client changes. Frontend CI and security scans are green, with staging browser tests 3 public and 2 authenticated passed and 2 roles skipped. Production remains NO-GO due unverified production secrets/database, no production Worker/CSP/WAF release, missing Operator/Super Admin accounts, and incomplete admin schedules/availability, refunds, users/roles, audit logs and settings.
