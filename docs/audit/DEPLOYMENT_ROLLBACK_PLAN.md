@@ -74,3 +74,7 @@ No merge, production deploy, Worker rollout, or production database migration is
 A separate staging Worker was created and deployed. Its name is cambodia-trip-booking-staging-api-edge and its workers.dev URL is https://cambodia-trip-booking-staging-api-edge.hunsokheng676.workers.dev. The latest deployment id is 836a35e7-12ee-4e2e-82af-eef14e58166a and the latest version id is dc667cbf-f114-4966-8bd3-6c98ff8975f6. It uses staging Supabase/Render origins only and has separate authentication and general API rate-limit bindings.
 
 The live HTTP smoke script is committed in backend draft PR #21 but has not passed. If staging smoke fails, disable the staging Worker workers.dev subdomain or deploy a corrected staging-only version. Never point the staging Worker to production as a workaround. No production rollback is needed because no production deployment occurred.
+
+## Latest frontend verification — 2026-12-22
+
+Frontend CI and frontend security scans passed on branch head ff1c21b. Production remains unchanged. The staging Worker has been redeployed with support/notification routes and rate-limit bindings; the latest HTTP smoke still fails at GET /v1/trips with 503, so do not promote the Worker. The staging-only diagnostics endpoint is enabled only when DEPLOYMENT_ENVIRONMENT=staging and must be removed before finalizing the integration.
