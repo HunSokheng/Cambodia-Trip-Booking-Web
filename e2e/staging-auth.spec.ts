@@ -146,11 +146,6 @@ test('Staging customer can create and cancel a booking request', async ({ page }
 test('Staging operator can sign in but cannot access customer or admin routes', async ({
   page,
 }) => {
-  test.skip(
-    !operatorEmail || !operatorPassword,
-    'Configure STAGING_OPERATOR_EMAIL and STAGING_OPERATOR_PASSWORD to run this live-role test.',
-  );
-
   await signIn(
     page,
     requireCredential(operatorEmail, 'STAGING_OPERATOR_EMAIL'),
@@ -165,11 +160,6 @@ test('Staging operator can sign in but cannot access customer or admin routes', 
 });
 
 test('Staging super admin can sign in and customer-only access is denied', async ({ page }) => {
-  test.skip(
-    !superAdminEmail || !superAdminPassword,
-    'Configure STAGING_SUPER_ADMIN_EMAIL and STAGING_SUPER_ADMIN_PASSWORD to run this live-role test.',
-  );
-
   await signIn(
     page,
     requireCredential(superAdminEmail, 'STAGING_SUPER_ADMIN_EMAIL'),
