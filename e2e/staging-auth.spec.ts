@@ -38,7 +38,10 @@ function waitForApiGet(page: Page, path: string) {
 }
 
 test('Staging admin can sign in and customer-only access is denied', async ({ page }) => {
-  test.skip(!adminEmail || !adminPassword, 'Configure both STAGING_ADMIN_EMAIL and STAGING_ADMIN_PASSWORD.');
+  test.skip(
+    !adminEmail || !adminPassword,
+    'Configure both STAGING_ADMIN_EMAIL and STAGING_ADMIN_PASSWORD.',
+  );
   await signIn(
     page,
     requireCredential(adminEmail, 'STAGING_ADMIN_EMAIL'),
@@ -58,7 +61,10 @@ test('Staging admin can sign in and customer-only access is denied', async ({ pa
 });
 
 test('Staging customer can sign in and admin access is denied', async ({ page }) => {
-  test.skip(!customerEmail || !customerPassword, 'Configure both STAGING_CUSTOMER_EMAIL and STAGING_CUSTOMER_PASSWORD.');
+  test.skip(
+    !customerEmail || !customerPassword,
+    'Configure both STAGING_CUSTOMER_EMAIL and STAGING_CUSTOMER_PASSWORD.',
+  );
   await signIn(
     page,
     requireCredential(customerEmail, 'STAGING_CUSTOMER_EMAIL'),
