@@ -81,6 +81,70 @@ test('Staging customer can sign in and admin access is denied', async ({ page })
   await expect(page.locator('main')).toBeVisible();
 });
 
+test('Staging customer can create and cancel a booking request', async ({ page }) => {
+  test.skip(
+    !customerEmail || !customerPassword,
+    'Configure STAGING_CUSTOMER_EMAIL and STAGING_CUSTOMER_PASSWORD to run this booking test.',
+  );
+
+  await signIn(
+    page,
+    requireCredential(customerEmail, 'STAGING_CUSTOMER_EMAIL'),
+    requireCredential(customerPassword, 'STAGING_CUSTOMER_PASSWORD'),
+    '/account',
+  );
+
+  await page.goto('/trips/qa_staging_trip_20261222');
+  await expect(page.getByRole('heading', { name: 'Request this trip' })).toBeVisible();
+
+  const departureDate = page.getByLabel('Departure date');
+  const earliestDate = await departureDate.getAttribute('min');
+  expect(earliestDate).toBeTruthy();
+  await departureDate.fill(earliestDate!);
+  await page.getByLabel('Travellers').fill('2');
+  await page.getByLabel('Full name').fill('Staging Booking QA');
+  await page.getByLabel('Email', { exact: true }).fill(customerEmail!);
+  await page.getByLabel('Phone').fill('+85512345678');
+  await page.getByLabel('Special requests (optional)').fill('Automated staging booking test');
+
+  const createResponsePromise = page.waitForResponse(
+    (response) =>
+      response.url().includes('/v1/bookings') &&
+      response.request().method() === 'POST' &&
+      !response.url().includes('/cancel'),
+  );
+  await page.getByRole('button', { name: 'Submit booking request' }).click();
+  const createResponse = await createResponsePromise;
+  expect(createResponse.status()).toBe(200);
+
+  const createdBooking = (await createResponse.json()) as { id?: string };
+  expect(createdBooking.id).toMatch(/^[0-9a-f-]{36}$/i);
+
+  const bookingsResponsePromise = page.waitForResponse(
+    (response) =>
+      response.url().includes('/v1/bookings') && response.request().method() === 'GET',
+  );
+  await page.goto('/account/bookings');
+  const bookingsResponse = await bookingsResponsePromise;
+  expect(bookingsResponse.status()).toBe(200);
+
+  const bookingCard = page
+    .locator('article.booking')
+    .filter({ hasText: `#${createdBooking.id!.slice(0, 8)}` });
+  await expect(bookingCard).toBeVisible();
+  page.once('dialog', (dialog) => dialog.accept());
+
+  const cancelResponsePromise = page.waitForResponse(
+    (response) =>
+      response.url().includes('/v1/bookings/cancel') &&
+      response.request().method() === 'POST',
+  );
+  await bookingCard.getByRole('button', { name: 'Cancel booking' }).click();
+  const cancelResponse = await cancelResponsePromise;
+  expect(cancelResponse.status()).toBe(200);
+  await expect(bookingCard).toContainText('cancelled');
+});
+
 test('Staging operator can sign in but cannot access customer or admin routes', async ({
   page,
 }) => {
