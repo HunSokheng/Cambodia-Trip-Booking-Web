@@ -178,6 +178,7 @@ export const routes: Routes = [
         'availability',
         'bookings',
         'customers',
+        'support',
         'payments',
         'refunds',
         'users',
@@ -192,6 +193,13 @@ export const routes: Routes = [
           import('./features/admin/admin-portal-data.page').then((m) => m.AdminPortalDataPage),
       })),
     ],
+  },
+  {
+    path: 'operator/support',
+    canActivate: [roleGuard],
+    data: { roles: ['operator'], pageKey: 'support' },
+    loadComponent: () =>
+      import('./features/admin/admin-portal-data.page').then((m) => m.AdminPortalDataPage),
   },
   {
     path: 'forbidden',

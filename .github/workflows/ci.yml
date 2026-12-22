@@ -29,6 +29,8 @@ jobs:
           test "$(npm --version)" = "11.21.3"
       - name: Clean dependency installation
         run: npm ci --no-audit --no-fund
+      - name: Validate deployed security header policy
+        run: npm run security:headers
       - name: Type check
         run: npm run typecheck
       - name: Lint
@@ -61,7 +63,8 @@ jobs:
           CHROME_PATH="$(find "$HOME/.cache/ms-playwright" -type f -name chrome | grep -v headless_shell | head -n 1)"
           test -n "$CHROME_PATH"
           export CHROME_PATH
-          npx --yes lighthouse@latest http://127.0.0.1:4173/ \
+          npx --yes lighthouse@13.9.1 --version
+          npx --yes lighthouse@13.9.1 http://127.0.0.1:4173/ \
             --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
             --only-categories=performance,accessibility,best-practices,seo \
             --output=json \

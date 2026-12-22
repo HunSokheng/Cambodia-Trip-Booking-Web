@@ -1,1 +1,5 @@
 6411c8c8474d159c645378e2543cffaf18f7883f:scripts/security-audit.mjs:generic-api-key:56
+# Verified false positives: prose describes an absent credential, not a credential value.
+# Exact historical fingerprints only; Gitleaks remains enabled for all other content.
+ba0a83547140a5360e62c52190b3521f837a6138:docs/audit/FULL_SYSTEM_AUDIT_REPORT.md:generic-api-key:142
+aa2c3896997e05108b37651b2d0f2074d5f89108:docs/audit/FULL_SYSTEM_AUDIT_REPORT.md:generic-api-key:142

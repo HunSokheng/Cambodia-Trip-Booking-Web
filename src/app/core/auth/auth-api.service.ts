@@ -1,9 +1,9 @@
 // prettier-ignore
 import { inject, Injectable } from '@angular/core';
 // prettier-ignore
-import { catchError, finalize, forkJoin, map, of, switchMap, throwError } from 'rxjs';
+import { catchError, finalize, forkJoin, map, of, shareReplay, switchMap, throwError, timer } from 'rxjs';
 // prettier-ignore
-import type { Observable } from 'rxjs';
+import type { Observable, Subscription } from 'rxjs';
 // prettier-ignore
 import { ApiClient } from '../api/api-client.service';
 // prettier-ignore
@@ -102,6 +102,8 @@ function readProfile(value: unknown): ExistingProfileDto | null {
 export class AuthApiService {
   private readonly api = inject(ApiClient);
   private readonly sessions = inject(AuthSessionStore);
+  private refreshTimer: Subscription | null = null;
+  private refreshRequest: Observable<void> | null = null;
 
   signIn(email: string, password: string): Observable<void> {
     const request: ExistingLoginRequest = {
@@ -121,29 +123,87 @@ export class AuthApiService {
    */
   restoreSession(): Observable<void> {
     const accessToken = this.sessions.accessToken();
+    const refreshToken = this.sessions.refreshToken();
     if (!accessToken) {
-      return of(undefined);
+      return refreshToken
+        ? this.refreshSession().pipe(catchError(() => of(undefined)))
+        : of(undefined);
     }
 
     const claims = readClaims(accessToken);
     const expiresAt = typeof claims?.exp === 'number' ? claims.exp * 1000 : 0;
-    if (
-      !claims ||
-      typeof claims.sub !== 'string' ||
-      !Number.isFinite(expiresAt) ||
-      expiresAt <= Date.now()
-    ) {
+    if (!claims || typeof claims.sub !== 'string' || !Number.isFinite(expiresAt)) {
+      this.stopRefreshTimer();
       this.sessions.clearSession();
       return of(undefined);
+    }
+
+    // Refresh before expiry so a protected page does not start a request with
+    // a token that is about to become invalid. Supabase rotates refresh tokens.
+    if (expiresAt <= Date.now() + 60_000) {
+      return refreshToken
+        ? this.refreshSession().pipe(catchError(() => of(undefined)))
+        : this.expireSession();
     }
 
     const fallbackEmail = typeof claims.email === 'string' ? claims.email : '';
     return this.loadSession(accessToken, claims, expiresAt, fallbackEmail).pipe(
       catchError(() => {
+        this.stopRefreshTimer();
         this.sessions.clearSession();
         return of(undefined);
       }),
     );
+  }
+
+  refreshSession(): Observable<void> {
+    if (this.refreshRequest) return this.refreshRequest;
+    const refreshToken = this.sessions.refreshToken();
+    if (!refreshToken) return this.expireSession();
+
+    const request = this.api
+      .post<ExistingAuthTokensDto, { readonly refresh_token: string }>('/v1/refresh', {
+        refresh_token: refreshToken,
+      })
+      .pipe(
+        switchMap((tokens) => this.establishSession(tokens, this.sessions.user()?.email ?? '')),
+        catchError((error: unknown) => {
+          this.stopRefreshTimer();
+          this.sessions.clearSession();
+          return throwError(() => error);
+        }),
+        finalize(() => {
+          this.refreshRequest = null;
+        }),
+        shareReplay({ bufferSize: 1, refCount: false }),
+      );
+    this.refreshRequest = request;
+    return request;
+  }
+
+  private expireSession(): Observable<void> {
+    this.stopRefreshTimer();
+    this.sessions.clearSession();
+    return of(undefined);
+  }
+
+  private stopRefreshTimer(): void {
+    this.refreshTimer?.unsubscribe();
+    this.refreshTimer = null;
+  }
+
+  private scheduleRefresh(expiresAt: number): void {
+    this.stopRefreshTimer();
+    const delay = Math.max(1_000, expiresAt - Date.now() - 60_000);
+    this.refreshTimer = timer(delay).subscribe(() => {
+      if (!this.sessions.refreshToken()) {
+        this.sessions.clearSession();
+        return;
+      }
+      this.refreshSession().subscribe({
+        error: () => this.sessions.clearSession(),
+      });
+    });
   }
 
   register(fullName: string, email: string, password: string): Observable<boolean> {
@@ -183,6 +243,7 @@ export class AuthApiService {
   }
 
   completePasswordReset(accessToken: string, password: string): Observable<void> {
+    this.stopRefreshTimer();
     this.sessions.setAccessToken(accessToken);
 
     return this.api
@@ -194,6 +255,7 @@ export class AuthApiService {
   }
 
   signOut(): Observable<void> {
+    this.stopRefreshTimer();
     return this.api.post<unknown, Record<string, never>>('/v1/logout', {}).pipe(
       map(() => undefined),
       finalize(() => this.sessions.clearSession()),
@@ -225,6 +287,7 @@ export class AuthApiService {
     }
 
     this.sessions.setAccessToken(tokens.access_token);
+    this.sessions.setRefreshToken(tokens.refresh_token);
     return this.loadSession(tokens.access_token, claims, expiresAt, fallbackEmail);
   }
 
@@ -269,9 +332,11 @@ export class AuthApiService {
         };
 
         this.sessions.establishSession(session, accessToken);
+        this.scheduleRefresh(expiresAt);
         debugLog('auth.session.established', { roles: appRoles });
       }),
       catchError((error: unknown) => {
+        this.stopRefreshTimer();
         this.sessions.clearSession();
         return throwError(() => error);
       }),

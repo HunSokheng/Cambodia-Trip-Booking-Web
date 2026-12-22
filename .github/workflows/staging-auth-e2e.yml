@@ -67,13 +67,19 @@ jobs:
         id: auth_secrets
         shell: bash
         run: |
-          ready=true
-          for name in STAGING_ADMIN_EMAIL STAGING_ADMIN_PASSWORD STAGING_CUSTOMER_EMAIL STAGING_CUSTOMER_PASSWORD; do
-            if [[ -z "${!name}" ]]; then
-              echo "::notice title=Authenticated tests not configured::Repository secret $name is missing or empty."
-              ready=false
+          ready=false
+          for role in ADMIN CUSTOMER OPERATOR SUPER_ADMIN; do
+            email_var="STAGING_${role}_EMAIL"
+            password_var="STAGING_${role}_PASSWORD"
+            if [[ -n "${!email_var}" && -n "${!password_var}" ]]; then
+              ready=true
+            elif [[ -n "${!email_var}" || -n "${!password_var}" ]]; then
+              echo "::notice title=Incomplete authenticated test credentials::Configure both $email_var and $password_var to enable this role's browser test."
             fi
           done
+          if [[ "$ready" == "false" ]]; then
+            echo "::notice title=Authenticated tests not configured::No complete staging role credential pair is available."
+          fi
           echo "ready=$ready" >> "$GITHUB_OUTPUT"
       - name: Install dependencies
         run: npm ci --no-audit --no-fund

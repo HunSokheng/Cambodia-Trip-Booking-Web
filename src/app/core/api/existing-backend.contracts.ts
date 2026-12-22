@@ -76,6 +76,39 @@ export type ExistingFavoriteInput =
   | { readonly destination_id: string; readonly trip_id?: never }
   | { readonly trip_id: string; readonly destination_id?: never };
 
+export type ExistingSupportTicketStatus = 'open' | 'in_progress' | 'resolved';
+
+export interface ExistingSupportTicketDto {
+  readonly id: string;
+  readonly user_id: string;
+  readonly subject: string;
+  readonly message: string;
+  readonly status: ExistingSupportTicketStatus;
+  readonly admin_reply: string;
+  readonly created_at: string;
+  readonly updated_at: string;
+  readonly profiles?: { readonly display_name: string; readonly contact_email: string } | null;
+}
+
+export interface ExistingNotificationDto {
+  readonly id: string;
+  readonly notification_type: 'booking' | 'payment' | 'support';
+  readonly title: string;
+  readonly message: string;
+  readonly read_at: string | null;
+  readonly created_at: string;
+}
+
+export interface ExistingSupportTicketCreateInput {
+  readonly subject: string;
+  readonly message: string;
+}
+
+export interface ExistingSupportTicketUpdateInput {
+  readonly status?: ExistingSupportTicketStatus;
+  readonly admin_reply?: string;
+}
+
 export interface ExistingAdminCustomerDto {
   readonly id: string;
   readonly display_name: string;
@@ -156,11 +189,16 @@ export const EXISTING_API_CONTRACT = {
     requestBooking: 'POST /v1/bookings',
     cancelBooking: 'POST /v1/bookings/cancel',
     submitAbaReference: 'POST /v1/bookings/payment',
+    notifications: 'GET /v1/notifications',
+    markNotificationRead: 'PATCH /v1/notifications/:id',
+    supportTickets: 'GET/POST /v1/support/tickets',
   },
   administration: {
     bookings: 'GET /v1/admin/bookings',
     customers: 'GET /v1/admin/customers',
     createCustomer: 'POST /v1/admin/customers',
+    supportTickets: 'GET /v1/admin/support/tickets',
+    supportTicketItem: 'PATCH /v1/admin/support/tickets/:id',
     reviewPayment: 'POST /v1/admin/bookings/payment',
     destinations: 'GET/POST /v1/admin/destinations',
     destinationItem: 'PATCH/DELETE /v1/admin/destinations/:id',

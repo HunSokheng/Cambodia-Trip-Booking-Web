@@ -110,6 +110,57 @@ describe('PortalApiService', () => {
     await expect(remove).resolves.toEqual([{ id: 'favorite-1' }]);
   });
 
+  it('loads notifications and customer support tickets and sends owner-scoped mutations', async () => {
+    const notificationsResponse = firstValueFrom(api.getCustomerNotifications());
+    http.expectOne('https://api.example.test/v1/notifications').flush([]);
+    await expect(notificationsResponse).resolves.toEqual([]);
+
+    const markRead = firstValueFrom(api.markNotificationRead('notification-1'));
+    const markRequest = http.expectOne('https://api.example.test/v1/notifications/notification-1');
+    expect(markRequest.request.method).toBe('PATCH');
+    expect(markRequest.request.body).toEqual({ read: true });
+    markRequest.flush({});
+    await expect(markRead).resolves.toBeUndefined();
+
+    const ticketsResponse = firstValueFrom(api.getCustomerSupportTickets());
+    http.expectOne('https://api.example.test/v1/support/tickets').flush([]);
+    await expect(ticketsResponse).resolves.toEqual([]);
+
+    const createTicket = firstValueFrom(api.createSupportTicket({
+      subject: 'Booking question',
+      message: 'Please help with my booking.',
+    }));
+    const createRequest = http.expectOne('https://api.example.test/v1/support/tickets');
+    expect(createRequest.request.method).toBe('POST');
+    expect(createRequest.request.body).toEqual({
+      subject: 'Booking question',
+      message: 'Please help with my booking.',
+    });
+    createRequest.flush({id:'ticket-1',status:'open'});
+    await expect(createTicket).resolves.toEqual({id:'ticket-1',status:'open'});
+  });
+
+  it('loads and updates administrator support tickets through protected routes', async () => {
+    const list = firstValueFrom(api.getAdminSupportTickets());
+    const listRequest = http.expectOne('https://api.example.test/v1/admin/support/tickets');
+    expect(listRequest.request.method).toBe('GET');
+    listRequest.flush([]);
+    await expect(list).resolves.toEqual([]);
+
+    const update = firstValueFrom(api.updateAdminSupportTicket('ticket-1', {
+      status: 'resolved',
+      admin_reply: 'Resolved after review.',
+    }));
+    const updateRequest = http.expectOne('https://api.example.test/v1/admin/support/tickets/ticket-1');
+    expect(updateRequest.request.method).toBe('PATCH');
+    expect(updateRequest.request.body).toEqual({
+      status: 'resolved',
+      admin_reply: 'Resolved after review.',
+    });
+    updateRequest.flush([{id:'ticket-1',status:'resolved'}]);
+    await expect(update).resolves.toEqual([{id:'ticket-1',status:'resolved'}]);
+  });
+
   it('loads the admin customer directory through the protected API route', async () => {
     const result = firstValueFrom(api.getAdminCustomers());
     const request = http.expectOne('https://api.example.test/v1/admin/customers');
