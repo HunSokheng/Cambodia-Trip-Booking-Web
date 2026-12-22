@@ -121,8 +121,7 @@ test('Staging customer can create and cancel a booking request', async ({ page }
   expect(createdBooking.id).toMatch(/^[0-9a-f-]{36}$/i);
 
   const bookingsResponsePromise = page.waitForResponse(
-    (response) =>
-      response.url().includes('/v1/bookings') && response.request().method() === 'GET',
+    (response) => response.url().includes('/v1/bookings') && response.request().method() === 'GET',
   );
   await page.goto('/account/bookings');
   const bookingsResponse = await bookingsResponsePromise;
@@ -136,8 +135,7 @@ test('Staging customer can create and cancel a booking request', async ({ page }
 
   const cancelResponsePromise = page.waitForResponse(
     (response) =>
-      response.url().includes('/v1/bookings/cancel') &&
-      response.request().method() === 'POST',
+      response.url().includes('/v1/bookings/cancel') && response.request().method() === 'POST',
   );
   await bookingCard.getByRole('button', { name: 'Cancel booking' }).click();
   const cancelResponse = await cancelResponsePromise;
