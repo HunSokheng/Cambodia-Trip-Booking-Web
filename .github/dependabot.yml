@@ -1,0 +1,22 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: '/'
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      angular-framework:
+        patterns:
+          - '@angular/*'
+      developer-tooling:
+        patterns:
+          - '@eslint/*'
+          - eslint
+          - typescript
+          - typescript-eslint
+          - prettier
+  - package-ecosystem: github-actions
+    directory: '/'
+    schedule:
+      interval: weekly

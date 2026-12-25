@@ -1,0 +1,83 @@
+name: Angular CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: angular-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.15.0'
+          cache: npm
+      - name: Pin npm package manager
+        run: |
+          npm install --global npm@11.21.3
+          test "$(npm --version)" = "11.21.3"
+      - name: Clean dependency installation
+        run: npm ci --no-audit --no-fund
+      - name: Type check
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Formatting
+        run: npm run format:check
+      - name: Unit and integration tests
+        run: npm test
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser and accessibility tests
+        run: npm run test:e2e
+      - name: Authenticated portal page tests
+        run: npx playwright test --config=playwright.portal.config.ts
+      - name: Production build
+        run: npm run build:production
+      - name: Lighthouse performance audit
+        run: |
+          PUBLISH_DIR="dist/cambodia-trip-booking-web/browser"
+          python3 -m http.server 4173 --directory "$PUBLISH_DIR" >/tmp/lighthouse-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:4173/ >/dev/null
+          CHROME_PATH="$(find "$HOME/.cache/ms-playwright" -type f -name chrome | grep -v headless_shell | head -n 1)"
+          test -n "$CHROME_PATH"
+          export CHROME_PATH
+          npx --yes lighthouse@latest http://127.0.0.1:4173/ \
+            --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+            --only-categories=performance,accessibility,best-practices,seo \
+            --output=json \
+            --output-path=/tmp/lighthouse-report.json \
+            --quiet
+          node <<'NODE'
+          const report = require('/tmp/lighthouse-report.json');
+          for (const category of ['performance', 'accessibility', 'best-practices', 'seo']) {
+            const score = report.categories[category]?.score;
+            console.log(`${category}: ${score == null ? 'n/a' : Math.round(score * 100)}`);
+          }
+          for (const metric of ['first-contentful-paint', 'largest-contentful-paint', 'total-blocking-time', 'cumulative-layout-shift']) {
+            console.log(`${metric}: ${report.audits[metric]?.displayValue ?? 'n/a'}`);
+          }
+          NODE
+      - name: Verify Render static publish directory
+        run: test -f dist/cambodia-trip-booking-web/browser/index.html
+      - name: Dependency vulnerability scan
+        run: npm audit --omit=dev --audit-level=high

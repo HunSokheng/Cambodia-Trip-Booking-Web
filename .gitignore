@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Angular build output
+/dist
+/.angular
+/out-tsc
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+src/environments/environment.local.ts
+
+# Logs and reports
+*.log
+coverage/
+playwright-report/
+test-results/
+
+# IDE and OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db

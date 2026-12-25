@@ -1,0 +1,50 @@
+{
+  "name": "cambodia-trip-booking-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "ng serve",
+    "start:staging": "ng serve --configuration staging",
+    "build": "ng build",
+    "build:production": "ng build --configuration production",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "ng test --watch=false --coverage=false",
+    "test:e2e": "playwright test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "build:staging": "ng build --configuration staging"
+  },
+  "dependencies": {
+    "@angular/common": "22.3.3",
+    "@angular/compiler": "22.3.3",
+    "@angular/core": "22.3.3",
+    "@angular/forms": "22.3.3",
+    "@angular/platform-browser": "22.3.3",
+    "@angular/router": "22.3.3",
+    "rxjs": "^7.8.2",
+    "tslib": "^2.8.1",
+    "zone.js": "~0.16.0"
+  },
+  "devDependencies": {
+    "@angular/build": "22.3.2",
+    "@angular/cli": "22.3.2",
+    "@angular/compiler-cli": "22.3.3",
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "prettier": "^3.8.1",
+    "vitest": "^4.1.9",
+    "jsdom": "^29.1.1",
+    "@playwright/test": "1.66.1",
+    "@axe-core/playwright": "4.14.1"
+  },
+  "allowScripts": {
+    "@parcel/watcher": false,
+    "esbuild": false,
+    "lmdb": false,
+    "msgpackr-extract": false
+  },
+  "packageManager": "npm@11.21.3"
+}

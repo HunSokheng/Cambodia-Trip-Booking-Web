@@ -1,0 +1,115 @@
+name: Security Scans
+
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+  schedule:
+    - cron: '23 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-scan-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sast-and-secrets:
+    name: Static analysis, secret detection and malware scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Install ClamAV
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes clamav clamav-freshclam
+
+      - name: Update ClamAV signatures
+        run: |
+          sudo systemctl stop clamav-freshclam.service || true
+          sudo mkdir -p "$RUNNER_TEMP/clamav-db"
+          sudo chown -R clamav:clamav "$RUNNER_TEMP/clamav-db"
+          sudo touch "$RUNNER_TEMP/freshclam.log"
+          sudo chown clamav:clamav "$RUNNER_TEMP/freshclam.log"
+          clamscan --version
+          sudo freshclam --stdout --datadir="$RUNNER_TEMP/clamav-db" \
+            --log="$RUNNER_TEMP/freshclam.log" --verbose
+          sudo chown -R "$USER":"$USER" "$RUNNER_TEMP/clamav-db"
+
+      - name: Scan the complete checked-out repository
+        shell: bash
+        run: |
+          set -o pipefail
+          clamscan --database="$RUNNER_TEMP/clamav-db" \
+            --recursive --infected --allmatch --verbose \
+            --max-filesize=0 --max-scansize=0 --alert-exceeds-max \
+            --exclude-dir='^./.git$' .
+
+      - name: Run Gitleaks
+        run: |
+          set +e
+          docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges \
+            --user "$(id -u):$(id -g)" \
+            -v "$GITHUB_WORKSPACE:/repo:ro" -v "$RUNNER_TEMP:/reports" -w /repo \
+            ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f \
+            detect --source=/repo --redact --no-banner \
+              --report-format json --report-path=/reports/gitleaks.json
+          scan_status=$?
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          report = Path(os.environ["RUNNER_TEMP"]) / "gitleaks.json"
+          if report.exists():
+              for finding in json.loads(report.read_text()):
+                  print(
+                      "Gitleaks finding:",
+                      finding.get("RuleID", "unknown-rule"),
+                      finding.get("File", "unknown-file"),
+                      f"line {finding.get('StartLine', '?')}",
+                      f"commit {str(finding.get('Commit', ''))[:12]}",
+                      f"fingerprint {finding.get('Fingerprint', 'unknown')}",
+                  )
+          PY
+          exit "$scan_status"
+
+      - name: Install pinned Semgrep
+        run: |
+          python3 -m venv /tmp/semgrep-venv
+          /tmp/semgrep-venv/bin/python -m pip install --disable-pip-version-check semgrep==1.190.0
+
+      - name: Run Semgrep security rules
+        run: |
+          /tmp/semgrep-venv/bin/semgrep scan \
+            --config p/security-audit \
+            --config p/secrets \
+            --error \
+            --no-git-ignore \
+            --exclude node_modules \
+            --exclude dist \
+            --exclude package-lock.json \
+            .
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.15.0'
+          cache: npm
+
+      - name: Pin npm package manager
+        run: |
+          npm install --global npm@11.21.3
+          test "$(npm --version)" = "11.21.3"
+
+      - name: Install exact locked dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Audit all direct and transitive dependencies
+        run: npm audit --audit-level=high

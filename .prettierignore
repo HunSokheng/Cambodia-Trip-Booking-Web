@@ -1,0 +1,6 @@
+node_modules
+.angular
+dist
+coverage
+package-lock.json
+docs/product/modern-travel-tech-full-upgrade-plan.md

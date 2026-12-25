@@ -1,0 +1,116 @@
+name: Staging Browser Validation
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - chore/staging-e2e-on-develop
+    paths:
+      - '.github/workflows/staging-auth-e2e.yml'
+      - 'e2e/staging-*.spec.ts'
+      - 'e2e/staging-env.ts'
+      - 'playwright.staging-*.config.ts'
+      - 'playwright.config.ts'
+      - 'src/**'
+      - 'public/**'
+      - 'angular.json'
+      - 'package.json'
+      - 'package-lock.json'
+  pull_request:
+    branches:
+      - develop
+    paths:
+      - '.github/workflows/staging-auth-e2e.yml'
+      - 'e2e/staging-*.spec.ts'
+      - 'e2e/staging-env.ts'
+      - 'playwright.staging-*.config.ts'
+      - 'playwright.config.ts'
+      - 'src/**'
+      - 'public/**'
+      - 'angular.json'
+      - 'package.json'
+      - 'package-lock.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: staging-browser-validation-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  staging-smoke:
+    name: Build and verify public Staging pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      STAGING_BASE_URL: https://cambodia-trip-booking-staging-web.onrender.com
+      STAGING_ADMIN_EMAIL: ${{ secrets.STAGING_ADMIN_EMAIL }}
+      STAGING_ADMIN_PASSWORD: ${{ secrets.STAGING_ADMIN_PASSWORD }}
+      STAGING_CUSTOMER_EMAIL: ${{ secrets.STAGING_CUSTOMER_EMAIL }}
+      STAGING_CUSTOMER_PASSWORD: ${{ secrets.STAGING_CUSTOMER_PASSWORD }}
+      STAGING_OPERATOR_EMAIL: ${{ secrets.STAGING_OPERATOR_EMAIL }}
+      STAGING_OPERATOR_PASSWORD: ${{ secrets.STAGING_OPERATOR_PASSWORD }}
+      STAGING_SUPER_ADMIN_EMAIL: ${{ secrets.STAGING_SUPER_ADMIN_EMAIL }}
+      STAGING_SUPER_ADMIN_PASSWORD: ${{ secrets.STAGING_SUPER_ADMIN_PASSWORD }}
+    outputs:
+      auth_ready: ${{ steps.auth_secrets.outputs.ready }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.15.0'
+          cache: npm
+      - name: Check whether authenticated tests are configured
+        id: auth_secrets
+        shell: bash
+        run: |
+          ready=true
+          for name in STAGING_ADMIN_EMAIL STAGING_ADMIN_PASSWORD STAGING_CUSTOMER_EMAIL STAGING_CUSTOMER_PASSWORD; do
+            if [[ -z "${!name}" ]]; then
+              echo "::notice title=Authenticated tests not configured::Repository secret $name is missing or empty."
+              ready=false
+            fi
+          done
+          echo "ready=$ready" >> "$GITHUB_OUTPUT"
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build Staging configuration
+        run: npm run build:staging
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run public Staging browser smoke tests
+        run: npx playwright test --config=playwright.staging-smoke.config.ts
+
+  staging-auth:
+    name: Verify Staging sign-in and role authorization
+    needs: staging-smoke
+    if: needs.staging-smoke.outputs.auth_ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      STAGING_BASE_URL: https://cambodia-trip-booking-staging-web.onrender.com
+      STAGING_ADMIN_EMAIL: ${{ secrets.STAGING_ADMIN_EMAIL }}
+      STAGING_ADMIN_PASSWORD: ${{ secrets.STAGING_ADMIN_PASSWORD }}
+      STAGING_CUSTOMER_EMAIL: ${{ secrets.STAGING_CUSTOMER_EMAIL }}
+      STAGING_CUSTOMER_PASSWORD: ${{ secrets.STAGING_CUSTOMER_PASSWORD }}
+      STAGING_OPERATOR_EMAIL: ${{ secrets.STAGING_OPERATOR_EMAIL }}
+      STAGING_OPERATOR_PASSWORD: ${{ secrets.STAGING_OPERATOR_PASSWORD }}
+      STAGING_SUPER_ADMIN_EMAIL: ${{ secrets.STAGING_SUPER_ADMIN_EMAIL }}
+      STAGING_SUPER_ADMIN_PASSWORD: ${{ secrets.STAGING_SUPER_ADMIN_PASSWORD }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.15.0'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run authenticated Staging browser tests
+        run: npx playwright test --config=playwright.staging.config.ts

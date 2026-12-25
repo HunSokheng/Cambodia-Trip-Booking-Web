@@ -1,0 +1,148 @@
+:root {
+  color-scheme: light;
+  --color-page: #ffffff;
+  --color-surface: #fafafa;
+  --color-raised: #ffffff;
+  --color-text: #171717;
+  --color-muted: #737373;
+  --color-subtle: #525252;
+  --color-disabled: #a3a3a3;
+  --color-border: #d4d4d8;
+  --color-brand-red: #b42318;
+  --color-brand-red-hover: #912018;
+  --color-brand-red-soft: #fff1f0;
+  --color-brand-gold: #9a6700;
+  --color-brand-gold-contrast: #171717;
+  --color-brand-gold-soft: #fff7e6;
+  --color-brand-gold-border: #e8d39a;
+  --color-chrome: #71717a;
+  --color-chrome-soft: #f4f4f5;
+  --color-chrome-border: #d4d4d8;
+  --color-accent: var(--color-brand-red);
+  --color-accent-text: var(--color-brand-red);
+  --color-accent-contrast: #ffffff;
+  --color-focus: #b42318;
+  --color-danger: #7f1d1d;
+  --color-danger-bg: #fff8f7;
+  --color-danger-border: #f0d5d2;
+  --color-warning: #805b10;
+  --color-warning-bg: #fffbeb;
+  --color-warning-border: #e9d6a5;
+
+  /* Modern Travel Tech foundations — keep the existing red/gold/chrome brand. */
+  --font-sans: Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-khmer: 'Noto Sans Khmer', 'Khmer OS System', 'Leelawadee UI', sans-serif;
+  --content-width-wide: 1680px;
+  --content-width-reading: 760px;
+  --space-section: clamp(48px, 7vw, 104px);
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+  --shadow-card: 0 8px 28px rgb(23 23 23 / 6%);
+  --shadow-popover: 0 16px 48px rgb(23 23 23 / 12%);
+  --motion-fast: 140ms ease;
+  --motion-standard: 200ms ease;
+
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-page: #0a0a0a;
+  --color-surface: #111111;
+  --color-raised: #151515;
+  --color-text: #ededed;
+  --color-muted: #a1a1aa;
+  --color-subtle: #a1a1aa;
+  --color-disabled: #737373;
+  --color-border: #383838;
+  --color-brand-red: #b42318;
+  --color-brand-red-hover: #912018;
+  --color-brand-red-soft: #351917;
+  --color-brand-gold: #e8b84a;
+  --color-brand-gold-contrast: #171717;
+  --color-brand-gold-soft: #2b2110;
+  --color-brand-gold-border: #6b552b;
+  --color-chrome: #a1a1aa;
+  --color-chrome-soft: #1a1a1a;
+  --color-chrome-border: #383838;
+  --color-accent: #c62828;
+  --color-accent-text: #f97066;
+  --color-accent-contrast: #ffffff;
+  --color-focus: #f2a19a;
+  --color-danger: #f2a19a;
+  --color-danger-bg: #2d1514;
+  --color-danger-border: #6b302c;
+  --color-warning: #e8c77b;
+  --color-warning-bg: #2b2110;
+  --color-warning-border: #5b4721;
+  --shadow-card: 0 8px 28px rgb(0 0 0 / 22%);
+  --shadow-popover: 0 16px 48px rgb(0 0 0 / 38%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html[lang='km'],
+html[data-locale='km'] {
+  font-family: var(--font-khmer), var(--font-sans);
+}
+
+html[lang='km'] body,
+html[data-locale='km'] body {
+  font-family: var(--font-khmer), var(--font-sans);
+  line-height: 1.7;
+  letter-spacing: normal;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--color-brand-gold-soft);
+  color: var(--color-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
